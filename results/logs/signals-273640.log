@@ -1,0 +1,28 @@
+cn-11
+2026-09-22T20:51:37+04:00
+COMPUTE 18 signal matrices; all published differential regions
+READY ATAC_HS68_UI_rep1_1kb
+READY ATAC_HS68_UI_rep2_1kb
+READY ATAC_HS68_HCMV_rep1_1kb
+READY ATAC_HS68_HCMV_rep2_1kb
+READY ATAC_ARPE_UI_rep1_1kb
+READY ATAC_ARPE_UI_rep2_1kb
+READY ATAC_ARPE_HCMV_rep1_1kb
+READY ATAC_ARPE_HCMV_rep2_1kb
+READY ATAC_UI_5kb
+READY ATAC_HCMV_5kb
+READY HiChIP_UI_5kb
+READY HiChIP_HCMV_5kb
+READY TEAD1_UI_5kb
+READY TEAD1_HCMV_5kb
+READY CTCF_UI_5kb
+READY CTCF_HCMV_5kb
+READY H3K27ac_UI_5kb
+READY H3K27ac_HCMV_5kb
+FIGURE figure2CD_ATAC_heatmaps
+FIGURE figure4A_multiomics_heatmap
+SIGNAL HEATMAPS COMPLETE
+2026-09-22T20:51:46+04:00
+Disk quotas for usr vadim.gvozdev (uid 2847):
+     Filesystem  kbytes  bquota  blimit  bgrace   files  iquota  ilimit  igrace 
+             /l 603597172 2097152000 2202009600       -   77918 50000000 52500000       - 

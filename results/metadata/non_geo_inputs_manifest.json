@@ -1,0 +1,82 @@
+{
+  "description": "Published eLife supplementary tables and GENCODE v19. Extract into existing results folder.",
+  "files": [
+    {
+      "path": "data/elife-101578-supp1.xlsx",
+      "bytes": 18423,
+      "sha256": "792f6c156cb2be42396269c203f92ed0b984248356573c0573e4ecb38f88208e"
+    },
+    {
+      "path": "data/elife-101578-supp10.xlsx",
+      "bytes": 24964,
+      "sha256": "e00d2b5279968be22e13075aa5cdbb8ce95387e8c839ac9f7ea6c7c124509086"
+    },
+    {
+      "path": "data/elife-101578-supp11.xlsx",
+      "bytes": 3907651,
+      "sha256": "8cd721d9880e2a87e479f3ad52e9d0ecc58ca1e7121b40c4b48e5162199479bf"
+    },
+    {
+      "path": "data/elife-101578-supp12.xlsx",
+      "bytes": 25374,
+      "sha256": "1aff5682c7a8f5f287bd3890c95cf0c1878aae1a0161d70f9fff7294acf0c267"
+    },
+    {
+      "path": "data/elife-101578-supp13.xlsx",
+      "bytes": 138015,
+      "sha256": "a925b463b268f8eacd74f4d03989881863d4d08876e9d2e14675d8f7e4f4129f"
+    },
+    {
+      "path": "data/elife-101578-supp14.xlsx",
+      "bytes": 19219,
+      "sha256": "944e6aa47eec66b1b0507b0c11b66c6be6e026edae85c8c2a85a2fcca6ebbdb4"
+    },
+    {
+      "path": "data/elife-101578-supp2.xlsx",
+      "bytes": 81014684,
+      "sha256": "e103413deffbc664259902ee4a0fc7a231f568cb0c2832cdbf88e80056582720"
+    },
+    {
+      "path": "data/elife-101578-supp3.xlsx",
+      "bytes": 21101,
+      "sha256": "19e051c8167085037d8984abf74b54f5d7025ea241abc93d0d52785a49f99232"
+    },
+    {
+      "path": "data/elife-101578-supp4.xlsx",
+      "bytes": 24474,
+      "sha256": "4e442e22b6a87e7dceb37ddd51d3ea4fdea3380d5f5924bba93d12a99cc5de51"
+    },
+    {
+      "path": "data/elife-101578-supp6.xlsx",
+      "bytes": 46040,
+      "sha256": "287b3b14b5bc9c8bf5807ca4e1c899c568067bcc409c545d376b0c9e83fd10da"
+    },
+    {
+      "path": "data/elife-101578-supp8.xlsx",
+      "bytes": 48361037,
+      "sha256": "8fc632cde4e2722f8b0c34db7cff54566f635f7c5a337ee20c45429f0bd5cdb6"
+    },
+    {
+      "path": "data/elife-101578-supp9.xlsx",
+      "bytes": 17934,
+      "sha256": "89778754eefd056ae6a1bd583b2367fc2dee455eca91a014e1cc0531894258cf"
+    },
+    {
+      "path": "data/gencode.v19.annotation.gtf.gz",
+      "bytes": 37991892,
+      "sha256": "9909e8123a40eca090c3f8e501633f7cc65cd6c4adb83b95009745eca3564d70"
+    }
+  ],
+  "source_bytes": 171610808,
+  "excluded": [
+    "GEO files",
+    "recomputable signal matrices",
+    "installed environments",
+    "caches",
+    "temporary files"
+  ],
+  "known_missing_published_supplements": [
+    5,
+    7
+  ]
+}

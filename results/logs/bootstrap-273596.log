@@ -1,0 +1,256 @@
++ hostname
+cn-20
++ date -Is
+2026-09-22T20:29:08+04:00
++ lfs quota -u vadim.gvozdev /l
+Disk quotas for usr vadim.gvozdev (uid 2847):
+     Filesystem  kbytes  bquota  blimit  bgrace   files  iquota  ilimit  igrace 
+             /l 584739546 2097152000 2202009600       -   65494 50000000 52500000       - 
++ python3 --version
+Python 3.12.3
++ python3 -m venv /l/users/vadim.gvozdev/molecularka_reproduction_20260922/envs/analysis
++ source /l/users/vadim.gvozdev/molecularka_reproduction_20260922/envs/analysis/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ '[' linux-gnu = cygwin ']'
+++ '[' linux-gnu = msys ']'
+++ export VIRTUAL_ENV=/l/users/vadim.gvozdev/molecularka_reproduction_20260922/envs/analysis
+++ VIRTUAL_ENV=/l/users/vadim.gvozdev/molecularka_reproduction_20260922/envs/analysis
+++ _OLD_VIRTUAL_PATH=/usr/bin:/bin:/usr/sbin:/sbin
+++ PATH=/l/users/vadim.gvozdev/molecularka_reproduction_20260922/envs/analysis/bin:/usr/bin:/bin:/usr/sbin:/sbin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(analysis) '
+++ export PS1
+++ VIRTUAL_ENV_PROMPT='(analysis) '
+++ export VIRTUAL_ENV_PROMPT
+++ hash -r
++ python -m pip install --disable-pip-version-check numpy pandas scipy matplotlib seaborn openpyxl requests beautifulsoup4 pyBigWig matplotlib-venn
+Collecting numpy
+  Downloading numpy-2.5.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting pandas
+  Downloading pandas-3.0.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.5/79.5 kB 321.3 kB/s eta 0:00:00
+Collecting scipy
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.4/62.4 kB 297.9 kB/s eta 0:00:00
+Collecting matplotlib
+  Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 457.2 kB/s eta 0:00:00
+Collecting seaborn
+  Downloading seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting openpyxl
+  Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting requests
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting beautifulsoup4
+  Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting pyBigWig
+  Downloading pybigwig-0.3.26-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting matplotlib-venn
+  Downloading matplotlib-venn-1.1.2.tar.gz (40 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.8/40.8 kB 316.6 kB/s eta 0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting python-dateutil>=2.8.2 (from pandas)
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting contourpy>=1.0.1 (from matplotlib)
+  Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib)
+  Downloading fonttools-4.65.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (125 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 125.0/125.0 kB 884.6 kB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib)
+  Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib)
+  Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=9 (from matplotlib)
+  Downloading pillow-12.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting et-xmlfile (from openpyxl)
+  Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+Collecting charset_normalizer<4,>=2 (from requests)
+  Downloading charset_normalizer-3.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.9/45.9 kB 315.8 kB/s eta 0:00:00
+Collecting idna<4,>=2.5 (from requests)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests)
+  Downloading certifi-2026.7.22-py3-none-any.whl.metadata (2.5 kB)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4)
+  Downloading soupsieve-2.9.2-py3-none-any.whl.metadata (4.6 kB)
+Collecting typing-extensions>=4.0.0 (from beautifulsoup4)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting six>=1.5 (from python-dateutil>=2.8.2->pandas)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Downloading numpy-2.5.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 33.0 MB/s eta 0:00:00
+Downloading pandas-3.0.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (10.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 32.8 MB/s eta 0:00:00
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 28.9 MB/s eta 0:00:00
+Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 32.1 MB/s eta 0:00:00
+Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 294.9/294.9 kB 2.1 MB/s eta 0:00:00
+Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.9/250.9 kB 2.1 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 498.8 kB/s eta 0:00:00
+Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 109.9/109.9 kB 604.6 kB/s eta 0:00:00
+Downloading pybigwig-0.3.26-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (189 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 189.1/189.1 kB 1.7 MB/s eta 0:00:00
+Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.0/137.0 kB 608.6 kB/s eta 0:00:00
+Downloading charset_normalizer-3.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (248 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 248.8/248.8 kB 2.3 MB/s eta 0:00:00
+Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (383 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 383.2/383.2 kB 2.9 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.65.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 19.6 MB/s eta 0:00:00
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 633.4 kB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 7.9 MB/s eta 0:00:00
+Downloading packaging-26.3-py3-none-any.whl (129 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 130.0/130.0 kB 1.2 MB/s eta 0:00:00
+Downloading pillow-12.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 26.6 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 513.8 kB/s eta 0:00:00
+Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 kB 2.3 MB/s eta 0:00:00
+Downloading soupsieve-2.9.2-py3-none-any.whl (37 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 366.3 kB/s eta 0:00:00
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 1.1 MB/s eta 0:00:00
+Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Building wheels for collected packages: matplotlib-venn
+  Building wheel for matplotlib-venn (pyproject.toml): started
+  Building wheel for matplotlib-venn (pyproject.toml): finished with status 'done'
+  Created wheel for matplotlib-venn: filename=matplotlib_venn-1.1.2-py3-none-any.whl size=45388 sha256=3a9ce188fa9ca0f5d21b0f02a3220fe50d2601c35f201a5f1b514912d98ad773
+  Stored in directory: /l/users/vadim.gvozdev/molecularka_reproduction_20260922/cache/pip/wheels/c2/47/0c/f014c55a1cfd56dce41a1cafd23e3c590652b5e71330cc181c
+Successfully built matplotlib-venn
+Installing collected packages: urllib3, typing-extensions, soupsieve, six, pyparsing, pyBigWig, pillow, packaging, numpy, kiwisolver, idna, fonttools, et-xmlfile, cycler, charset_normalizer, certifi, scipy, requests, python-dateutil, openpyxl, contourpy, beautifulsoup4, pandas, matplotlib, seaborn, matplotlib-venn
+Successfully installed beautifulsoup4-4.15.0 certifi-2026.7.22 charset_normalizer-3.5.1 contourpy-1.4.0 cycler-0.12.1 et-xmlfile-2.0.0 fonttools-4.65.0 idna-3.20 kiwisolver-1.5.1 matplotlib-3.11.2 matplotlib-venn-1.1.2 numpy-2.5.3 openpyxl-3.1.5 packaging-26.3 pandas-3.0.6 pillow-12.3.0 pyBigWig-0.3.26 pyparsing-3.3.3 python-dateutil-2.9.0.post0 requests-2.34.2 scipy-1.18.1 seaborn-0.13.2 six-1.17.0 soupsieve-2.9.2 typing-extensions-4.16.0 urllib3-2.8.0
++ python -m pip freeze
++ python -u scripts/04_inventory.py
+FETCH https://ftp.ncbi.nlm.nih.gov/geo/series/GSE254nnn/GSE254741/soft/GSE254741_family.soft.gz -> metadata/GSE254741_family.soft.gz (6181 bytes)
+GSM8056975 ['ATAC-seq: HS68 Uninfected Replicate 1'] None
+GSM8056976 ['ATAC-seq: HS68 Uninfected Replicate 2'] None
+GSM8056977 ['ATAC-seq: HS68 HCMV-infected Replicate 1'] None
+GSM8056978 ['ATAC-seq: HS68 HCMV-infected Replicate 2'] None
+GSM8056979 ['ATAC-seq: ARPE-19 Uninfected Replicate 1'] None
+GSM8056980 ['ATAC-seq: ARPE-19 Uninfected Replicate 2'] None
+GSM8056981 ['ATAC-seq: ARPE-19 HCMV-infected Replicate 1'] None
+GSM8056982 ['ATAC-seq: ARPE-19 HCMV-infected Replicate 2'] None
+GSM8056983 ['RNA-seq: HS68 Uninfected Replicate 1'] None
+GSM8056984 ['RNA-seq: HS68 Uninfected Replicate 2'] None
+GSM8056985 ['RNA-seq: HS68 HCMV-infected Replicate 1'] None
+GSM8056986 ['RNA-seq: HS68 HCMV-infected Replicate 2'] None
+GSM8056987 ['H3K27ac ChIP-seq: HS68 Uninfected Replicate 1'] None
+GSM8056988 ['H3K27ac ChIP-seq: HS68 Uninfected Replicate 2'] None
+GSM8056989 ['H3K27ac ChIP-seq: HS68 HCMV-infected Replicate 1'] None
+GSM8056990 ['H3K27ac ChIP-seq: HS68 HCMV-infected Replicate 2'] None
+GSM8056991 ['CTCF ChIP-seq: HS68 Uninfected Replicate 1'] None
+GSM8056992 ['CTCF ChIP-seq: HS68 Uninfected Replicate 2'] None
+GSM8056993 ['CTCF ChIP-seq: HS68 HCMV-infected Replicate 1'] None
+GSM8056994 ['CTCF ChIP-seq: HS68 HCMV-infected Replicate 2'] None
+GSM8056995 ['TEAD1 ChIP-seq: HS68 Uninfected Replicate 1'] None
+GSM8056996 ['TEAD1 ChIP-seq: HS68 Uninfected Replicate 2'] None
+GSM8056997 ['TEAD1 ChIP-seq: HS68 HCMV-infected Replicate 1'] None
+GSM8056998 ['TEAD1 ChIP-seq: HS68 HCMV-infected Replicate 2'] None
+GSM8056999 ['H3K27ac HiChIP: HS68 Uninfected Replicate 1'] None
+GSM8057000 ['H3K27ac HiChIP: HS68 Uninfected Replicate 2'] None
+GSM8057001 ['H3K27ac HiChIP: HS68 Uninfected Replicate 3'] None
+GSM8057002 ['H3K27ac HiChIP: HS68 HCMV-infected Replicate 1'] None
+GSM8057003 ['H3K27ac HiChIP: HS68 HCMV-infected Replicate 2'] None
+GSM8057004 ['H3K27ac HiChIP: HS68 HCMV-infected Replicate 3'] None
+FETCH https://ftp.ncbi.nlm.nih.gov/geo/series/GSE254nnn/GSE254734/suppl/ -> metadata/GSE254734_suppl_index.html (2897 bytes)
+GSE254734 Index of /geo/series/GSE254nnn/GSE254734/suppl Index of /geo/series/GSE254nnn/GSE254734/suppl Name                                                             Last modified      Size Parent Directory - GSE254734_ATAC_ARPE_HCMV.conservative_overlap.hg19.narrowPeak.gz 2024-01-31 12:09  5.4M GSE254734_ATAC_ARPE_HCMV.pooled.hg19.bw 2024-01-29 16:06  262M GSE254734_ATAC_ARPE_HCMV_enriched.tsv.gz 2024-01-31 12:09  420K GSE254734_ATAC_ARPE_UI.conservative_overlap.hg19.narrowPeak.gz 2024-01-31 12:09  6.4M GSE254734_ATAC_ARPE_UI.pooled.hg19.bw 2024-01-29 17:57  309M GSE254734_ATAC_ARPE_UI_enriched.tsv.gz 2024-01-31 12:09  1.6M GSE254734_ATAC_ARPE_shared.tsv.gz 2024-01-31 12:09   11M GSE254734_ATAC_HS68_HCMV.conservative_overlap.hg19.narrowPeak.gz 2024-01-31 12:09  6.0M GSE254734_ATAC_HS68_HCMV.pooled.hg19.bw 2024-01-29 20:44  264M GSE254734_ATAC_HS68_HCMV_enriched.tsv.gz 2024-01-31 12:09  3.3M GSE254734_ATAC_HS68_UI.conservative_overlap.hg19.narrowPeak.gz 2024-01-31 12:09  6.2M GSE254734_ATAC_HS68_UI.pooled.hg19.bw 2024-01-29 21:25  518M GSE254734_ATAC_HS68_UI_enriched.tsv.gz 2024-01-31 12:09  2.7M GSE254734_ATAC_HS68_shared.tsv.gz 2024-01-31 12:09  9.5M GSE254734_RAW.tar 2024-12-07 00:20  1.6G filelist.txt 2024-12-07 00:20  1.4K HHS Vulnerability Disclosure
+FETCH https://ftp.ncbi.nlm.nih.gov/geo/series/GSE254nnn/GSE254735/suppl/ -> metadata/GSE254735_suppl_index.html (1498 bytes)
+GSE254735 Index of /geo/series/GSE254nnn/GSE254735/suppl Index of /geo/series/GSE254nnn/GSE254735/suppl Name                                                   Last modified      Size Parent Directory - GSE254735_RAW.tar 2024-12-07 00:20  269M GSE254735_RNA_HS68_HCMV_pooled.hg19.forward_strand.bw 2024-01-30 08:54   50M GSE254735_RNA_HS68_HCMV_pooled.hg19.reverse_strand.bw 2024-01-30 08:55   49M GSE254735_RNA_HS68_UI_pooled.hg19.forward_strand.bw 2024-01-30 09:33   47M GSE254735_RNA_HS68_UI_pooled.hg19.reverse_strand.bw 2024-01-30 09:33   46M GSE254735_RNA_HS68_differential_gene_expression.csv.gz 2024-01-31 12:13  1.4M filelist.txt 2024-12-07 00:20  1.1K HHS Vulnerability Disclosure
+FETCH https://ftp.ncbi.nlm.nih.gov/geo/series/GSE254nnn/GSE254736/suppl/ -> metadata/GSE254736_suppl_index.html (4278 bytes)
+GSE254736 Index of /geo/series/GSE254nnn/GSE254736/suppl Index of /geo/series/GSE254nnn/GSE254736/suppl Name                                                                     Last modified      Size Parent Directory - GSE254736_CTCF_ChIP_HS68_HCMV.conservative_overlap.hg19.narrowPeak.gz 2024-01-31 12:15  1.4M GSE254736_CTCF_ChIP_HS68_HCMV.pooled.hg19.bw 2024-01-29 22:21  366M GSE254736_CTCF_ChIP_HS68_HCMV_enriched.tsv.gz 2024-01-31 12:15   87K GSE254736_CTCF_ChIP_HS68_UI.conservative_overlap.hg19.narrowPeak.gz 2024-01-31 12:15  1.5M GSE254736_CTCF_ChIP_HS68_UI.pooled.hg19.bw 2024-01-29 22:53  455M GSE254736_CTCF_ChIP_HS68_UI_enriched.tsv.gz 2024-01-31 12:15   81K GSE254736_CTCF_ChIP_HS68_shared.tsv.gz 2024-01-31 12:15  4.1M GSE254736_H3K27ac_ChIP_HS68_HCMV.conservative_overlap.hg19.narrowPeak.gz 2024-01-31 12:15  1.8M GSE254736_H3K27ac_ChIP_HS68_HCMV.pooled.hg19.bw 2024-01-29 23:05  343M GSE254736_H3K27ac_ChIP_HS68_HCMV_enriched.tsv.gz 2024-01-31 12:15  564K GSE254736_H3K27ac_ChIP_HS68_UI.conservative_overlap.hg19.narrowPeak.gz 2024-01-31 12:15  2.9M GSE254736_H3K27ac_ChIP_HS68_UI.pooled.hg19.bw 2024-01-29 23:18  320M GSE254736_H3K27ac_ChIP_HS68_UI_enriched.tsv.gz 2024-01-31 12:15  2.6M GSE254736_H3K27ac_ChIP_HS68_shared.tsv.gz 2024-01-31 12:15  5.1M GSE254736_RAW.tar 2024-12-07 00:20  2.6G GSE254736_TEAD1_ChIP_HS68_HCMV.conservative_overlap.hg19.narrowPeak.gz 2024-01-31 12:15  431K GSE254736_TEAD1_ChIP_HS68_HCMV.pooled.hg19.bw 2024-01-29 23:27  345M GSE254736_TEAD1_ChIP_HS68_HCMV_enriched.tsv.gz 2024-01-31 12:15   17K GSE254736_TEAD1_ChIP_HS68_UI.conservative_overlap.hg19.narrowPeak.gz 2024-01-31 12:15  2.0M GSE254736_TEAD1_ChIP_HS68_UI.pooled.hg19.bw 2024-01-30 08:51  421M GSE254736_TEAD1_ChIP_HS68_UI_enriched.tsv.gz 2024-01-31 12:15  1.8M GSE254736_TEAD1_ChIP_HS68_shared.tsv.gz 2024-01-31 12:16  2.5M filelist.txt 2024-12-07 00:20  1.1K HHS Vulnerability Disclosure
+FETCH https://ftp.ncbi.nlm.nih.gov/geo/series/GSE254nnn/GSE254737/suppl/ -> metadata/GSE254737_suppl_index.html (2461 bytes)
+GSE254737 Index of /geo/series/GSE254nnn/GSE254737/suppl Index of /geo/series/GSE254nnn/GSE254737/suppl Name                                                                Last modified      Size Parent Directory - GSE254737_H3K27ac_HiChIP_HS68_HCMV_enriched.tsv.gz 2024-01-31 12:20  1.0M GSE254737_H3K27ac_HiChIP_HS68_HCMV_pooled.hg19.KR_normalized.hic 2024-01-30 11:05  1.1G GSE254737_H3K27ac_HiChIP_HS68_HCMV_pooled.hg19.allValidPairs.txt.gz 2024-01-31 12:28  3.5G GSE254737_H3K27ac_HiChIP_HS68_HCMV_pooled.hg19.bw 2024-01-30 10:42  831M GSE254737_H3K27ac_HiChIP_HS68_HCMV_pooled.hg19.loops.tsv.gz 2024-01-31 12:28  3.4M GSE254737_H3K27ac_HiChIP_HS68_UI_enriched.tsv.gz 2024-01-31 12:28  1.2M GSE254737_H3K27ac_HiChIP_HS68_UI_pooled.hg19.KR_normalized.hic 2024-01-30 11:10  1.5G GSE254737_H3K27ac_HiChIP_HS68_UI_pooled.hg19.allValidPairs.txt.gz 2024-01-31 12:37  4.1G GSE254737_H3K27ac_HiChIP_HS68_UI_pooled.hg19.bw 2024-01-30 10:53  805M GSE254737_H3K27ac_HiChIP_HS68_UI_pooled.hg19.loops.tsv.gz 2024-01-31 12:37  5.0M GSE254737_RAW.tar 2024-12-07 00:20   11G filelist.txt 2024-12-07 00:20  1.2K HHS Vulnerability Disclosure
+FETCH https://ftp.ncbi.nlm.nih.gov/geo/series/GSE254nnn/GSE254741/suppl/ -> metadata/GSE254741_suppl_index.html (673 bytes)
+GSE254741 Index of /geo/series/GSE254nnn/GSE254741/suppl Index of /geo/series/GSE254nnn/GSE254741/suppl Name                             Last modified      Size Parent Directory - GSE254741_RAW.tar 2024-12-07 00:20   15G filelist.txt 2024-12-07 00:20  4.6K HHS Vulnerability Disclosure
+FETCH https://elifesciences.org/articles/101578 -> metadata/article.html (735203 bytes)
+FETCH https://elifesciences.org/articles/101578.xml -> metadata/article.xml (278227 bytes)
+SUPPLEMENT attempt 1 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp1-v3.xlsx
+SUPPLEMENT attempt 1 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp1-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp1-v1.xlsx -> data/elife-101578-supp1.xlsx (18423 bytes)
+WORKBOOK 1 [('README', 6, 1), ('ENCODE_QC_summary', 9, 13)]
+SUPPLEMENT attempt 2 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp2-v3.xlsx
+SUPPLEMENT attempt 2 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp2-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp2-v1.xlsx -> data/elife-101578-supp2.xlsx (81014684 bytes)
+WORKBOOK 2 [('README', 24, 12), ('HFF_HCMV_vs_UI_deseq2', 226832, 15), ('ARPE_HCMV_vs_UI_deseq2', 187473, 15), ('HFF_HCMV_opened_chromatin', 49004, 12), ('HFF_HCMV_closed_chromatin', 38652, 12), ('HFF_unchanged_chromatin', 139178, 12), ('ARPE_HCMV_opened_chromatin', 6019, 12), ('ARPE_HCMV_closed_chromatin', 22660, 12), ('ARPE_unchanged_chromatin', 158796, 12), ('HOMER_Rank', 7705, 12), ('HOMER_-log10pval', 7705, 12), ('HOMER_%_Target_Sequences', 7705, 12)]
+SUPPLEMENT attempt 3 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp3-v3.xlsx
+SUPPLEMENT attempt 3 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp3-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp3-v1.xlsx -> data/elife-101578-supp3.xlsx (21101 bytes)
+WORKBOOK 3 [('README', 10, 1), ('FitHiChIP loop calling', 21, 12), ('Loop overlaps', 16, 9)]
+SUPPLEMENT attempt 4 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp4-v3.xlsx
+SUPPLEMENT attempt 4 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp4-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp4-v1.xlsx -> data/elife-101578-supp4.xlsx (24474 bytes)
+WORKBOOK 4 [('README', 6, 1), ('HiC-Pro', 32, 24), ('HiChIP Peaks', 20, 10)]
+SUPPLEMENT attempt 5 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp5-v3.xlsx
+SUPPLEMENT attempt 5 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp5-v2.xlsx
+SUPPLEMENT attempt 5 1 HTTPSConnectionPool(host='cdn.elifesciences.org', port=443): Read timed out. (read timeout=120)
+SUPPLEMENT attempt 6 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp6-v3.xlsx
+SUPPLEMENT attempt 6 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp6-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp6-v1.xlsx -> data/elife-101578-supp6.xlsx (46040 bytes)
+WORKBOOK 6 [('README', 42, 2), ('RELI_results', 266, 13)]
+SUPPLEMENT attempt 7 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp7-v3.xlsx
+SUPPLEMENT attempt 7 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp7-v2.xlsx
+SUPPLEMENT attempt 7 1 HTTPSConnectionPool(host='cdn.elifesciences.org', port=443): Read timed out. (read timeout=120)
+SUPPLEMENT attempt 8 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp8-v3.xlsx
+SUPPLEMENT attempt 8 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp8-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp8-v1.xlsx -> data/elife-101578-supp8.xlsx (48361037 bytes)
+WORKBOOK 8 [('README', 20, 2), ('HCMV_vs_UI_deseq2_CTCF', 67697, 15), ('HCMV_vs_UI_deseq2_H3K27ac', 129788, 15), ('HCMV_vs_UI_deseq2_TEAD1', 79276, 15), ('HCMV_closed_CTCF', 1198, 3), ('HCMV_opened_CTCF', 1263, 3), ('unchanged_CTCF', 65238, 3), ('HCMV_closed_H3K27ac', 40657, 3), ('HCMV_opened_H3K27ac', 8543, 3), ('unchanged_H3K27ac', 80590, 3), ('HCMV_closed_TEAD1', 30741, 3), ('HCMV_opened_TEAD1', 238, 3), ('unchanged_TEAD1', 48299, 3)]
+SUPPLEMENT attempt 9 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp9-v3.xlsx
+SUPPLEMENT attempt 9 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp9-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp9-v1.xlsx -> data/elife-101578-supp9.xlsx (17934 bytes)
+WORKBOOK 9 [('README', 6, 1), ('RNA-seq_QC', 13, 12)]
+SUPPLEMENT attempt 10 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp10-v3.xlsx
+SUPPLEMENT attempt 10 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp10-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp10-v1.xlsx -> data/elife-101578-supp10.xlsx (24964 bytes)
+WORKBOOK 10 [('README', 6, 1), ('HCMV_TPMs', 168, 5)]
+SUPPLEMENT attempt 11 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp11-v3.xlsx
+SUPPLEMENT attempt 11 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp11-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp11-v1.xlsx -> data/elife-101578-supp11.xlsx (3907651 bytes)
+WORKBOOK 11 [('README', 29, 6), ('DEG', 2512, 10), ('DEG CMV', 2512, 10), ('Insignificant', 15581, 10), ('Low Count', 8071, 10), ('Zero Count', 31827, 10), ('DESeq2 Summary', 12, 1), ('DESeq2 Params', 6, 3)]
+SUPPLEMENT attempt 12 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp12-v3.xlsx
+SUPPLEMENT attempt 12 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp12-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp12-v1.xlsx -> data/elife-101578-supp12.xlsx (25374 bytes)
+WORKBOOK 12 [('README', 14, 1), ('TEAD1_activity', 149, 9)]
+SUPPLEMENT attempt 13 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp13-v3.xlsx
+SUPPLEMENT attempt 13 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp13-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp13-v1.xlsx -> data/elife-101578-supp13.xlsx (138015 bytes)
+WORKBOOK 13 [('README', 6, 1), ('All_DEG_vs_KEGG_2021_Human', 308, 9), ('up-DEG_KEGG_2021_Human', 293, 9), ('down-DEG_KEGG_2021_Human', 285, 9), ('hippo_pathway_genes', 164, 10)]
+SUPPLEMENT attempt 14 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp14-v3.xlsx
+SUPPLEMENT attempt 14 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp14-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp14-v1.xlsx -> data/elife-101578-supp14.xlsx (19219 bytes)
+WORKBOOK 14 [('README', 21, 2), ('RELI_phenotype', 19, 16)]
+INVENTORY COMPLETE
++ date -Is
+2026-09-22T20:36:32+04:00

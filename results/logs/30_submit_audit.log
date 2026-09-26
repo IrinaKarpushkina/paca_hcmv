@@ -1,0 +1,5 @@
+FIGURE figure6E_GWAS_enrichment
+FIGURE figure4B_genomic_tracks
+LOOP COUNTS [{'condition': 'UI', 'GEO_merged_rows': 143882}, {'condition': 'HCMV', 'GEO_merged_rows': 97815}]
+EXPRESSION AND LOCI COMPLETE
+Submitted batch job 273653

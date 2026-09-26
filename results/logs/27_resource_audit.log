@@ -1,0 +1,32 @@
+cn-20
+QUANTIFICATION AUDIT [{'sample': 'UI_rep1', 'n_transcripts': 196688, 'unmatched_human_transcripts': 0, 'unmatched_other_transcripts': np.int64(168), 'tpm_sum': np.float64(1000000.000036), 'human_tpm': np.float64(1000000.000036)}, {'sample': 'UI_rep2', 'n_transcripts': 196688, 'unmatched_human_transcripts': 0, 'unmatched_other_transcripts': np.int64(168), 'tpm_sum': np.float64(999999.9999399998), 'human_tpm': np.float64(999999.9999399999)}, {'sample': 'HCMV_rep1', 'n_transcripts': 196688, 'unmatched_human_transcripts': 0, 'unmatched_other_transcripts': np.int64(168), 'tpm_sum': np.float64(1000000.000036), 'human_tpm': np.float64(983326.2067420001)}, {'sample': 'HCMV_rep2', 'n_transcripts': 196688, 'unmatched_human_transcripts': 0, 'unmatched_other_transcripts': np.int64(168), 'tpm_sum': np.float64(999999.99993), 'human_tpm': np.float64(981638.4681679998)}]
+HIPPO DIFFERENTIAL 42 UP 20 DOWN 22
+HIPPO PAPER PANEL DISCREPANCY: additional significant genes in supplied table ['CTGF'] missing []
+FIGURE figure5C_Hippo_expression
+TEAD TPM             UI_rep1   UI_rep2  HCMV_rep1  HCMV_rep2
+gene_name                                          
+TEAD1      4.803242  7.738408   2.319410   2.735078
+TEAD2      1.779927  2.730216   1.848319   1.953750
+TEAD3      1.102311  1.585064   1.274799   1.340758
+TEAD4      0.317534  0.432131   0.925378   1.030777
+FIGURE figure5D_TEAD_expression
+FIGURE QC_RNA_PCA_and_correlation
+FIGURE figure6E_GWAS_enrichment
+FIGURE figure4B_genomic_tracks
+LOOP COUNTS [{'condition': 'UI', 'GEO_merged_rows': 143882}, {'condition': 'HCMV', 'GEO_merged_rows': 97815}]
+EXPRESSION AND LOCI COMPLETE
+SIGNAL HEATMAPS COMPLETE
+2026-09-22T20:51:46+04:00
+Disk quotas for usr vadim.gvozdev (uid 2847):
+     Filesystem  kbytes  bquota  blimit  bgrace   files  iquota  ilimit  igrace 
+             /l 603597172 2097152000 2202009600       -   77918 50000000 52500000       - 
+sacct: error: _open_persist_conn: failed to open persistent connection to host:localhost:6819: Connection refused
+sacct: error: Sending PersistInit msg: Connection refused
+sacct: error: Problem talking to the database: Connection refused
+17G	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/data
+1.5G	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/envs
+130M	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/cache
+6.8M	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/figures
+13M	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/tables
+997K	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/logs
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)

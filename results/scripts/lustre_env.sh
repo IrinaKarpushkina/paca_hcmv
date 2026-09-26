@@ -1,0 +1,22 @@
+export PROJECT=/l/users/vadim.gvozdev/molecularka_reproduction_20260922
+export TMPDIR="$PROJECT/tmp"
+export XDG_CACHE_HOME="$PROJECT/cache"
+export XDG_CONFIG_HOME="$PROJECT/cache/config"
+export XDG_DATA_HOME="$PROJECT/cache/data"
+export PIP_CACHE_DIR="$PROJECT/cache/pip"
+export CONDA_PKGS_DIRS="$PROJECT/cache/conda-pkgs"
+export CONDA_ENVS_PATH="$PROJECT/envs"
+export PYTHONUSERBASE="$PROJECT/envs/userbase"
+export MPLCONFIGDIR="$PROJECT/cache/matplotlib"
+export JUPYTER_CONFIG_DIR="$PROJECT/cache/jupyter"
+export JUPYTER_DATA_DIR="$PROJECT/cache/jupyter-data"
+export JUPYTER_RUNTIME_DIR="$PROJECT/tmp/jupyter-runtime"
+export R_USER_CACHE_DIR="$PROJECT/cache/R"
+export R_LIBS_USER="$PROJECT/envs/R-library"
+export HISTFILE=/dev/null
+export PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
+export OPENBLAS_NUM_THREADS="$OMP_NUM_THREADS"
+export MKL_NUM_THREADS="$OMP_NUM_THREADS"
+mkdir -p "$TMPDIR" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$MPLCONFIGDIR" "$R_LIBS_USER"
+cd "$PROJECT"

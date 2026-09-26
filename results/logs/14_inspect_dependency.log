@@ -1,0 +1,6 @@
+Job has already finished for job 273601
+             /l 586567527 2097152000 2202009600       -   77722 50000000 52500000       - 
++ python -u scripts/05_download_processed.py
+SELECTED 58 FILES; BYTES 5838567121 GiB 5.437589363195002
+COMPLETE GSM8056976_ATAC_HS68_UI_rep2.hg19.narrowPeak.gz 5164290
+COMPLETE GSM8056975_ATAC_HS68_UI_rep1.hg19.narrowPeak.gz 5170309

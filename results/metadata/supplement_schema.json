@@ -1,0 +1,5003 @@
+{
+  "elife-101578-supp1.xlsx": {
+    "README": {
+      "rows": 6,
+      "cols": 1,
+      "head": [
+        [
+          "Human cytomegalovirus extensively re-organizes the human genome, diminishing TEAD1 transcription factor activity"
+        ],
+        [
+          null
+        ],
+        [
+          "This document contains high-level QC statistics for the ATAC-seq  datasets."
+        ],
+        [
+          "Comments, additions, or subtractions should be addressed to the corresponding authors:"
+        ],
+        [
+          "Leah Kottyan (Leah.Kottyan@cchmc.org)"
+        ],
+        [
+          "Matt Weirauch (Matthew.Weirauch@cchmc.org)"
+        ]
+      ]
+    },
+    "ENCODE_QC_summary": {
+      "rows": 9,
+      "cols": 13,
+      "head": [
+        [
+          "Sample",
+          "Number of reads in fastq",
+          "Number of mapped reads",
+          "% Mapped reads",
+          "% Duplicate reads",
+          "Total reads (filtered/deduped bam)",
+          "Number of peaks (ENCODE standard p_value)",
+          "Number of peaks (q_value)",
+          "Number of peaks (overlap conservative)",
+          "Number of idr peaks",
+          "FRiP(ENCODE standard p_value)",
+          "FRiP(overlap conservative)",
+          "TSS enrichment"
+        ],
+        [
+          "HFF ATAC-seq UI rep1",
+          194571684,
+          189121865,
+          97.2,
+          24.2039,
+          123418308,
+          298230,
+          204523,
+          249269,
+          175494,
+          0.470761947246919,
+          0.581956010938657,
+          30.8443545745277
+        ],
+        [
+          "HFF ATAC-seq UI rep2",
+          186494858,
+          181106439,
+          97.1,
+          29.4228,
+          116551168,
+          279233,
+          202757,
+          null,
+          null,
+          0.72137521607677,
+          null,
+          37.017616664136
+        ],
+        [
+          "HFF ATAC-seq HCMV rep1",
+          195615594,
+          93005819,
+          47.5,
+          24.6272,
+          62950160,
+          299184,
+          213921,
+          258836,
+          161623,
+          0.669488528702707,
+          0.680258856495405,
+          36.1227982252188
+        ],
+        [
+          "HFFATAC-seq HCMV rep2",
+          198950622,
+          90694273,
+          45.6,
+          25.2096,
+          61640262,
+          299334,
+          210457,
+          null,
+          null,
+          0.714022224629739,
+          null,
+          35.7146177886347
+        ],
+        [
+          "ARPE ATAC-seq UI rep1",
+          198640266,
+          193807412,
+          97.6,
+          31.293,
+          123514892,
+          275940,
+          192969,
+          266366,
+          199588,
+          0.791368258654996,
+          0.783404145759877,
+          34.3992660907144
+        ],
+        [
+          "ARPE ATAC-seq UI rep2",
+          167825530,
+          163764637,
+          97.6,
+          29.2095,
+          107313238,
+          277098,
+          190354,
+          null,
+          null,
+          0.779799049582307,
+          null,
+          33.6077099018134
+        ]
+      ]
+    }
+  },
+  "elife-101578-supp10.xlsx": {
+    "README": {
+      "rows": 6,
+      "cols": 1,
+      "head": [
+        [
+          "Human cytomegalovirus extensively re-organizes the human genome, diminishing TEAD1 transcription factor activity"
+        ],
+        [
+          null
+        ],
+        [
+          "This document contains the TPM (Transcripts per milion) for the HCMV genes from the RNA-seq data"
+        ],
+        [
+          "Comments, additions, or subtractions should be addressed to the corresponding authors:"
+        ],
+        [
+          "Leah Kottyan (Leah.Kottyan@cchmc.org)"
+        ],
+        [
+          "Matt Weirauch (Matthew.Weirauch@cchmc.org)"
+        ]
+      ]
+    },
+    "HCMV_TPMs": {
+      "rows": 168,
+      "cols": 5,
+      "head": [
+        [
+          "gene_name",
+          "HFF_HCMV_rep1",
+          "HFF_HCMV_rep2",
+          "HFF_UI_rep1",
+          "HFF_UI_rep2"
+        ],
+        [
+          "RL1",
+          0.954745,
+          1.302169,
+          0,
+          0
+        ],
+        [
+          "RL10",
+          2.154925,
+          3.211817,
+          0,
+          0
+        ],
+        [
+          "RL11",
+          22.331283,
+          30.528019,
+          0,
+          0
+        ],
+        [
+          "RL12",
+          62.773564,
+          79.75317,
+          0,
+          0
+        ],
+        [
+          "RL13/TRL14",
+          171.187367,
+          219.372347,
+          0,
+          0
+        ],
+        [
+          "truncated",
+          31.919862,
+          27.548647,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "elife-101578-supp11.xlsx": {
+    "README": {
+      "rows": 29,
+      "cols": 6,
+      "head": [
+        [
+          "Human cytomegalovirus extensively re-organizes the human genome, diminishing TEAD1 transcription factor activity",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "This document contains Differentially Expressed Genes (DEG) from RNA-seq  datasets.",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Comments, additions, or subtractions should be addressed to the corresponding authors:",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Leah Kottyan (Leah.Kottyan@cchmc.org)",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Matt Weirauch (Matthew.Weirauch@cchmc.org)",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Sheet name",
+          "Link",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "DEG",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "DEG CMV genes",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Insignificant",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Low Count",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Zero Count",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Classification Definitions",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "DESeq2 Summary",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "DESeq2 Params",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Rules for classifying genes in DESeq2 results",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Classification",
+          "baseMean",
+          "log2FoldChange",
+          "pvalue",
+          "padj",
+          "Notes"
+        ],
+        [
+          "Zero Count",
+          "= 0",
+          "NA",
+          "NA",
+          "NA",
+          "Zero count genes are removed from consideration prior to statistical analysis."
+        ],
+        [
+          "Outlier",
+          "> 0",
+          "Exists",
+          "NA",
+          "NA",
+          "The gene is considered to be an outlier and is censured from analysis."
+        ],
+        [
+          "Low Count",
+          "> 0",
+          "Exists",
+          "Exists",
+          "NA",
+          "An independent filtering step is performed prior to analysis that tries to establish a threshold for 'low count' genes. DESeq2's IF step tries to maximize the number of DEGs, so this may vary between contrasts."
+        ],
+        [
+          "Insignificant",
+          "> 0",
+          "Exists",
+          "Exists",
+          ">= 0.01",
+          "These are part of the actual analysis"
+        ],
+        [
+          "DEG (Differentially Expressed Gene)",
+          "> 0",
+          "|log2FC| > 1",
+          "Exists",
+          "< 0.01",
+          "These are the genes that are considered to be of interest."
+        ]
+      ]
+    },
+    "DEG": {
+      "rows": 2512,
+      "cols": 10,
+      "head": [
+        [
+          "Geneid",
+          "gene_name",
+          "gene_type",
+          "baseMean",
+          "log2FoldChange",
+          "lfcSE",
+          "stat",
+          "pvalue",
+          "padj",
+          "classification"
+        ],
+        [
+          "ENSG00000011465.12",
+          "DCN",
+          "protein_coding",
+          65930.8180524982,
+          -4.0033737076834,
+          0.0744538574386571,
+          -40.3387253663505,
+          0,
+          0,
+          "DEG"
+        ],
+        [
+          "ENSG00000065534.14",
+          "MYLK",
+          "protein_coding",
+          26233.8894465588,
+          -4.89479669909235,
+          0.0755224805536197,
+          -51.5713555823568,
+          0,
+          0,
+          "DEG"
+        ],
+        [
+          "ENSG00000075223.9",
+          "SEMA3C",
+          "protein_coding",
+          23738.7499978263,
+          -4.21887266580521,
+          0.0789833848561741,
+          -40.7537948856796,
+          0,
+          0,
+          "DEG"
+        ],
+        [
+          "ENSG00000105974.7",
+          "CAV1",
+          "protein_coding",
+          32851.778615195,
+          -3.9855099372982,
+          0.0789369616890218,
+          -37.821444775894,
+          0,
+          0,
+          "DEG"
+        ],
+        [
+          "ENSG00000107796.8",
+          "ACTA2",
+          "protein_coding",
+          3760.59879324962,
+          -6.0177946696404,
+          0.132909268374183,
+          -37.75353465579,
+          0,
+          0,
+          "DEG"
+        ],
+        [
+          "ENSG00000108821.9",
+          "COL1A1",
+          "protein_coding",
+          23251.7512194857,
+          -5.10395620739607,
+          0.105186450135875,
+          -39.0160158660624,
+          0,
+          0,
+          "DEG"
+        ]
+      ]
+    },
+    "DEG CMV": {
+      "rows": 2512,
+      "cols": 10,
+      "head": [
+        [
+          "Geneid",
+          "gene_name",
+          "gene_type",
+          "baseMean",
+          "log2FoldChange",
+          "lfcSE",
+          "stat",
+          "pvalue",
+          "padj",
+          "classification"
+        ],
+        [
+          "ENSG00000011465.12",
+          "DCN",
+          "protein_coding",
+          65930.8180524982,
+          -4.0033737076834,
+          0.0744538574386571,
+          -40.3387253663505,
+          0,
+          0,
+          "DEG"
+        ],
+        [
+          "ENSG00000065534.14",
+          "MYLK",
+          "protein_coding",
+          26233.8894465588,
+          -4.89479669909235,
+          0.0755224805536197,
+          -51.5713555823568,
+          0,
+          0,
+          "DEG"
+        ],
+        [
+          "ENSG00000075223.9",
+          "SEMA3C",
+          "protein_coding",
+          23738.7499978263,
+          -4.21887266580521,
+          0.0789833848561741,
+          -40.7537948856796,
+          0,
+          0,
+          "DEG"
+        ],
+        [
+          "ENSG00000105974.7",
+          "CAV1",
+          "protein_coding",
+          32851.778615195,
+          -3.9855099372982,
+          0.0789369616890218,
+          -37.821444775894,
+          0,
+          0,
+          "DEG"
+        ],
+        [
+          "ENSG00000107796.8",
+          "ACTA2",
+          "protein_coding",
+          3760.59879324962,
+          -6.0177946696404,
+          0.132909268374183,
+          -37.75353465579,
+          0,
+          0,
+          "DEG"
+        ],
+        [
+          "ENSG00000108821.9",
+          "COL1A1",
+          "protein_coding",
+          23251.7512194857,
+          -5.10395620739607,
+          0.105186450135875,
+          -39.0160158660624,
+          0,
+          0,
+          "DEG"
+        ]
+      ]
+    },
+    "Insignificant": {
+      "rows": 15581,
+      "cols": 10,
+      "head": [
+        [
+          "Geneid",
+          "gene_name",
+          "gene_type",
+          "baseMean",
+          "log2FoldChange",
+          "lfcSE",
+          "stat",
+          "pvalue",
+          "padj",
+          "classification"
+        ],
+        [
+          "ENSG00000137821.7",
+          "LRRC49",
+          "protein_coding",
+          1543.6470278441,
+          -1.4277696498251,
+          0.133939619157959,
+          -3.19374993384609,
+          0.00140437711093824,
+          0.010114086908433,
+          "Insignificant"
+        ],
+        [
+          "ENSG00000132130.7",
+          "LHX1",
+          "protein_coding",
+          20.675207617624,
+          3.87991343710691,
+          0.901901819405942,
+          3.19315625619187,
+          0.00140726773943035,
+          0.0101308717365835,
+          "Insignificant"
+        ],
+        [
+          "ENSG00000204495.3",
+          "PRAMEF13",
+          "protein_coding",
+          16.8556260894048,
+          3.86454220276316,
+          0.897297987164091,
+          3.19240903661952,
+          0.001410913764049,
+          0.0101530791190973,
+          "Insignificant"
+        ],
+        [
+          "ENSG00000088538.12",
+          "DOCK3",
+          "protein_coding",
+          51.0937031124966,
+          2.86903868273859,
+          0.585628539239995,
+          3.19150887892888,
+          0.00141531760861021,
+          0.0101807200228101,
+          "Insignificant"
+        ],
+        [
+          "ENSG00000168234.8",
+          "TTC39C",
+          "protein_coding",
+          4866.92989728946,
+          -1.34241898101005,
+          0.107349068598677,
+          -3.18977132712886,
+          0.00142385409982509,
+          0.0102380542607058,
+          "Insignificant"
+        ],
+        [
+          "ENSG00000165238.12",
+          "WNK2",
+          "protein_coding",
+          16.3874366733649,
+          3.8589102486084,
+          0.896720709157683,
+          3.18818358872726,
+          0.00143169604482761,
+          0.0102903508728551,
+          "Insignificant"
+        ]
+      ]
+    },
+    "Low Count": {
+      "rows": 8071,
+      "cols": 10,
+      "head": [
+        [
+          "Geneid",
+          "gene_name",
+          "gene_type",
+          "baseMean",
+          "log2FoldChange",
+          "lfcSE",
+          "stat",
+          "pvalue",
+          "padj",
+          "classification"
+        ],
+        [
+          "ENSG00000001626.10",
+          "CFTR",
+          "protein_coding",
+          0.245973082923218,
+          0.161853069198498,
+          0.61446340139722,
+          0,
+          1,
+          null,
+          "Low Count"
+        ],
+        [
+          "ENSG00000002587.5",
+          "HS3ST1",
+          "protein_coding",
+          0.523936716758112,
+          -0.0144546773639425,
+          0.616006926822445,
+          0,
+          1,
+          null,
+          "Low Count"
+        ],
+        [
+          "ENSG00000002933.3",
+          "TMEM176A",
+          "protein_coding",
+          0.491946165846436,
+          0.329346935163943,
+          0.616826385973858,
+          0,
+          1,
+          null,
+          "Low Count"
+        ],
+        [
+          "ENSG00000003987.9",
+          "MTMR7",
+          "protein_coding",
+          2.31552337971053,
+          0.0415137834911404,
+          0.851724042025162,
+          0,
+          1,
+          null,
+          "Low Count"
+        ],
+        [
+          "ENSG00000004848.6",
+          "ARX",
+          "protein_coding",
+          3.0932278522551,
+          1.27912389085001,
+          0.873717833520957,
+          0.319466857767095,
+          0.749372519373758,
+          null,
+          "Low Count"
+        ],
+        [
+          "ENSG00000004948.9",
+          "CALCR",
+          "protein_coding",
+          4.76234708216164,
+          1.81256408572962,
+          0.920330623095694,
+          0.882904540323153,
+          0.377287850284986,
+          null,
+          "Low Count"
+        ]
+      ]
+    },
+    "Zero Count": {
+      "rows": 31827,
+      "cols": 10,
+      "head": [
+        [
+          "Geneid",
+          "gene_name",
+          "gene_type",
+          "baseMean",
+          "log2FoldChange",
+          "lfcSE",
+          "stat",
+          "pvalue",
+          "padj",
+          "classification"
+        ],
+        [
+          "ENSG00000000005.5",
+          "TNMD",
+          "protein_coding",
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Zero Count"
+        ],
+        [
+          "ENSG00000002079.8",
+          "MYH16",
+          "pseudogene",
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Zero Count"
+        ],
+        [
+          "ENSG00000002726.15",
+          "AOC1",
+          "protein_coding",
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Zero Count"
+        ],
+        [
+          "ENSG00000004846.12",
+          "ABCB5",
+          "protein_coding",
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Zero Count"
+        ],
+        [
+          "ENSG00000004939.9",
+          "SLC4A1",
+          "protein_coding",
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Zero Count"
+        ],
+        [
+          "ENSG00000005981.8",
+          "ASB4",
+          "protein_coding",
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Zero Count"
+        ]
+      ]
+    },
+    "DESeq2 Summary": {
+      "rows": 12,
+      "cols": 1,
+      "head": [
+        [
+          "DESeq2's summary output"
+        ],
+        [
+          ""
+        ],
+        [
+          "out of 26161 with nonzero total read count"
+        ],
+        [
+          "adjusted p-value < 0.01"
+        ],
+        [
+          "LFC > 1.00 (up)    : 1314, 5%"
+        ],
+        [
+          "LFC < -1.00 (down) : 1197, 4.6%"
+        ],
+        [
+          "outliers [1]       : 0, 0%"
+        ]
+      ]
+    },
+    "DESeq2 Params": {
+      "rows": 6,
+      "cols": 3,
+      "head": [
+        [
+          "Additional parameters supplied to DESeq2",
+          null,
+          null
+        ],
+        [
+          "Command",
+          "Option",
+          "Value"
+        ],
+        [
+          "DESeq2::DESeq",
+          "betaPrior",
+          "TRUE"
+        ],
+        [
+          "DESeq2::results",
+          "alpha",
+          "0.01"
+        ],
+        [
+          "DESeq2::results",
+          "lfcThreshold",
+          "1"
+        ],
+        [
+          "DESeq2::results",
+          "altHypothesis",
+          "greaterAbs"
+        ]
+      ]
+    }
+  },
+  "elife-101578-supp12.xlsx": {
+    "README": {
+      "rows": 14,
+      "cols": 1,
+      "head": [
+        [
+          "Human cytomegalovirus extensively re-organizes the human genome, diminishing TEAD1 transcription factor activity"
+        ],
+        [
+          null
+        ],
+        [
+          "This document contains the regions with intense TEAD1 activity"
+        ],
+        [
+          "Comments, additions, or subtractions should be addressed to the corresponding authors:"
+        ],
+        [
+          "Leah Kottyan (Leah.Kottyan@cchmc.org)"
+        ],
+        [
+          "Matt Weirauch (Matthew.Weirauch@cchmc.org)"
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          "We did systematic analysis to find the places in the genome with the most relevant TEAD1 activity. "
+        ],
+        [
+          "For this we identified the densest regions of the genome in terms of TEAD1 peaks lost upon HCMV infection."
+        ],
+        [
+          "We then found the overlap of these TEAD1 active regions and  within 100 kb of the genes in the Hippo pathway."
+        ]
+      ]
+    },
+    "TEAD1_activity": {
+      "rows": 149,
+      "cols": 9,
+      "head": [
+        [
+          "chr",
+          "start",
+          "end",
+          "number_of_tead1_peaks",
+          "chr_gene",
+          "start_gene_padded_100kb",
+          "end_gene_padded_100kb",
+          "gene_name",
+          "DEG"
+        ],
+        [
+          "chr15",
+          67200000,
+          67500000,
+          19,
+          "chr15",
+          67258194,
+          67458194,
+          "SMAD3",
+          true
+        ],
+        [
+          "chr14",
+          51800000,
+          52100000,
+          17,
+          "chr14",
+          51855838,
+          52055838,
+          "FRMD6",
+          true
+        ],
+        [
+          "chr3",
+          30500000,
+          30800000,
+          14,
+          "chr3",
+          30547993,
+          30747993,
+          "TGFBR2",
+          true
+        ],
+        [
+          "chr9",
+          101700000,
+          102000000,
+          14,
+          "chr9",
+          101767370,
+          101967370,
+          "TGFBR1",
+          false
+        ],
+        [
+          "chr13",
+          21500000,
+          21800000,
+          12,
+          "chr13",
+          21535721,
+          21735721,
+          "LATS2",
+          false
+        ],
+        [
+          "chr18",
+          46300000,
+          46600000,
+          12,
+          "chr18",
+          46377080,
+          46577080,
+          "SMAD7",
+          false
+        ]
+      ]
+    }
+  },
+  "elife-101578-supp13.xlsx": {
+    "README": {
+      "rows": 6,
+      "cols": 1,
+      "head": [
+        [
+          "Human cytomegalovirus extensively re-organizes the human genome, diminishing TEAD1 transcription factor activity"
+        ],
+        [
+          null
+        ],
+        [
+          "This document contains the pathway analysis results for the differentially expressed genes from RNA-seq data."
+        ],
+        [
+          "Comments, additions, or subtractions should be addressed to the corresponding authors:"
+        ],
+        [
+          "Leah Kottyan (Leah.Kottyan@cchmc.org)"
+        ],
+        [
+          "Matt Weirauch (Matthew.Weirauch@cchmc.org)"
+        ]
+      ]
+    },
+    "All_DEG_vs_KEGG_2021_Human": {
+      "rows": 308,
+      "cols": 9,
+      "head": [
+        [
+          "Term",
+          "Overlap",
+          "P-value",
+          "Adjusted P-value",
+          "Old P-value",
+          "Old Adjusted P-value",
+          "Odds Ratio",
+          "Combined Score",
+          "Genes"
+        ],
+        [
+          "PI3K-Akt signaling pathway",
+          "93/354",
+          2.93684171899091e-14,
+          9.01610407730211e-12,
+          0,
+          0,
+          2.74664750957854,
+          85.5823957257564,
+          "ITGB1;CDKN1A;CSF3;IRS1;LAMC3;FLT4;ITGB3;ITGA2B;TNC;PTEN;LAMC1;PIK3CB;FGF1;FGF2;COMP;FGF7;CCND2;PPP2R1B;CCND1;FGF9;CREB3L1;MYC;MYB;ITGAV;PDGFRB;PDGFRA;SYK;ITGA4;HGF;F2R;PPP2R5B;PRKCA;EREG;COL2A1;CCNE2;COL4A2;CCNE1;COL4A1;COL6A2;DDIT4;COL6A1;COL6A3;SGK3;SGK1;EPHA2;TLR2;ITGA9;PRKAA2;LAMA2;PKN3;LAMA4;LPAR1;PDGFB;LPAR2;TGFA;LPAR3;THBS2;THBS1;EGFR;THBS3;PPP2CA;ERBB3;PDGFD;PDGFC;NGFR;ANGPT1;BDNF;EGF;FN1;LAMB1;IGF1;PPP2R3A;GNG12;COL1A1;EFNA1;NR4A1;KITLG;EFNA3;COL1A2;PPP2R2C;LPAR6;IL7;FGF18;ITGA11;IL2RB;GNB4;MDM2;COL9A3;COL9A2;FGFR4;IL7R;PIK3AP1;FGFR2"
+        ],
+        [
+          "Focal adhesion",
+          "61/201",
+          1.08786210105611e-12,
+          1.66986832512114e-10,
+          0,
+          0,
+          3.33469967532467,
+          91.8603274283518,
+          "ITGB1;LAMC3;FLT4;ITGB3;ITGA2B;TNC;PTEN;ILK;LAMC1;PIK3CB;ACTB;MYLK;ACTG1;COMP;CCND2;CCND1;RAC3;ITGAV;VAV3;PDGFRB;PDGFRA;ITGA4;PRKCB;ACTN1;HGF;PRKCA;ACTN4;COL2A1;COL4A2;COL4A1;COL6A2;COL6A1;COL6A3;MYL9;VCL;ITGA9;LAMA2;LAMA4;PDGFB;THBS2;THBS1;EGFR;THBS3;PDGFD;PDGFC;FLNA;PAK6;JUN;CAV2;EGF;CAV1;FN1;PARVA;LAMB1;IGF1;COL1A1;COL1A2;ITGA11;ZYX;COL9A3;COL9A2"
+        ],
+        [
+          "Proteoglycans in cancer",
+          "61/205",
+          2.8015947493572e-12,
+          2.86696529350887e-10,
+          0,
+          0,
+          3.2413285499223,
+          86.2220372101232,
+          "ITGB1;CDKN1A;ITGB3;PIK3CB;FGF2;ACTB;ACTG1;SHH;CCND1;MYC;TIMP3;ITGAV;VAV3;WNT5B;PRKCB;HGF;MMP2;WNT5A;ANK2;PRKCA;WNT9A;HSPG2;DCN;TIAM1;CD44;HBEGF;TLR2;CAMK2D;CAMK2A;TWIST2;ITPR1;HIF1A;THBS1;EGFR;ERBB3;GPC1;PLCG2;FLNA;WNT2;WNT4;WNT10B;FZD3;TGFB2;FZD2;FZD5;CAV2;LUM;FZD7;WNT7B;CAV1;FN1;FZD9;IGF1;ESR1;COL1A1;COL1A2;MDM2;PDCD4;SDC1;FAS;HPSE"
+        ],
+        [
+          "ECM-receptor interaction",
+          "35/88",
+          1.67163702412775e-11,
+          1.28298141601805e-09,
+          0,
+          0,
+          5.02217837282497,
+          124.623511287181,
+          "ITGB1;LAMA2;LAMC3;ITGB3;LAMA4;ITGA2B;TNC;LAMC1;THBS2;THBS1;THBS3;COMP;ITGAV;CD36;ITGA4;GP1BB;FN1;LAMB1;HSPG2;COL1A1;COL2A1;COL1A2;COL4A2;COL4A1;COL6A2;COL6A1;ITGA11;COL6A3;SDC1;COL9A3;COL9A2;AGRN;CD44;FREM2;ITGA9"
+        ],
+        [
+          "Human papillomavirus infection",
+          "79/331",
+          4.11229449179208e-10,
+          2.52494881796033e-08,
+          0,
+          0,
+          2.40284071043982,
+          51.9298805522032,
+          "ITGB1;CDKN1A;MAML2;LAMC3;ITGB3;ITGA2B;TNC;PTEN;LAMC1;PIK3CB;OASL;COMP;CCND2;PPP2R1B;CCND1;CREB3L1;ITGAV;ATP6V1E1;IKBKE;PDGFRB;HES6;ATP6V0B;WNT5B;ITGA4;WNT5A;PPP2R5B;WNT9A;HLA-F;CCNA1;COL2A1;CCNE2;COL4A2;CCNE1;COL4A1;COL6A2;COL6A1;COL6A3;TLR3;LLGL2;ITGA9;LAMA2;LAMA4;THBS2;THBS1;EGFR;THBS3;PPP2CA;SLC9A3R1;PARD6B;ATP6V0A2;E2F1;ATP6V1H;ATP6V0E2;WNT2;WNT4;HES4;WNT10B;FZD3;FZD2;FZD5;EGF;FZD7;STAT2;WNT7B;MX1;FN1;FZD9;LAMB1;PPP2R3A;COL1A1;COL1A2;PPP2R2C;ITGA11;TADA3;MDM2;FAS;COL9A3;COL9A2;CRB3"
+        ],
+        [
+          "Protein digestion and absorption",
+          "35/103",
+          2.581868916766e-09,
+          1.32105626241194e-07,
+          0,
+          0,
+          3.91100843967664,
+          77.3392231922197,
+          "KCNK5;COL18A1;COL15A1;COL16A1;COL14A1;ELN;COL11A1;COL12A1;SLC3A2;SLC1A5;DPP4;KCNN4;SLC38A2;SLC15A1;COL26A1;MME;ATP1B3;SLC16A10;COL1A1;COL3A1;COL1A2;COL2A1;COL4A2;COL5A1;COL4A1;COL5A3;COL6A2;COL7A1;COL5A2;COL6A1;COL8A1;COL21A1;COL6A3;COL9A3;COL9A2"
+        ]
+      ]
+    },
+    "up-DEG_KEGG_2021_Human": {
+      "rows": 293,
+      "cols": 9,
+      "head": [
+        [
+          "Term",
+          "Overlap",
+          "P-value",
+          "Adjusted P-value",
+          "Old P-value",
+          "Old Adjusted P-value",
+          "Odds Ratio",
+          "Combined Score",
+          "Genes"
+        ],
+        [
+          "Cytokine-cytokine receptor interaction",
+          "36/295",
+          1.77600071498669e-05,
+          0.00518592208776116,
+          0,
+          0,
+          2.31303512234577,
+          25.3012767473488,
+          "CNTFR;CSF3;CXCL9;EDA;CCL3L3;CXCR4;CXCL1;TNFRSF11A;CXCL14;CXCL16;CCL5;CCL3;TNFRSF8;RELT;IL12RB2;NGFR;IL11;CCL20;IL10RA;TNFRSF18;LIF;BMP8A;BMP8B;INHBB;TNFRSF10A;TNFRSF1B;BMP7;BMP6;CXCL10;CXCL11;IL2RB;TNFSF9;BMPR1B;CCL28;IL18R1;CCL26"
+        ],
+        [
+          "Human papillomavirus infection",
+          "38/331",
+          4.14213842560803e-05,
+          0.00525118177913809,
+          0,
+          0,
+          2.15813526377814,
+          21.7792823070374,
+          "LAMC3;ITGB3;ITGA2B;PIK3CB;OASL;PPP2CA;SLC9A3R1;PARD6B;CCND2;PPP2R1B;ATP6V0A2;E2F1;ATP6V1H;ATP6V1E1;ATP6V0E2;WNT4;HES4;HES6;WNT10B;FZD3;ATP6V0B;FZD5;WNT7B;MX1;FZD9;PPP2R5B;WNT9A;HLA-F;CCNA1;COL2A1;CCNE2;PPP2R2C;CCNE1;COL9A3;COL9A2;LLGL2;CRB3;ITGA9"
+        ],
+        [
+          "Viral protein interaction with cytokine and cytokine receptor",
+          "17/100",
+          5.39504977308708e-05,
+          0.00525118177913809,
+          0,
+          0,
+          3.38312404547768,
+          33.2474608858265,
+          "CXCL9;CCL20;CCL3L3;IL10RA;CXCR4;TNFRSF10A;CXCL1;TNFRSF1B;CXCL14;CXCL10;CXCL11;CCL5;IL2RB;CCL3;CCL28;IL18R1;CCL26"
+        ],
+        [
+          "PI3K-Akt signaling pathway",
+          "39/354",
+          8.16340286224316e-05,
+          0.00595928408943751,
+          0,
+          0,
+          2.05963922373258,
+          19.3879285105275,
+          "CSF3;PRKAA2;PKN3;LAMC3;FLT4;ITGB3;ITGA2B;PDGFB;LPAR2;TGFA;LPAR3;PIK3CB;PPP2CA;CCND2;PPP2R1B;FGF9;ERBB3;MYB;NGFR;SYK;PPP2R5B;EFNA1;NR4A1;EFNA3;COL2A1;CCNE2;PPP2R2C;CCNE1;FGF18;IL2RB;COL9A3;SGK3;COL9A2;FGFR4;PIK3AP1;FGFR2;EPHA2;TLR2;ITGA9"
+        ],
+        [
+          "DNA replication",
+          "1936-09-01 00:00:00",
+          0.000155817712469683,
+          0.00909975440822951,
+          0,
+          0,
+          5.48368298368298,
+          48.0744821846285,
+          "FEN1;POLA2;MCM7;RFC2;POLE2;MCM3;RPA2;MCM5;MCM2"
+        ],
+        [
+          "Rap1 signaling pathway",
+          "25/210",
+          0.000471939901181032,
+          0.0229677418574768,
+          0,
+          0,
+          2.2357197623155,
+          17.122615074549,
+          "RGS14;FLT4;ITGB3;ITGA2B;PDGFB;LPAR2;LPAR3;PIK3CB;RAP1GAP;ADCY5;PARD6B;FGF9;CNR1;P2RY1;RAC3;VAV3;NGFR;PRKCB;EFNA1;TIAM1;EFNA3;FGF18;FGFR4;FGFR2;EPHA2"
+        ]
+      ]
+    },
+    "down-DEG_KEGG_2021_Human": {
+      "rows": 285,
+      "cols": 9,
+      "head": [
+        [
+          "Term",
+          "Overlap",
+          "P-value",
+          "Adjusted P-value",
+          "Old P-value",
+          "Old Adjusted P-value",
+          "Odds Ratio",
+          "Combined Score",
+          "Genes"
+        ],
+        [
+          "Focal adhesion",
+          "46/201",
+          1.71869422521874e-15,
+          4.88109159962123e-13,
+          0,
+          0,
+          4.81264516129032,
+          163.616515729819,
+          "ITGB1;LAMA2;LAMA4;TNC;PTEN;ILK;LAMC1;THBS2;THBS1;ACTB;EGFR;MYLK;ACTG1;THBS3;COMP;CCND1;PDGFD;PDGFC;FLNA;ITGAV;PDGFRB;PDGFRA;JUN;ITGA4;CAV2;EGF;ACTN1;HGF;CAV1;FN1;PRKCA;PARVA;LAMB1;ACTN4;IGF1;COL1A1;COL1A2;COL4A2;COL4A1;COL6A2;ITGA11;COL6A1;ZYX;COL6A3;MYL9;VCL"
+        ],
+        [
+          "ECM-receptor interaction",
+          "26/88",
+          4.85028368474425e-12,
+          6.10699977858012e-10,
+          0,
+          0,
+          6.71756272401433,
+          175.005836074262,
+          "ITGB1;LAMA2;LAMA4;TNC;LAMC1;THBS2;THBS1;THBS3;COMP;ITGAV;CD36;ITGA4;FN1;LAMB1;HSPG2;COL1A1;COL1A2;COL4A2;COL4A1;COL6A2;COL6A1;ITGA11;COL6A3;SDC1;AGRN;CD44"
+        ],
+        [
+          "Proteoglycans in cancer",
+          "41/205",
+          6.45105610413393e-12,
+          6.10699977858012e-10,
+          0,
+          0,
+          4.03463203463203,
+          103.959464968271,
+          "ITGB1;CDKN1A;CAMK2D;TWIST2;HIF1A;FGF2;THBS1;ACTB;EGFR;ACTG1;CCND1;MYC;GPC1;TIMP3;FLNA;ITGAV;WNT2;TGFB2;FZD2;WNT5B;CAV2;LUM;FZD7;HGF;CAV1;MMP2;WNT5A;FN1;ANK2;PRKCA;IGF1;HSPG2;ESR1;DCN;COL1A1;COL1A2;MDM2;PDCD4;SDC1;FAS;CD44"
+        ],
+        [
+          "PI3K-Akt signaling pathway",
+          "54/354",
+          2.04679605844705e-10,
+          1.33856619865879e-08,
+          0,
+          0,
+          2.91656742556917,
+          65.0673804749159,
+          "ITGB1;CDKN1A;IRS1;TNC;PTEN;LAMC1;FGF1;FGF2;COMP;FGF7;CCND1;CREB3L1;MYC;ITGAV;PDGFRB;PDGFRA;ITGA4;HGF;F2R;PRKCA;EREG;COL4A2;COL4A1;COL6A2;DDIT4;COL6A1;COL6A3;SGK1;LAMA2;LAMA4;LPAR1;THBS2;THBS1;EGFR;THBS3;PDGFD;PDGFC;ANGPT1;BDNF;EGF;FN1;LAMB1;IGF1;PPP2R3A;GNG12;COL1A1;KITLG;COL1A2;LPAR6;IL7;ITGA11;GNB4;MDM2;IL7R"
+        ],
+        [
+          "Protein digestion and absorption",
+          "26/103",
+          2.35663063144153e-10,
+          1.33856619865879e-08,
+          0,
+          0,
+          5.4046176046176,
+          119.812903272696,
+          "COL18A1;COL15A1;COL16A1;COL14A1;ELN;COL11A1;COL12A1;SLC1A5;DPP4;SLC38A2;COL26A1;MME;COL1A1;COL3A1;COL1A2;COL4A2;COL5A1;COL4A1;COL5A3;COL6A2;COL7A1;COL5A2;COL6A1;COL8A1;COL21A1;COL6A3"
+        ],
+        [
+          "Pathways in cancer",
+          "62/531",
+          3.42271980432511e-07,
+          1.62008737404721e-05,
+          0,
+          0,
+          2.13740443662263,
+          31.8209508587812,
+          "ITGB1;CDKN1A;PTEN;LAMC1;FGF1;FGF2;BBC3;FGF7;CCND1;MYC;BDKRB2;ITGAV;PDGFRB;PDGFRA;WNT5B;IL15;DAPK2;HGF;MMP2;F2R;WNT5A;PRKCA;FOS;DDB2;RUNX1;TGFBR2;AR;COL4A2;COL4A1;IL6ST;CAMK2D;LAMA2;EPAS1;LAMA4;LPAR1;MGST1;HIF1A;EGFR;WNT2;RUNX1T1;ARNT2;NQO1;JUN;TGFB2;FZD2;SMAD3;EGF;FZD7;STAT2;FN1;LAMB1;IGF1;GNG12;ESR1;KITLG;CXCL12;LPAR6;IL7;MDM2;GNB4;FAS;IL7R"
+        ]
+      ]
+    },
+    "hippo_pathway_genes": {
+      "rows": 164,
+      "cols": 10,
+      "head": [
+        [
+          "gene_name",
+          "Geneid",
+          "gene_type",
+          "baseMean",
+          "log2FoldChange",
+          "lfcSE",
+          "stat",
+          "pvalue",
+          "padj",
+          "classification"
+        ],
+        [
+          "TGFB1",
+          "ENSG00000105329.5",
+          "protein_coding",
+          644.4779796067266,
+          0.5103360895076011,
+          0.2408846012970073,
+          0,
+          1,
+          1,
+          "Insignificant"
+        ],
+        [
+          "TGFB3",
+          "ENSG00000119699.3",
+          "protein_coding",
+          309.0292716001716,
+          -0.2894478009038185,
+          0.2687121019407291,
+          0,
+          1,
+          1,
+          "Insignificant"
+        ],
+        [
+          "TGFB2",
+          "ENSG00000092969.7",
+          "protein_coding",
+          467.6519640302679,
+          -2.001769345807582,
+          0.2284193237841118,
+          -4.385659361965337,
+          1.156349617784713e-05,
+          0.0001086664461749667,
+          "DEG"
+        ],
+        [
+          "FBXW11",
+          "ENSG00000072803.13",
+          "protein_coding",
+          7631.71304061681,
+          -0.0666157460348669,
+          0.0796237674583257,
+          0,
+          1,
+          1,
+          "Insignificant"
+        ],
+        [
+          "WNT5A",
+          "ENSG00000114251.9",
+          "protein_coding",
+          62005.02135657523,
+          -3.975696382521487,
+          0.0689698764629885,
+          -43.1448704148157,
+          0,
+          0,
+          "DEG"
+        ],
+        [
+          "TPTEP2-CSNK1E",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "elife-101578-supp14.xlsx": {
+    "README": {
+      "rows": 21,
+      "cols": 2,
+      "head": [
+        [
+          "Human cytomegalovirus extensively re-organizes the human genome, diminishing TEAD1 transcription factor activity",
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          "This document contains the RELI Phenotype analysis results.",
+          null
+        ],
+        [
+          "Comments, additions, or subtractions should be addressed to the corresponding authors:",
+          null
+        ],
+        [
+          "Leah Kottyan (Leah.Kottyan@cchmc.org)",
+          null
+        ],
+        [
+          "Matt Weirauch (Matthew.Weirauch@cchmc.org)",
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          "Column name",
+          "Description"
+        ],
+        [
+          "Most significant results of all phenotypes with any significant result",
+          "Each phenotype meeting the threshold for significance are presented. Significant results were defined as: Significant for TEAD loss peaks (P<0.01), not significant for unchanged TEAD peaks (P>0.01), at least 2-fold enrichment in TEAD loss peaks, and at least 3 overlaps with genetic risk loci. For each phenotype in rows 3-5, the results from the most significant ancestry (column C) are shown. "
+        ],
+        [
+          "PMID of manuscripts presenting genetic loci",
+          "Pubmed identifier of the manuscript presenting the genome wide association studies presenting risk loci for each phenotype/ancestry combination."
+        ],
+        [
+          "Group",
+          "Analyses were run for the genetic loci identified in each group individually. This column identifies the ancestry/ethnicity of the associated loci. The ancestry/ethnicity descriptor used in the original GWAS studies are presented."
+        ],
+        [
+          "Total",
+          "Number of independent risk loci for the identified phenotype (column A) and ancestry (column C)"
+        ],
+        [
+          "Overlap",
+          "Number of overlaps between TEAD binding event and the total risk loci identified in column D."
+        ],
+        [
+          "Ratio: overlap/total",
+          "Number of overlaps between TEAD binding event (columns E, F, and G) divided by the total risk loci (column D)."
+        ],
+        [
+          "Corrected P-value",
+          "RELI P-value corrected for multiple testing (See Methods)."
+        ],
+        [
+          "Enrichment",
+          "RELI calculatedion of Enrichment."
+        ],
+        [
+          "TEAD1 binding up with infection",
+          "TEAD1 ChIP-seq peaks that occur with CMV infection (See Methods)."
+        ],
+        [
+          "TEAD1 binding lost with infection",
+          "TEAD1 ChIP-seq peaks that are lost with CMV infection (See Methods)."
+        ],
+        [
+          "TEAD1 binds in all conditions",
+          "TEAD1 ChIP-seq peaks that are found with CMV infection and without infection  (See Methods)."
+        ]
+      ]
+    },
+    "RELI_phenotype": {
+      "rows": 19,
+      "cols": 16,
+      "head": [
+        [
+          null,
+          null,
+          null,
+          null,
+          "Overlap",
+          null,
+          null,
+          "Ratio: overlap/total",
+          null,
+          null,
+          "Corrected P-value",
+          null,
+          null,
+          "Enrichment",
+          null,
+          null
+        ],
+        [
+          "Most significant results of all phenotypes with any significant result",
+          "PMID of manuscripts presenting genetic loci",
+          "Group",
+          "Total",
+          "TEAD1 binding up with infection",
+          "TEAD1 binding lost with infection",
+          "TEAD1 binds in all conditions",
+          "TEAD1 binding up with infection",
+          "TEAD1 binding lost with infection",
+          "TEAD1 binds in all conditions",
+          "TEAD1 binding up with infection",
+          "TEAD binding lost with infection",
+          "TEAD1 binds in all conditions",
+          "TEAD1 binding up with infection",
+          "TEAD1 binding lost with infection",
+          "TEAD1 binds in all conditions"
+        ],
+        [
+          "Lobe attachment",
+          "26105758, 29198719",
+          "Hispanic or Latin American",
+          60,
+          0,
+          15,
+          10,
+          0,
+          0.25,
+          0.17,
+          1,
+          0.0069,
+          1,
+          0,
+          2.13,
+          1.04
+        ],
+        [
+          "Optic cup area",
+          "25631615, 28073927, 31798171, 29449654",
+          "Southern Asian",
+          7,
+          0,
+          4,
+          1,
+          0,
+          0.57,
+          0.14,
+          1,
+          0.0021,
+          1,
+          0,
+          4.84,
+          0.85
+        ],
+        [
+          "Percent mammographic density",
+          "25342443, 33037222, 21278746",
+          "European",
+          6,
+          0,
+          3,
+          0,
+          0,
+          0.5,
+          0,
+          1,
+          0.0033,
+          1,
+          0,
+          5.51,
+          0
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "elife-101578-supp2.xlsx": {
+    "README": {
+      "rows": 24,
+      "cols": 12,
+      "head": [
+        [
+          "Human cytomegalovirus extensively re-organizes the human genome, diminishing TEAD1 transcription factor activity",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "This document contains differential  chromatin accessibility in Uninfected and HCMV infected cells in HFF and ARPE as measured by DiffBind",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Comments, additions, or subtractions should be addressed to the corresponding authors:",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Leah Kottyan (Leah.Kottyan@cchmc.org)",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Matt Weirauch (Matthew.Weirauch@cchmc.org)",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "ATAC-seq data were aligned to the hg19 genome. Differential chromaitn accesssibility was measured by DiffBind. HOMER was used to calculate motif enrichment statistics.",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "sheet name",
+          "Link",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HFF HCMV vs UI DESeq2 results",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "ARPE HCMV vs UI DESeq2 results",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HFF HCMV opened chromatin",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HFF HCMV closed chromatin",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HFF unchanged chromatin",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "ARPE HCMV opened chromatin",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "ARPE HCMV closed chromatin",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "ARPE unchanged chromatin",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HOMER motif analysis Ranks",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HOMER motif analysis-log10pvalues",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HOMER motif analysis %  of target sequences",
+          "Go to sheet",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "HFF_HCMV_vs_UI_deseq2": {
+      "rows": 226832,
+      "cols": 15,
+      "head": [
+        [
+          "seqnames",
+          "start",
+          "end",
+          "width",
+          "strand",
+          "Conc",
+          "Conc_HCMV",
+          "Conc_UI",
+          "Log2FoldChange",
+          "p.value",
+          "FDR",
+          "HFF_HCMV_Rep1",
+          "HFF_HCMV_Rep2",
+          "HFF_UI_Rep1",
+          "HFF_UI_Rep2"
+        ],
+        [
+          "chr12",
+          132970024,
+          132971104,
+          1081,
+          "*",
+          10.5371502718628,
+          11.4976617507982,
+          6.32626182051109,
+          4.97489871737036,
+          1.91210326773536e-66,
+          4.3372429632368e-61,
+          3011.21,
+          2772.03,
+          73.89,
+          86.59
+        ],
+        [
+          "chr16",
+          3221968,
+          3222711,
+          744,
+          "*",
+          9.53993475982416,
+          10.5111257891163,
+          4.87944979831078,
+          5.35462198365068,
+          4.80230269893404e-61,
+          5.44655561750953e-56,
+          1412.77,
+          1505.96,
+          35.47,
+          23.4
+        ],
+        [
+          "chr22",
+          39380986,
+          39381576,
+          591,
+          "*",
+          9.30833228310488,
+          10.2613558823089,
+          5.34422143600876,
+          4.70973729220473,
+          2.24631506937265e-54,
+          1.69844631166956e-49,
+          1224.21,
+          1230.53,
+          39.9,
+          41.35
+        ],
+        [
+          "chr4",
+          1331058,
+          1331730,
+          673,
+          "*",
+          9.40378309702013,
+          10.3469807809892,
+          5.70880231484456,
+          4.44931472555219,
+          1.45966981236314e-50,
+          8.27745908020357e-46,
+          1269.17,
+          1335.67,
+          54.68,
+          49.93
+        ],
+        [
+          "chr1",
+          147736912,
+          147737502,
+          591,
+          "*",
+          9.10693831314546,
+          10.0534045698358,
+          5.32808018277769,
+          4.52324677983743,
+          6.89725104114418e-50,
+          3.12902070182755e-45,
+          1048.7,
+          1076.53,
+          42.12,
+          38.23
+        ],
+        [
+          "chr5",
+          1950585,
+          1951291,
+          707,
+          "*",
+          9.2316043590983,
+          10.1750674833399,
+          5.52999783519026,
+          4.45034155802861,
+          2.5795040529443e-49,
+          9.75185806389015e-45,
+          1170.54,
+          1141.69,
+          49.5,
+          42.91
+        ]
+      ]
+    },
+    "ARPE_HCMV_vs_UI_deseq2": {
+      "rows": 187473,
+      "cols": 15,
+      "head": [
+        [
+          "seqnames",
+          "start",
+          "end",
+          "width",
+          "strand",
+          "Conc",
+          "Conc_HCMV",
+          "Conc_UI",
+          "Log2FoldChange",
+          "p.value",
+          "FDR",
+          "ARPE_HCMV_Rep1",
+          "ARPE_HCMV_Rep2",
+          "ARPE_UI_Rep1",
+          "ARPE_UI_Rep2"
+        ],
+        [
+          "chr1",
+          228122356,
+          228123196,
+          841,
+          "*",
+          10.8429045718055,
+          11.6954029357907,
+          8.47981854653631,
+          3.20142829689803,
+          0,
+          0,
+          3222.23,
+          3410.57,
+          345.86,
+          368.16
+        ],
+        [
+          "chr16",
+          33293702,
+          33294805,
+          1104,
+          "*",
+          10.8217053702223,
+          11.7788173902929,
+          6.72826530555609,
+          5.04916629757291,
+          0,
+          0,
+          3534.55,
+          3493.05,
+          98.16,
+          113.89
+        ],
+        [
+          "chr16",
+          3221991,
+          3222726,
+          736,
+          "*",
+          9.89486846092052,
+          10.8231953125842,
+          6.52799041268445,
+          4.27145748416992,
+          5.83846937154282e-267,
+          3.64849843340625e-262,
+          1761.08,
+          1862.48,
+          98.93,
+          85.64
+        ],
+        [
+          "chr12",
+          132970437,
+          132971120,
+          684,
+          "*",
+          9.61993793440097,
+          10.5871032454953,
+          5.14614995072723,
+          5.42447583368685,
+          4.32394419362722e-209,
+          2.02654616466921e-204,
+          1491.42,
+          1585.14,
+          33.74,
+          37.08
+        ],
+        [
+          "chr5",
+          57746324,
+          57748884,
+          2561,
+          "*",
+          10.8910482368864,
+          9.64807338987586,
+          11.5486877314829,
+          -1.88535339470041,
+          2.28787669199008e-153,
+          8.57825638401528e-149,
+          741.58,
+          863.1,
+          2980.85,
+          3010.59
+        ],
+        [
+          "chr15",
+          20545650,
+          20547832,
+          2183,
+          "*",
+          9.35506052252249,
+          10.1929886159892,
+          7.12072268757026,
+          3.03451386678106,
+          1.08966457303387e-146,
+          3.40469328059675e-142,
+          1188.73,
+          1152.4,
+          132.67,
+          145.67
+        ]
+      ]
+    },
+    "HFF_HCMV_opened_chromatin": {
+      "rows": 49004,
+      "cols": 12,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr12",
+          132970024,
+          132971104,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr16",
+          3221968,
+          3222711,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr22",
+          39380986,
+          39381576,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr4",
+          1331058,
+          1331730,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr1",
+          147736912,
+          147737502,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr5",
+          1950585,
+          1951291,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "HFF_HCMV_closed_chromatin": {
+      "rows": 38652,
+      "cols": 12,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr15",
+          39889674,
+          39892002,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr15",
+          81200347,
+          81201702,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr2",
+          23514095,
+          23514630,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr2",
+          69327242,
+          69327844,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr21",
+          45610487,
+          45610882,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr15",
+          39879442,
+          39879924,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "HFF_unchanged_chromatin": {
+      "rows": 139178,
+      "cols": 12,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr16",
+          89976441,
+          89977375,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr19",
+          48774114,
+          48775383,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr19",
+          1847519,
+          1848949,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr9",
+          33750261,
+          33751493,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr19",
+          812572,
+          815964,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr9",
+          37913630,
+          37914280,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "ARPE_HCMV_opened_chromatin": {
+      "rows": 6019,
+      "cols": 12,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr1",
+          228122356,
+          228123196,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr16",
+          33293702,
+          33294805,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr16",
+          3221991,
+          3222726,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr12",
+          132970437,
+          132971120,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr15",
+          20545650,
+          20547832,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr16",
+          90060872,
+          90062772,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "ARPE_HCMV_closed_chromatin": {
+      "rows": 22660,
+      "cols": 12,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr5",
+          57746324,
+          57748884,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr8",
+          67080033,
+          67080997,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr14",
+          69251283,
+          69254210,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr3",
+          139477480,
+          139478553,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr3",
+          52004687,
+          52005297,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr2",
+          218556437,
+          218557527,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "ARPE_unchanged_chromatin": {
+      "rows": 158796,
+      "cols": 12,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr8",
+          127386849,
+          127388192,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr20",
+          26188658,
+          26189538,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr16",
+          3206911,
+          3209381,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr17",
+          8089853,
+          8091380,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr20",
+          61855383,
+          61856645,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "chr12",
+          52444360,
+          52445676,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "HOMER_Rank": {
+      "rows": 7705,
+      "cols": 12,
+      "head": [
+        [
+          "Motif Name",
+          "Consensus",
+          "HCMV_enriched_ARPE",
+          "HCMV_enriched_HFF",
+          "Common_ARPE",
+          "Common_HFF",
+          "UI_enriched_ARPE",
+          "UI_enriched_HFF",
+          "BEST",
+          "STDEV",
+          "MEAN",
+          "MEDIAN"
+        ],
+        [
+          "M09490_2.00:FOS:FOSB:FOSL1:FOSL2",
+          "NNATGASTCATH",
+          1,
+          1,
+          1,
+          1,
+          1,
+          4,
+          1,
+          1.224744871391589,
+          1.5,
+          1
+        ],
+        [
+          "M00999_2.00:CEBPA:CEBPB:CEBPE",
+          "RTTDCGCAAT",
+          864,
+          7582,
+          1688,
+          416,
+          401,
+          1,
+          1,
+          2878.380493726753,
+          1825.3333333333333,
+          640
+        ],
+        [
+          "M08802_2.00:FOS:FOSB:FOSL1:FOSL2",
+          "RTGACTCAB",
+          2,
+          2,
+          7,
+          2,
+          3,
+          7,
+          2,
+          2.48327740429189,
+          3.8333333333333335,
+          2.5
+        ],
+        [
+          "M08837_2.00:JUN:JUNB:JUND",
+          "RTGACTCABY",
+          4,
+          4,
+          2,
+          7,
+          5,
+          14,
+          2,
+          4.242640687119285,
+          6,
+          4.5
+        ],
+        [
+          "M08838_2.00:JUN:JUNB:JUND",
+          "RTGACTCAB",
+          5,
+          3,
+          9,
+          3,
+          2,
+          11,
+          2,
+          3.6742346141747673,
+          5.5,
+          4
+        ],
+        [
+          "M02636_2.00:CEBPA:CEBPB:CEBPE",
+          "RTKDCGCAAT",
+          1297,
+          7210,
+          2771,
+          546,
+          604,
+          2,
+          2,
+          2692.8375121174067,
+          2071.6666666666665,
+          950.5
+        ]
+      ]
+    },
+    "HOMER_-log10pval": {
+      "rows": 7705,
+      "cols": 12,
+      "head": [
+        [
+          "Motif Name",
+          "Consensus",
+          "HCMV_enriched_ARPE",
+          "HCMV_enriched_HFF",
+          "Common_ARPE",
+          "Common_HFF",
+          "UI_enriched_ARPE",
+          "UI_enriched_HFF",
+          "BEST",
+          "STDEV",
+          "MEAN",
+          "MEDIAN"
+        ],
+        [
+          "M07892_2.00:CTCF",
+          "RGYGCCCYCTRGTGG",
+          129.0723200216464,
+          3458.721253877497,
+          7973.646687743702,
+          3506.927941368758,
+          0.1859214677027821,
+          0,
+          0,
+          3162.7027554581164,
+          2511.4256874132175,
+          1793.8967869495718
+        ],
+        [
+          "M07897_2.00:CTCF",
+          "ASYGCCMYCTRGTGG",
+          115.1748966007424,
+          3336.684504462683,
+          7839.015398353695,
+          3562.083340570471,
+          0.06953054655271061,
+          0,
+          0,
+          3115.0149401830076,
+          2475.504611755691,
+          1725.9297005317126
+        ],
+        [
+          "M07872_2.00:CTCF",
+          "RSYGCCMCCTGGTGG",
+          127.7260071277464,
+          3213.34487160216,
+          7587.124598849809,
+          3497.373462766887,
+          0.1196481297643459,
+          0,
+          0,
+          3015.114088023406,
+          2404.281431412728,
+          1670.5354393649532
+        ],
+        [
+          "M07864_2.00:CTCF",
+          "RGCGCCCYCTRGTGG",
+          124.8162340989946,
+          3278.054749405745,
+          7439.464475002703,
+          3450.469658721335,
+          0.2563640326674895,
+          0,
+          0,
+          2965.265369378685,
+          2382.1769135435743,
+          1701.4354917523697
+        ],
+        [
+          "M07906_2.00:CTCF",
+          "DMYRSYGCCMYCTRGTGG",
+          104.5346817941127,
+          3080.885054621668,
+          7404.720916450443,
+          3514.310947561114,
+          0.001722411915228296,
+          0,
+          0,
+          2950.4955374806664,
+          2350.742220473209,
+          1592.7098682078904
+        ],
+        [
+          "M08022_2.00:CTCF",
+          "RGYGCCCYCTRGTGG",
+          124.468798513472,
+          3132.131803486252,
+          7204.945454774947,
+          3102.599778716831,
+          0.01244253690652816,
+          0,
+          0,
+          2853.023245996303,
+          2260.693046338068,
+          1613.5342886151516
+        ]
+      ]
+    },
+    "HOMER_%_Target_Sequences": {
+      "rows": 7705,
+      "cols": 12,
+      "head": [
+        [
+          "Motif Name",
+          "Consensus",
+          "HCMV_enriched_ARPE",
+          "HCMV_enriched_HFF",
+          "Common_ARPE",
+          "Common_HFF",
+          "UI_enriched_ARPE",
+          "UI_enriched_HFF",
+          "BEST",
+          "STDEV",
+          "MEAN",
+          "MEDIAN"
+        ],
+        [
+          "M00331_2.00:HOXA4:HOXA5:HOXA6:HOXA7:HOXB5:HOXB6:HOXB7:HOXB8:HOXC5:HOXC6:HOXC8:HOXD4:HOXD8",
+          "NNNHHAY",
+          99,
+          99.73,
+          99.85,
+          99.86,
+          100,
+          100,
+          100,
+          0.3766696165076229,
+          99.74000000000001,
+          99.85499999999999
+        ],
+        [
+          "M00243_2.00:WT1",
+          "NNNNNNN",
+          99.98,
+          100,
+          100,
+          99.99,
+          100,
+          100,
+          100,
+          0.00836660026533994,
+          99.995,
+          100
+        ],
+        [
+          "M00246_2.00:WT1",
+          "NNNNNNN",
+          99.97,
+          100,
+          99.99,
+          99.99,
+          100,
+          99.99,
+          100,
+          0.010954451150103737,
+          99.99,
+          99.99
+        ],
+        [
+          "M00245_2.00:WT1",
+          "NNNNNNN",
+          99.95,
+          99.99,
+          99.99,
+          99.99,
+          99.99,
+          99.99,
+          99.99,
+          0.016329931618551268,
+          99.98333333333333,
+          99.99
+        ],
+        [
+          "M00322_2.00:NKX2-1:NKX2-2:NKX2-3:NKX2-4:NKX2-5:NKX2-6:NKX2-8",
+          "NNNGNNN",
+          97.27,
+          99,
+          99.44,
+          99.47,
+          99.96,
+          99.97,
+          99.97,
+          1.0064342998924471,
+          99.18499999999999,
+          99.455
+        ],
+        [
+          "M01934_2.00:DMRT3:DMRTC2",
+          "NNNWGTHN",
+          95.56,
+          98.37,
+          99.21,
+          99.3,
+          99.96,
+          99.96,
+          99.96,
+          1.6588871771964044,
+          98.72666666666667,
+          99.255
+        ]
+      ]
+    }
+  },
+  "elife-101578-supp3.xlsx": {
+    "README": {
+      "rows": 10,
+      "cols": 1,
+      "head": [
+        [
+          "Human cytomegalovirus extensively re-organizes the human genome, diminishing TEAD1 transcription factor activity"
+        ],
+        [
+          null
+        ],
+        [
+          "This document contains the number of loops called and the differential looping analysis summary in uninfected and infected cells "
+        ],
+        [
+          "Comments, additions, or subtractions should be addressed to the corresponding authors:"
+        ],
+        [
+          "Leah Kottyan (Leah.Kottyan@cchmc.org)"
+        ],
+        [
+          "Matt Weirauch (Matthew.Weirauch@cchmc.org)"
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          "The FitHiCHIP loop calling tab shows the number of loops called."
+        ],
+        [
+          "Loop overlaps tab shows the number of  loops that are shared between infection states or unique to a particular infection state."
+        ]
+      ]
+    },
+    "FitHiChIP loop calling": {
+      "rows": 21,
+      "cols": 12,
+      "head": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          "FDR < 0.05, bin size = 10kb",
+          null,
+          null,
+          "FDR < 0.01, bin size = 10kb",
+          null,
+          null,
+          "FDR < 0.001, bin size = 10kb",
+          null,
+          null
+        ],
+        [
+          "cell type",
+          "replicate",
+          "valid pairs",
+          "# of loops\n(not merged)",
+          "# of loops\n(merged)",
+          "median distance",
+          "# of loops\n(not merged)",
+          "# of loops\n(merged)",
+          "median distance",
+          "# of loops\n(not merged)",
+          "# of loops\n(merged)",
+          "median distance"
+        ],
+        [
+          "Uninfected",
+          "A",
+          88229385,
+          198778,
+          83773,
+          130000,
+          136082,
+          58896,
+          120000,
+          88690,
+          39782,
+          120000
+        ],
+        [
+          "Uninfected",
+          "B",
+          76108333,
+          155017,
+          68205,
+          120000,
+          103917,
+          46915,
+          110000,
+          65701,
+          30485,
+          110000
+        ],
+        [
+          "Uninfected",
+          "C",
+          43149410,
+          35533,
+          19937,
+          90000,
+          20710,
+          11946,
+          80000,
+          11280,
+          6726,
+          90000
+        ],
+        [
+          "Uninfected",
+          "combined",
+          207487128,
+          547932,
+          196887,
+          200000,
+          394007,
+          143882,
+          190000,
+          273029,
+          102229,
+          170000
+        ]
+      ]
+    },
+    "Loop overlaps": {
+      "rows": 16,
+      "cols": 9,
+      "head": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Loop FDR",
+          "Uninfected: total loops",
+          "# of loops that are unique to uninfected",
+          "% of loops that are unique to uninfected",
+          "HCMV: total loops",
+          "# of loops that are unique to HCMV",
+          "% of loops that are unique to HCMV",
+          null,
+          null
+        ],
+        [
+          0.05,
+          196887,
+          122505,
+          0.6222096938853251,
+          138412,
+          63696,
+          0.46019131289194576,
+          null,
+          null
+        ],
+        [
+          0.01,
+          143882,
+          90198,
+          0.6268887004628793,
+          97815,
+          44045,
+          0.45028881050963554,
+          null,
+          null
+        ],
+        [
+          0.001,
+          102229,
+          64751,
+          0.6333916990286513,
+          67378,
+          29831,
+          0.4427409540206002,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "The looping events used in the paper used an FDR < 0.01",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "elife-101578-supp4.xlsx": {
+    "README": {
+      "rows": 6,
+      "cols": 1,
+      "head": [
+        [
+          "Human cytomegalovirus extensively re-organizes the human genome, diminishing TEAD1 transcription factor activity"
+        ],
+        [
+          null
+        ],
+        [
+          "This document contains the high level QC statitics for the HiChIP data"
+        ],
+        [
+          "Comments, additions, or subtractions should be addressed to the corresponding authors:"
+        ],
+        [
+          "Leah Kottyan (Leah.Kottyan@cchmc.org)"
+        ],
+        [
+          "Matt Weirauch (Matthew.Weirauch@cchmc.org)"
+        ]
+      ]
+    },
+    "HiC-Pro": {
+      "rows": 32,
+      "cols": 24,
+      "head": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "cell type",
+          "replicate",
+          "pairs in fastq file",
+          "read 1 mapped",
+          null,
+          "read 2 mapped",
+          null,
+          "unique pairs",
+          null,
+          "valid pairs",
+          null,
+          "de-duped valid pairs",
+          null,
+          "cis - total",
+          null,
+          "cis - short range\n(< 20kb)",
+          null,
+          "cis - long range\n(> 20kb)",
+          null,
+          "trans",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "Uninfected",
+          "A",
+          130606549,
+          125881259,
+          0.963820420674311,
+          125120818,
+          0.957998040358604,
+          92539391,
+          0.7085356110282035,
+          88229385,
+          0.6755356884898628,
+          69032124,
+          0.5285502490384307,
+          54325737,
+          0.7869631390742085,
+          10468380,
+          0.1516450515125393,
+          43857357,
+          0.6353180875616691,
+          14706387,
+          0.2130368609257916,
+          null,
+          null,
+          null
+        ],
+        [
+          "Uninfected",
+          "B",
+          113898651,
+          109091582,
+          0.9577952068984558,
+          109698096,
+          0.963120239237952,
+          80265757,
+          0.7047120953170902,
+          76108333,
+          0.6682110133156889,
+          60877513,
+          0.5344884462240032,
+          47872404,
+          0.7863725313483158,
+          9229411,
+          0.1516062425217666,
+          38642993,
+          0.6347662888265492,
+          13005109,
+          0.21362746865168425,
+          null,
+          null,
+          null
+        ],
+        [
+          "Uninfected",
+          "C",
+          64587052,
+          61954582,
+          0.9592415210404711,
+          62131408,
+          0.9619793143678396,
+          45292280,
+          0.7012594412886347,
+          43149410,
+          0.6680814290765276,
+          35168567,
+          0.5445142007720061,
+          27784307,
+          0.790032388865887,
+          5331342,
+          0.15159395035913747,
+          22452965,
+          0.6384384385067495,
+          7384260,
+          0.20996761113411302,
+          null,
+          null,
+          null
+        ],
+        [
+          "Uninfected",
+          "combined",
+          309092252,
+          296927423,
+          0.9606433712870939,
+          296950322,
+          0.9607174559652177,
+          218097428,
+          0.7056062602306835,
+          207487128,
+          0.6712789681962005,
+          165067313,
+          0.5340389865223797,
+          129973642,
+          0.7873978175194504,
+          25026538,
+          0.15161413574351937,
+          104947104,
+          0.635783681775931,
+          35093671,
+          0.21260218248054963,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "HiChIP Peaks": {
+      "rows": 20,
+      "cols": 10,
+      "head": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          "FDR < .01",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "cell type",
+          "replicate",
+          "# of reads\nin input",
+          "# of peaks",
+          "# of reads\nin peaks",
+          "% of reads\nin peaks",
+          "overlap with ChIP-seq peaks",
+          "% overlap",
+          null,
+          null
+        ],
+        [
+          "Uninfected",
+          "A",
+          3889986,
+          12593,
+          504171,
+          0.12960740732742998,
+          11522,
+          0.914952751528627,
+          null,
+          null
+        ],
+        [
+          "Uninfected",
+          "B",
+          3756763,
+          9182,
+          331062,
+          0.08812427081506073,
+          8377,
+          0.9123284687431932,
+          null,
+          null
+        ],
+        [
+          "Uninfected",
+          "C",
+          1981431,
+          662,
+          14100,
+          0.007116069143967163,
+          610,
+          0.9214501510574018,
+          null,
+          null
+        ],
+        [
+          "Uninfected",
+          "combined",
+          9621703,
+          21645,
+          1621496,
+          0.1685248443025107,
+          18950,
+          0.8754908754908755,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "elife-101578-supp6.xlsx": {
+    "README": {
+      "rows": 42,
+      "cols": 2,
+      "head": [
+        [
+          "Human cytomegalovirus extensively re-organizes the human genome, diminishing TEAD1 transcription factor activity",
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          "This document contains the results of  RELI analysis where we systematically looked at the significance of the intersection between the different genomic regions of interest (for example, intersection of regions where TEAD1 peaks were lost upon HCMV infection with the regions where chromatin closed upon HCMV infection)",
+          null
+        ],
+        [
+          "Comments, additions, or subtractions should be addressed to the corresponding authors:",
+          null
+        ],
+        [
+          "Leah Kottyan (Leah.Kottyan@cchmc.org)",
+          null
+        ],
+        [
+          "Matt Weirauch (Matthew.Weirauch@cchmc.org)",
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "RELI_results": {
+      "rows": 266,
+      "cols": 13,
+      "head": [
+        [
+          "Dataset1",
+          "Dataset2",
+          "Overlap",
+          "Total",
+          "Ratio",
+          "Mean",
+          "Std_Dev",
+          "Z_score",
+          "Enrichment",
+          "P_val",
+          "Corrected_P_val",
+          "Null_Model",
+          "Species"
+        ],
+        [
+          "HCMV_closed_H3K27ac",
+          "HCMV_closed_TEAD1",
+          14484,
+          30740,
+          0.471178,
+          1577.23,
+          410.211,
+          31.4637,
+          9.18319,
+          1.36317e-217,
+          3.1337241379310347e-220,
+          "Null_Model_OpenChrom",
+          "human"
+        ],
+        [
+          "HCMV_closed_H3K27ac",
+          "changed_tead1",
+          14488,
+          30977,
+          0.467702,
+          1591.25,
+          409.983,
+          31.4568,
+          9.10477,
+          1.69695e-217,
+          3.901034482758621e-220,
+          "Null_Model_OpenChrom",
+          "human"
+        ],
+        [
+          "HCMV_closed_chromatin",
+          "changed_tead1",
+          11738,
+          30977,
+          0.378926,
+          1296.64,
+          332.203,
+          31.4306,
+          9.05266,
+          3.85977e-217,
+          8.873034482758622e-220,
+          "Null_Model_OpenChrom",
+          "human"
+        ],
+        [
+          "HCMV_closed_chromatin",
+          "HCMV_closed_TEAD1",
+          11737,
+          30740,
+          0.381815,
+          1286.76,
+          332.534,
+          31.4261,
+          9.12133,
+          4.45705e-217,
+          1.024609195402299e-219,
+          "Null_Model_OpenChrom",
+          "human"
+        ],
+        [
+          "changed_h3k27ac",
+          "changed_tead1",
+          14536,
+          30977,
+          0.469251,
+          2182.74,
+          393.345,
+          31.4056,
+          6.65951,
+          8.4753e-217,
+          1.9483448275862067e-219,
+          "Null_Model_OpenChrom",
+          "human"
+        ],
+        [
+          "changed_h3k27ac",
+          "HCMV_closed_TEAD1",
+          14490,
+          30740,
+          0.471373,
+          2166.41,
+          392.541,
+          31.3944,
+          6.68848,
+          1.20498e-216,
+          2.7700689655172415e-219,
+          "Null_Model_OpenChrom",
+          "human"
+        ]
+      ]
+    }
+  },
+  "elife-101578-supp8.xlsx": {
+    "README": {
+      "rows": 20,
+      "cols": 2,
+      "head": [
+        [
+          "Human cytomegalovirus extensively re-organizes the human genome, diminishing TEAD1 transcription factor activity",
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          "This document contains differential  binding of CTCF, H3K27ac and TEAD1 in Uninfected and HCMV infected cells in HFF as measured by DiffBind. ChIP-seq data were aligned to the hg19 genome.",
+          null
+        ],
+        [
+          "Comments, additions, or subtractions should be addressed to the corresponding authors:",
+          null
+        ],
+        [
+          "Leah Kottyan (Leah.Kottyan@cchmc.org)",
+          null
+        ],
+        [
+          "Matt Weirauch (Matthew.Weirauch@cchmc.org)",
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          "Sheet name",
+          "Link"
+        ],
+        [
+          "HCMV vs UI CTCF DESeq2 results",
+          "Go to sheet"
+        ],
+        [
+          "HCMV vs UI H3K27ac DESeq2 results",
+          "Go to sheet"
+        ],
+        [
+          "HCMV vs UI  TEAD1 DESeq2 results",
+          "Go to sheet"
+        ],
+        [
+          "HCMV closed CTCF",
+          "Go to sheet"
+        ],
+        [
+          "HCMV opened CTCF",
+          "Go to sheet"
+        ],
+        [
+          "Unchanged CTCF",
+          "Go to sheet"
+        ],
+        [
+          "HCMV closed H3K27ac",
+          "Go to sheet"
+        ],
+        [
+          "HCMV opened H3K27ac",
+          "Go to sheet"
+        ],
+        [
+          "unchanged H3K27ac",
+          "Go to sheet"
+        ],
+        [
+          "HCMV closed TEAD1",
+          "Go to sheet"
+        ],
+        [
+          "HCMV opened TEAD1",
+          "Go to sheet"
+        ],
+        [
+          "unchanged TEAD1",
+          "Go to sheet"
+        ]
+      ]
+    },
+    "HCMV_vs_UI_deseq2_CTCF": {
+      "rows": 67697,
+      "cols": 15,
+      "head": [
+        [
+          "seqnames",
+          "start",
+          "end",
+          "width",
+          "strand",
+          "Conc",
+          "Conc_HCMV",
+          "Conc_UI",
+          "Log2FoldChange",
+          "p.value",
+          "FDR",
+          "CTCF_HCMV_Rep1",
+          "CTCF_HCMV_Rep2",
+          "CTCF_UI_Rep1",
+          "CTCF_UI_Rep2"
+        ],
+        [
+          "chr2",
+          11346,
+          12062,
+          717,
+          "*",
+          8.28654766474567,
+          9.07274554708989,
+          6.42654823463569,
+          2.55532292724484,
+          5.46223836337728e-60,
+          3.69771688247188e-55,
+          582.72,
+          494.23,
+          94.27,
+          77.76
+        ],
+        [
+          "chr15",
+          22460971,
+          22461961,
+          991,
+          "*",
+          8.38133018127289,
+          9.06365875033432,
+          7.04224871512618,
+          1.9544769425731,
+          1.11907269222092e-44,
+          3.78783724862939e-40,
+          571.09,
+          499.1,
+          135.34,
+          128.27
+        ],
+        [
+          "chr17",
+          72350137,
+          72350622,
+          486,
+          "*",
+          7.24238359201936,
+          8.11794172992701,
+          4.64538730018278,
+          3.29482340219768,
+          2.21712938674434e-42,
+          5.00302636550149e-38,
+          302.41,
+          253.2,
+          25.2,
+          24.85
+        ],
+        [
+          "chr14",
+          107119740,
+          107120456,
+          717,
+          "*",
+          7.70974274740924,
+          8.47314448443573,
+          5.98480499717015,
+          2.36756642159292,
+          6.32030550915562e-41,
+          1.0696485043695e-36,
+          369.87,
+          340.85,
+          68.14,
+          58.52
+        ],
+        [
+          "chr11",
+          134945511,
+          134946070,
+          560,
+          "*",
+          7.77868058099248,
+          8.49866842325386,
+          6.27573326961332,
+          2.11705243643262,
+          5.39416744734122e-36,
+          7.30327119030422e-32,
+          384.99,
+          338.42,
+          81.21,
+          73.75
+        ],
+        [
+          "chr11",
+          189536,
+          190372,
+          837,
+          "*",
+          9.68264165284921,
+          10.1172599546294,
+          9.05770177281008,
+          1.0414810877907,
+          1.88498504077697e-31,
+          2.12676578867396e-27,
+          1153.81,
+          1067.6,
+          542.3,
+          523.48
+        ]
+      ]
+    },
+    "HCMV_vs_UI_deseq2_H3K27ac": {
+      "rows": 129788,
+      "cols": 15,
+      "head": [
+        [
+          "seqnames",
+          "start",
+          "end",
+          "width",
+          "strand",
+          "Conc",
+          "Conc_HCMV",
+          "Conc_UI",
+          "Log2FoldChange",
+          "p.value",
+          "FDR",
+          "H3K27ac_HCMV_Rep1",
+          "H3K27ac_HCMV_Rep2",
+          "H3K27ac_UI_Rep1",
+          "H3K27ac_UI_Rep2"
+        ],
+        [
+          "chr2",
+          47052536,
+          47055625,
+          3090,
+          "*",
+          9.29029110576512,
+          7.73126219731306,
+          10.022013567261,
+          -2.27506919453919,
+          4.27419814077554e-103,
+          5.54735354096834e-98,
+          221.45,
+          203.53,
+          1023.82,
+          1055.67
+        ],
+        [
+          "chr11",
+          1568065,
+          1570948,
+          2884,
+          "*",
+          9.09473969848376,
+          9.83340778028123,
+          7.50123449263998,
+          2.31801542022653,
+          5.4376634885681e-94,
+          3.52869015595394e-89,
+          897.08,
+          927.57,
+          197.97,
+          164.38
+        ],
+        [
+          "chr3",
+          71802447,
+          71804275,
+          1829,
+          "*",
+          8.4004974318347,
+          9.26952759965225,
+          5.87404795191887,
+          3.34240791310558,
+          4.33008927153784e-89,
+          1.8732976542836e-84,
+          579.26,
+          655.08,
+          53.37,
+          63.92
+        ],
+        [
+          "chr6",
+          169471495,
+          169473256,
+          1762,
+          "*",
+          8.37366613327576,
+          5.86867682224849,
+          9.24064024279843,
+          -3.31607741056509,
+          4.12431520818981e-84,
+          1.33820624481333e-79,
+          64.59,
+          52.27,
+          601.68,
+          608.19
+        ],
+        [
+          "chr17",
+          72426478,
+          72429037,
+          2560,
+          "*",
+          8.54241035249488,
+          9.31469083704034,
+          6.76661141630707,
+          2.52404294716326,
+          2.42617401267351e-75,
+          5.66132720230803e-71,
+          654.1,
+          619.49,
+          115.48,
+          102.28
+        ],
+        [
+          "chr1",
+          145113493,
+          145116177,
+          2685,
+          "*",
+          9.15017304450139,
+          7.8525542094228,
+          9.82210308973997,
+          -1.95532163180272,
+          2.61720844259041e-75,
+          5.66132720230803e-71,
+          240.93,
+          221.33,
+          889.9,
+          920.51
+        ]
+      ]
+    },
+    "HCMV_vs_UI_deseq2_TEAD1": {
+      "rows": 79276,
+      "cols": 15,
+      "head": [
+        [
+          "seqnames",
+          "start",
+          "end",
+          "width",
+          "strand",
+          "Conc",
+          "Conc_HCMV",
+          "Conc_UI",
+          "Log2FoldChange",
+          "p.value",
+          "FDR",
+          "TEAD1_HCMV_Rep1",
+          "TEAD1_HCMV_Rep2",
+          "TEAD1_UI_Rep1",
+          "TEAD1_UI_Rep2"
+        ],
+        [
+          "chr15",
+          63400032,
+          63400790,
+          759,
+          "*",
+          7.49347707948663,
+          4.83350824338742,
+          8.37457547808027,
+          -3.42535644587255,
+          2.65643244518089e-42,
+          2.10588682091715e-37,
+          23.31,
+          33.72,
+          331.01,
+          332.78
+        ],
+        [
+          "chr18",
+          22285128,
+          22285816,
+          689,
+          "*",
+          7.40691281651596,
+          3.90583560891471,
+          8.34175207133226,
+          -4.23145772995823,
+          1.18330531087928e-41,
+          4.69032642599774e-37,
+          14.24,
+          15.73,
+          333.64,
+          315.22
+        ],
+        [
+          "chr12",
+          13678972,
+          13679908,
+          937,
+          "*",
+          6.95419466486798,
+          7.86733231831248,
+          3.8570897595887,
+          3.84709191617984,
+          4.90117065169495e-39,
+          9.99292963239196e-35,
+          234.37,
+          232.65,
+          12.26,
+          16.72
+        ],
+        [
+          "chr11",
+          35512762,
+          35513524,
+          763,
+          "*",
+          7.43715248154448,
+          5.10178211600227,
+          8.28663527162216,
+          -3.10513544797667,
+          5.04215938562824e-39,
+          9.99292963239196e-35,
+          34.96,
+          33.72,
+          313.49,
+          311.04
+        ],
+        [
+          "chr1",
+          19378864,
+          19379382,
+          519,
+          "*",
+          7.28239495822649,
+          8.12703053387321,
+          4.99037153710513,
+          3.06380109516352,
+          7.355519527762e-39,
+          1.16621762112666e-34,
+          268.04,
+          291.09,
+          37.65,
+          25.92
+        ],
+        [
+          "chr10",
+          53149493,
+          53150160,
+          668,
+          "*",
+          7.33674209691064,
+          3.92219946984109,
+          8.26745509211598,
+          -4.14974119312919,
+          1.28650387512268e-38,
+          1.69979324500584e-34,
+          16.83,
+          13.49,
+          334.51,
+          281.77
+        ]
+      ]
+    },
+    "HCMV_closed_CTCF": {
+      "rows": 1198,
+      "cols": 3,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End"
+        ],
+        [
+          "chr11",
+          47638517,
+          47639026
+        ],
+        [
+          "chr10",
+          71906071,
+          71906641
+        ],
+        [
+          "chr18",
+          13003318,
+          13004020
+        ],
+        [
+          "chr1",
+          92295720,
+          92296429
+        ],
+        [
+          "chr6",
+          32081656,
+          32082045
+        ],
+        [
+          "chr9",
+          112415254,
+          112415653
+        ]
+      ]
+    },
+    "HCMV_opened_CTCF": {
+      "rows": 1263,
+      "cols": 3,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End"
+        ],
+        [
+          "chr2",
+          11346,
+          12062
+        ],
+        [
+          "chr15",
+          22460971,
+          22461961
+        ],
+        [
+          "chr17",
+          72350137,
+          72350622
+        ],
+        [
+          "chr14",
+          107119740,
+          107120456
+        ],
+        [
+          "chr11",
+          134945511,
+          134946070
+        ],
+        [
+          "chr11",
+          189536,
+          190372
+        ]
+      ]
+    },
+    "unchanged_CTCF": {
+      "rows": 65238,
+      "cols": 3,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End"
+        ],
+        [
+          "chr7",
+          28995585,
+          28996875
+        ],
+        [
+          "chr4",
+          2443189,
+          2444090
+        ],
+        [
+          "chr7",
+          127992060,
+          127992687
+        ],
+        [
+          "chr11",
+          364419,
+          364866
+        ],
+        [
+          "chr9",
+          129464609,
+          129465117
+        ],
+        [
+          "chr11",
+          116147060,
+          116147776
+        ]
+      ]
+    },
+    "HCMV_closed_H3K27ac": {
+      "rows": 40657,
+      "cols": 3,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End"
+        ],
+        [
+          "chr2",
+          47052536,
+          47055625
+        ],
+        [
+          "chr6",
+          169471495,
+          169473256
+        ],
+        [
+          "chr1",
+          145113493,
+          145116177
+        ],
+        [
+          "chr6",
+          161393464,
+          161395386
+        ],
+        [
+          "chr8",
+          11371665,
+          11373335
+        ],
+        [
+          "chr1",
+          198462371,
+          198464313
+        ]
+      ]
+    },
+    "HCMV_opened_H3K27ac": {
+      "rows": 8543,
+      "cols": 3,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End"
+        ],
+        [
+          "chr11",
+          1568065,
+          1570948
+        ],
+        [
+          "chr3",
+          71802447,
+          71804275
+        ],
+        [
+          "chr17",
+          72426478,
+          72429037
+        ],
+        [
+          "chr1",
+          17018746,
+          17020880
+        ],
+        [
+          "chr2",
+          233350250,
+          233352913
+        ],
+        [
+          "chr17",
+          29864,
+          31915
+        ]
+      ]
+    },
+    "unchanged_H3K27ac": {
+      "rows": 80590,
+      "cols": 3,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End"
+        ],
+        [
+          "chr17",
+          74378526,
+          74381949
+        ],
+        [
+          "chr9",
+          73027253,
+          73028901
+        ],
+        [
+          "chr2",
+          240196089,
+          240198508
+        ],
+        [
+          "chr1",
+          33167134,
+          33169518
+        ],
+        [
+          "chr12",
+          66218590,
+          66220181
+        ],
+        [
+          "chr6",
+          30523081,
+          30525548
+        ]
+      ]
+    },
+    "HCMV_closed_TEAD1": {
+      "rows": 30741,
+      "cols": 3,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End"
+        ],
+        [
+          "chr15",
+          63400032,
+          63400790
+        ],
+        [
+          "chr18",
+          22285128,
+          22285816
+        ],
+        [
+          "chr11",
+          35512762,
+          35513524
+        ],
+        [
+          "chr10",
+          53149493,
+          53150160
+        ],
+        [
+          "chr7",
+          134426825,
+          134427470
+        ],
+        [
+          "chr10",
+          27909725,
+          27910828
+        ]
+      ]
+    },
+    "HCMV_opened_TEAD1": {
+      "rows": 238,
+      "cols": 3,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End"
+        ],
+        [
+          "chr12",
+          13678972,
+          13679908
+        ],
+        [
+          "chr1",
+          19378864,
+          19379382
+        ],
+        [
+          "chr14",
+          62221478,
+          62222495
+        ],
+        [
+          "chr9",
+          77998388,
+          77998967
+        ],
+        [
+          "chr1",
+          175809439,
+          175809872
+        ],
+        [
+          "chr20",
+          48334229,
+          48334660
+        ]
+      ]
+    },
+    "unchanged_TEAD1": {
+      "rows": 48299,
+      "cols": 3,
+      "head": [
+        [
+          "Chr",
+          "Start",
+          "End"
+        ],
+        [
+          "chr1",
+          1200144,
+          1201045
+        ],
+        [
+          "chr7",
+          46184886,
+          46185463
+        ],
+        [
+          "chr1",
+          116088353,
+          116089297
+        ],
+        [
+          "chr15",
+          67336576,
+          67337118
+        ],
+        [
+          "chr1",
+          85794584,
+          85795074
+        ],
+        [
+          "chr5",
+          176621136,
+          176621699
+        ]
+      ]
+    }
+  },
+  "elife-101578-supp9.xlsx": {
+    "README": {
+      "rows": 6,
+      "cols": 1,
+      "head": [
+        [
+          "Human cytomegalovirus extensively re-organizes the human genome, diminishing TEAD1 transcription factor activity"
+        ],
+        [
+          null
+        ],
+        [
+          "This document contains high-level QC statistics for the RNA-seq datasets . RNA-seq data were aligned to the hg19 genome."
+        ],
+        [
+          "Comments, additions, or subtractions should be addressed to the corresponding authors:"
+        ],
+        [
+          "Leah Kottyan (Leah.Kottyan@cchmc.org)"
+        ],
+        [
+          "Matt Weirauch (Matthew.Weirauch@cchmc.org)"
+        ]
+      ]
+    },
+    "RNA-seq_QC": {
+      "rows": 13,
+      "cols": 12,
+      "head": [
+        [
+          "Sample Name",
+          "Total sequences (in millions)",
+          "% of total base pair trimmed",
+          "Average % GC content",
+          "% of reads matched to a SortMeRna database",
+          "% uniquely mapped reads",
+          "Uniquely mapped reads (in million)",
+          "Reads mapped in the bam file (in millions)",
+          " Non-Primary alignments (in million)",
+          "% Duplication",
+          "Intercept value from DupRadar",
+          "5'-3' bias"
+        ],
+        [
+          "HFF HCMV rep1",
+          null,
+          null,
+          null,
+          null,
+          0.813,
+          71.9,
+          171,
+          64.1,
+          0.657,
+          0.0029,
+          1.01
+        ],
+        [
+          "HFF HCMV rep1 1",
+          92.5,
+          0.005,
+          0.54,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HFF HCMV rep1 2",
+          92.5,
+          0.006,
+          0.55,
+          0.041,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HFF HCMV rep2",
+          null,
+          null,
+          null,
+          null,
+          0.8,
+          71.8,
+          173,
+          58.3,
+          0.633,
+          0.0026,
+          1.02
+        ],
+        [
+          "HFF HCMV rep2 1",
+          93.3,
+          0.005,
+          0.53,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          "HFF HCMV rep2 2",
+          93.3,
+          0.005,
+          0.54,
+          0.035,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    }
+  }
+}

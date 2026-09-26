@@ -1,0 +1,19 @@
+# Игнорируем сырые данные и тяжелые форматы
+data/
+*.tar
+*.tar.gz
+*.zip
+*.bam
+*.bw
+*.bedGraph
+*.sf.gz
+
+# Игнорируем временные промежуточные файлы
+results/data/tmp*
+results/data/GEO*
+results/data/*.tar*
+
+# Игнорируем кэш Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

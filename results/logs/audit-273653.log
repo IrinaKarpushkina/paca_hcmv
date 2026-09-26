@@ -1,0 +1,29 @@
++ hostname
+cn-20
++ python -u scripts/11_final_audit.py
+{
+  "TEAD1_log2FoldChange": -1.85739820862122,
+  "TEAD1_fold_decrease": 3.6235359522398696,
+  "TEAD1_padj": 1.9326651735867167e-25,
+  "counts_passed": 20,
+  "counts_tested": 20,
+  "GPU_used": false,
+  "independent_statistical_refit": false,
+  "note": "DESeq2, DiffBind, HOMER, Enrichr, RELI outputs reused as published. BigWig matrices and gene TPM recalculated.",
+  "download_GEO_bytes": 7467390777,
+  "reference_GTF_bytes": 37991892,
+  "source_supplements_bytes": 133618916,
+  "logical_matrix_bytes": 1570211104,
+  "project_logical_bytes": 9745078044
+}
+FINAL AUDIT: 12 valid JPEG files; 20/20 reference counts match; known Hippo/GWAS and plotting limitations are documented.
++ lfs quota -u vadim.gvozdev /l
+Disk quotas for usr vadim.gvozdev (uid 2847):
+     Filesystem  kbytes  bquota  blimit  bgrace   files  iquota  ilimit  igrace 
+             /l 603601240 2097152000 2202009600       -   77933 50000000 52500000       - 
++ du -sh data envs cache figures tables
+17G	data
+1.5G	envs
+130M	cache
+5.3M	figures
+12M	tables

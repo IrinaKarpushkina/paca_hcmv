@@ -1,0 +1,27 @@
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+            273601 cscc-cpu- cbio-ins vadim.gv PD       0:00      1 (Dependency)
+            273598 cscc-cpu- cbio-dow vadim.gv PD       0:00      1 (Dependency)
+            273596 cscc-cpu- cbio-boo vadim.gv  R       3:39      1 cn-20
+WORKBOOK 1 [('README', 6, 1), ('ENCODE_QC_summary', 9, 13)]
+SUPPLEMENT attempt 2 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp2-v3.xlsx
+SUPPLEMENT attempt 2 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp2-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp2-v1.xlsx -> data/elife-101578-supp2.xlsx (81014684 bytes)
+WORKBOOK 2 [('README', 24, 12), ('HFF_HCMV_vs_UI_deseq2', 226832, 15), ('ARPE_HCMV_vs_UI_deseq2', 187473, 15), ('HFF_HCMV_opened_chromatin', 49004, 12), ('HFF_HCMV_closed_chromatin', 38652, 12), ('HFF_unchanged_chromatin', 139178, 12), ('ARPE_HCMV_opened_chromatin', 6019, 12), ('ARPE_HCMV_closed_chromatin', 22660, 12), ('ARPE_unchanged_chromatin', 158796, 12), ('HOMER_Rank', 7705, 12), ('HOMER_-log10pval', 7705, 12), ('HOMER_%_Target_Sequences', 7705, 12)]
+SUPPLEMENT attempt 3 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp3-v3.xlsx
+SUPPLEMENT attempt 3 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp3-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp3-v1.xlsx -> data/elife-101578-supp3.xlsx (21101 bytes)
+WORKBOOK 3 [('README', 10, 1), ('FitHiChIP loop calling', 21, 12), ('Loop overlaps', 16, 9)]
+SUPPLEMENT attempt 4 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp4-v3.xlsx
+SUPPLEMENT attempt 4 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp4-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp4-v1.xlsx -> data/elife-101578-supp4.xlsx (24474 bytes)
+WORKBOOK 4 [('README', 6, 1), ('HiC-Pro', 32, 24), ('HiChIP Peaks', 20, 10)]
+SUPPLEMENT attempt 5 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp5-v3.xlsx
+SUPPLEMENT attempt 5 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp5-v2.xlsx
+SUPPLEMENT attempt 5 1 HTTPSConnectionPool(host='cdn.elifesciences.org', port=443): Read timed out. (read timeout=120)
+SUPPLEMENT attempt 6 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp6-v3.xlsx
+SUPPLEMENT attempt 6 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp6-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp6-v1.xlsx -> data/elife-101578-supp6.xlsx (46040 bytes)
+WORKBOOK 6 [('README', 42, 2), ('RELI_results', 266, 13)]
+SUPPLEMENT attempt 7 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp7-v3.xlsx
+SUPPLEMENT attempt 7 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp7-v2.xlsx
+tail: cannot open '/l/users/vadim.gvozdev/molecularka_reproduction_20260922/logs/download-273598.log' for reading: No such file or directory

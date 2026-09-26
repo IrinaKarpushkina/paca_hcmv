@@ -1,0 +1,56 @@
+[
+  {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056975/suppl/GSM8056975_ATAC_HS68_UI_rep1.hg19.bw",
+    "name": "GSM8056975_ATAC_HS68_UI_rep1.hg19.bw",
+    "bytes": 369500065,
+    "sha256": "9bbf7759eaf6ea6b97f548ae4cd7e01c8d27c6f2d7c53b10ecee050ee62185d4"
+  },
+  {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056976/suppl/GSM8056976_ATAC_HS68_UI_rep2.hg19.bw",
+    "name": "GSM8056976_ATAC_HS68_UI_rep2.hg19.bw",
+    "bytes": 230492290,
+    "sha256": "874e335f521d840670a314d8c52d9483f5485e157482ec21ce50f4042d29efee"
+  },
+  {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056977/suppl/GSM8056977_ATAC_HS68_HCMV_rep1.hg19.bw",
+    "name": "GSM8056977_ATAC_HS68_HCMV_rep1.hg19.bw",
+    "bytes": 165366078,
+    "sha256": "739b3de19bfe46b90e1f9df0489ebb13ecbb3a7e849a6ed0fd75c6bdca89ebe0"
+  },
+  {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056978/suppl/GSM8056978_ATAC_HS68_HCMV_rep2.hg19.bw",
+    "name": "GSM8056978_ATAC_HS68_HCMV_rep2.hg19.bw",
+    "bytes": 152432330,
+    "sha256": "336ffc491e424524e8ac22d1bb4debf728bb4245c41419defaa1b1b082bec090"
+  },
+  {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056979/suppl/GSM8056979_ATAC_ARPE_UI_rep1.hg19.bw",
+    "name": "GSM8056979_ATAC_ARPE_UI_rep1.hg19.bw",
+    "bytes": 201216058,
+    "sha256": "e259af9ee5a548595475e1274c06f33bb611f5b874aeeedde95a8c3289795488"
+  },
+  {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056980/suppl/GSM8056980_ATAC_ARPE_UI_rep2.hg19.bw",
+    "name": "GSM8056980_ATAC_ARPE_UI_rep2.hg19.bw",
+    "bytes": 192826117,
+    "sha256": "e079af20d5c355ff5dfa13034842a04287c9cbd3d4be6e3a8279ed6d09e420c4"
+  },
+  {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056981/suppl/GSM8056981_ATAC_ARPE_HCMV_rep1.hg19.bw",
+    "name": "GSM8056981_ATAC_ARPE_HCMV_rep1.hg19.bw",
+    "bytes": 155901317,
+    "sha256": "63c9ecfba440f84cf8a38df0567f2077f71c6b0b81bad6b73fcf0833405dfe85"
+  },
+  {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056982/suppl/GSM8056982_ATAC_ARPE_HCMV_rep2.hg19.bw",
+    "name": "GSM8056982_ATAC_ARPE_HCMV_rep2.hg19.bw",
+    "bytes": 161089401,
+    "sha256": "bf81672f32d9f6d7d9221cc5ff16118da90764f4c6a0798026a96d83eef52d94"
+  },
+  {
+    "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_19/gencode.v19.annotation.gtf.gz",
+    "name": "gencode.v19.annotation.gtf.gz",
+    "bytes": 37991892,
+    "sha256": "9909e8123a40eca090c3f8e501633f7cc65cd6c4adb83b95009745eca3564d70"
+  }
+]

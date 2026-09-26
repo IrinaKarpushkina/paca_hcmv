@@ -1,0 +1,11 @@
+Submitted batch job 273617
+             /l 593907339 2097152000 2202009600       -   77814 50000000 52500000       - 
++ du -sh data envs cache
+7.1G	data
+1.5G	envs
+130M	cache
+EXTRA COMPLETE gencode.v19.annotation.gtf.gz 37991892
+ANNOTATION 196520 transcripts
+Disk quotas for usr vadim.gvozdev (uid 2847):
+     Filesystem  kbytes  bquota  blimit  bgrace   files  iquota  ilimit  igrace 
+             /l 593905036 2097152000 2202009600       -   77814 50000000 52500000       - 

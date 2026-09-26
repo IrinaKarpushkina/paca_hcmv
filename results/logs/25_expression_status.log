@@ -1,0 +1,9 @@
+cn-20
+QUANTIFICATION AUDIT [{'sample': 'UI_rep1', 'n_transcripts': 196688, 'unmatched_human_transcripts': 0, 'unmatched_other_transcripts': np.int64(168), 'tpm_sum': np.float64(1000000.000036), 'human_tpm': np.float64(1000000.000036)}, {'sample': 'UI_rep2', 'n_transcripts': 196688, 'unmatched_human_transcripts': 0, 'unmatched_other_transcripts': np.int64(168), 'tpm_sum': np.float64(999999.9999399998), 'human_tpm': np.float64(999999.9999399999)}, {'sample': 'HCMV_rep1', 'n_transcripts': 196688, 'unmatched_human_transcripts': 0, 'unmatched_other_transcripts': np.int64(168), 'tpm_sum': np.float64(1000000.000036), 'human_tpm': np.float64(983326.2067420001)}, {'sample': 'HCMV_rep2', 'n_transcripts': 196688, 'unmatched_human_transcripts': 0, 'unmatched_other_transcripts': np.int64(168), 'tpm_sum': np.float64(999999.99993), 'human_tpm': np.float64(981638.4681679998)}]
+HIPPO DIFFERENTIAL 42 UP 20 DOWN 22
+Traceback (most recent call last):
+  File "/l/users/vadim.gvozdev/molecularka_reproduction_20260922/scripts/10_expression_and_loci.py", line 29, in <module>
+    assert set(order)==set(hippo.gene_name), 'Hippo gene list differs from original figure'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Hippo gene list differs from original figure
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)

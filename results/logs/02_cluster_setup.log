@@ -1,0 +1,25 @@
+PROJECT=/l/users/vadim.gvozdev/molecularka_reproduction_20260922
+             JOBID    PARTITION                           NAME    STATE       TIME  NODES NODELIST(REASON)
+-rw-rw-r--+ 1 mmekias softadm 486 Aug 30  2021 /apps/local/conda_init.sh
+/usr/bin/python3
+/usr/bin/curl
+/usr/bin/wget
+/usr/bin/sbatch
+/usr/bin/srun
+AccountingStorageBackupHost = (null)
+AccountingStorageEnforce = associations,limits,nosteps,qos
+AccountingStorageHost   = localhost
+AccountingStorageExternalHost = (null)
+AccountingStorageParameters = (null)
+AccountingStoragePort   = 6819
+AccountingStorageTRES   = cpu,mem,energy,node,billing,fs/disk,vmem,pages,gres/gpu,gres/gpumem,gres/gpuutil
+AccountingStorageType   = accounting_storage/slurmdbd
+AccountingStorageUser   = N/A
+ClusterName             = mbz-ciai
+/usr/bin/sacct
+
+EXISTING ENVIRONMENTS (names only)
+/apps/local/anaconda3
+/apps/local/anaconda3.10
+/l/users/vadim.gvozdev/molecularka_reproduction_20260922
+/l/users/vadim.gvozdev/tdp43_isoforms

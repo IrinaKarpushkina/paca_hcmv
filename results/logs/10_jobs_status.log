@@ -1,0 +1,19 @@
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+            273601 cscc-cpu- cbio-ins vadim.gv PD       0:00      1 (Dependency)
+            273598 cscc-cpu- cbio-dow vadim.gv PD       0:00      1 (Dependency)
+            273596 cscc-cpu- cbio-boo vadim.gv  R       5:13      1 cn-20
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp3-v1.xlsx -> data/elife-101578-supp3.xlsx (21101 bytes)
+WORKBOOK 3 [('README', 10, 1), ('FitHiChIP loop calling', 21, 12), ('Loop overlaps', 16, 9)]
+SUPPLEMENT attempt 4 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp4-v3.xlsx
+SUPPLEMENT attempt 4 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp4-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp4-v1.xlsx -> data/elife-101578-supp4.xlsx (24474 bytes)
+WORKBOOK 4 [('README', 6, 1), ('HiC-Pro', 32, 24), ('HiChIP Peaks', 20, 10)]
+SUPPLEMENT attempt 5 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp5-v3.xlsx
+SUPPLEMENT attempt 5 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp5-v2.xlsx
+SUPPLEMENT attempt 5 1 HTTPSConnectionPool(host='cdn.elifesciences.org', port=443): Read timed out. (read timeout=120)
+SUPPLEMENT attempt 6 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp6-v3.xlsx
+SUPPLEMENT attempt 6 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp6-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp6-v1.xlsx -> data/elife-101578-supp6.xlsx (46040 bytes)
+WORKBOOK 6 [('README', 42, 2), ('RELI_results', 266, 13)]
+SUPPLEMENT attempt 7 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp7-v3.xlsx
+SUPPLEMENT attempt 7 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp7-v2.xlsx

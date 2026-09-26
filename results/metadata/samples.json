@@ -1,0 +1,3630 @@
+[
+  {
+    "accession": "GSM8056975",
+    "title": [
+      "ATAC-seq: HS68 Uninfected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8056975"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: None"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 and ARPE cells were infected with the TB40/E clinical isolate of HCMV. HS68 cells were infected at a multiplicity of infection (MOI) of 5 and ARPE cells at an MOI of 10. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antibiotics in a humidified incubator with 5% CO2 at 37 C. ARPE19 cells were maintained in DMEM/F-12 supplemented with 10% Fetal bovine serum (FBS) and antibiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Transposase Tn5 with sequencing adapter sequences was used to cut the accessible DNA as detailed in Buenrostro et al. 2015.",
+      "The resulting accessible DNA sequences were isolated, and libraries were prepared using the OMNI ATAC protocol as detailed in Corces et al 2017."
+    ],
+    "data_processing": [
+      "Quality control of raw sequencing reads was performed using the DNA Accessibility Pipeline v2.2.0 from the ENCODE Project.",
+      "ATAC-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89)",
+      "Peaks were called using the default parameters of MACS2.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each cell type and condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Peaks called by MACS2 in narrowPeak format. Peaks are filtered based on q-value and contain only those with a q-value < 0.01",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ATAC-seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39706704",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23474999"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056975/suppl/GSM8056975_ATAC_HS68_UI_rep1.hg19.bw"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056975/suppl/GSM8056975_ATAC_HS68_UI_rep1.hg19.narrowPeak.gz"
+    ],
+    "series_id": [
+      "GSE254734",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056976",
+    "title": [
+      "ATAC-seq: HS68 Uninfected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8056976"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: None"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 and ARPE cells were infected with the TB40/E clinical isolate of HCMV. HS68 cells were infected at a multiplicity of infection (MOI) of 5 and ARPE cells at an MOI of 10. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antibiotics in a humidified incubator with 5% CO2 at 37 C. ARPE19 cells were maintained in DMEM/F-12 supplemented with 10% Fetal bovine serum (FBS) and antibiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Transposase Tn5 with sequencing adapter sequences was used to cut the accessible DNA as detailed in Buenrostro et al. 2015.",
+      "The resulting accessible DNA sequences were isolated, and libraries were prepared using the OMNI ATAC protocol as detailed in Corces et al 2017."
+    ],
+    "data_processing": [
+      "Quality control of raw sequencing reads was performed using the DNA Accessibility Pipeline v2.2.0 from the ENCODE Project.",
+      "ATAC-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89)",
+      "Peaks were called using the default parameters of MACS2.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each cell type and condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Peaks called by MACS2 in narrowPeak format. Peaks are filtered based on q-value and contain only those with a q-value < 0.01",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ATAC-seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39706703",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23475000"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056976/suppl/GSM8056976_ATAC_HS68_UI_rep2.hg19.bw"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056976/suppl/GSM8056976_ATAC_HS68_UI_rep2.hg19.narrowPeak.gz"
+    ],
+    "series_id": [
+      "GSE254734",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056977",
+    "title": [
+      "ATAC-seq: HS68 HCMV-infected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8056977"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: TB40/E HCMV"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 and ARPE cells were infected with the TB40/E clinical isolate of HCMV. HS68 cells were infected at a multiplicity of infection (MOI) of 5 and ARPE cells at an MOI of 10. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antibiotics in a humidified incubator with 5% CO2 at 37 C. ARPE19 cells were maintained in DMEM/F-12 supplemented with 10% Fetal bovine serum (FBS) and antibiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Transposase Tn5 with sequencing adapter sequences was used to cut the accessible DNA as detailed in Buenrostro et al. 2015.",
+      "The resulting accessible DNA sequences were isolated, and libraries were prepared using the OMNI ATAC protocol as detailed in Corces et al 2017."
+    ],
+    "data_processing": [
+      "Quality control of raw sequencing reads was performed using the DNA Accessibility Pipeline v2.2.0 from the ENCODE Project.",
+      "ATAC-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89)",
+      "Peaks were called using the default parameters of MACS2.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each cell type and condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Peaks called by MACS2 in narrowPeak format. Peaks are filtered based on q-value and contain only those with a q-value < 0.01",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ATAC-seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39706702",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23475001"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056977/suppl/GSM8056977_ATAC_HS68_HCMV_rep1.hg19.bw"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056977/suppl/GSM8056977_ATAC_HS68_HCMV_rep1.hg19.narrowPeak.gz"
+    ],
+    "series_id": [
+      "GSE254734",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056978",
+    "title": [
+      "ATAC-seq: HS68 HCMV-infected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8056978"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: TB40/E HCMV"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 and ARPE cells were infected with the TB40/E clinical isolate of HCMV. HS68 cells were infected at a multiplicity of infection (MOI) of 5 and ARPE cells at an MOI of 10. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antibiotics in a humidified incubator with 5% CO2 at 37 C. ARPE19 cells were maintained in DMEM/F-12 supplemented with 10% Fetal bovine serum (FBS) and antibiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Transposase Tn5 with sequencing adapter sequences was used to cut the accessible DNA as detailed in Buenrostro et al. 2015.",
+      "The resulting accessible DNA sequences were isolated, and libraries were prepared using the OMNI ATAC protocol as detailed in Corces et al 2017."
+    ],
+    "data_processing": [
+      "Quality control of raw sequencing reads was performed using the DNA Accessibility Pipeline v2.2.0 from the ENCODE Project.",
+      "ATAC-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89)",
+      "Peaks were called using the default parameters of MACS2.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each cell type and condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Peaks called by MACS2 in narrowPeak format. Peaks are filtered based on q-value and contain only those with a q-value < 0.01",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ATAC-seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39706701",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23475002"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056978/suppl/GSM8056978_ATAC_HS68_HCMV_rep2.hg19.bw"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056978/suppl/GSM8056978_ATAC_HS68_HCMV_rep2.hg19.narrowPeak.gz"
+    ],
+    "series_id": [
+      "GSE254734",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056979",
+    "title": [
+      "ATAC-seq: ARPE-19 Uninfected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8056979"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "ARPE-19"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: ARPE-19",
+      "cell type: Retinal epithelial",
+      "infection: None"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 and ARPE cells were infected with the TB40/E clinical isolate of HCMV. HS68 cells were infected at a multiplicity of infection (MOI) of 5 and ARPE cells at an MOI of 10. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antibiotics in a humidified incubator with 5% CO2 at 37 C. ARPE19 cells were maintained in DMEM/F-12 supplemented with 10% Fetal bovine serum (FBS) and antibiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Transposase Tn5 with sequencing adapter sequences was used to cut the accessible DNA as detailed in Buenrostro et al. 2015.",
+      "The resulting accessible DNA sequences were isolated, and libraries were prepared using the OMNI ATAC protocol as detailed in Corces et al 2017."
+    ],
+    "data_processing": [
+      "Quality control of raw sequencing reads was performed using the DNA Accessibility Pipeline v2.2.0 from the ENCODE Project.",
+      "ATAC-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89)",
+      "Peaks were called using the default parameters of MACS2.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each cell type and condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Peaks called by MACS2 in narrowPeak format. Peaks are filtered based on q-value and contain only those with a q-value < 0.01",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ATAC-seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39706700",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23475003"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056979/suppl/GSM8056979_ATAC_ARPE_UI_rep1.hg19.bw"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056979/suppl/GSM8056979_ATAC_ARPE_UI_rep1.hg19.narrowPeak.gz"
+    ],
+    "series_id": [
+      "GSE254734",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056980",
+    "title": [
+      "ATAC-seq: ARPE-19 Uninfected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8056980"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "ARPE-19"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: ARPE-19",
+      "cell type: Retinal epithelial",
+      "infection: None"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 and ARPE cells were infected with the TB40/E clinical isolate of HCMV. HS68 cells were infected at a multiplicity of infection (MOI) of 5 and ARPE cells at an MOI of 10. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antibiotics in a humidified incubator with 5% CO2 at 37 C. ARPE19 cells were maintained in DMEM/F-12 supplemented with 10% Fetal bovine serum (FBS) and antibiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Transposase Tn5 with sequencing adapter sequences was used to cut the accessible DNA as detailed in Buenrostro et al. 2015.",
+      "The resulting accessible DNA sequences were isolated, and libraries were prepared using the OMNI ATAC protocol as detailed in Corces et al 2017."
+    ],
+    "data_processing": [
+      "Quality control of raw sequencing reads was performed using the DNA Accessibility Pipeline v2.2.0 from the ENCODE Project.",
+      "ATAC-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89)",
+      "Peaks were called using the default parameters of MACS2.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each cell type and condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Peaks called by MACS2 in narrowPeak format. Peaks are filtered based on q-value and contain only those with a q-value < 0.01",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ATAC-seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39706699",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23475004"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056980/suppl/GSM8056980_ATAC_ARPE_UI_rep2.hg19.bw"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056980/suppl/GSM8056980_ATAC_ARPE_UI_rep2.hg19.narrowPeak.gz"
+    ],
+    "series_id": [
+      "GSE254734",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056981",
+    "title": [
+      "ATAC-seq: ARPE-19 HCMV-infected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8056981"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "ARPE-19"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: ARPE-19",
+      "cell type: Retinal epithelial",
+      "infection: TB40/E HCMV"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 and ARPE cells were infected with the TB40/E clinical isolate of HCMV. HS68 cells were infected at a multiplicity of infection (MOI) of 5 and ARPE cells at an MOI of 10. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antibiotics in a humidified incubator with 5% CO2 at 37 C. ARPE19 cells were maintained in DMEM/F-12 supplemented with 10% Fetal bovine serum (FBS) and antibiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Transposase Tn5 with sequencing adapter sequences was used to cut the accessible DNA as detailed in Buenrostro et al. 2015.",
+      "The resulting accessible DNA sequences were isolated, and libraries were prepared using the OMNI ATAC protocol as detailed in Corces et al 2017."
+    ],
+    "data_processing": [
+      "Quality control of raw sequencing reads was performed using the DNA Accessibility Pipeline v2.2.0 from the ENCODE Project.",
+      "ATAC-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89)",
+      "Peaks were called using the default parameters of MACS2.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each cell type and condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Peaks called by MACS2 in narrowPeak format. Peaks are filtered based on q-value and contain only those with a q-value < 0.01",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ATAC-seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39706698",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23475005"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056981/suppl/GSM8056981_ATAC_ARPE_HCMV_rep1.hg19.bw"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056981/suppl/GSM8056981_ATAC_ARPE_HCMV_rep1.hg19.narrowPeak.gz"
+    ],
+    "series_id": [
+      "GSE254734",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056982",
+    "title": [
+      "ATAC-seq: ARPE-19 HCMV-infected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8056982"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "ARPE-19"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: ARPE-19",
+      "cell type: Retinal epithelial",
+      "infection: TB40/E HCMV"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 and ARPE cells were infected with the TB40/E clinical isolate of HCMV. HS68 cells were infected at a multiplicity of infection (MOI) of 5 and ARPE cells at an MOI of 10. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antibiotics in a humidified incubator with 5% CO2 at 37 C. ARPE19 cells were maintained in DMEM/F-12 supplemented with 10% Fetal bovine serum (FBS) and antibiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Transposase Tn5 with sequencing adapter sequences was used to cut the accessible DNA as detailed in Buenrostro et al. 2015.",
+      "The resulting accessible DNA sequences were isolated, and libraries were prepared using the OMNI ATAC protocol as detailed in Corces et al 2017."
+    ],
+    "data_processing": [
+      "Quality control of raw sequencing reads was performed using the DNA Accessibility Pipeline v2.2.0 from the ENCODE Project.",
+      "ATAC-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89)",
+      "Peaks were called using the default parameters of MACS2.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each cell type and condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Peaks called by MACS2 in narrowPeak format. Peaks are filtered based on q-value and contain only those with a q-value < 0.01",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ATAC-seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39706697",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23475006"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056982/suppl/GSM8056982_ATAC_ARPE_HCMV_rep2.hg19.bw"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056982/suppl/GSM8056982_ATAC_ARPE_HCMV_rep2.hg19.narrowPeak.gz"
+    ],
+    "series_id": [
+      "GSE254734",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056983",
+    "title": [
+      "RNA-seq: HS68 Uninfected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8056983"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: None"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "total RNA"
+    ],
+    "extract_protocol_ch1": [
+      "Total RNA was extracted from 5x10^6 cells using the Rneasy mini kit (Qiagen # 74104) according to the manufacturer's protocol. 500 ng of ribosomal-RNA depleted total RNA was used for library preparation.",
+      "Sequencing libraries were generated from the rRNA-depleted RNA using the Directional RNA Library Prep Kit"
+    ],
+    "data_processing": [
+      "RNA-seq reads were mapped to the hg19 genome using the nf-core RNA-seq pipeline with the default alignment options (STAR and Salmon).",
+      "Transcription abundance estimates generated by Salmon",
+      "DESeq2 was used to find differential gene expression. Gene expression was considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19 genome augmented with the HCMV TB40-BAC4 sequence (GenBank EF999921.1)",
+      "Supplementary files format and content: quant.sf file generated by Salmon: tab-delimited txt file containing TPM results for reads aligned to the hg19 genome augmented with the HCMV TB40-BAC4 sequence (GenBank EF999921.1). Quantification is done on the transcript level.",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10. The reads aligned to the forward strand were processed separately from the reads aligned to the reverse strand. Only the reads aligning to the human chromosomes are included in the file.",
+      "Supplementary files format and content: Differential genes identified by DESeq2. Files are in csv format and contain the standard DESeq2 output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "cDNA"
+    ],
+    "library_source": [
+      "transcriptomic"
+    ],
+    "library_strategy": [
+      "RNA-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39707336",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23475938"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056983/suppl/GSM8056983_RNA_HS68_UI_rep1.hg19.forward_strand.bw"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056983/suppl/GSM8056983_RNA_HS68_UI_rep1.hg19.reverse_strand.bw"
+    ],
+    "supplementary_file_3": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056983/suppl/GSM8056983_RNA_HS68_UI_rep1.hg19_TB40-BAC4.quant.sf.gz"
+    ],
+    "series_id": [
+      "GSE254735",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056984",
+    "title": [
+      "RNA-seq: HS68 Uninfected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8056984"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: None"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "total RNA"
+    ],
+    "extract_protocol_ch1": [
+      "Total RNA was extracted from 5x10^6 cells using the Rneasy mini kit (Qiagen # 74104) according to the manufacturer's protocol. 500 ng of ribosomal-RNA depleted total RNA was used for library preparation.",
+      "Sequencing libraries were generated from the rRNA-depleted RNA using the Directional RNA Library Prep Kit"
+    ],
+    "data_processing": [
+      "RNA-seq reads were mapped to the hg19 genome using the nf-core RNA-seq pipeline with the default alignment options (STAR and Salmon).",
+      "Transcription abundance estimates generated by Salmon",
+      "DESeq2 was used to find differential gene expression. Gene expression was considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19 genome augmented with the HCMV TB40-BAC4 sequence (GenBank EF999921.1)",
+      "Supplementary files format and content: quant.sf file generated by Salmon: tab-delimited txt file containing TPM results for reads aligned to the hg19 genome augmented with the HCMV TB40-BAC4 sequence (GenBank EF999921.1). Quantification is done on the transcript level.",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10. The reads aligned to the forward strand were processed separately from the reads aligned to the reverse strand. Only the reads aligning to the human chromosomes are included in the file.",
+      "Supplementary files format and content: Differential genes identified by DESeq2. Files are in csv format and contain the standard DESeq2 output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "cDNA"
+    ],
+    "library_source": [
+      "transcriptomic"
+    ],
+    "library_strategy": [
+      "RNA-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39707335",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23475939"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056984/suppl/GSM8056984_RNA_HS68_UI_rep2.hg19.forward_strand.bw"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056984/suppl/GSM8056984_RNA_HS68_UI_rep2.hg19.reverse_strand.bw"
+    ],
+    "supplementary_file_3": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056984/suppl/GSM8056984_RNA_HS68_UI_rep2.hg19_TB40-BAC4.quant.sf.gz"
+    ],
+    "series_id": [
+      "GSE254735",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056985",
+    "title": [
+      "RNA-seq: HS68 HCMV-infected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8056985"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: TB40/E HCMV"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "total RNA"
+    ],
+    "extract_protocol_ch1": [
+      "Total RNA was extracted from 5x10^6 cells using the Rneasy mini kit (Qiagen # 74104) according to the manufacturer's protocol. 500 ng of ribosomal-RNA depleted total RNA was used for library preparation.",
+      "Sequencing libraries were generated from the rRNA-depleted RNA using the Directional RNA Library Prep Kit"
+    ],
+    "data_processing": [
+      "RNA-seq reads were mapped to the hg19 genome using the nf-core RNA-seq pipeline with the default alignment options (STAR and Salmon).",
+      "Transcription abundance estimates generated by Salmon",
+      "DESeq2 was used to find differential gene expression. Gene expression was considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19 genome augmented with the HCMV TB40-BAC4 sequence (GenBank EF999921.1)",
+      "Supplementary files format and content: quant.sf file generated by Salmon: tab-delimited txt file containing TPM results for reads aligned to the hg19 genome augmented with the HCMV TB40-BAC4 sequence (GenBank EF999921.1). Quantification is done on the transcript level.",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10. The reads aligned to the forward strand were processed separately from the reads aligned to the reverse strand. Only the reads aligning to the human chromosomes are included in the file.",
+      "Supplementary files format and content: Differential genes identified by DESeq2. Files are in csv format and contain the standard DESeq2 output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "cDNA"
+    ],
+    "library_source": [
+      "transcriptomic"
+    ],
+    "library_strategy": [
+      "RNA-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39707334",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23475940"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056985/suppl/GSM8056985_RNA_HS68_HCMV_rep1.hg19.forward_strand.bw"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056985/suppl/GSM8056985_RNA_HS68_HCMV_rep1.hg19.reverse_strand.bw"
+    ],
+    "supplementary_file_3": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056985/suppl/GSM8056985_RNA_HS68_HCMV_rep1.hg19_TB40-BAC4.quant.sf.gz"
+    ],
+    "series_id": [
+      "GSE254735",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056986",
+    "title": [
+      "RNA-seq: HS68 HCMV-infected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8056986"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: TB40/E HCMV"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "total RNA"
+    ],
+    "extract_protocol_ch1": [
+      "Total RNA was extracted from 5x10^6 cells using the Rneasy mini kit (Qiagen # 74104) according to the manufacturer's protocol. 500 ng of ribosomal-RNA depleted total RNA was used for library preparation.",
+      "Sequencing libraries were generated from the rRNA-depleted RNA using the Directional RNA Library Prep Kit"
+    ],
+    "data_processing": [
+      "RNA-seq reads were mapped to the hg19 genome using the nf-core RNA-seq pipeline with the default alignment options (STAR and Salmon).",
+      "Transcription abundance estimates generated by Salmon",
+      "DESeq2 was used to find differential gene expression. Gene expression was considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19 genome augmented with the HCMV TB40-BAC4 sequence (GenBank EF999921.1)",
+      "Supplementary files format and content: quant.sf file generated by Salmon: tab-delimited txt file containing TPM results for reads aligned to the hg19 genome augmented with the HCMV TB40-BAC4 sequence (GenBank EF999921.1). Quantification is done on the transcript level.",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10. The reads aligned to the forward strand were processed separately from the reads aligned to the reverse strand. Only the reads aligning to the human chromosomes are included in the file.",
+      "Supplementary files format and content: Differential genes identified by DESeq2. Files are in csv format and contain the standard DESeq2 output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "cDNA"
+    ],
+    "library_source": [
+      "transcriptomic"
+    ],
+    "library_strategy": [
+      "RNA-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39707333",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23475941"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056986/suppl/GSM8056986_RNA_HS68_HCMV_rep2.hg19.forward_strand.bw"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056986/suppl/GSM8056986_RNA_HS68_HCMV_rep2.hg19.reverse_strand.bw"
+    ],
+    "supplementary_file_3": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056986/suppl/GSM8056986_RNA_HS68_HCMV_rep2.hg19_TB40-BAC4.quant.sf.gz"
+    ],
+    "series_id": [
+      "GSE254735",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056987",
+    "title": [
+      "H3K27ac ChIP-seq: HS68 Uninfected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8056987"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: None",
+      "chip antibody: Abcam ab4729, lot GR3357415-1"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Cells were crosslinked and nuclei were sonicated as described previously (Lu et al. 2015).",
+      "Libraries were prepared using the NEBNext Ultra II kit (NEB #E7645S) as per the instructions provided by the manufacturer."
+    ],
+    "data_processing": [
+      "We performed quality control of raw sequencing reads using the ChIP-seq transcription factor Pipeline v2.2.0 from the ENCODE Project (https://www.encodeproject.org/pipelines/).",
+      "ChIP-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89) (https://broadinstitute.github.io/picard/).",
+      "Peaks were called using the default parameters of MACS2.",
+      "The ENCODE blacklist region was removed upon establishing the final peak set.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "ChIP"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ChIP-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709319",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23483117"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056987/suppl/GSM8056987_H3K27ac_ChIP_HS68_UI_rep1.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254736",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056988",
+    "title": [
+      "H3K27ac ChIP-seq: HS68 Uninfected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8056988"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: None",
+      "chip antibody: Abcam ab4729, lot GR3357415-1"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Cells were crosslinked and nuclei were sonicated as described previously (Lu et al. 2015).",
+      "Libraries were prepared using the NEBNext Ultra II kit (NEB #E7645S) as per the instructions provided by the manufacturer."
+    ],
+    "data_processing": [
+      "We performed quality control of raw sequencing reads using the ChIP-seq transcription factor Pipeline v2.2.0 from the ENCODE Project (https://www.encodeproject.org/pipelines/).",
+      "ChIP-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89) (https://broadinstitute.github.io/picard/).",
+      "Peaks were called using the default parameters of MACS2.",
+      "The ENCODE blacklist region was removed upon establishing the final peak set.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "ChIP"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ChIP-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709318",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23483118"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056988/suppl/GSM8056988_H3K27ac_ChIP_HS68_UI_rep2.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254736",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056989",
+    "title": [
+      "H3K27ac ChIP-seq: HS68 HCMV-infected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8056989"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: TB40/E HCMV",
+      "chip antibody: Abcam ab4729, lot GR3357415-1"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Cells were crosslinked and nuclei were sonicated as described previously (Lu et al. 2015).",
+      "Libraries were prepared using the NEBNext Ultra II kit (NEB #E7645S) as per the instructions provided by the manufacturer."
+    ],
+    "data_processing": [
+      "We performed quality control of raw sequencing reads using the ChIP-seq transcription factor Pipeline v2.2.0 from the ENCODE Project (https://www.encodeproject.org/pipelines/).",
+      "ChIP-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89) (https://broadinstitute.github.io/picard/).",
+      "Peaks were called using the default parameters of MACS2.",
+      "The ENCODE blacklist region was removed upon establishing the final peak set.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "ChIP"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ChIP-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709317",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23483119"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056989/suppl/GSM8056989_H3K27ac_ChIP_HS68_HCMV_rep1.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254736",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056990",
+    "title": [
+      "H3K27ac ChIP-seq: HS68 HCMV-infected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8056990"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: TB40/E HCMV",
+      "chip antibody: Abcam ab4729, lot GR3357415-1"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Cells were crosslinked and nuclei were sonicated as described previously (Lu et al. 2015).",
+      "Libraries were prepared using the NEBNext Ultra II kit (NEB #E7645S) as per the instructions provided by the manufacturer."
+    ],
+    "data_processing": [
+      "We performed quality control of raw sequencing reads using the ChIP-seq transcription factor Pipeline v2.2.0 from the ENCODE Project (https://www.encodeproject.org/pipelines/).",
+      "ChIP-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89) (https://broadinstitute.github.io/picard/).",
+      "Peaks were called using the default parameters of MACS2.",
+      "The ENCODE blacklist region was removed upon establishing the final peak set.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "ChIP"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ChIP-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709316",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23483120"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056990/suppl/GSM8056990_H3K27ac_ChIP_HS68_HCMV_rep2.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254736",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056991",
+    "title": [
+      "CTCF ChIP-seq: HS68 Uninfected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8056991"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: None",
+      "chip antibody: ActiveMotif 61311, lot 17118005"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Cells were crosslinked and nuclei were sonicated as described previously (Lu et al. 2015).",
+      "Libraries were prepared using the NEBNext Ultra II kit (NEB #E7645S) as per the instructions provided by the manufacturer."
+    ],
+    "data_processing": [
+      "We performed quality control of raw sequencing reads using the ChIP-seq transcription factor Pipeline v2.2.0 from the ENCODE Project (https://www.encodeproject.org/pipelines/).",
+      "ChIP-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89) (https://broadinstitute.github.io/picard/).",
+      "Peaks were called using the default parameters of MACS2.",
+      "The ENCODE blacklist region was removed upon establishing the final peak set.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "ChIP"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ChIP-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709315",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23483121"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056991/suppl/GSM8056991_CTCF_ChIP_HS68_UI_rep1.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254736",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056992",
+    "title": [
+      "CTCF ChIP-seq: HS68 Uninfected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8056992"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: None",
+      "chip antibody: ActiveMotif 61311, lot 17118005"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Cells were crosslinked and nuclei were sonicated as described previously (Lu et al. 2015).",
+      "Libraries were prepared using the NEBNext Ultra II kit (NEB #E7645S) as per the instructions provided by the manufacturer."
+    ],
+    "data_processing": [
+      "We performed quality control of raw sequencing reads using the ChIP-seq transcription factor Pipeline v2.2.0 from the ENCODE Project (https://www.encodeproject.org/pipelines/).",
+      "ChIP-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89) (https://broadinstitute.github.io/picard/).",
+      "Peaks were called using the default parameters of MACS2.",
+      "The ENCODE blacklist region was removed upon establishing the final peak set.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "ChIP"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ChIP-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709314",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23483122"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056992/suppl/GSM8056992_CTCF_ChIP_HS68_UI_rep2.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254736",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056993",
+    "title": [
+      "CTCF ChIP-seq: HS68 HCMV-infected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8056993"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: TB40/E HCMV",
+      "chip antibody: ActiveMotif 61311, lot 17118005"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Cells were crosslinked and nuclei were sonicated as described previously (Lu et al. 2015).",
+      "Libraries were prepared using the NEBNext Ultra II kit (NEB #E7645S) as per the instructions provided by the manufacturer."
+    ],
+    "data_processing": [
+      "We performed quality control of raw sequencing reads using the ChIP-seq transcription factor Pipeline v2.2.0 from the ENCODE Project (https://www.encodeproject.org/pipelines/).",
+      "ChIP-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89) (https://broadinstitute.github.io/picard/).",
+      "Peaks were called using the default parameters of MACS2.",
+      "The ENCODE blacklist region was removed upon establishing the final peak set.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "ChIP"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ChIP-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709313",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23483123"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056993/suppl/GSM8056993_CTCF_ChIP_HS68_HCMV_rep1.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254736",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056994",
+    "title": [
+      "CTCF ChIP-seq: HS68 HCMV-infected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8056994"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: TB40/E HCMV",
+      "chip antibody: ActiveMotif 61311, lot 17118005"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Cells were crosslinked and nuclei were sonicated as described previously (Lu et al. 2015).",
+      "Libraries were prepared using the NEBNext Ultra II kit (NEB #E7645S) as per the instructions provided by the manufacturer."
+    ],
+    "data_processing": [
+      "We performed quality control of raw sequencing reads using the ChIP-seq transcription factor Pipeline v2.2.0 from the ENCODE Project (https://www.encodeproject.org/pipelines/).",
+      "ChIP-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89) (https://broadinstitute.github.io/picard/).",
+      "Peaks were called using the default parameters of MACS2.",
+      "The ENCODE blacklist region was removed upon establishing the final peak set.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "ChIP"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ChIP-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709312",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23483124"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056994/suppl/GSM8056994_CTCF_ChIP_HS68_HCMV_rep2.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254736",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056995",
+    "title": [
+      "TEAD1 ChIP-seq: HS68 Uninfected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8056995"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: None",
+      "chip antibody: ActiveMotif 61643, lot 34614001"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Cells were crosslinked and nuclei were sonicated as described previously (Lu et al. 2015).",
+      "Libraries were prepared using the NEBNext Ultra II kit (NEB #E7645S) as per the instructions provided by the manufacturer."
+    ],
+    "data_processing": [
+      "We performed quality control of raw sequencing reads using the ChIP-seq transcription factor Pipeline v2.2.0 from the ENCODE Project (https://www.encodeproject.org/pipelines/).",
+      "ChIP-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89) (https://broadinstitute.github.io/picard/).",
+      "Peaks were called using the default parameters of MACS2.",
+      "The ENCODE blacklist region was removed upon establishing the final peak set.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "ChIP"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ChIP-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709311",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23483125"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056995/suppl/GSM8056995_TEAD1_ChIP_HS68_UI_rep1.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254736",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056996",
+    "title": [
+      "TEAD1 ChIP-seq: HS68 Uninfected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8056996"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: None",
+      "chip antibody: ActiveMotif 61643, lot 34614001"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Cells were crosslinked and nuclei were sonicated as described previously (Lu et al. 2015).",
+      "Libraries were prepared using the NEBNext Ultra II kit (NEB #E7645S) as per the instructions provided by the manufacturer."
+    ],
+    "data_processing": [
+      "We performed quality control of raw sequencing reads using the ChIP-seq transcription factor Pipeline v2.2.0 from the ENCODE Project (https://www.encodeproject.org/pipelines/).",
+      "ChIP-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89) (https://broadinstitute.github.io/picard/).",
+      "Peaks were called using the default parameters of MACS2.",
+      "The ENCODE blacklist region was removed upon establishing the final peak set.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "ChIP"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ChIP-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709310",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23483126"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056996/suppl/GSM8056996_TEAD1_ChIP_HS68_UI_rep2.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254736",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056997",
+    "title": [
+      "TEAD1 ChIP-seq: HS68 HCMV-infected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8056997"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: TB40/E HCMV",
+      "chip antibody: ActiveMotif 61643, lot 34614001"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Cells were crosslinked and nuclei were sonicated as described previously (Lu et al. 2015).",
+      "Libraries were prepared using the NEBNext Ultra II kit (NEB #E7645S) as per the instructions provided by the manufacturer."
+    ],
+    "data_processing": [
+      "We performed quality control of raw sequencing reads using the ChIP-seq transcription factor Pipeline v2.2.0 from the ENCODE Project (https://www.encodeproject.org/pipelines/).",
+      "ChIP-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89) (https://broadinstitute.github.io/picard/).",
+      "Peaks were called using the default parameters of MACS2.",
+      "The ENCODE blacklist region was removed upon establishing the final peak set.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "ChIP"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ChIP-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709309",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23483127"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056997/suppl/GSM8056997_TEAD1_ChIP_HS68_HCMV_rep1.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254736",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056998",
+    "title": [
+      "TEAD1 ChIP-seq: HS68 HCMV-infected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8056998"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: TB40/E HCMV",
+      "chip antibody: ActiveMotif 61643, lot 34614001"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "Cells were crosslinked and nuclei were sonicated as described previously (Lu et al. 2015).",
+      "Libraries were prepared using the NEBNext Ultra II kit (NEB #E7645S) as per the instructions provided by the manufacturer."
+    ],
+    "data_processing": [
+      "We performed quality control of raw sequencing reads using the ChIP-seq transcription factor Pipeline v2.2.0 from the ENCODE Project (https://www.encodeproject.org/pipelines/).",
+      "ChIP-seq reads were aligned to the human genome (hg19) using Bowtie2. Aligned reads were then sorted using samtools (v.1.8) and duplicate reads were removed using Picard (v. 1.89) (https://broadinstitute.github.io/picard/).",
+      "Peaks were called using the default parameters of MACS2.",
+      "The ENCODE blacklist region was removed upon establishing the final peak set.",
+      "Conservative overlap peaks, generated from the ENCODE pipeline, were obtained for each condition and used for downstream analyses.",
+      "DiffBind was used to find differential and non-differential (\"shared\") peaks using the conservative overlap peaksets. Peaks were considered significantly differential if the FDR was less than 0.01 and the fold change was at least 2-fold.",
+      "Assembly: hg19",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: Peaks identified as either differential or shared by DiffBind. Files are in tsv format and contain the standard DiffBind output."
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "ChIP"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "ChIP-Seq"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709308",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23483128"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056998/suppl/GSM8056998_TEAD1_ChIP_HS68_HCMV_rep2.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254736",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8056999",
+    "title": [
+      "H3K27ac HiChIP: HS68 Uninfected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8056999"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: None",
+      "chip antibody: Abcam ab4729, lot GR3374555-1"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "10 million cells were cross-linked with 1% formaldehyde, followed by a cell lysis with Hi-C lysis buffer, following Mumbach et al. (Mumbach et al. 2016).",
+      "HiChIP libraries were prepared following Mumbach et al. (Mumbach et al. 2016)."
+    ],
+    "data_processing": [
+      "Pooled samples were created by combining the fastq files for the three replicates.",
+      "HiC-Pro (version 2.11.4) was used to align and filter read pairs and identify the contact map (Servant et al. 2015). MboI restriction sites and default parameters were used to align the reads to the hg19 genome.",
+      "Loops were called using FitHiChIP (version 11.0) (Bhattacharyya et al. 2019). The overlap conservative peaks generated by the ENCODE pipeline for the H3K27ac ChIP-seq data were used as the input peaks. The parameters for FitHiChIP were the following: interaction type of \u201cpeak to all\u201d; bin size of 10 kb; lower loop distance of 20 kb; upper loop distance of 20 mb; background model of loose; bias correction of coverage bias regression; merge filtering was enabled; and FDR of 0.01.",
+      "We identified differential looping events using the DiffAnalysisHiChIP.r script included in the FitHiChIP software (Bhattacharyya et al. 2019) with a default bcv parameter value of 0.4 and cutoffs of > 2 fold change and FDR < 0.01.",
+      "Assembly: hg19",
+      "Supplementary files format and content: allValidPair files created by HiC-Pro. Files are in tsv format and contain the standard HiC-Pro output.",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: KR normalized hic files were generated using the hicpro2juicebox.sh script from HiC-Pro (Servant et al. 2015) and KR normalized using Juicer Tools (https://github.com/aidenlab/juicer/wiki/Juicer-Tools-Quick-Start)",
+      "Supplementary files format and content: Loop files created by FitHiChIP. Files are in tsv format and contain the standard FitHiChIP output.",
+      "Supplementary files format and content: Loops identified as differential by the DiffAnalysisHiChIP.r script. Files are in tsv format and contain the standard DiffAnalysisHiChIP.r output.",
+      "Library strategy: HiChIP"
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "OTHER"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709111",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23482672"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056999/suppl/GSM8056999_H3K27ac_HiChIP_HS68_UI_rep1.hg19.allValidPairs.txt.gz"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8056nnn/GSM8056999/suppl/GSM8056999_H3K27ac_HiChIP_HS68_UI_rep1.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254737",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8057000",
+    "title": [
+      "H3K27ac HiChIP: HS68 Uninfected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8057000"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: None",
+      "chip antibody: Abcam ab4729, lot GR3374555-1"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "10 million cells were cross-linked with 1% formaldehyde, followed by a cell lysis with Hi-C lysis buffer, following Mumbach et al. (Mumbach et al. 2016).",
+      "HiChIP libraries were prepared following Mumbach et al. (Mumbach et al. 2016)."
+    ],
+    "data_processing": [
+      "Pooled samples were created by combining the fastq files for the three replicates.",
+      "HiC-Pro (version 2.11.4) was used to align and filter read pairs and identify the contact map (Servant et al. 2015). MboI restriction sites and default parameters were used to align the reads to the hg19 genome.",
+      "Loops were called using FitHiChIP (version 11.0) (Bhattacharyya et al. 2019). The overlap conservative peaks generated by the ENCODE pipeline for the H3K27ac ChIP-seq data were used as the input peaks. The parameters for FitHiChIP were the following: interaction type of \u201cpeak to all\u201d; bin size of 10 kb; lower loop distance of 20 kb; upper loop distance of 20 mb; background model of loose; bias correction of coverage bias regression; merge filtering was enabled; and FDR of 0.01.",
+      "We identified differential looping events using the DiffAnalysisHiChIP.r script included in the FitHiChIP software (Bhattacharyya et al. 2019) with a default bcv parameter value of 0.4 and cutoffs of > 2 fold change and FDR < 0.01.",
+      "Assembly: hg19",
+      "Supplementary files format and content: allValidPair files created by HiC-Pro. Files are in tsv format and contain the standard HiC-Pro output.",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: KR normalized hic files were generated using the hicpro2juicebox.sh script from HiC-Pro (Servant et al. 2015) and KR normalized using Juicer Tools (https://github.com/aidenlab/juicer/wiki/Juicer-Tools-Quick-Start)",
+      "Supplementary files format and content: Loop files created by FitHiChIP. Files are in tsv format and contain the standard FitHiChIP output.",
+      "Supplementary files format and content: Loops identified as differential by the DiffAnalysisHiChIP.r script. Files are in tsv format and contain the standard DiffAnalysisHiChIP.r output.",
+      "Library strategy: HiChIP"
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "OTHER"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709110",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23482673"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8057nnn/GSM8057000/suppl/GSM8057000_H3K27ac_HiChIP_HS68_UI_rep2.hg19.allValidPairs.txt.gz"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8057nnn/GSM8057000/suppl/GSM8057000_H3K27ac_HiChIP_HS68_UI_rep2.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254737",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8057001",
+    "title": [
+      "H3K27ac HiChIP: HS68 Uninfected Replicate 3"
+    ],
+    "geo_accession": [
+      "GSM8057001"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: None",
+      "chip antibody: Abcam ab4729, lot GR3374555-1"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "10 million cells were cross-linked with 1% formaldehyde, followed by a cell lysis with Hi-C lysis buffer, following Mumbach et al. (Mumbach et al. 2016).",
+      "HiChIP libraries were prepared following Mumbach et al. (Mumbach et al. 2016)."
+    ],
+    "data_processing": [
+      "Pooled samples were created by combining the fastq files for the three replicates.",
+      "HiC-Pro (version 2.11.4) was used to align and filter read pairs and identify the contact map (Servant et al. 2015). MboI restriction sites and default parameters were used to align the reads to the hg19 genome.",
+      "Loops were called using FitHiChIP (version 11.0) (Bhattacharyya et al. 2019). The overlap conservative peaks generated by the ENCODE pipeline for the H3K27ac ChIP-seq data were used as the input peaks. The parameters for FitHiChIP were the following: interaction type of \u201cpeak to all\u201d; bin size of 10 kb; lower loop distance of 20 kb; upper loop distance of 20 mb; background model of loose; bias correction of coverage bias regression; merge filtering was enabled; and FDR of 0.01.",
+      "We identified differential looping events using the DiffAnalysisHiChIP.r script included in the FitHiChIP software (Bhattacharyya et al. 2019) with a default bcv parameter value of 0.4 and cutoffs of > 2 fold change and FDR < 0.01.",
+      "Assembly: hg19",
+      "Supplementary files format and content: allValidPair files created by HiC-Pro. Files are in tsv format and contain the standard HiC-Pro output.",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: KR normalized hic files were generated using the hicpro2juicebox.sh script from HiC-Pro (Servant et al. 2015) and KR normalized using Juicer Tools (https://github.com/aidenlab/juicer/wiki/Juicer-Tools-Quick-Start)",
+      "Supplementary files format and content: Loop files created by FitHiChIP. Files are in tsv format and contain the standard FitHiChIP output.",
+      "Supplementary files format and content: Loops identified as differential by the DiffAnalysisHiChIP.r script. Files are in tsv format and contain the standard DiffAnalysisHiChIP.r output.",
+      "Library strategy: HiChIP"
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "OTHER"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709109",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23482674"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8057nnn/GSM8057001/suppl/GSM8057001_H3K27ac_HiChIP_HS68_UI_rep3.hg19.allValidPairs.txt.gz"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8057nnn/GSM8057001/suppl/GSM8057001_H3K27ac_HiChIP_HS68_UI_rep3.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254737",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8057002",
+    "title": [
+      "H3K27ac HiChIP: HS68 HCMV-infected Replicate 1"
+    ],
+    "geo_accession": [
+      "GSM8057002"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: TB40/E HCMV",
+      "chip antibody: Abcam ab4729, lot GR3374555-1"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "10 million cells were cross-linked with 1% formaldehyde, followed by a cell lysis with Hi-C lysis buffer, following Mumbach et al. (Mumbach et al. 2016).",
+      "HiChIP libraries were prepared following Mumbach et al. (Mumbach et al. 2016)."
+    ],
+    "data_processing": [
+      "Pooled samples were created by combining the fastq files for the three replicates.",
+      "HiC-Pro (version 2.11.4) was used to align and filter read pairs and identify the contact map (Servant et al. 2015). MboI restriction sites and default parameters were used to align the reads to the hg19 genome.",
+      "Loops were called using FitHiChIP (version 11.0) (Bhattacharyya et al. 2019). The overlap conservative peaks generated by the ENCODE pipeline for the H3K27ac ChIP-seq data were used as the input peaks. The parameters for FitHiChIP were the following: interaction type of \u201cpeak to all\u201d; bin size of 10 kb; lower loop distance of 20 kb; upper loop distance of 20 mb; background model of loose; bias correction of coverage bias regression; merge filtering was enabled; and FDR of 0.01.",
+      "We identified differential looping events using the DiffAnalysisHiChIP.r script included in the FitHiChIP software (Bhattacharyya et al. 2019) with a default bcv parameter value of 0.4 and cutoffs of > 2 fold change and FDR < 0.01.",
+      "Assembly: hg19",
+      "Supplementary files format and content: allValidPair files created by HiC-Pro. Files are in tsv format and contain the standard HiC-Pro output.",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: KR normalized hic files were generated using the hicpro2juicebox.sh script from HiC-Pro (Servant et al. 2015) and KR normalized using Juicer Tools (https://github.com/aidenlab/juicer/wiki/Juicer-Tools-Quick-Start)",
+      "Supplementary files format and content: Loop files created by FitHiChIP. Files are in tsv format and contain the standard FitHiChIP output.",
+      "Supplementary files format and content: Loops identified as differential by the DiffAnalysisHiChIP.r script. Files are in tsv format and contain the standard DiffAnalysisHiChIP.r output.",
+      "Library strategy: HiChIP"
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "OTHER"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709108",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23482675"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8057nnn/GSM8057002/suppl/GSM8057002_H3K27ac_HiChIP_HS68_HCMV_rep1.hg19.allValidPairs.txt.gz"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8057nnn/GSM8057002/suppl/GSM8057002_H3K27ac_HiChIP_HS68_HCMV_rep1.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254737",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8057003",
+    "title": [
+      "H3K27ac HiChIP: HS68 HCMV-infected Replicate 2"
+    ],
+    "geo_accession": [
+      "GSM8057003"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: TB40/E HCMV",
+      "chip antibody: Abcam ab4729, lot GR3374555-1"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "10 million cells were cross-linked with 1% formaldehyde, followed by a cell lysis with Hi-C lysis buffer, following Mumbach et al. (Mumbach et al. 2016).",
+      "HiChIP libraries were prepared following Mumbach et al. (Mumbach et al. 2016)."
+    ],
+    "data_processing": [
+      "Pooled samples were created by combining the fastq files for the three replicates.",
+      "HiC-Pro (version 2.11.4) was used to align and filter read pairs and identify the contact map (Servant et al. 2015). MboI restriction sites and default parameters were used to align the reads to the hg19 genome.",
+      "Loops were called using FitHiChIP (version 11.0) (Bhattacharyya et al. 2019). The overlap conservative peaks generated by the ENCODE pipeline for the H3K27ac ChIP-seq data were used as the input peaks. The parameters for FitHiChIP were the following: interaction type of \u201cpeak to all\u201d; bin size of 10 kb; lower loop distance of 20 kb; upper loop distance of 20 mb; background model of loose; bias correction of coverage bias regression; merge filtering was enabled; and FDR of 0.01.",
+      "We identified differential looping events using the DiffAnalysisHiChIP.r script included in the FitHiChIP software (Bhattacharyya et al. 2019) with a default bcv parameter value of 0.4 and cutoffs of > 2 fold change and FDR < 0.01.",
+      "Assembly: hg19",
+      "Supplementary files format and content: allValidPair files created by HiC-Pro. Files are in tsv format and contain the standard HiC-Pro output.",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: KR normalized hic files were generated using the hicpro2juicebox.sh script from HiC-Pro (Servant et al. 2015) and KR normalized using Juicer Tools (https://github.com/aidenlab/juicer/wiki/Juicer-Tools-Quick-Start)",
+      "Supplementary files format and content: Loop files created by FitHiChIP. Files are in tsv format and contain the standard FitHiChIP output.",
+      "Supplementary files format and content: Loops identified as differential by the DiffAnalysisHiChIP.r script. Files are in tsv format and contain the standard DiffAnalysisHiChIP.r output.",
+      "Library strategy: HiChIP"
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "OTHER"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709107",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23482676"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8057nnn/GSM8057003/suppl/GSM8057003_H3K27ac_HiChIP_HS68_HCMV_rep2.hg19.allValidPairs.txt.gz"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8057nnn/GSM8057003/suppl/GSM8057003_H3K27ac_HiChIP_HS68_HCMV_rep2.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254737",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  },
+  {
+    "accession": "GSM8057004",
+    "title": [
+      "H3K27ac HiChIP: HS68 HCMV-infected Replicate 3"
+    ],
+    "geo_accession": [
+      "GSM8057004"
+    ],
+    "status": [
+      "Public on Dec 06 2024"
+    ],
+    "submission_date": [
+      "Jan 31 2024"
+    ],
+    "last_update_date": [
+      "Dec 06 2024"
+    ],
+    "type": [
+      "SRA"
+    ],
+    "channel_count": [
+      "1"
+    ],
+    "source_name_ch1": [
+      "HS68"
+    ],
+    "organism_ch1": [
+      "Homo sapiens"
+    ],
+    "taxid_ch1": [
+      "9606"
+    ],
+    "characteristics_ch1": [
+      "cell line: HS68",
+      "cell type: Foreskin fibroblast",
+      "infection: TB40/E HCMV",
+      "chip antibody: Abcam ab4729, lot GR3374555-1"
+    ],
+    "treatment_protocol_ch1": [
+      "HS68 cells were infected with the TB40/E clinical isolate of HCMV at a multiplicity of infection (MOI) of 5. Cells were harvested 48 hours post infection."
+    ],
+    "growth_protocol_ch1": [
+      "HS68 cells were maintained in DMEM supplemented with 10% HyClone FetalClone III serum (FC-III) and antiobiotics in a humidified incubator with 5% CO2 at 37 C."
+    ],
+    "molecule_ch1": [
+      "genomic DNA"
+    ],
+    "extract_protocol_ch1": [
+      "10 million cells were cross-linked with 1% formaldehyde, followed by a cell lysis with Hi-C lysis buffer, following Mumbach et al. (Mumbach et al. 2016).",
+      "HiChIP libraries were prepared following Mumbach et al. (Mumbach et al. 2016)."
+    ],
+    "data_processing": [
+      "Pooled samples were created by combining the fastq files for the three replicates.",
+      "HiC-Pro (version 2.11.4) was used to align and filter read pairs and identify the contact map (Servant et al. 2015). MboI restriction sites and default parameters were used to align the reads to the hg19 genome.",
+      "Loops were called using FitHiChIP (version 11.0) (Bhattacharyya et al. 2019). The overlap conservative peaks generated by the ENCODE pipeline for the H3K27ac ChIP-seq data were used as the input peaks. The parameters for FitHiChIP were the following: interaction type of \u201cpeak to all\u201d; bin size of 10 kb; lower loop distance of 20 kb; upper loop distance of 20 mb; background model of loose; bias correction of coverage bias regression; merge filtering was enabled; and FDR of 0.01.",
+      "We identified differential looping events using the DiffAnalysisHiChIP.r script included in the FitHiChIP software (Bhattacharyya et al. 2019) with a default bcv parameter value of 0.4 and cutoffs of > 2 fold change and FDR < 0.01.",
+      "Assembly: hg19",
+      "Supplementary files format and content: allValidPair files created by HiC-Pro. Files are in tsv format and contain the standard HiC-Pro output.",
+      "Supplementary files format and content: Aligned reads in bigWig format. Reads were normalized using deepTools bamCoverage with the parameters --normalizeUsing BPM --binSize 10",
+      "Supplementary files format and content: KR normalized hic files were generated using the hicpro2juicebox.sh script from HiC-Pro (Servant et al. 2015) and KR normalized using Juicer Tools (https://github.com/aidenlab/juicer/wiki/Juicer-Tools-Quick-Start)",
+      "Supplementary files format and content: Loop files created by FitHiChIP. Files are in tsv format and contain the standard FitHiChIP output.",
+      "Supplementary files format and content: Loops identified as differential by the DiffAnalysisHiChIP.r script. Files are in tsv format and contain the standard DiffAnalysisHiChIP.r output.",
+      "Library strategy: HiChIP"
+    ],
+    "platform_id": [
+      "GPL24676"
+    ],
+    "contact_name": [
+      "Matthew,,Weirauch"
+    ],
+    "contact_email": [
+      "Matthew.Weirauch@cchmc.org"
+    ],
+    "contact_department": [
+      "Center for Autoimmune Genomics and Etiology (CAGE)"
+    ],
+    "contact_institute": [
+      "Cincinnati Children's Hospital Medical Center"
+    ],
+    "contact_address": [
+      "3333 Burnet Avenue"
+    ],
+    "contact_city": [
+      "Cincinnati"
+    ],
+    "contact_state": [
+      "Ohio"
+    ],
+    "contact_zip/postal_code": [
+      "45229-3026"
+    ],
+    "contact_country": [
+      "USA"
+    ],
+    "instrument_model": [
+      "Illumina NovaSeq 6000"
+    ],
+    "library_selection": [
+      "other"
+    ],
+    "library_source": [
+      "genomic"
+    ],
+    "library_strategy": [
+      "OTHER"
+    ],
+    "relation": [
+      "BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN39709106",
+      "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRX23482677"
+    ],
+    "supplementary_file_1": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8057nnn/GSM8057004/suppl/GSM8057004_H3K27ac_HiChIP_HS68_HCMV_rep3.hg19.allValidPairs.txt.gz"
+    ],
+    "supplementary_file_2": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8057nnn/GSM8057004/suppl/GSM8057004_H3K27ac_HiChIP_HS68_HCMV_rep3.hg19.bw"
+    ],
+    "series_id": [
+      "GSE254737",
+      "GSE254741"
+    ],
+    "data_row_count": [
+      "0"
+    ]
+  }
+]

@@ -1,0 +1,270 @@
+[
+  {
+    "title": "Чтение локальных инструкций и PDF",
+    "command": "Get-Content connect-dana.sh\npython results/scripts/read_project_pdfs.py",
+    "conclusion": "Прочитаны семь PDF правил (33 страницы), баш-скрипт подключения и полный силлабус CBIO7102. Растровые страницы просмотрены визуально. Требования и принятые решения: cluster_rules_review.md. Журнал отражает научные команды и административные этапы; многократные проверки состояния объединены. Для кратких административных операций приведены эквивалентные команды, восстановленные по сохранённым логам, а не побайтовая история оболочки. Скрипты анализа представлены в итоговой версии; изменения и неудачные попытки отмечены отдельно.",
+    "logs": [],
+    "scripts": [
+      "scripts/read_project_pdfs.py"
+    ],
+    "summary": "Семь PDF преобразованы в изображения; текст силлабуса сохранён в metadata/syllabus.txt. Первичная попытка текстового чтения не позволяла прочитать страницы правил, поэтому использован визуальный просмотр. Полный исходный вывод подготовительного локального этапа не сохранялся."
+  },
+  {
+    "title": "Проверка доступа, квоты и раздела Slurm",
+    "command": "ssh -o BatchMode=yes dana bash -s < results/scripts/01_cluster_preflight.sh",
+    "conclusion": "SSH работает. Мягкая квота Lustre — 2000 ГиБ. Служба sacctmgr недоступна; проверка прервалась на этом месте. Это не помешало отправке sbatch. Вычисления на узле входа не выполнялись.",
+    "logs": [
+      "logs/01_cluster_preflight.log"
+    ],
+    "scripts": [
+      "scripts/01_cluster_preflight.sh"
+    ]
+  },
+  {
+    "title": "Каталоги только в Lustre",
+    "command": "ssh -o BatchMode=yes dana bash -s < results/scripts/02_cluster_setup.sh",
+    "conclusion": "Созданы изолированные каталоги проекта в /l/users/vadim.gvozdev. Соседние проекты не изменялись. HOME не переопределялся.",
+    "logs": [
+      "logs/02_cluster_setup.log"
+    ],
+    "scripts": [
+      "scripts/02_cluster_setup.sh"
+    ]
+  },
+  {
+    "title": "Отправка установки и инвентаризации",
+    "command": "bash results/scripts/submit_bootstrap.sh",
+    "conclusion": "Отправлено задание 273596. Все кеши, окружение и временные файлы направлены в Lustre.",
+    "logs": [
+      "logs/03_submit_bootstrap.log"
+    ],
+    "scripts": [
+      "scripts/submit_bootstrap.sh",
+      "scripts/lustre_env.sh"
+    ]
+  },
+  {
+    "title": "Установка окружения и сбор источников",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/03_bootstrap.sbatch'",
+    "conclusion": "Задание 273596 установило Python-пакеты и прочитало GEO/eLife. Версии зафиксированы. У дополнительных XLSX используются адреса v1: v3/v2 возвращают 404. Файлы 5 и 7 не получены из-за тайм-аутов; необходимые пики/петли доступны в GEO. Параметры установки и загрузки выполнены на вычислительном узле.",
+    "logs": [
+      "logs/bootstrap-273596.log"
+    ],
+    "scripts": [
+      "scripts/03_bootstrap.sbatch",
+      "scripts/04_inventory.py"
+    ]
+  },
+  {
+    "title": "Наблюдение за установкой и зависимостями",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && squeue -u \"$USER\"\\ntail -n 30 logs/bootstrap-273596.log'",
+    "conclusion": "Несколько проверок объединены. Длительность установки включает загрузки и сетевые тайм-ауты. Часть заданий ожидала зависимость, что видно в сохранённых снимках очереди.",
+    "logs": [
+      "logs/04_bootstrap_status.log",
+      "logs/05_bootstrap_status.log",
+      "logs/08_jobs_status.log",
+      "logs/09_inspect_update.log",
+      "logs/10_jobs_status.log",
+      "logs/11_jobs_status.log",
+      "logs/12_jobs_status.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Отправка загрузки обработанных GEO",
+    "command": "bash results/scripts/submit_download.sh",
+    "conclusion": "Отправлено задание 273598. Выбраны 58 отдельных обработанных файлов, первоначальная оценка 5,44 ГиБ. Архивы GEO целиком, SRA, FASTQ, BAM и allValidPairs не скачивались.",
+    "logs": [
+      "logs/06_submit_download.log"
+    ],
+    "scripts": [
+      "scripts/submit_download.sh"
+    ]
+  },
+  {
+    "title": "Отправка чтения дополнительных таблиц",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/06_inspect.sbatch'",
+    "conclusion": "Отправлено задание 273601 для просмотра структуры листов и авторских параметров анализа.",
+    "logs": [
+      "logs/07_submit_inspect.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Разрешение независимой загрузки после старта инвентаризации",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && scontrol update JobId=273598 Dependency=after:273596\\nsqueue -u \"$USER\"'",
+    "conclusion": "Индексы GEO уже были записаны, поэтому загрузка смогла стартовать до окончания попыток скачать дополнительные XLSX. Повторное обновление задания просмотра оказалось ненужным: оно уже завершилось.",
+    "logs": [
+      "logs/13_download_dependency.log",
+      "logs/14_inspect_dependency.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Фактическая загрузка GEO",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/05_download.sbatch'",
+    "conclusion": "Обработанные quant.sf, BigWig, пики, дифференциальные таблицы и петли скачаны на вычислительном узле. Размеры и SHA-256 записаны в download_manifest_verified.json.",
+    "logs": [
+      "logs/download-273598.log"
+    ],
+    "scripts": [
+      "scripts/05_download.sbatch",
+      "scripts/05_download_processed.py"
+    ]
+  },
+  {
+    "title": "Структура и содержимое авторских таблиц",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/06_inspect.sbatch'",
+    "conclusion": "Изучены листы дополнительных файлов, статистические параметры и значения для рисунков 2–6. Повторные распечатки широких таблиц сокращены; полные журналы сохранены.",
+    "logs": [
+      "logs/inspect-273601.log",
+      "logs/15_inspection_results.log"
+    ],
+    "scripts": [
+      "scripts/06_inspect.sbatch",
+      "scripts/06_inspect_tables.py"
+    ]
+  },
+  {
+    "title": "Проверка форматов и получение оригиналов для сопоставления",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && tail -n 30 logs/download-273598.log\\nzcat data/geo/GSM8056983_RNA_HS68_UI_rep1.hg19_TB40-BAC4.quant.sf.gz | head -n 5'",
+    "conclusion": "Проверены заголовки quant.sf, координаты пиков, таблица RNA и структура петель. Оригинальные рисунки eLife получены для визуального сравнения и находятся отдельно от созданных JPEG. Команда здесь представляет этап чтения; лог также содержит состояние текущей загрузки. Оригиналы не считаются результатом воспроизведения.",
+    "logs": [
+      "logs/16_reference_fetch.log",
+      "logs/17_quant_header.log",
+      "logs/19_geo_headers.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Дополнительные сигналы повторов и GENCODE",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/07_extra.sbatch'",
+    "conclusion": "Задание 273605 скачало восемь ATAC BigWig отдельных повторов и GENCODE v19. Получено 196520 человеческих транскриптов. Аннотация соответствует quant.sf по полным идентификаторам с версиями.",
+    "logs": [
+      "logs/18_submit_extra.log",
+      "logs/extra-273605.log"
+    ],
+    "scripts": [
+      "scripts/07_extra.sbatch",
+      "scripts/07_extra_data.py"
+    ]
+  },
+  {
+    "title": "Построение панелей по опубликованным таблицам",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/08_tables.sbatch'",
+    "conclusion": "Задание 273617 воспроизвело категории ATAC, мотивы, дифференциальную экспрессию, пути и опубликованный контроль качества. Значения DESeq2/DiffBind/HOMER/Enrichr не переоценивались. Правило выбора мотивов явно задано. Вспомогательный plot_common.py также приведён полностью.",
+    "logs": [
+      "logs/20_submit_tables.log",
+      "logs/tables-273617.log"
+    ],
+    "scripts": [
+      "scripts/08_tables.sbatch",
+      "scripts/plot_common.py",
+      "scripts/08_reproduce_tables.py"
+    ]
+  },
+  {
+    "title": "Расчёт матриц ATAC и многомодальных сигналов",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/09_signals.sbatch'",
+    "conclusion": "Задание 273627 рассчитало 18 матриц для всех участков. Запрошены 8 CPU и 32 ГиБ RAM. Случайной подвыборки нет. Число отсутствующих хромосом равно нулю. В этом первом запуске расположение шкал ещё требовало правки; итоговый код приведён в этапе повторного построения.",
+    "logs": [
+      "logs/21_submit_signals.log",
+      "logs/signals-273627.log",
+      "logs/22_initial_figures.log"
+    ],
+    "scripts": [
+      "scripts/09_signals.sbatch"
+    ]
+  },
+  {
+    "title": "Ошибка зависимости задания экспрессии",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch --dependency=afterok:273605 scripts/10_expression.sbatch'",
+    "conclusion": "Slurm отклонил зависимость от уже завершённого и удалённого из активной памяти задания. Данные и аннотация проверены; следующий запуск отправлен без устаревшей зависимости. Это ошибка отправки, а не вычислительный результат.",
+    "logs": [
+      "logs/23_submit_expression.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Первый расчёт TPM и обнаружение расхождения Hippo",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/10_expression.sbatch'",
+    "conclusion": "Задание 273636 сопоставило все человеческие транскрипты без потерь. Проверка полного совпадения генов остановила программу: таблица содержит 42 значимых гена, рисунок — 41. Ошибка не скрыта. В итоговом коде CTGF вынесен в отдельную таблицу расхождений, а 41 ген панели задан явно.",
+    "logs": [
+      "logs/24_expression_resubmit.log",
+      "logs/expression-273636.log",
+      "logs/25_expression_status.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Исправление проверки Hippo и расположения шкал",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/10_expression.sbatch'\nssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/09_signals.sbatch'",
+    "conclusion": "Отправлены задания 273639 и 273640. Исправлена именно проверка состава панели; исходная статистика не изменялась. Для тепловых карт повторно использованы уже рассчитанные матрицы и добавлено пространство под шкалы.",
+    "logs": [
+      "logs/26_figures_correction.log",
+      "logs/expression-273639.log",
+      "logs/signals-273640.log"
+    ],
+    "scripts": [
+      "scripts/09_signal_heatmaps.py"
+    ]
+  },
+  {
+    "title": "Ресурсы и копирование результатов на компьютер",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sacct -j 273627 --format=JobID,Elapsed,MaxRSS,AllocCPUS,State\\ndu -sh data envs cache figures tables\\nlfs quota -u \"$USER\" /l'\nscp dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/figures/*.jpg /mnt/c/Users/User/Desktop/molecularka/results/figures/\nscp -r dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/tables/. /mnt/c/Users/User/Desktop/molecularka/results/tables/",
+    "conclusion": "Все вычисления завершились. sacct недоступен из-за ошибки подключения к службе учёта, поэтому фактический пик RAM неизвестен. Различаются логический объём и выделенные блоки Lustre. JPEG и таблицы скопированы через scp.",
+    "logs": [
+      "logs/27_resource_audit.log",
+      "logs/28_collect_results.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Окончательная правка геномных треков",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/10_expression.sbatch'",
+    "conclusion": "Задание 273649: расширено окно RASSF2 для показа промотора, ограничены модели генов краями окна. Пересчитаны TPM и окончательные панели 4B, 5C/D, 6E, контроль RNA. Генные модели и порядок генов заданы в скрипте; итоговые JPEG просмотрены.",
+    "logs": [
+      "logs/29_locus_layout_fix.log",
+      "logs/expression-273649.log"
+    ],
+    "scripts": [
+      "scripts/10_expression.sbatch",
+      "scripts/10_expression_and_loci.py"
+    ]
+  },
+  {
+    "title": "Заключительный аудит на вычислительном узле",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/11_audit.sbatch'",
+    "conclusion": "Задание 273653: 20 из 20 подсчётов совпали, 12 JPEG корректно открываются. Зафиксированы размеры данных, сигнальных матриц и статистика TEAD1. Подготовлены контрольные суммы. Полный статистический повтор DESeq2/DiffBind не заявляется.",
+    "logs": [
+      "logs/30_submit_audit.log",
+      "logs/audit-273653.log"
+    ],
+    "scripts": [
+      "scripts/11_audit.sbatch",
+      "scripts/11_final_audit.py"
+    ]
+  },
+  {
+    "title": "Передача окончательных файлов через scp",
+    "command": "scp dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/figures/*.jpg /mnt/c/Users/User/Desktop/molecularka/results/figures/\nscp -r dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/tables/. /mnt/c/Users/User/Desktop/molecularka/results/tables/\nscp dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/logs/*.log /mnt/c/Users/User/Desktop/molecularka/results/logs/\nscp dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/metadata/final_audit.json dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/metadata/outputs_sha256.txt /mnt/c/Users/User/Desktop/molecularka/results/metadata/\nssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && squeue -u \"$USER\"'",
+    "conclusion": "Окончательные JPEG, таблицы, журналы и контрольные суммы находятся в локальной папке results. В очереди не осталось заданий этой работы. Подробное соответствие панелей и расхождения изложены в reproduction_notes.md. Работа остановлена до анализа новой гипотезы.",
+    "logs": [
+      "logs/31_final_transfer.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Сборка и локальная проверка комплекта",
+    "command": "python results/scripts/prepare_delivery.py\npython results/scripts/build_lab_journal.py\npython results/scripts/validate_delivery.py",
+    "conclusion": "Сверены SHA-256 всех 79 переданных файлов из кластерного манифеста; проверены 12 JPEG, синтаксис Python и структура журнала. Все 42 исторических терминальных лога включены в журнал. Этот лог относится к проверке первых 22 этапов; затем добавлен текущий этап оформления. Скрипт rerun_figures.sh подготовлен для будущего запуска и не выдаётся за ранее выполненную команду. Веб-поиск и визуальный просмотр изображений не являются терминальными командами и не имеют терминального лога.",
+    "logs": [
+      "logs/32_delivery_validation.log"
+    ],
+    "scripts": [
+      "scripts/prepare_delivery.py",
+      "scripts/build_lab_journal.py",
+      "scripts/validate_delivery.py"
+    ]
+  }
+]

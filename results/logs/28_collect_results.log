@@ -1,0 +1,16 @@
+total 9.3G
+-rw-r--r-- 1 vadim.gvozdev cscc-users 193 Sep 22 20:46 ATAC_ARPE_HCMV_rep1_1kb.done
+-rw-r--r-- 1 vadim.gvozdev cscc-users 72M Sep 22 20:46 ATAC_ARPE_HCMV_rep1_1kb.npy
+-rw-r--r-- 1 vadim.gvozdev cscc-users 192 Sep 22 20:46 ATAC_ARPE_HCMV_rep2_1kb.done
+-rw-r--r-- 1 vadim.gvozdev cscc-users 72M Sep 22 20:46 ATAC_ARPE_HCMV_rep2_1kb.npy
+-rw-r--r-- 1 vadim.gvozdev cscc-users 193 Sep 22 20:46 ATAC_ARPE_UI_rep1_1kb.done
+-rw-r--r-- 1 vadim.gvozdev cscc-users 72M Sep 22 20:46 ATAC_ARPE_UI_rep1_1kb.npy
+-rw-r--r-- 1 vadim.gvozdev cscc-users 193 Sep 22 20:46 ATAC_ARPE_UI_rep2_1kb.done
+33K	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/data/elife-101578-supp3.xlsx
+41K	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/data/elife-101578-supp4.xlsx
+257K	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/data/elife-101578-supp6.xlsx
+47M	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/data/elife-101578-supp8.xlsx
+193K	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/data/elife-101578-supp9.xlsx
+37M	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/data/gencode.v19.annotation.gtf.gz
+7.0G	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/data/geo
+9.3G	/l/users/vadim.gvozdev/molecularka_reproduction_20260922/data/matrices

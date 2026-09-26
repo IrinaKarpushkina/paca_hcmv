@@ -1,0 +1,235 @@
+{
+  "TEAD1_log2FoldChange": -1.85739820862122,
+  "TEAD1_fold_decrease": 3.6235359522398696,
+  "TEAD1_padj": 1.9326651735867167e-25,
+  "counts_passed": 20,
+  "counts_tested": 20,
+  "GPU_used": false,
+  "independent_statistical_refit": false,
+  "note": "DESeq2, DiffBind, HOMER, Enrichr, RELI outputs reused as published. BigWig matrices and gene TPM recalculated.",
+  "JPEG_figures": [
+    {
+      "name": "QC_ATAC_published.jpg",
+      "width": 2982,
+      "height": 1014,
+      "bytes": 330221
+    },
+    {
+      "name": "QC_RNA_PCA_and_correlation.jpg",
+      "width": 2477,
+      "height": 1010,
+      "bytes": 254118
+    },
+    {
+      "name": "figure2AB_accessibility_categories.jpg",
+      "width": 2409,
+      "height": 980,
+      "bytes": 160224
+    },
+    {
+      "name": "figure2CD_ATAC_heatmaps.jpg",
+      "width": 2969,
+      "height": 3052,
+      "bytes": 985616
+    },
+    {
+      "name": "figure3_motif_enrichment.jpg",
+      "width": 3725,
+      "height": 2250,
+      "bytes": 704544
+    },
+    {
+      "name": "figure4A_multiomics_heatmap.jpg",
+      "width": 4081,
+      "height": 2435,
+      "bytes": 1286660
+    },
+    {
+      "name": "figure4B_genomic_tracks.jpg",
+      "width": 3662,
+      "height": 2701,
+      "bytes": 929641
+    },
+    {
+      "name": "figure5A_gene_expression.jpg",
+      "width": 1618,
+      "height": 1416,
+      "bytes": 305449
+    },
+    {
+      "name": "figure5B_pathway_enrichment.jpg",
+      "width": 2485,
+      "height": 2808,
+      "bytes": 829717
+    },
+    {
+      "name": "figure5C_Hippo_expression.jpg",
+      "width": 1709,
+      "height": 2498,
+      "bytes": 344800
+    },
+    {
+      "name": "figure5D_TEAD_expression.jpg",
+      "width": 1745,
+      "height": 1134,
+      "bytes": 201548
+    },
+    {
+      "name": "figure6E_GWAS_enrichment.jpg",
+      "width": 1992,
+      "height": 1010,
+      "bytes": 183351
+    }
+  ],
+  "download_GEO_bytes": 7467390777,
+  "reference_GTF_bytes": 37991892,
+  "source_supplements_bytes": 133618916,
+  "logical_matrix_bytes": 1570211104,
+  "project_logical_bytes": 9745078044,
+  "matrices": {
+    "ATAC_ARPE_UI_rep2_1kb": {
+      "n_regions": 187472,
+      "flank_bp": 1000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 46.17127966880798,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "ATAC_HCMV_5kb": {
+      "n_regions": 226831,
+      "flank_bp": 5000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 65.19448685646057,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "ATAC_HS68_UI_rep2_1kb": {
+      "n_regions": 226831,
+      "flank_bp": 1000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 55.53983974456787,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "CTCF_HCMV_5kb": {
+      "n_regions": 226831,
+      "flank_bp": 5000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 63.26322793960571,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "CTCF_UI_5kb": {
+      "n_regions": 226831,
+      "flank_bp": 5000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 63.19410061836243,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "ATAC_ARPE_HCMV_rep1_1kb": {
+      "n_regions": 187472,
+      "flank_bp": 1000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 45.99732756614685,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "HiChIP_HCMV_5kb": {
+      "n_regions": 226831,
+      "flank_bp": 5000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 68.52722549438477,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "ATAC_HS68_HCMV_rep2_1kb": {
+      "n_regions": 226831,
+      "flank_bp": 1000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 54.82389807701111,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "ATAC_HS68_HCMV_rep1_1kb": {
+      "n_regions": 226831,
+      "flank_bp": 1000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 54.74949932098389,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "ATAC_UI_5kb": {
+      "n_regions": 226831,
+      "flank_bp": 5000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 67.64989638328552,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "ATAC_ARPE_HCMV_rep2_1kb": {
+      "n_regions": 187472,
+      "flank_bp": 1000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 45.7056725025177,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "H3K27ac_UI_5kb": {
+      "n_regions": 226831,
+      "flank_bp": 5000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 47.63554120063782,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "H3K27ac_HCMV_5kb": {
+      "n_regions": 226831,
+      "flank_bp": 5000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 46.64648699760437,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "ATAC_HS68_UI_rep1_1kb": {
+      "n_regions": 226831,
+      "flank_bp": 1000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 54.98694396018982,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "TEAD1_UI_5kb": {
+      "n_regions": 226831,
+      "flank_bp": 5000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 64.38488674163818,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "ATAC_ARPE_UI_rep1_1kb": {
+      "n_regions": 187472,
+      "flank_bp": 1000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 46.36137056350708,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "TEAD1_HCMV_5kb": {
+      "n_regions": 226831,
+      "flank_bp": 5000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 62.977484464645386,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    },
+    "HiChIP_UI_5kb": {
+      "n_regions": 226831,
+      "flank_bp": 5000,
+      "bins": 100,
+      "missing_chromosome_rows": 0,
+      "elapsed_seconds": 68.76259064674377,
+      "method": "exact per-base BigWig mean; missing bases=0; no subsampling"
+    }
+  }
+}

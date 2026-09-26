@@ -1,0 +1,19 @@
+				Overlap			Ratio: overlap/total			Corrected P-value			Enrichment		
+Most significant results of all phenotypes with any significant result	PMID of manuscripts presenting genetic loci	Group	Total	TEAD1 binding up with infection	TEAD1 binding lost with infection	TEAD1 binds in all conditions	TEAD1 binding up with infection	TEAD1 binding lost with infection	TEAD1 binds in all conditions	TEAD1 binding up with infection	TEAD binding lost with infection	TEAD1 binds in all conditions	TEAD1 binding up with infection	TEAD1 binding lost with infection	TEAD1 binds in all conditions
+Lobe attachment	26105758, 29198719	Hispanic or Latin American	60	0	15	10	0	0.25	0.17	1	0.0069	1	0	2.13	1.04
+Optic cup area	25631615, 28073927, 31798171, 29449654	Southern Asian	7	0	4	1	0	0.57	0.14	1	0.0021	1	0	4.84	0.85
+Percent mammographic density	25342443, 33037222, 21278746	European	6	0	3	0	0	0.5	0	1	0.0033	1	0	5.51	0
+															
+															
+															
+Lobe attachment - all avalible ancestral groups		Group	Total	TEAD1 binding up with infection	TEAD1 binding lost with infection	TEAD1 binds in all conditions	TEAD1 binding up with infection	TEAD1 binding lost with infection	TEAD1 binds in all conditions	TEAD1 binding up with infection	TEAD binding lost with infection	TEAD1 binds in all conditions	TEAD1 binding up with infection	TEAD1 binding lost with infection	TEAD1 binds in all conditions
+Lobe attachment	26105758, 29198719	Hispanic or Latin American	60	0	15	10	0	0.25	0.17	1	0.0069	1	0	2.13	1.04
+Lobe attachment	29198719	East Asian	63	0	16	13	0	0.25	0.21	1	0.012	1	0	2.04	1.22
+Lobe attachment	29198719	European	56	0	14	13	0	0.25	0.23	1	0.036	1	0	2.05	1.38
+															
+															
+															
+Optic Cup Area results- all avalible ancestral groups		Group	Total	TEAD1 binding up with infection	TEAD1 binding lost with infection	TEAD1 binds in all conditions	TEAD1 binding up with infection	TEAD1 binding lost with infection	TEAD1 binds in all conditions	TEAD1 binding up with infection	TEAD binding lost with infection	TEAD1 binds in all conditions	TEAD1 binding up with infection	TEAD1 binding lost with infection	TEAD1 binds in all conditions
+Optic cup area	25631615, 28073927, 29449654	Eastern Asian	7	0	4	1	0	0.57	0.14	1	0.023	1	0	3.72	0.62
+Optic cup area	25631615, 31798171, 29449654	European	27	0	8	6	0	0.3	0.22	1	0.94	1	0	1.71	0.97
+Optic cup area	25631615, 28073927, 29449654	Southern Asian	7	0	4	1	0	0.57	0.14	1	0.0021	1	0	4.84	0.85

@@ -1,0 +1,19 @@
+phenotype	ancestry	category	enrichment	corrected_P
+Lobe attachment	Hispanic or Latin American	Opened	0.0	1.0
+Lobe attachment	Hispanic or Latin American	Closed	2.13	0.0069
+Lobe attachment	Hispanic or Latin American	Unchanged	1.04	1.0
+Lobe attachment	East Asian	Opened	0.0	1.0
+Lobe attachment	East Asian	Closed	2.04	0.012
+Lobe attachment	East Asian	Unchanged	1.22	1.0
+Lobe attachment	European	Opened	0.0	1.0
+Lobe attachment	European	Closed	2.05	0.036
+Lobe attachment	European	Unchanged	1.38	1.0
+Optic cup area	Eastern Asian	Opened	0.0	1.0
+Optic cup area	Eastern Asian	Closed	3.72	0.023
+Optic cup area	Eastern Asian	Unchanged	0.62	1.0
+Optic cup area	European	Opened	0.0	1.0
+Optic cup area	European	Closed	1.71	0.94
+Optic cup area	European	Unchanged	0.97	1.0
+Optic cup area	Southern Asian	Opened	0.0	1.0
+Optic cup area	Southern Asian	Closed	4.84	0.0021
+Optic cup area	Southern Asian	Unchanged	0.85	1.0

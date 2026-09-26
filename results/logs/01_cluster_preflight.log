@@ -1,0 +1,33 @@
+ciai-login-2
+uid=2847(vadim.gvozdev) gid=2012(cscc-users) groups=2012(cscc-users)
+
+LUSTRE QUOTA
+Disk quotas for usr vadim.gvozdev (uid 2847):
+     Filesystem  kbytes  bquota  blimit  bgrace   files  iquota  ilimit  igrace 
+             /l 584738788 2097152000 2202009600       -   65481 50000000 52500000       - 
+
+PROJECT PARENT
+drwx------ 3 vadim.gvozdev cscc-users 66048 Sep 18 00:32 /l/users/vadim.gvozdev
+
+PARTITIONS
+PARTITION  AVAIL  TIMELIMIT   NODES(A/I/O/T) NODELIST
+long*         up   infinite        29/1/9/39 gpu-[11-24,32-48,57-64]
+cpu           up   infinite          0/0/0/0 
+cscc-gpu-p    up   infinite        13/0/3/16 gpu-[01-08,49-56]
+cscc-cpu-p    up   infinite         9/3/4/16 cn-[02-04,06,08-12,14-17,19-21]
+PartitionName=cscc-cpu-p
+   AllowGroups=ALL AllowAccounts=cscc-users,atmospheric-modelling,cscc-student-nlp,cscc-student-ml,cscc-student-cv,cscc-faculty-nlp,cscc-faculty-ml,cscc-faculty-cv AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=cscc-cpu-qos
+   DefaultTime=NONE DisableRootJobs=NO ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=UNLIMITED MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=cn-[02-04,06,08-12,14-17,19-21]
+   PriorityJobFactor=1 PriorityTier=1 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=REQUEUE
+   State=UP TotalCPUs=4096 TotalNodes=16 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerNode=UNLIMITED MaxMemPerNode=UNLIMITED
+   TRES=cpu=4096,mem=4113316M,node=16,billing=4096
+
+
+ASSOCIATIONS
+bash: line 13: sacctmgr: command not found

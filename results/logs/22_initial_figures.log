@@ -1,0 +1,23 @@
+chr1	s1	e1	chr2	s2	e2	cc	P-Value_Bias	Q-Value_Bias	bin1_low	bin1_high	bin2_low	bin2_high	sumCC	StrongConn
+chr1	234740000	234750000	chr1	235110000	235120000	286	3.28456539993923e-276	2.50921370697135e-270	234610000	234920000	234930000	235200000	15090	0.45161290322580644
+chr1	234850000	234860000	chr1	235110000	235120000	198	2.04867440918989e-128	1.27389099873746e-123	234610000	234920000	234930000	235200000	15090	0.45161290322580644
+chr1	start1	end1	chr2	start2	end2	UI_R1_RawCC	UI_R1_QVal	TB40E_R1_RawCC	TB40E_R1_QVal	logFC	logCPM	PValue	FDR	UI_SigRepl	TB40E_SigRepl
+chr1	840000	850000	chr1	870000	880000	38	1	0	1	-8.01429321723452	2.40019308438194	0.000126292710525243	0.000600865122923867	1	0
+chr1	870000	880000	chr1	1200000	1210000	15	1	0	1	-6.68178698301003	1.30185462412844	0.00637942442616184	0.00993919943351034	1	0
++ hostname
+cn-20
++ python -u scripts/08_reproduce_tables.py
+CHECK HS68_closed 38651 38651 True
+CHECK HS68_opened 49003 49003 True
+CHECK HS68_unchanged 139177 139177 True
+CHECK ARPE_closed 22659 22659 True
+CHECK ARPE_opened 6018 6018 True
+CHECK ARPE_unchanged 158795 158795 True
+FIGURE figure2AB_accessibility_categories
+FIGURE figure3_motif_enrichment
+MOTIF SELECTION [{'cell': 'HFF', 'factor': 'TEAD', 'motif': 'M03576_2.00:TEAD3:TEAD4', 'unchanged': np.float64(27.94), 'closed': np.float64(38.78), 'opened': np.float64(18.35)}, {'cell': 'HFF', 'factor': 'CTCF', 'motif': 'M07550_2.00:CTCF', 'unchanged': np.float64(7.17), 'closed': np.float64(0.64), 'opened': np.float64(13.43)}, {'cell': 'ARPE', 'factor': 'TEAD', 'motif': 'M03576_2.00:TEAD3:TEAD4', 'unchanged': np.float64(30.25), 'closed': np.float64(49.72), 'opened': np.float64(13.51)}, {'cell': 'ARPE', 'factor': 'CTCF', 'motif': 'M07550_2.00:CTCF', 'unchanged': np.float64(10.43), 'closed': np.float64(0.8), 'opened': np.float64(7.94)}]
+CHECK human_DEG_up 1155 1155 True
+MATRIX ATAC_ARPE_HCMV_rep2_1kb 150000 / 187472 seconds 37
+MATRIX ATAC_HS68_UI_rep2_1kb 150000 / 226831 seconds 37
+MATRIX ATAC_ARPE_UI_rep2_1kb 150000 / 187472 seconds 37
+MATRIX ATAC_ARPE_UI_rep1_1kb 150000 / 187472 seconds 37

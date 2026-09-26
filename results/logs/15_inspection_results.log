@@ -1,0 +1,37 @@
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+            273598 cscc-cpu- cbio-dow vadim.gv  R       1:13      1 cn-20
+WORKBOOK 8 [('README', 20, 2), ('HCMV_vs_UI_deseq2_CTCF', 67697, 15), ('HCMV_vs_UI_deseq2_H3K27ac', 129788, 15), ('HCMV_vs_UI_deseq2_TEAD1', 79276, 15), ('HCMV_closed_CTCF', 1198, 3), ('HCMV_opened_CTCF', 1263, 3), ('unchanged_CTCF', 65238, 3), ('HCMV_closed_H3K27ac', 40657, 3), ('HCMV_opened_H3K27ac', 8543, 3), ('unchanged_H3K27ac', 80590, 3), ('HCMV_closed_TEAD1', 30741, 3), ('HCMV_opened_TEAD1', 238, 3), ('unchanged_TEAD1', 48299, 3)]
+SUPPLEMENT attempt 9 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp9-v3.xlsx
+SUPPLEMENT attempt 9 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp9-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp9-v1.xlsx -> data/elife-101578-supp9.xlsx (17934 bytes)
+WORKBOOK 9 [('README', 6, 1), ('RNA-seq_QC', 13, 12)]
+SUPPLEMENT attempt 10 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp10-v3.xlsx
+SUPPLEMENT attempt 10 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp10-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp10-v1.xlsx -> data/elife-101578-supp10.xlsx (24964 bytes)
+WORKBOOK 10 [('README', 6, 1), ('HCMV_TPMs', 168, 5)]
+SUPPLEMENT attempt 11 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp11-v3.xlsx
+SUPPLEMENT attempt 11 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp11-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp11-v1.xlsx -> data/elife-101578-supp11.xlsx (3907651 bytes)
+WORKBOOK 11 [('README', 29, 6), ('DEG', 2512, 10), ('DEG CMV', 2512, 10), ('Insignificant', 15581, 10), ('Low Count', 8071, 10), ('Zero Count', 31827, 10), ('DESeq2 Summary', 12, 1), ('DESeq2 Params', 6, 3)]
+SUPPLEMENT attempt 12 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp12-v3.xlsx
+SUPPLEMENT attempt 12 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp12-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp12-v1.xlsx -> data/elife-101578-supp12.xlsx (25374 bytes)
+WORKBOOK 12 [('README', 14, 1), ('TEAD1_activity', 149, 9)]
+SUPPLEMENT attempt 13 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp13-v3.xlsx
+SUPPLEMENT attempt 13 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp13-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp13-v1.xlsx -> data/elife-101578-supp13.xlsx (138015 bytes)
+WORKBOOK 13 [('README', 6, 1), ('All_DEG_vs_KEGG_2021_Human', 308, 9), ('up-DEG_KEGG_2021_Human', 293, 9), ('down-DEG_KEGG_2021_Human', 285, 9), ('hippo_pathway_genes', 164, 10)]
+SUPPLEMENT attempt 14 3 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp14-v3.xlsx
+SUPPLEMENT attempt 14 2 404 Client Error: Not Found for url: https://cdn.elifesciences.org/articles/101578/elife-101578-supp14-v2.xlsx
+FETCH https://cdn.elifesciences.org/articles/101578/elife-101578-supp14-v1.xlsx -> data/elife-101578-supp14.xlsx (19219 bytes)
+WORKBOOK 14 [('README', 21, 2), ('RELI_phenotype', 19, 16)]
+INVENTORY COMPLETE
++ date -Is
+2026-09-22T20:36:32+04:00
+SCHEMA SAVED
+REFERENCE 1 700718
+REFERENCE 2 2200154
+REFERENCE 3 585064
+REFERENCE 4 1846494
+REFERENCE 5 886770
+REFERENCE 6 992786

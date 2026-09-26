@@ -1,0 +1,545 @@
+PAGE 1
+ Page 1 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+ 
+ 
+CBIO7102 - Molecular Biology and Omics 
+for Machine Learning 
+Course Details 
+Department Computational Biology 
+Course Code CBIO7102 
+Course Title Molecular Biology and Omics for Machine Learning 
+Program Level Masters 
+PhD 
+Credit Hours 4 
+Instructor Eduardo da Veiga Beltrame 
+Contact Eduardo.Beltrame@mbzuai.ac.ae 
+Secondary Instructor(s)  
+Version 1.0 
+Applies From 2026/27 Fall 
+ 
+Description 
+This interdisciplinary course is designed for students and professionals with a background in machine 
+learning who seek to understand the fundamentals of molecular biology. The course explores key 
+biological concepts and their applications to machine learning, particularly in the fields of 
+bioinformatics, genomics, and computational biology. By bridging the gap between molecular 
+biology and machine learning, students will gain the knowledge to apply machine learning 
+techniques to biological data and solve complex problems in medicine, genetics, and drug discovery.  
+Content 
+The key concepts:  
+• Overview of molecular biology: DNA, RNA, proteins, and their roles in the cell.  
+• Structure of DNA and RNA: nucleotides, double helix, RNA transcription, and translation.  
+• Gene expression and regulation: promoters, enhancers, transcription factors, and 
+epigenetics.  
+• Protein structure and function: amino acids, protein folding, post-translational 
+modifications.  
+ 
+ 
+Assumed Knowledge 
+N/A 
+
+
+PAGE 2
+ Page 2 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+Prerequisite Course(s) 
+• N/A 
+Corequisite Course(s) 
+• N/A 
+Antirequisite Course(s) 
+• N/A 
+Core Course For 
+• MSCCBIO - Master of Science in Computational Biology 
+• PHDCBIO - Doctor of Philosophy in Computational Biology 
+Elective Course For 
+• N/A 
+Textbooks and References 
+Access Course Materials 
+Use the link below to access textbooks and references held by the Library for the current and 
+previous years/semesters. Note: the materials for this course may not be available. 
+MBZUAI Course Materials: Home 
+ 
+Prescribed Textbooks 
+• Alberts, Bruce and Heald, Rebecca and Johnson, Alexander and Morgan, David and Raff, 
+Martin and Roberts, Keith and Walter, Peter, Molecular Biology of the Cell: Seventh 
+International Student Edition with Registration Card, W.W. Norton & Company, 2022-06-01. 
+References 
+ID Description/Reference 
+1 Phillips, R., Kondev, J., Theriot, J., & Garcia, H. (2012). Physical Biology of the Cell (2nd ed.). Garland 
+Science. https://doi.org/10.1201/9781134111589    
+  
+
+PAGE 3
+ Page 3 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+Teaching and Learning 
+Methodologies 
+The course will be taught through a wide range of methodologies including, but not limited to, in-
+class lectures, group discussions, project work, laboratory exercises, presentations, problem solving 
+sessions, and in-class or laboratory assignments. The course is assigned a course site in the MBZUAI 
+Learning Management System (LMS), Moodle. The course site allows instructors to post static and 
+interactive content, create assignments and implement other teaching and learning tools. 
+The typical structure of the course consists of two lectures per week, supplemented by a weekly 
+tutorial or laboratory session. Faculty utilize the lecture time to present the subject material and 
+hold class discussions, while the laboratory sessions allow students the opportunity to work 
+individually or in small teams in conducting activities relevant to the course subject. Tutorials feature 
+hands-on exercises and application of knowledge on practice-based problems. 
+Course Learning Outcomes 
+CLO # Outcome 
+1 Critically analyze and assess data generation capabilities and limitations of different types of 
+biological assays for different processes of cellular biology and molecular substrates. 
+2 Critically assess biological data generated through experimental methods such as high-throughput 
+sequencing, microscopy, and mass spectrometry. 
+3 Apply statistical and machine learning methods to analyze and model biological data together 
+with current bioinformatics tools and frameworks 
+4 Apply best practices in data management, reproducibility, and the ethical use of machine learning 
+in biological research. 
+5 Function as an effective team member in a practical biological data analysis project involving 
+answering biological questions with machine learning approaches. 
+ 
+  
+
+PAGE 4
+ Page 4 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+Teaching Plan Overview 
+Week 1 
+Title Week 1 
+Lecture Lecture: Course introduction, the central dogma of molecular biology   
+Lecture: Overview of molecular entities and their roles   
+ 
+ 
+Labs Kiin platform intro (bioinformatics agent platform) + NGS data 
+(sequence/annotation formats, QC of genomic files) 
+ 
+ 
+Assessment Lab oral check in and short report 
+Other Information N/A 
+ 
+CLO Weighting 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1,2,3,4' 
+High 
+Week 2 
+Title Week 2 
+Lecture Lecture: Transcription and RNA processing   
+Lecture: Protein translation and folding   
+ 
+ 
+ 
+ 
+Labs Lab: RNA sequencing assays; Data: aligned read files and transcript count matrices   
+ 
+ 
+ 
+ 
+Assessment Lab oral check in and short report 
+Other Information N/A 
+ 
+CLO Weighting 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1,2,3,4' 
+High 
+
+PAGE 5
+ Page 5 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+Week 3 
+Title Week 3 
+Lecture Lecture: Protein structure and function   
+Lecture: Protein post-translational modifications   
+ 
+ 
+Labs Structural biology & ML for protein folding (PDB structures, AlphaFold, RMSD) 
+ 
+ 
+Assessment Lab oral check in and short report 
+Other Information N/A 
+ 
+CLO Weighting 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1,2,3,4' 
+High 
+Week 4 
+Title Week 4 
+Lecture Protein structure & function; Protein post-translational modifications 
+ 
+ 
+Labs Proteomics — mass spec (CPTAC colorectal cancer tumor vs. normal tissue) 
+ 
+ 
+Assessment Lab oral check in and short report 
+Project roadmap 
+Other Information N/A 
+ 
+CLO Weighting 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1,2,3,4' 
+High 
+Week 5 
+Title Week 5 
+
+PAGE 6
+ Page 6 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+Lecture Lecture: Epigenetic mechanisms and histone modifications   
+Lecture: 3D genome organization and chromatin states   
+ 
+ 
+ 
+ 
+Labs Lab: Chromatin conformation and accessibility assays; Data: interaction maps and 
+accessibility scores   
+ 
+ 
+Assessment Lab oral check in and short report 
+Other Information N/A 
+ 
+CLO Weighting 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1,3,4' 
+High 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 2' 
+Medium 
+Week 6 
+Title Week 6 
+Lecture Epigenetic mechanisms & histone modifications; 3D genome organization & 
+chromatin states 
+ 
+ 
+Labs Chromatin conformation & accessibility assays 
+ 
+ 
+Assessment Lab oral check in and short report 
+Other Information N/A 
+ 
+CLO Weighting 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1,2,3,4' 
+High 
+Week 7 
+Title Week 7 
+
+PAGE 7
+ Page 7 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+Lecture Genetic variation & mutation calling; 
+ 
+ 
+Labs Genotyping & expression assays (VCF) 
+ 
+ 
+Assessment Lab oral check in and short report 
+Other Information N/A 
+ 
+CLO Weighting 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1' 
+High 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 2,3,4' 
+Medium 
+Week 8 
+Title Week 8 
+Lecture Midterm exam 
+Midterm project presentations & peer feedback (x2 sessions) 
+ 
+ 
+Labs Peer feedback & discussion on midterm projects 
+ 
+ 
+Assessment Project - Mid-term report 
+Peer feedback on project 
+Other Information N/A 
+ 
+CLO Weighting 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1,2,3,4' 
+High 
+Week 9 
+Title Week 9 
+Lecture Single-cell technologies (scRNA-seq, ATAC-seq, CITE-seq); Data analysis for single-
+cell omics 
+ 
+ 
+
+PAGE 8
+ Page 8 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+Labs Single-cell assays — PBMC 10k QC, normalization, clustering, cell-type annotation, 
+DE analysis, scATAC-seq accessibility 
+   
+Assessment N/A 
+Other Information N/A 
+ 
+CLO Weighting 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1,2,3,4,5' 
+High 
+Week 10 
+Title Week 10 
+Lecture Gene regulatory & protein interaction networks; ML on biological networks 
+ 
+ 
+Labs Interaction network assays — edge lists & network graphs 
+ 
+ 
+Assessment Lab oral check in and short report 
+Other Information N/A 
+ 
+CLO Weighting 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1,2,3,4' 
+High 
+Week 11 
+Title Week 11 
+Lecture Intro to microscopy & biological imaging; Imaging modalities & image-based 
+transcriptomics 
+ 
+ 
+Labs Fluorescence microscopy — multi-channel imaging stacks 
+ 
+ 
+Assessment Lab oral check in and short report 
+Other Information N/A 
+ 
+CLO Weighting 
+
+PAGE 9
+ Page 9 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1,2,3,4' 
+High 
+Week 12 
+Title Week 12 
+Lecture Spatial transcriptomics; Data formats & analysis pipelines in microscopy 
+ 
+ 
+Labs Spatial transcriptomics — Visium/MERFISH/Xenium, Moran's I, neighborhood 
+enrichment 
+ 
+ 
+Assessment Lab oral check in and short report 
+Other Information N/A 
+ 
+CLO Weighting 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1,2,3,4' 
+High 
+Week 13 
+Title Week 13 
+Lecture Metagenomics; DNA-based LLMs 
+ 
+ 
+Labs Transformers & advanced architectures for genomic sequence models 
+ 
+ 
+Assessment Lab oral check in and short report 
+Other Information N/A 
+ 
+CLO Weighting 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1,2,3,4' 
+High 
+Week 14 
+Title Week 14 
+
+PAGE 10
+ Page 10 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+Lecture Lecture: Final project presentations   
+Lecture: Final project presentations   
+ 
+ 
+ 
+ 
+Labs Lab: No lab — final presentation week   
+ 
+ 
+ 
+ 
+Assessment Project - Group. A final group project, presentation and report 30% 
+Other Information N/A 
+ 
+CLO Weighting 
+'CBIO7102 - Molecular Biology and Omics for 
+Machine Learning - Course Learning Outcomes 
+(CLOs) - 1,2,3,4,5' 
+High 
+ 
+
+PAGE 11
+ Page 11 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+Assessment 
+Overview 
+Proposed structure of the course and assessments 
+We have multiple instructors involved in this course, and doing multiple oral assessments becomes feasible. We will use the folowing assessment structure: 
+• Roadmap of their proposed project (week 4) - 4% of grade 
+• Cannot proceed until approved by instructor, can be reviewed  
+• Midterm project presentation (week 7) - 26% of grade 
+• Grade includes how they respond to peer feedback 
+• Presentation should be delivered by all people the group, everyone will have to answer questions, instructor can all on anyone  
+• Peer feedback on midterm projects (week 8) - 4% of grade 
+• Review 3 projects 
+• Final project presentation (week 14) - 30% of grade 
+• Presentation should be delivered by all people the group, everyone will have to answer questions, instructor can all on anyone  
+• 12 Weekly short oral check-ins during labs + 1-page individual lab reports -  36% of grade(each is week is worth 3%) 
+• Grading should be coarse: fail = 0%, ok = 1%, good = 2%, great = 3% 
+• If student has a perfect report but knows nothing on the oral, thats a fail (0%) 
+• If student is ok in oral and has ok or great report, thats a ok (1%) 
+• If student does great in the oral but had terrible report, thats a good (2%) 
+• If student does great in oral and has great report, thats great (3%) 
+Guidelines for labs: 
+Labs are attended by an additional faculty who will support oral assessment 
+• A good guiding thread for the oral assessment of the student during the lab is:  
+• What is an experiment that you would want to do utilizing the techniques you learned about this week?  
+• What is the biological question you have?  
+
+PAGE 12
+ Page 12 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+• What is the biological system and process you would investigate?  
+• Why is the technique suitable for that investigation?  
+• How would you analyze the data? Why would it enable you to answer your question? 
+• What are potential caveats of doing it this way? Both experimental, computational, and methodological. 
+• What are other ways you could investigate this question? 
+• Conceptual grading formula for weekly check-ins: deliverable*oral + oral 
+• If deliverable is perfect but oral is bad, the grade is bad 
+• If oral is great, grade is good even if deliverable is not so good 
+ 
+ 
+For midterm and final projects students would deliver: 
+1. Written report (formatted as a paper) 
+2. Reproducible GitHub repository 
+3. Oral presentation with detailed questions from instructors 
+4. Clarify significant part of the grade comes from detailed questions from instructors 
+5. This grade also includes how the students respond to the peer feedback 
+ 
+ 
+For the peer feedback students would provide peer-review style comments to 3 projects 
+ 
+ 
+For the weekly labs that are worth 3% of the grade each, in the oral, grading would be coarse (fail/didn't attend, bad, good and great), and the same 
+grading would be used for the lab 1-pagers, where I would suggest that students can write at most half a page explaining what they did, and the other half 
+of the page should be a hand-made figure that supports the explanation. 
+
+PAGE 13
+ Page 13 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+ 
+ 
+Methodology and CLO Mapping 
+# Assessment Type Description Weighting % Mapping to CLO 
+1 Assignment Roadmap of proposed project 5 'CBIO7102 - Molecular Biology 
+and Omics for Machine 
+Learning - Course Learning 
+Outcomes (CLOs) - 1,2,3,4' 
+2 Presentation Midterm project presentation 20 'CBIO7102 - Molecular Biology 
+and Omics for Machine 
+Learning - Course Learning 
+Outcomes (CLOs) - 1,2,3,4' 
+3 Assignment Peer review project feedback 5 'CBIO7102 - Molecular Biology 
+and Omics for Machine 
+Learning - Course Learning 
+Outcomes (CLOs) - 1,2,3,4,5' 
+4 Project Final Presentation Final project presentation 27 'CBIO7102 - Molecular Biology 
+and Omics for Machine 
+Learning - Course Learning 
+Outcomes (CLOs) - 1,2,3,4,5' 
+5 Lab - Active Participation Oral check in during labs and short report 18 'CBIO7102 - Molecular Biology 
+and Omics for Machine 
+Learning - Course Learning 
+Outcomes (CLOs) - 1,2,3,4' 
+6 Final Exam Final closed book exam 15 'CBIO7102 - Molecular Biology 
+and Omics for Machine 
+Learning - Course Learning 
+Outcomes (CLOs) - 1,2,3,4' 
+
+PAGE 14
+ Page 14 of 14 
+CBIO7102 - Molecular Biology and Omics for Machine Learning - v1.0 Effective From: Fall 2026/27  
+(Published: 2026-08-22) 
+# Assessment Type Description Weighting % Mapping to CLO 
+7 Mid-term Exam Mid term exam 10 'CBIO7102 - Molecular Biology 
+and Omics for Machine 
+Learning - Course Learning 
+Outcomes (CLOs) - 1,2,3,4' 
+ 
+Assessment to CLO Mapping 
+Assessment Type Critically analyze and 
+assess data generation 
+capabilities and 
+limitations of different 
+types of biological assays 
+for different processes of 
+cellular biology and 
+molecular substrates. 
+Critically assess biological 
+data generated through 
+experimental methods 
+such as high-throughput 
+sequencing, microscopy, 
+and mass spectrometry. 
+Apply statistical and 
+machine learning 
+methods to analyze and 
+model biological data 
+together with current 
+bioinformatics tools and 
+frameworks 
+Apply best practices in 
+data management, 
+reproducibility, and the 
+ethical use of machine 
+learning in biological 
+research. 
+Function as an effective 
+team member in a 
+practical biological data 
+analysis project involving 
+answering biological 
+questions with machine 
+learning approaches. 
+1 - Assignment ✔ ✔ ✔ ✔  
+2 - Presentation ✔ ✔ ✔ ✔  
+3 - Assignment ✔ ✔ ✔ ✔ ✔ 
+4 - Project Final 
+Presentation 
+✔ ✔ ✔ ✔ ✔ 
+5 - Lab - Active 
+Participation 
+✔ ✔ ✔ ✔  
+6 - Final Exam ✔ ✔ ✔ ✔  
+7 - Mid-term Exam ✔ ✔ ✔ ✔  
+ 
