@@ -1,0 +1,89 @@
+{
+ "rna_genes": 26161,
+ "tead1_peaks": 79275,
+ "h3k27ac_peaks": 129787,
+ "atac_peaks": 226831,
+ "TEAD1_elements_with_LFC": "25349/25350",
+ "active_elements_missing_dATAC_or_dK27_filled0": 0.001,
+ "model_main_HiChIP": {
+  "N": 6264,
+  "R2": 0.1505,
+  "N_TEAD1_only": 1665,
+  "interaction_beta": 0.0428,
+  "interaction_p": 0.0044005926582666565,
+  "dT_dist_beta": 0.1448,
+  "dT_dist_p": 6.477408372736735e-09,
+  "lA_N_beta": -0.0512,
+  "lA_N_p": 0.0010757958783299867,
+  "max_VIF": 3.58,
+  "VIF": {
+   "dT_prom": 1.61,
+   "prom_T": 1.8,
+   "dT_dist": 1.12,
+   "lA_T": 1.57,
+   "lA_N": 3.58,
+   "has_N": 2.85,
+   "dT_dist:lA_N": 1.07,
+   "dA_N": 1.24,
+   "logTPM": 1.01,
+   "prom_ATAC": 2.04,
+   "prom_K27": 1.98
+  }
+ },
+ "model_mixed_only_HiChIP": {
+  "N": 4599,
+  "R2": 0.1577,
+  "N_TEAD1_only": 0,
+  "interaction_beta": 0.0649,
+  "interaction_p": 0.011598896312645317,
+  "dT_dist_beta": 0.1681,
+  "dT_dist_p": 9.464243232578629e-08,
+  "lA_N_beta": -0.0458,
+  "lA_N_p": 0.0050690481952604645,
+  "max_VIF": 2.07,
+  "VIF": {
+   "dT_prom": 1.62,
+   "prom_T": 1.81,
+   "dT_dist": 1.12,
+   "lA_T": 1.59,
+   "lA_N": 1.53,
+   "dT_dist:lA_N": 1.02,
+   "dA_N": 1.1,
+   "logTPM": 1.01,
+   "prom_ATAC": 2.07,
+   "prom_K27": 2.01
+  }
+ },
+ "model_window100kb": {
+  "N": 6851,
+  "R2": 0.1474,
+  "N_TEAD1_only": 1312,
+  "interaction_beta": 0.1037,
+  "interaction_p": 0.6008073182564985,
+  "dT_dist_beta": 0.0942,
+  "dT_dist_p": 1.6680192033319706e-05,
+  "lA_N_beta": -0.6292,
+  "lA_N_p": 8.608627076943984e-07,
+  "max_VIF": 2.06,
+  "VIF": {
+   "dT_prom": 1.62,
+   "prom_T": 1.83,
+   "dT_dist": 1.07,
+   "lA_T": 1.28,
+   "lA_N": 1.39,
+   "has_N": 1.2,
+   "dT_dist:lA_N": 1.02,
+   "dA_N": 1.12,
+   "logTPM": 1.02,
+   "prom_ATAC": 2.06,
+   "prom_K27": 1.97
+  }
+ },
+ "control_nonTEAD1_only": {
+  "N": 731,
+  "median_dRNA": 0.025,
+  "TEAD1_genes_N": 6264,
+  "TEAD1_genes_median_dRNA": -0.138,
+  "MWU_p": 5.206956964452833e-07
+ }
+}
