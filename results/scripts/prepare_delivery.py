@@ -92,6 +92,9 @@ if (root/'logs/32_delivery_validation.log').exists():
         'python results/scripts/prepare_delivery.py\npython results/scripts/build_lab_journal.py\npython results/scripts/validate_delivery.py',
         'Сверены SHA-256 всех 79 переданных файлов из кластерного манифеста; проверены 12 JPEG, синтаксис Python и структура журнала. Все 42 исторических терминальных лога включены в журнал. Этот лог относится к проверке первых 22 этапов; затем добавлен текущий этап оформления. Скрипт rerun_figures.sh подготовлен для будущего запуска и не выдаётся за ранее выполненную команду. Веб-поиск и визуальный просмотр изображений не являются терминальными командами и не имеют терминального лога.',
         ['32_delivery_validation.log'],['prepare_delivery.py','build_lab_journal.py','validate_delivery.py'])
+transfer_steps=root/'metadata'/'transfer_journal_steps.json'
+if transfer_steps.exists():
+    steps.extend(json.loads(transfer_steps.read_text(encoding='utf-8')))
 (root/'metadata'/'journal_steps.json').write_text(json.dumps(steps,ensure_ascii=False,indent=2),encoding='utf-8')
 captions={
 'figure2AB_accessibility_categories':'2A/B · Категории доступности хроматина',

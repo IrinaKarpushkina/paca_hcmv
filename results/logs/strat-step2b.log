@@ -1,0 +1,41 @@
+{
+ "stratified_pooled_vs_TEAD1_only": {
+  "low": {
+   "diff": -0.047,
+   "ci": [
+    -0.111,
+    0.016
+   ],
+   "cells": 12
+  },
+  "high": {
+   "diff": -0.137,
+   "ci": [
+    -0.213,
+    -0.062
+   ],
+   "cells": 12
+  }
+ },
+ "JN_threshold_lA_N": 0.17,
+ "slope_at_lA_N": {
+  "0": 0.054,
+  "median_few": 0.14,
+  "median_many": 0.21
+ },
+ "ECDF_strong_loss_KS_high_vs_none_p": 1.1516223896534112e-17
+}
+alt                   high    low   none
+teadT  lossQ                            
+small  Q1 strongest   52.0  251.0  245.0
+       Q2             39.0  191.0  169.0
+       Q3             60.0  195.0  167.0
+       Q4 weakest    108.0  320.0  291.0
+medium Q1 strongest  143.0  224.0  146.0
+       Q2            179.0  230.0  133.0
+       Q3            191.0  237.0  132.0
+       Q4 weakest    132.0  182.0  160.0
+large  Q1 strongest  332.0  125.0   48.0
+       Q2            449.0  123.0   54.0
+       Q3            377.0  152.0   54.0
+       Q4 weakest    237.0   70.0   66.0

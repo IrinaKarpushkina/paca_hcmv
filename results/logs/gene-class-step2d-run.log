@@ -1,0 +1,127 @@
+# start 2026-10-03T03:40:44+04:00 mode=local
+    2.6868,
+    0.0377
+   ],
+   [
+    "GO: Actin Filament Organization (GO:0007015)",
+    35,
+    4.2745,
+    0.0377
+   ],
+   [
+    "KEGG: Focal adhesion",
+    59,
+    2.7146,
+    0.0377
+   ],
+   [
+    "GO: Positive Regulation Of GTPase Activity (GO:0043547)",
+    45,
+    3.3041,
+    0.0433
+   ],
+   [
+    "KEGG: Insulin secretion",
+    15,
+    Infinity,
+    0.0471
+   ]
+  ],
+  "top_down": []
+ },
+ "class_terms_used": [
+  "MSigDB: Epithelial Mesenchymal Transition",
+  "MSigDB: TNF-alpha Signaling via NF-kB",
+  "GO: Positive Regulation Of Phosphatidylinositol 3-Kinase Signaling (GO:0014068)",
+  "KEGG: Parathyroid hormone synthesis, secretion and action",
+  "KEGG: Aldosterone synthesis and secretion"
+ ],
+ "class_genes_in_model": 298,
+ "small_tercile_high_minus_none": {
+  "base": [
+   -0.287,
+   [
+    -0.424,
+    -0.15
+   ],
+   3.924319367499981e-05
+  ],
+  "+ cls": [
+   -0.255,
+   [
+    -0.391,
+    -0.119
+   ],
+   0.00023874280960183307
+  ],
+  "+ cls + dA_N": [
+   -0.231,
+   [
+    -0.371,
+    -0.092
+   ],
+   0.0011059391484663425
+  ]
+ },
+ "main": {
+  "dT_dist": [
+   0.1448,
+   6.47740837273645e-09
+  ],
+  "lA_N": [
+   -0.0512,
+   0.0010757958783299867
+  ],
+  "has_N": [
+   0.1079,
+   0.02922580351643063
+  ],
+  "dT_dist:lA_N": [
+   0.0428,
+   0.004400592658266639
+  ],
+  "dA_N": [
+   0.135,
+   1.7702066332262292e-08
+  ],
+  "R2": 0.1505
+ },
+ "main_plus_class": {
+  "dT_dist": [
+   0.1375,
+   3.139140579752873e-08
+  ],
+  "lA_N": [
+   -0.038,
+   0.014146761428793479
+  ],
+  "has_N": [
+   0.0847,
+   0.0843343363283579
+  ],
+  "dT_dist:lA_N": [
+   0.0393,
+   0.008438816439364304
+  ],
+  "dA_N": [
+   0.1277,
+   6.692437423414892e-08
+  ],
+  "cls": [
+   -0.7695,
+   1.2648802788299186e-18
+  ],
+  "R2": 0.171
+ },
+ "H2_groups": {
+  "other": 4340,
+  "TEAD1_only": 1665,
+  "smallTEAD1_manyAlt": 259
+ }
+}
+gene_groups_for_H2.tsv.gz
+geneclass_all_high_vs_none.tsv
+geneclass_small_high_vs_none.tsv
+step2d_gene_class.jpg
+step2d_stats.json
+# exit 0 2026-10-03T03:41:02+04:00

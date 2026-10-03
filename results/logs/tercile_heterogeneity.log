@@ -1,0 +1,22 @@
+Cochran Q over 12 cells 27.1 df 11 (chi2 5% = 19.7)
+large pooled high-none -0.307 +- 0.154
+medium pooled high-none 0.038 +- 0.109
+small pooled high-none -0.291 +- 0.143
+Q between terciles 18.92 df 2 (chi2 5% = 5.99)
+             dRNA  dT_dist  lA_T  lA_N  logTPM  dT_prom  prom_T  prom_ATAC  dA_N  n_distal_HiChIP
+T      alt                                                                                       
+small  high -0.19    -1.31  2.29  3.25    1.27    -0.19     1.0       0.64 -0.22              4.0
+       low   0.01    -1.48  2.22  1.88    1.28    -0.18     1.0       0.66 -0.44              3.0
+       none  0.08    -1.51  2.10  0.00    1.25    -0.28     1.0       0.65  0.00              1.0
+medium high -0.04    -1.56  3.61  3.39    1.25    -0.21     1.0       0.64 -0.44              6.0
+       low  -0.05    -1.59  3.46  2.05    1.27    -0.03     1.0       0.65 -0.50              5.0
+       none -0.10    -1.55  3.42  0.00    1.28    -0.11     1.0       0.65  0.00              2.0
+large  high -0.52    -1.63  4.99  3.94    1.39    -0.03     1.0       0.64 -0.62             10.0
+       low  -0.22    -1.61  4.58  2.15    1.36    -0.15     1.0       0.66 -0.41              7.0
+       none -0.26    -1.51  4.59  0.00    1.37    -0.12     1.0       0.65  0.00              3.0
+small adjusted high-none -0.287 +- 0.132
+small adjusted high-none + dA_N -0.264 +- 0.134
+medium adjusted high-none 0.016 +- 0.113
+medium adjusted high-none + dA_N 0.069 +- 0.117
+large adjusted high-none -0.104 +- 0.163
+large adjusted high-none + dA_N 0.024 +- 0.168

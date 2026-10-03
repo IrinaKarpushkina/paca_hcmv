@@ -9,6 +9,10 @@
 - [Методы, соответствие панелей и расхождения](reproduction_notes.md).
 - [Проверка правил кластера и силлабуса](cluster_rules_review.md).
 - [Все скрипты](scripts), [численные результаты](tables), [20 контрольных сравнений](tables/reproduction_checks_final.tsv), [окружение](metadata/python-packages.txt).
+- [Перенос на другой компьютер: подробная инструкция](TRANSFER_README.md), [ZIP исходных материалов без GEO, 171,6 МБ](non_geo_inputs.zip). Все GEO-файлы восстанавливаются в `data/geo/` командой `python scripts/download_geo_portable.py`.
+
+- **Шаг 1 проекта:** [исходный дистальный регуляторный ландшафт](step1_landscape/README_step1.md) — таблицы элементов, связей и генов, рисунок, выводы.
+- **Шаг 2 проекта:** [проверка буферизации потери TEAD1](step2_model/README_step2.md) — модель, проверки устойчивости, рисунок, выводы.
 
 ## Ресурсы и расположение
 
