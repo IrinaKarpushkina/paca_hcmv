@@ -1,0 +1,14 @@
+name: r_de
+channels: [conda-forge, bioconda]
+dependencies:
+  - r-base=4.4
+  - bioconductor-deseq2
+  - bioconductor-limma
+  - bioconductor-edger
+  - bioconductor-apeglm
+  - bioconductor-fgsea
+  - r-msigdbr
+  - r-readxl
+  - r-data.table
+  - r-r.utils
+  - r-ggplot2
