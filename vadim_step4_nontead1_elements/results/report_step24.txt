@@ -1,0 +1,101 @@
+GC dependence of DiffBind LFC (Spearman):
+  non-TEAD1 elements: dATAC +0.50, dK27 +0.56, dAct +0.60
+  TEAD1 elements:     dATAC +0.33, dK27 +0.38, dT +0.29
+  sub-threshold TEAD1 signal vs GC: -0.41
+
+GC-adjusted tests:
+                               test               term   beta     lo     hi     p    R2     n
+                hidden TEAD1, no GC           logTEAD1 -0.314 -0.330 -0.298 0.000 0.231 18662
+             hidden TEAD1, + GC/CpG           logTEAD1 -0.003 -0.017  0.010 0.638 0.525 18662
+      neighbourhood slope, + GC/CpG   near_dT @ >100kb  0.031    NaN    NaN 0.120 0.539 18662
+      neighbourhood slope, + GC/CpG near_dT @ 20-100kb  0.041    NaN    NaN 0.658 0.539 18662
+      neighbourhood slope, + GC/CpG   near_dT @ 5-20kb  0.089    NaN    NaN 0.009 0.539 18662
+      neighbourhood slope, + GC/CpG     near_dT @ <5kb  0.219    NaN    NaN 0.000 0.539 18662
+              hub vs echo, + GC/CpG            hub_dT0  0.126  0.099  0.152 0.000 0.529  8221
+              hub vs echo, + GC/CpG          gene_dRNA  0.016  0.005  0.027 0.003 0.529  8221
+   echo slope (TEAD1 hub), + GC/CpG          gene_dRNA  0.025  0.014  0.036 0.000 0.488  7794
+echo slope (no TEAD1 hub), + GC/CpG          gene_dRNA -0.030 -0.100  0.040 0.396 0.547   427
+
+hidden TEAD1 vs dAct within GC quintiles:
+     GC_lo  GC_hi       n  rho_TEAD1_dAct
+GCq                                      
+1    0.281  0.430  3733.0          -0.100
+2    0.430  0.472  3732.0          -0.111
+3    0.472  0.515  3733.0          -0.153
+4    0.515  0.572  3731.0          -0.151
+5    0.572  0.856  3733.0          -0.248
+
+Motif sets (centre ±150 bp, GC-matched in 0.02 bins, CTCF-peak elements excluded):
+G1_all: 1603 falling vs 1603 stable; GC 0.488 vs 0.489; median dAct -1.38 vs +0.19
+G2_noTEAD: 340 falling vs 340 stable; GC 0.529 vs 0.529; median dAct -1.02 vs +0.62
+
+Key known motifs (HOMER, hypergeometric; % of target vs background sequences):
+  G1_all: fall vs stable
+              motif_short pct_tgt pct_bg            p      q
+Pitx1:Ebox(Homeobox,bHLH)  12.04%  2.58% 1.000000e-26 0.0000
+               CEBP(bZIP)  20.71%  8.07% 1.000000e-24 0.0000
+           CEBP:AP1(bZIP)  21.65% 11.07% 1.000000e-15 0.0000
+               TCF4(bHLH)  42.05% 28.70% 1.000000e-14 0.0000
+             Twist2(bHLH)  44.60% 32.24% 1.000000e-12 0.0000
+                HLF(bZIP)  18.28% 10.32% 1.000000e-10 0.0000
+              TEAD1(TEAD)  16.47% 11.05% 1.000000e-05 0.0003
+              Twist(bHLH)   5.68%  2.76% 1.000000e-04 0.0010
+                TEAD(TEA)  11.48%  8.02% 1.000000e-03 0.0174
+            NFkB-p65(RHD)   9.67%  8.65% 1.000000e+00 0.8606
+               AP-1(bZIP)  34.93% 54.48% 1.000000e+00 1.0000
+               Atf3(bZIP)  33.75% 51.67% 1.000000e+00 1.0000
+               JunB(bZIP)  29.94% 47.37% 1.000000e+00 1.0000
+               Fra1(bZIP)  30.01% 48.12% 1.000000e+00 1.0000
+  G2_noTEAD: fall vs stable
+              motif_short pct_tgt pct_bg        p      q
+              Twist(bHLH)   8.24%  0.71% 0.000001 0.0003
+             Twist2(bHLH)  49.12% 34.17% 0.000100 0.0122
+               TCF4(bHLH)  46.47% 31.83% 0.000100 0.0122
+           CEBP:AP1(bZIP)  16.18%  8.17% 0.001000 0.0679
+                HLF(bZIP)  14.41%  6.93% 0.001000 0.0765
+               CEBP(bZIP)  16.47%  8.62% 0.010000 0.0942
+Pitx1:Ebox(Homeobox,bHLH)   8.24%  3.12% 0.010000 0.1265
+            NFkB-p65(RHD)  12.94%  8.25% 0.100000 0.6734
+              TEAD1(TEAD)  11.76%  7.42% 0.100000 0.6857
+                TEAD(TEA)   7.65%  4.54% 0.100000 0.9043
+               AP-1(bZIP)  31.18% 48.53% 1.000000 1.0000
+               Atf3(bZIP)  29.12% 49.19% 1.000000 1.0000
+               JunB(bZIP)  24.71% 46.39% 1.000000 1.0000
+               Fra1(bZIP)  25.29% 47.34% 1.000000 1.0000
+  G2_noTEAD: stable vs fall
+              motif_short pct_tgt pct_bg        p      q
+               Fra1(bZIP)  43.53% 25.39% 0.000001 0.0003
+               JunB(bZIP)  42.65% 24.89% 0.000001 0.0003
+               Atf3(bZIP)  45.29% 28.98% 0.000010 0.0015
+               AP-1(bZIP)  44.71% 30.67% 0.000100 0.0116
+            NFkB-p65(RHD)   8.24% 13.36% 1.000000 1.0000
+                TEAD(TEA)   4.12%  8.05% 1.000000 1.0000
+              TEAD1(TEAD)   6.76% 11.91% 1.000000 1.0000
+Pitx1:Ebox(Homeobox,bHLH)   3.53%  9.58% 1.000000 1.0000
+               CEBP(bZIP)   8.24% 16.56% 1.000000 1.0000
+                HLF(bZIP)   6.76% 14.86% 1.000000 1.0000
+           CEBP:AP1(bZIP)   7.65% 16.33% 1.000000 1.0000
+               TCF4(bHLH)  29.71% 44.45% 1.000000 1.0000
+             Twist2(bHLH)  31.47% 46.80% 1.000000 1.0000
+              Twist(bHLH)   0.59%  7.88% 1.000000 1.0000
+  top-8 G1_all: fall vs stable: Pitx1:Ebox(Homeobox,bHLH) 12.04%/2.58% q=0.0; CEBP(bZIP) 20.71%/8.07% q=0.0; CEBP:AP1(bZIP) 21.65%/11.07% q=0.0; TCF4(bHLH) 42.05%/28.70% q=0.0; BHLHA15(bHLH) 39.49%/26.55% q=0.0; Twist2(bHLH) 44.60%/32.24% q=0.0; NeuroG2(bHLH) 41.05%/29.67% q=0.0; Tal1 38.12%/27.30% q=0.0
+  top-8 G2_noTEAD: fall vs stable: Twist(bHLH) 8.24%/0.71% q=0.0003; Olig2(bHLH) 49.41%/31.48% q=0.0006; BHLHA15(bHLH) 42.35%/27.78% q=0.0122; STOP1(C2H2) 9.12%/2.25% q=0.0122; Twist2(bHLH) 49.12%/34.17% q=0.0122; TCF4(bHLH) 46.47%/31.83% q=0.0122; NeuroG2(bHLH) 43.24%/29.63% q=0.0221; Atoh1(bHLH) 37.65%/25.17% q=0.0299
+  top-8 G2_noTEAD: stable vs fall: Fra2(bZIP) 42.06%/23.21% q=0.0001; Fra1(bZIP) 43.53%/25.39% q=0.0003; Fos(bZIP) 43.82%/25.77% q=0.0003; JunB(bZIP) 42.65%/24.89% q=0.0003; Fosl2(bZIP) 35.59%/19.23% q=0.0003; Atf3(bZIP) 45.29%/28.98% q=0.0015; BATF(bZIP) 43.82%/28.23% q=0.0022; Jun-AP1(bZIP) 29.12%/15.90% q=0.0036
+
+Expression of motif-matched TFs (HS68 supp11 LFC; NHDF apeglm LFC):
+        HS68_48h     HS68_class  total_72h  total_96h  TT_96h
+TWIST1     -0.65  Insignificant      -1.90      -1.48   -2.00
+TWIST2     -2.76            DEG      -2.50      -2.58   -2.58
+TCF4       -2.41            DEG      -2.14      -1.29   -0.84
+TCF12      -1.69            DEG      -1.68      -1.38   -0.69
+PRRX1      -2.18            DEG      -2.16      -2.17   -1.78
+CEBPB      -1.20  Insignificant      -0.53      -0.86   -1.47
+CEBPD      -2.16            DEG      -2.04      -3.51   -2.63
+CEBPA       4.02            DEG       5.70        NaN    5.70
+ATF3        2.95            DEG       2.46       2.01    0.03
+FOS        -4.33            DEG       0.72      -2.52   -2.00
+FOSL1      -1.34  Insignificant      -1.64      -2.11   -3.03
+JUNB       -0.03  Insignificant      -1.88      -2.69   -2.54
+TEAD1      -1.86            DEG      -1.18      -0.96   -1.01
+YAP1       -0.75  Insignificant      -1.02      -0.99   -0.91
+WWTR1      -1.19  Insignificant      -0.99      -1.25   -1.38

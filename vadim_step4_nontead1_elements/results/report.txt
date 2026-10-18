@@ -1,0 +1,71 @@
+A. Active distal elements by context (medians of DiffBind LFC; H3K27ac falls globally):
+                               n  dATAC   dK27   dAct  gene_dRNA  TEAD1_signal_UI  ATAC_UI  K27_UI
+ecat                                                                                              
+TEAD1_element              25350 -0.612 -1.293 -0.981     -0.420            0.231    0.564   0.176
+nonT_of_smallT_manyAlt       656  0.185 -0.557 -0.222     -0.189            0.062    0.377   0.150
+nonT_of_other_TEAD1_genes   7138 -0.051 -0.839 -0.482     -0.399            0.067    0.316   0.144
+nonT_of_noTEAD1_genes        427  0.198 -0.434 -0.157      0.059            0.058    0.270   0.101
+nonT_unlinked              10441 -0.067 -0.761 -0.440        NaN            0.063    0.244   0.107
+
+B/C. Linked non-TEAD1 elements: 8221 (with a TEAD1 hub: 7794)
+Element change ~ linked-gene dRNA + hub TEAD1 loss + (has TEAD1 hub) + UI ATAC/H3K27ac/TEAD1 signal + CTCF (HC3):
+outcome      term   beta     lo     hi        p    n
+  dATAC gene_dRNA  0.050  0.032  0.069  5.9e-08 8212
+  dATAC   hub_dT0  0.246  0.202  0.290  9.1e-28 8212
+  dATAC  has_hubT  0.209  0.099  0.320  2.1e-04 8212
+  dATAC  logTEAD1 -0.216 -0.246 -0.186  8.7e-45 8212
+   dK27 gene_dRNA  0.050  0.038  0.062  7.4e-17 8221
+   dK27   hub_dT0  0.302  0.270  0.334  4.1e-76 8221
+   dK27  has_hubT  0.296  0.209  0.383  3.1e-11 8221
+   dK27  logTEAD1 -0.319 -0.341 -0.296 1.4e-166 8221
+   dAct gene_dRNA  0.050  0.037  0.063  1.0e-14 8221
+   dAct   hub_dT0  0.274  0.241  0.307  2.1e-59 8221
+   dAct  has_hubT  0.254  0.168  0.340  7.3e-09 8221
+   dAct  logTEAD1 -0.267 -0.290 -0.244 3.2e-114 8221
+
+V3 (echo): slope of element change on linked-gene dRNA, by hub type:
+outcome                            subset    n  slope_on_dRNA     lo    hi     p
+  dATAC                         TEAD1 hub 7786          0.100  0.081 0.120 0.000
+  dATAC no TEAD1 in hub (genes w/o TEAD1)  426          0.014 -0.100 0.127 0.814
+   dK27                         TEAD1 hub 7794          0.100  0.087 0.113 0.000
+   dK27 no TEAD1 in hub (genes w/o TEAD1)  427          0.014 -0.063 0.091 0.729
+
+V2a (sub-threshold TEAD1): all active non-TEAD1 elements by decile of UI TEAD1 ChIP signal:
+           TEAD1_signal  dATAC   dK27   dAct     n
+TEAD1_dec                                         
+1                 0.025  0.504 -0.266  0.085  1867
+2                 0.037  0.354 -0.424 -0.067  1866
+3                 0.046  0.180 -0.564 -0.226  1866
+4                 0.053  0.010 -0.639 -0.351  1866
+5                 0.061  0.029 -0.721 -0.388  1866
+6                 0.068 -0.057 -0.779 -0.448  1866
+7                 0.077 -0.143 -0.870 -0.534  1866
+8                 0.087 -0.313 -0.950 -0.661  1866
+9                 0.101 -0.359 -1.048 -0.749  1866
+10                0.131 -0.465 -1.276 -0.913  1867
+  Spearman with TEAD1 signal: dATAC rho=-0.259 p=3.3e-284, dK27 rho=-0.381 p=0.0e+00, dAct rho=-0.348 p=0.0e+00
+  dAct ~ logTEAD1 + logATAC + logK27 + CTCF: beta(logTEAD1) = -0.314 [-0.330; -0.298], p = 0.0e+00
+  control (non-CTCF-peak elements) dAct ~ logCTCF + logATAC + logK27: logCTCF +0.189 [+0.170; +0.208]
+  control (non-CTCF-peak elements) dAct ~ logTEAD1 + logCTCF + logATAC + logK27: logTEAD1 -0.305 [-0.322; -0.287], logCTCF +0.179 [+0.161; +0.197]
+  dAct median by CTCF-signal decile (control): -0.77, -0.71, -0.67, -0.64, -0.57, -0.60, -0.52, -0.55, -0.44, -0.31
+
+V2b (neighbourhood): median dAct of non-TEAD1 elements by distance to nearest TEAD1 element × its TEAD1 loss:
+near_loss  strong  medium   weak
+near_bin                        
+<5kb       -0.961  -0.629 -0.279
+5-20kb     -0.547  -0.365 -0.153
+20-100kb   -0.403  -0.260 -0.128
+>100kb     -0.251   0.069 -0.005
+  n per cell:
+near_loss  strong  medium  weak
+near_bin                       
+<5kb         2292    1653   524
+5-20kb       2813    2364   848
+20-100kb     2938    2584   976
+>100kb        767     647   256
+  near_dT: +0.319 p=5.7e-105
+  near_dT:C(near_bin)[T.5-20kb]: -0.144 p=4.9e-14
+  near_dT:C(near_bin)[T.20-100kb]: -0.198 p=1.8e-25
+  near_dT:C(near_bin)[T.>100kb]: -0.237 p=2.6e-14
+
+figure written

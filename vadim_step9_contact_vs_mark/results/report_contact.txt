@@ -1,0 +1,8 @@
+V2 - per-link HiChIP contact, pooled .hic (GSE254737), raw counts at 10 kb, UI vs HCMV
+    UI: off-diagonal contacts within 2 Mb on linked chromosomes 8.4957e+07
+    HCMV: off-diagonal contacts within 2 Mb on linked chromosomes 9.1120e+07
+  ratio of totals HCMV/UI = 1.073
+  links 36514; median raw counts 10 kb pixel UI 19 / HCMV 13; 3x3 UI 98 / HCMV 80; zero 3x3 UI 0.000
+  median dC (log2 HCMV/UI, per million cis): 3x3 -0.375; 1 pixel -0.608; KR -0.085
+  rho(dC 3x3, dC 1 pixel) = +0.779; rho(dC, dC_KR) = +0.446
+  rho(raw UI 10 kb, FitHiChIP cc UI) = +0.817  (sanity check of the bin mapping)

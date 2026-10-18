@@ -1,0 +1,73 @@
+V1 / V4 - element composition, GC-matched and baseline-adjusted comparison
+
+(a) non-TEAD1 elements: manyAlt n=656, other TEAD1 genes n=7138
+(b) all linked elements: manyAlt genes n=968, TEAD1_only genes n=2401
+    (column "other_TEAD1_genes" = other TEAD1 genes for (a), TEAD1_only genes for (b))
+                       set     var  manyAlt  other_TEAD1_genes   p_MWU
+         nonTEAD1 elements GC_full   +0.531             +0.492 7.8e-20
+         nonTEAD1 elements  CpG_oe   +0.266             +0.213 6.7e-17
+         nonTEAD1 elements logATAC   -1.405             -1.658 2.4e-08
+         nonTEAD1 elements  logK27   -2.730             -2.784  +0.148
+         nonTEAD1 elements    dAct   -0.222             -0.482 8.4e-14
+         nonTEAD1 elements   dATAC   +0.185             -0.051 1.2e-06
+         nonTEAD1 elements    dK27   -0.557             -0.839 9.2e-19
+all elements of gene group GC_full   +0.508             +0.449 9.3e-64
+all elements of gene group  CpG_oe   +0.247             +0.198 5.6e-22
+all elements of gene group logATAC   -1.188             -0.536 7.5e-39
+all elements of gene group  logK27   -2.680             -2.265 1.1e-24
+all elements of gene group    dAct   -0.384             -0.985 2.4e-75
+all elements of gene group   dATAC  2.4e-05             -0.603 3.4e-48
+all elements of gene group    dK27   -0.691             -1.295 2.8e-82
+
+GC-matched (a) non-TEAD1 elements (0.02 bins on GC_full, 656 per side, 200 draws): median difference manyAlt - other [95 % draw interval]
+      dAct   +0.045 [-0.018; +0.114]
+      dATAC  -0.010 [-0.079; +0.086]
+      dK27   +0.085 [+0.033; +0.141]
+  OLS, (a) non-TEAD1 elements:
+  dAct: raw (n=7794)
+      many_i                       +0.218 [+0.156; +0.280]  p=6.1e-12
+  dAct: + GC, GC^2, CpG (V1) (n=7794)
+      many_i                       +0.013 [-0.035; +0.062]  p=5.9e-01
+  dAct: + baseline ATAC/K27 (V4) (n=7794)
+      many_i                       +0.025 [-0.018; +0.069]  p=2.5e-01
+  dATAC: raw (n=7786)
+      many_i                       +0.175 [+0.095; +0.255]  p=1.8e-05
+  dATAC: + GC, GC^2, CpG (V1) (n=7786)
+      many_i                       -0.038 [-0.107; +0.030]  p=2.7e-01
+  dATAC: + baseline ATAC/K27 (V4) (n=7786)
+      many_i                       -0.005 [-0.070; +0.061]  p=8.9e-01
+  dK27: raw (n=7794)
+      many_i                       +0.261 [+0.201; +0.321]  p=1.7e-17
+  dK27: + GC, GC^2, CpG (V1) (n=7794)
+      many_i                       +0.065 [+0.017; +0.112]  p=7.7e-03
+  dK27: + baseline ATAC/K27 (V4) (n=7794)
+      many_i                       +0.055 [+0.016; +0.095]  p=6.1e-03
+
+GC-matched (b) all elements, manyAlt vs TEAD1_only (0.02 bins on GC_full, 897 per side, 200 draws): median difference manyAlt - other [95 % draw interval]
+      dAct   +0.300 [+0.261; +0.337]
+      dATAC  +0.222 [+0.176; +0.293]
+      dK27   +0.317 [+0.289; +0.358]
+  OLS, (b) all elements, manyAlt vs TEAD1_only:
+  dAct: raw (n=3369)
+      many_i                       +0.553 [+0.496; +0.610]  p=3.4e-81
+  dAct: + GC, GC^2, CpG (V1) (n=3369)
+      many_i                       +0.260 [+0.213; +0.306]  p=1.5e-27
+  dAct: + baseline ATAC/K27 (V4) (n=3369)
+      many_i                       +0.103 [+0.056; +0.150]  p=1.8e-05
+  dATAC: raw (n=3368)
+      many_i                       +0.525 [+0.453; +0.598]  p=3.8e-46
+  dATAC: + GC, GC^2, CpG (V1) (n=3368)
+      many_i                       +0.227 [+0.160; +0.293]  p=2.0e-11
+  dATAC: + baseline ATAC/K27 (V4) (n=3368)
+      many_i                       +0.107 [+0.038; +0.176]  p=2.4e-03
+  dK27: raw (n=3369)
+      many_i                       +0.580 [+0.523; +0.637]  p=7.8e-89
+  dK27: + GC, GC^2, CpG (V1) (n=3369)
+      many_i                       +0.293 [+0.245; +0.340]  p=1.9e-33
+  dK27: + baseline ATAC/K27 (V4) (n=3369)
+      many_i                       +0.099 [+0.056; +0.142]  p=5.9e-06
+
+V4: change vs baseline signal, all 44 012 elements (Spearman):
+      rho(dK27, logK27) = -0.372
+      rho(dATAC, logATAC) = -0.170
+      rho(dAct, logK27) = -0.191

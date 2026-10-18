@@ -1,0 +1,35 @@
+regions: distal_active=44012  prom_HK=2140  prom_other=17204
+  done GSM8056975_ATAC_HS68_UI_rep1
+  done GSM8056976_ATAC_HS68_UI_rep2
+  done GSM8056977_ATAC_HS68_HCMV_rep1
+  done GSM8056978_ATAC_HS68_HCMV_rep2
+  done GSM8056987_H3K27ac_ChIP_HS68_UI_rep1
+  done GSM8056988_H3K27ac_ChIP_HS68_UI_rep2
+  done GSM8056989_H3K27ac_ChIP_HS68_HCMV_rep1
+  done GSM8056990_H3K27ac_ChIP_HS68_HCMV_rep2
+
+Share of genome-wide BPM signal by region class (per library):
+  assay cond  genome_total  share_distal_active  share_prom_HK  share_prom_other  share_background
+   ATAC   UI     101620806               0.1346         0.0403            0.1630            0.6622
+   ATAC   UI     105564467               0.2002         0.0594            0.2378            0.5025
+   ATAC HCMV     104389185               0.1320         0.0626            0.2731            0.5323
+   ATAC HCMV     109484275               0.1389         0.0653            0.2855            0.5103
+H3K27ac   UI     109999544               0.0590         0.0264            0.1036            0.8110
+H3K27ac   UI     109999239               0.0590         0.0261            0.1029            0.8120
+H3K27ac HCMV     109999463               0.0345         0.0217            0.1010            0.8428
+H3K27ac HCMV     109999475               0.0346         0.0225            0.1048            0.8381
+
+log2 HCMV/UI, per region (mean of 2 reps, pseudocount 0.05 x region length in BPM units):
+  assay           cls          n  median_log2FC  frac_down  frac_down_gt1  class_share_UI  class_share_HCMV  log2_share_ratio
+   ATAC distal_active +22006.000         -0.583     +0.730         +0.339          +0.167            +0.135            -0.306
+   ATAC       prom_HK  +1070.000         +0.355     +0.012         +0.000          +0.050            +0.064            +0.359
+   ATAC    prom_other  +8602.000         +0.436     +0.032         +0.001          +0.200            +0.279            +0.479
+   ATAC    background        NaN            NaN        NaN            NaN          +0.582            +0.521            -0.160
+H3K27ac distal_active +22006.000         -0.913     +0.922         +0.436          +0.059            +0.035            -0.773
+H3K27ac       prom_HK  +1070.000         -0.275     +0.909         +0.003          +0.026            +0.022            -0.248
+H3K27ac    prom_other  +8602.000         -0.140     +0.676         +0.014          +0.103            +0.103            -0.005
+H3K27ac    background        NaN            NaN        NaN            NaN          +0.811            +0.840            +0.051
+
+Reading: median log2FC of top-half regions per class; class_share = fraction of genome-wide BPM in that class.
+If prom_HK falls as much as distal elements and background share rises -> global loss of enrichment (FRiP),
+not specific to distal landscape; if prom_HK is stable -> distal loss is not a normalisation artefact.

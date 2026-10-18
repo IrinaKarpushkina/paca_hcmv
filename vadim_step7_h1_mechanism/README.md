@@ -93,8 +93,10 @@ originates at synthesis and the already-made RNA pool partly buffers it.
 ## Mechanism
 
 1. HCMV degrades the productivity of distal enhancer input roughly uniformly: H3K27ac falls on
-   almost every distal element (median ≈ −1) while accessibility at non-TEAD1 elements barely
-   changes, and loops are largely retained. Elements stay open and in contact but deliver less.
+   almost every distal element (median ≈ −1), accessibility shifts from distal elements to
+   promoters (step 8: ATAC distal −0.58, promoters +0.36…+0.44 log2), and loops are largely retained.
+   Elements stay in contact but deliver less. (Corrected 19.10.2026: an earlier version said
+   accessibility at non-TEAD1 elements barely changes.)
    Loss of TEAD1 is one instance of this, not its cause.
 2. Each distal input a gene depends on therefore turns into a loss, and the losses add
    (−0.035 log2 per element; −0.98 log2 between the extreme deciles).
