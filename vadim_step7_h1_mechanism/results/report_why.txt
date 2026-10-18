@@ -1,0 +1,58 @@
+1. Head-to-head: which summary of the landscape predicts the drop best? (same genes, R2)
+                   predictor    beta      lo      hi     R2    n
+           log(1+n elements) -0.2253 -0.2677 -0.1830 0.1811 6426
+                  n elements -0.0352 -0.0413 -0.0291 0.1880 6426
+       log(1+total activity) -0.1135 -0.1337 -0.0933 0.1825 6426
+log(1+total HiChIP contacts) -0.1585 -0.1818 -0.1351 0.1891 6426
+           log mean distance  0.0058 -0.0560  0.0677 0.1665 6426
+        TEAD1 share of input  0.0709 -0.0136  0.1555 0.1668 6426
+           (covariates only)     NaN     NaN     NaN 0.1665 6426
+
+2. Enhancer-driven share of the gene's output
+   rho(expression above promoter prediction, total contacts) = +0.111 (p=0.0e+00, n=6426)
+  a. drop ~ enhancer-driven excess expression (n=6426)
+      E_excess               -0.518 [-0.670; -0.365]  p=3.0e-11
+  b. both together (n=6426)
+      E_excess               -0.436 [-0.588; -0.284]  p=1.9e-08
+      l_sum_cc               -0.152 [-0.175; -0.128]  p=0.0e+00
+  c. excess vs element count (n=6426)
+      E_excess               -0.506 [-0.658; -0.355]  p=6.1e-11
+      ln_all                 -0.223 [-0.265; -0.181]  p=0.0e+00
+
+3. Is it the mesenchymal / identity programme in disguise? (effect of l_sum_cc within strata)
+                             stratum    n    beta      lo      hi      p
+outside the EMT/adhesion/NF-kB class 6128 -0.1573 -0.1806 -0.1340 0.0000
+ inside the EMT/adhesion/NF-kB class  298 -0.1892 -0.3436 -0.0348 0.0163
+     genes without any TEAD1 element  665 -0.0812 -0.1641  0.0018 0.0551
+                        CpG Q1 (low) 1593 -0.1328 -0.1881 -0.0776 0.0000
+                                  Q2 1618 -0.1402 -0.1861 -0.0943 0.0000
+                                  Q3 1607 -0.1563 -0.2006 -0.1120 0.0000
+                       CpG Q4 (high) 1608 -0.1975 -0.2369 -0.1580 0.0000
+                       expr Q1 (low) 1588 -0.1373 -0.1844 -0.0903 0.0000
+                                  Q2 1610 -0.1315 -0.1762 -0.0868 0.0000
+                                  Q3 1637 -0.1543 -0.2010 -0.1076 0.0000
+                      expr Q4 (high) 1591 -0.2059 -0.2555 -0.1563 0.0000
+
+4. Size of the effect: median dRNA by decile of total distal contact
+       n  med_contacts  med_n_elem  med_dRNA  share_down
+dec                                                     
+0    753          14.0         1.0     0.083       0.448
+1    679          28.0         2.0     0.033       0.480
+2    679          43.0         2.0    -0.011       0.504
+3    706          61.0         3.0    -0.012       0.507
+4    698          86.0         4.0    -0.032       0.521
+5    687         117.0         4.0    -0.020       0.509
+6    694         162.0         5.0    -0.084       0.539
+7    700         225.0         7.0    -0.152       0.589
+8    700         343.5         8.0    -0.376       0.680
+9    699         718.0        13.0    -0.901       0.821
+
+   top vs bottom decile: median difference -0.984 log2 (p=0.0e+00, n=699/753)
+
+5. Asymmetry check on the virus-induced genes (do many-contact genes get induced less?)
+  induced > +0.5 (n=1413) (n=1323)
+      l_sum_cc               -0.016 [-0.036; +0.004]  p=1.2e-01
+  repressed < -0.5 (n=2387) (n=2130)
+      l_sum_cc               -0.094 [-0.130; -0.058]  p=2.6e-07
+  absolute change (n=6426)
+      l_sum_cc               +0.088 [+0.069; +0.106]  p=0.0e+00

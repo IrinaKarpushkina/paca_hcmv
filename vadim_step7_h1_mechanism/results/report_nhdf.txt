@@ -1,0 +1,38 @@
+Effect of the HS68 landscape size on the NHDF response (HS68 features, NHDF outcome)
+model: y ~ log(1+n distal elements) + TEAD1 loss + promoter/architecture covariates (HS68)
+  total_72h (n=6304)
+      ln_all                 -0.144 [-0.186; -0.102]  p=1.9e-11
+  total_72h (rank-normalised outcome, robustness to composition) (n=6304)
+      ln_all                 -0.037 [-0.048; -0.026]  p=2.5e-10
+  total_96h (n=6178)
+      ln_all                 -0.127 [-0.171; -0.082]  p=2.0e-08
+  total_96h (rank-normalised outcome, robustness to composition) (n=6178)
+      ln_all                 -0.036 [-0.047; -0.024]  p=1.4e-09
+  TT_72h (n=6324)
+      ln_all                 -0.193 [-0.233; -0.154]  p=0.0e+00
+  TT_72h (rank-normalised outcome, robustness to composition) (n=6324)
+      ln_all                 -0.051 [-0.062; -0.040]  p=0.0e+00
+  TT_96h (n=6289)
+      ln_all                 -0.159 [-0.201; -0.116]  p=1.8e-13
+  TT_96h (rank-normalised outcome, robustness to composition) (n=6289)
+      ln_all                 -0.043 [-0.054; -0.032]  p=2.9e-14
+  D_72h (n=6344)
+      ln_all                 -0.053 [-0.079; -0.027]  p=5.3e-05
+  D_72h (rank-normalised outcome, robustness to composition) (n=6344)
+      ln_all                 -0.025 [-0.037; -0.013]  p=2.4e-05
+  D_96h (n=6315)
+      ln_all                 -0.056 [-0.083; -0.029]  p=4.8e-05
+  D_96h (rank-normalised outcome, robustness to composition) (n=6315)
+      ln_all                 -0.020 [-0.031; -0.008]  p=1.3e-03
+
+HS68 reference for the same model:
+  HS68 48 h (n=6426)
+      ln_all                 -0.225 [-0.268; -0.183]  p=0.0e+00
+
+Contact-sum version (l_sum_cc) in NHDF:
+  total_96h (n=6178)
+      ln_all                 +0.061 [-0.013; +0.135]  p=1.0e-01
+      l_sum_cc               -0.131 [-0.172; -0.090]  p=3.7e-10
+  TT_96h (n=6289)
+      ln_all                 +0.027 [-0.043; +0.097]  p=4.5e-01
+      l_sum_cc               -0.129 [-0.169; -0.089]  p=2.4e-10

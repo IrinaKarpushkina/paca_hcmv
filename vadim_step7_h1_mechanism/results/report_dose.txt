@@ -1,0 +1,50 @@
+1. Functional form: linear in the number of elements, or in log(n)?
+   n         beta=-0.0352 [-0.0413; -0.0291]  R2=0.1880 (n=6426)
+   log(1+n)  beta=-0.2253 [-0.2677; -0.1830]  R2=0.1811 (n=6426)
+
+2. Is the penalty explained by what happens to the gene's own elements?
+  a. + mean activity change of its elements (n=6426)
+      ln_all                 -0.232 [-0.275; -0.189]  p=0.0e+00
+      mean_dAct              +0.105 [+0.055; +0.155]  p=3.5e-05
+  b. + ABC-weighted total activity change (dose model) (n=6426)
+      ln_all                 -0.230 [-0.272; -0.187]  p=0.0e+00
+      sum_w_dAct             +0.107 [+0.058; +0.157]  p=2.3e-05
+  c. + sequence composition and motif make-up of its elements (n=6426)
+      ln_all                 -0.234 [-0.277; -0.191]  p=0.0e+00
+      mean_dAct              +0.053 [-0.008; +0.115]  p=8.7e-02
+      mean_GC                +0.797 [+0.281; +1.314]  p=2.5e-03
+      share_Ebox             -0.058 [-0.137; +0.021]  p=1.5e-01
+      share_AP1              +0.101 [+0.025; +0.177]  p=9.0e-03
+  d. does the per-element loss scale the penalty? (n=6426)
+      ln_all                 -0.193 [-0.234; -0.151]  p=0.0e+00
+      lN_x_mdAct             +0.288 [+0.183; +0.394]  p=9.0e-08
+      lN_x_GC                +1.069 [+0.241; +1.896]  p=1.1e-02
+
+3. Many weak vs few strong elements (at equal total input)
+  a. number, mean and strongest element (n=6426)
+      ln_all                 -0.303 [-0.371; -0.235]  p=0.0e+00
+      l_mean_act             -0.322 [-0.738; +0.095]  p=1.3e-01
+      l_max_act              +0.465 [+0.144; +0.786]  p=4.5e-03
+  b. concentration of input in the single best element (n=6426)
+      ln_all                 -0.437 [-0.533; -0.341]  p=0.0e+00
+      share_max              -0.542 [-0.744; -0.339]  p=1.6e-07
+
+4. Contacts and distance
+  a. + HiChIP contact sum and distance (n=6426)
+      ln_all                 +0.117 [+0.009; +0.224]  p=3.4e-02
+      l_sum_cc               -0.220 [-0.279; -0.161]  p=2.6e-13
+      l_mean_dist            -0.135 [-0.227; -0.042]  p=4.4e-03
+  b. + loop retention in HCMV (n=6426)
+      ln_all                 -0.246 [-0.289; -0.203]  p=0.0e+00
+      frac_retained          -0.363 [-0.481; -0.245]  p=1.7e-09
+      log_cc_ratio           +0.064 [+0.045; +0.083]  p=5.1e-11
+
+5. TEAD1 vs non-TEAD1 elements once the number is in the model
+  a. share of input from TEAD1 elements (n=6426)
+      ln_all                 -0.224 [-0.267; -0.182]  p=0.0e+00
+      abc_TEAD1_share_HiChIP +0.028 [-0.057; +0.112]  p=5.2e-01
+      dT_dist                +0.060 [+0.017; +0.104]  p=6.3e-03
+  b. does having TEAD1 change the per-element penalty? (n=6426)
+      ln_all                 -0.169 [-0.405; +0.067]  p=1.6e-01
+      lN_x_hasT              -0.082 [-0.322; +0.158]  p=5.0e-01
+      hasT                   +0.374 [+0.137; +0.611]  p=2.0e-03
