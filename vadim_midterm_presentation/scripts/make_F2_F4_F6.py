@@ -18,27 +18,26 @@ D['dec'] = pd.qcut(D.l_sum_cc, 10, labels=False, duplicates='drop')
 g = D.groupby('dec').agg(med=('dRNA', 'median'), q1=('dRNA', lambda x: x.quantile(.25)),
                          q3=('dRNA', lambda x: x.quantile(.75)), n_el=('n_all', 'median'),
                          down=('dRNA', lambda x: (x < 0).mean())).reset_index()
-fig, ax = plt.subplots(figsize=(8, 5.2))
+fig, ax = plt.subplots(figsize=(9, 5.6))
 ax.fill_between(g.dec, g.q1, g.q3, color=BLUE, alpha=.18, lw=0, label='interquartile range')
-ax.plot(g.dec, g.med, 'o-', color=BLUE, lw=2.5, ms=8, label='median')
+ax.plot(g.dec, g.med, 'o-', color=BLUE, lw=2.8, ms=9, label='median')
 ax.axhline(0, color=DARK, lw=.8)
+YTOP = 1.05                                   # row with the share of genes going down
+ax.text(-0.45, YTOP + .32, 'share of genes going down', fontsize=11, color=GREY, ha='left')
 for i, r in g.iterrows():
-    ax.text(r.dec, r.q3 + .08, f'{100*r.down:.0f}%', ha='center', fontsize=10, color=GREY)
-ax.text(9.35, g.q3.iloc[-1] + .08, 'genes\ndown', fontsize=9, color=GREY, va='bottom')
-for name, col in [('OLFML3', ORANGE), ('COL16A1', DARK)]:
-    r = D[D.gene_name == name]
-    if len(r):
-        r = r.iloc[0]; x = r.dec + .15
-        ax.scatter([x], [max(r.dRNA, -2.9)], s=70, color=col, zorder=5, edgecolor='white')
-        ax.annotate(f'{name}\n{int(r.n_all)} elements', (x, max(r.dRNA, -2.9)), xytext=(-75, 0),
-                    textcoords='offset points', fontsize=10, color=col, va='center')
-ax.set_xticks(g.dec); ax.set_xticklabels([f'{int(v)}' for v in g.n_el])
-ax.set_xlabel('distal elements per gene (median of each decile of distal input)')
+    hot = r.down >= .6
+    ax.text(r.dec, YTOP, f'{100*r.down:.0f}%', ha='center', va='center', fontsize=12,
+            color=BLUE if hot else GREY, weight='bold' if hot else 'normal')
+ax.set_xticks(g.dec)
+ax.set_xticklabels([f'{d+1}\n({int(v)})' for d, v in zip(g.dec, g.n_el)], fontsize=12)
+ax.set_xlim(-0.5, len(g) - .5)
+ax.set_xlabel('decile of total distal input\n(median number of distal elements per gene)', fontsize=13)
 ax.set_ylabel('ΔRNA, log2 (HCMV / mock)')
-ax.set_ylim(-3.1, 1.3)
-ax.set_title('The more distal inputs a gene relies on, the more it loses', fontsize=14, loc='left')
-ax.legend(frameon=False, fontsize=10, loc='lower left')
-fig.tight_layout(); fig.savefig(OUT / 'new_F4_dose_response.png', dpi=220); plt.close(fig)
+ax.set_ylim(-2.05, 1.55)
+ax.set_yticks([-2, -1.5, -1, -.5, 0, .5])
+ax.set_title('The more distal inputs a gene relies on, the more it loses', fontsize=15, loc='left', pad=12)
+ax.legend(frameon=False, fontsize=11, loc='lower left')
+fig.tight_layout(); fig.savefig(OUT / 'new_F4_dose_response_v2.png', dpi=220); plt.close(fig)
 
 # ---------------------------------------------------------------- F6 signal share distal vs promoters
 C = pd.read_csv(R / 'vadim_step8_normalisation' / 'results' / 'bpm_class_change.tsv', sep='\t')
