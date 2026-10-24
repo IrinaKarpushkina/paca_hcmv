@@ -97,7 +97,7 @@ REPO=/path/to/paca_studying_hcmv python3 scripts/23_nontead1_elements.py
 REPO=... HOMER_BIN=<homer>/bin GENOME_2BIT=hg19.2bit SUPP11=elife-101578-supp11-v1.xlsx python3 scripts/24_gc_and_motifs.py
 ```
 
-Скрипт 24 использует выход шага 23 и таблицы DESeq2 шага 3. Окружение: Python + statsmodels; HOMER, twoBitToFa (bioconda `homer`, `ucsc-twobittofa`).
+Скрипт 24 использует выход шага 23 и таблицы DESeq2 шага 3. Окружение: Python + statsmodels (WSL, conda); **HOMER v5.1** (ручная установка `configureHomer.pl` в `/mnt/d/acomys/evol`), twoBitToFa. Версии — `docs/environments/`.
 
 ## Файлы `results/`
 

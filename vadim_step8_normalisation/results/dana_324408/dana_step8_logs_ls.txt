@@ -1,0 +1,23 @@
+total 2075
+drwxr-xr-x 2 vadim.gvozdev cscc-users  66048 Oct 19 12:46 .
+drwxr-xr-x 5 vadim.gvozdev cscc-users  66048 Oct 19 02:26 ..
+-rw-r--r-- 1 vadim.gvozdev cscc-users    770 Oct 19 11:05 SRR27811454_bt2.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users     75 Oct 19 09:40 SRR27811454_dump.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users    771 Oct 19 09:14 SRR27811455_bt2.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users     75 Oct 19 07:49 SRR27811455_dump.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users    771 Oct 19 07:18 SRR27811456_bt2.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users     75 Oct 19 05:37 SRR27811456_dump.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users    771 Oct 19 05:05 SRR27811457_bt2.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users     75 Oct 19 03:38 SRR27811457_dump.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users    354 Oct 19 12:38 SRR27819692_bt2.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users     75 Oct 19 12:31 SRR27819692_dump.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users    354 Oct 19 12:52 SRR27819693_bt2.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users     75 Oct 19 12:46 SRR27819693_dump.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users    354 Oct 19 12:21 SRR27819694_bt2.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users     75 Oct 19 12:14 SRR27819694_dump.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users    354 Oct 19 11:55 SRR27819695_bt2.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users     75 Oct 19 11:46 SRR27819695_dump.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users    354 Oct 19 11:33 SRR27819696_bt2.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users     75 Oct 19 11:24 SRR27819696_dump.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users 119952 Oct 19 03:08 bowtie2_build.log
+-rw-r--r-- 1 vadim.gvozdev cscc-users  11992 Oct 19 02:28 env_build.log

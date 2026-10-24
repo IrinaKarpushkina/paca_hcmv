@@ -80,7 +80,7 @@ AP-1-энхансеры устойчивы.
 python3 vadim_step5_ebox_program/scripts/25_ebox_program.py motifs     # затем models, genes, profiles, tracks
 ```
 
-Окружение: Python 3.10, pandas, statsmodels, pyBigWig, twobitreader, matplotlib.
+Окружение: Python 3.10, pandas, statsmodels, pyBigWig, twobitreader, matplotlib; HOMER v5.1. Какое именно conda-окружение WSL использовалось, не записано — см. `docs/environments/README.md`.
 
 Данные в `_data_local/bw/`:
 - 12 BigWig ATAC/H3K27ac/TEAD1 и 8 BigWig RNA HS68 из GSE254741;

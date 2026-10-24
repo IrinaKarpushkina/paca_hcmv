@@ -1,0 +1,111 @@
+Genes with >=1 distal HiChIP link: 6995; H1 contrast (small TEAD1 tercile, manyAlt vs TEAD1-only): 259 vs 872
+
+0. Reference models
+  Model 2 (step 7, 1c) (n=6426, R2=0.181)
+      ln_all                   -0.224 [-0.267; -0.182]  p=0.0e+00
+      abc_TEAD1_share_HiChIP   +0.028 [-0.057; +0.112]  p=5.2e-01
+  H1 contrast (step 6, M2) (n=1131, R2=0.045)
+      manyAlt                  -0.246 [-0.387; -0.105]  p=6.2e-04
+
+1. Expression level and LFC shrinkage
+  Spearman(baseMean, n elements) = +0.095; Spearman(baseMean, dRNA) = -0.023
+  a. Model 2 + log10 baseMean (n=6426, R2=0.253)
+      ln_all                   -0.204 [-0.246; -0.162]  p=0.0e+00
+      lbm                      +1.112 [+1.013; +1.210]  p=0.0e+00
+  b. H1 contrast + log10 baseMean (n=1131, R2=0.048)
+      manyAlt                  -0.248 [-0.389; -0.107]  p=5.8e-04
+      lbm                      +0.112 [-0.013; +0.237]  p=7.8e-02
+  c. H1 contrast + baseMean + TPM (n=1131, R2=0.131)
+      manyAlt                  -0.258 [-0.395; -0.120]  p=2.4e-04
+  d. Model 2 within baseMean quartiles (shrinkage is negligible in the top quartiles):
+       Q1 (baseMean 2-1191) (n=1515, R2=0.144)
+      ln_all                   -0.169 [-0.268; -0.071]  p=7.1e-04
+       Q2 (baseMean 1193-2294) (n=1621, R2=0.205)
+      ln_all                   -0.248 [-0.327; -0.168]  p=9.8e-10
+       Q3 (baseMean 2294-4730) (n=1637, R2=0.238)
+      ln_all                   -0.138 [-0.211; -0.066]  p=1.8e-04
+       Q4 (baseMean 4738-7878874) (n=1653, R2=0.341)
+      ln_all                   -0.264 [-0.349; -0.179]  p=1.0e-09
+  e. NHDF: apeglm-shrunk vs unshrunk MLE log2FC, same HS68 features (+ log10 baseMean):
+       Model 2, NHDF total_72h shrunk (n=6304, R2=0.165)
+      ln_all                   -0.142 [-0.184; -0.100]  p=4.5e-11
+       H1, NHDF total_72h shrunk (n=1089, R2=0.036)
+      manyAlt                  -0.132 [-0.270; +0.006]  p=6.1e-02
+       Model 2, NHDF total_72h MLE (n=6304, R2=0.161)
+      ln_all                   -0.143 [-0.187; -0.099]  p=1.5e-10
+       H1, NHDF total_72h MLE (n=1089, R2=0.033)
+      manyAlt                  -0.139 [-0.284; +0.006]  p=6.0e-02
+       Model 2, NHDF TT_72h shrunk (n=6324, R2=0.278)
+      ln_all                   -0.140 [-0.178; -0.102]  p=4.7e-13
+       H1, NHDF TT_72h shrunk (n=1096, R2=0.108)
+      manyAlt                  -0.049 [-0.187; +0.089]  p=4.9e-01
+       Model 2, NHDF TT_72h MLE (n=6324, R2=0.263)
+      ln_all                   -0.142 [-0.184; -0.100]  p=4.7e-11
+       H1, NHDF TT_72h MLE (n=1096, R2=0.090)
+      manyAlt                  -0.055 [-0.208; +0.097]  p=4.8e-01
+       Model 2, NHDF total_96h shrunk (n=6178, R2=0.195)
+      ln_all                   -0.115 [-0.159; -0.071]  p=3.0e-07
+       H1, NHDF total_96h shrunk (n=1069, R2=0.080)
+      manyAlt                  -0.189 [-0.335; -0.043]  p=1.1e-02
+       Model 2, NHDF total_96h MLE (n=6178, R2=0.196)
+      ln_all                   -0.117 [-0.162; -0.071]  p=5.3e-07
+       H1, NHDF total_96h MLE (n=1069, R2=0.078)
+      manyAlt                  -0.193 [-0.345; -0.041]  p=1.3e-02
+       Model 2, NHDF TT_96h shrunk (n=6289, R2=0.301)
+      ln_all                   -0.099 [-0.138; -0.060]  p=7.2e-07
+       H1, NHDF TT_96h shrunk (n=1083, R2=0.175)
+      manyAlt                  -0.024 [-0.161; +0.112]  p=7.3e-01
+       Model 2, NHDF TT_96h MLE (n=6289, R2=0.299)
+      ln_all                   -0.102 [-0.143; -0.061]  p=1.0e-06
+       H1, NHDF TT_96h MLE (n=1083, R2=0.173)
+      manyAlt                  -0.021 [-0.163; +0.122]  p=7.8e-01
+
+2. Permutation null (landscape size shuffled within baseMean-decile x gene-class strata)
+  Model 2: ln_all        observed -0.224; null mean +0.017, SD 0.018, 95% [-0.019; +0.052]; permutation p = 5.0e-04 (B=2000)
+  H1 contrast: manyAlt   observed -0.246; null mean -0.001, SD 0.066, 95% [-0.127; +0.131]; permutation p = 5.0e-04 (B=2000)
+
+3. Size vs composition: collinearity
+  r(ln_all, TEAD1 share) = +0.103; VIF ln_all = 1.29, VIF TEAD1 share = 1.39
+  a. TEAD1 and non-TEAD1 element counts as separate terms (n=6426, R2=0.181)
+      ln_N                     -0.102 [-0.145; -0.059]  p=3.0e-06
+      ln_T                     -0.168 [-0.217; -0.119]  p=1.3e-11
+
+4. Stitched clusters (12.5 kb, ROSE-style) of 20867 HiChIP-linked elements: 14157 clusters, 981 super-enhancer-like (3131 elements, signal cutoff 1.41)
+  genes with an SE-like cluster: 2158 / 6995; median elements 7 vs 3
+  median dRNA: SE genes -0.214, others -0.070
+  a. Model 2 + has SE-like cluster (n=6426, R2=0.181)
+      ln_all                   -0.238 [-0.287; -0.189]  p=0.0e+00
+      hasSE                    +0.039 [-0.025; +0.103]  p=2.3e-01
+  b. number of independent clusters vs elements per cluster (n=6426, R2=0.182)
+      ln_clusters              -0.269 [-0.321; -0.218]  p=0.0e+00
+      el_per_cluster           -0.033 [-0.090; +0.024]  p=2.5e-01
+  c. elements and clusters together (n=6426, R2=0.182)
+      ln_all                   -0.055 [-0.178; +0.067]  p=3.8e-01
+      ln_clusters              -0.209 [-0.358; -0.061]  p=5.7e-03
+  d. genes with >= 4 elements only: SE vs dispersed (n=3372, R2=0.217)
+      ln_all                   -0.475 [-0.574; -0.376]  p=0.0e+00
+      hasSE                    +0.107 [+0.029; +0.185]  p=7.4e-03
+
+5. Sharing: elements linked to one gene (private) vs to several genes (shared)
+  elements linked to >1 gene: 0.42; median genes per element 1
+  a. Model 2 + mean log(genes per element) (n=6426, R2=0.185)
+      ln_all                   -0.221 [-0.263; -0.179]  p=0.0e+00
+      mean_lshare              +0.129 [+0.081; +0.178]  p=1.8e-07
+  b. private and shared counts as separate terms (n=6426, R2=0.188)
+      ln_private               -0.232 [-0.271; -0.193]  p=0.0e+00
+      ln_shared                -0.056 [-0.094; -0.018]  p=3.7e-03
+
+6. Count vs total contact vs distance (same genes)
+    count only (n=6426, R2=0.181)
+      ln_all                   -0.224 [-0.267; -0.182]  p=0.0e+00
+    total contact only (n=6426, R2=0.189)
+      l_sum_cc                 -0.158 [-0.181; -0.134]  p=0.0e+00
+    mean distance only (n=6426, R2=0.167)
+      l_mean_dist              +0.004 [-0.058; +0.066]  p=8.9e-01
+    count + contact + distance (n=6426, R2=0.190)
+      ln_all                   +0.122 [+0.014; +0.231]  p=2.7e-02
+      l_sum_cc                 -0.222 [-0.281; -0.163]  p=1.7e-13
+      l_mean_dist              -0.139 [-0.232; -0.046]  p=3.4e-03
+  Spearman(n elements, total contact) = +0.847
+
+written: report.txt, alternatives_summary.tsv
