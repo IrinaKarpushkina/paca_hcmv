@@ -1,0 +1,8 @@
+synthetic syn_dist: effect mean 3.893, sd 3.962, share > 0 0.803; ceiling R2 0.10
+syn_dist__cnn_transformer__true__w500: tracks (6995, 500, 11), genes 6995
+  fold 0 done (497s)
+  fold 1 done (1009s)
+  fold 2 done (1555s)
+  fold 3 done (2069s)
+  fold 4 done (2599s)
+{"target": "syn_dist", "arch": "cnn_transformer", "mode": "true", "window_kb": 500, "R2": 0.08668856080891807, "R2_seeds": [0.08058607654540528, 0.08179993859575918, 0.07732454585969484], "seconds": 2599, "R2_seed_sd": 0.0018897437696135098, "r_with_effect": 0.871187388738251}

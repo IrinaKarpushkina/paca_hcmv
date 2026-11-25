@@ -1,0 +1,7 @@
+real__cnn_bilstm__distal50__w500: tracks (6995, 500, 11), genes 6995
+  fold 0 done (248s)
+  fold 1 done (565s)
+  fold 2 done (849s)
+  fold 3 done (1125s)
+  fold 4 done (1436s)
+{"target": "real", "arch": "cnn_bilstm", "mode": "distal50", "window_kb": 500, "R2": 0.3906396980485931, "R2_seeds": [0.3792389373860249, 0.36402573552143513, 0.3597963261349697], "seconds": 1436, "R2_seed_sd": 0.008348949015632887}

@@ -1,0 +1,8 @@
+synthetic syn_dist: effect mean 3.893, sd 3.962, share > 0 0.803; ceiling R2 0.10
+syn_dist__cnn_bilstm__true__w500: tracks (6995, 500, 11), genes 6995
+  fold 0 done (146s)
+  fold 1 done (326s)
+  fold 2 done (537s)
+  fold 3 done (705s)
+  fold 4 done (848s)
+{"target": "syn_dist", "arch": "cnn_bilstm", "mode": "true", "window_kb": 500, "R2": 0.03355777614130062, "R2_seeds": [0.027882611098013377, 0.0334179139372881, 0.027163395366286536], "seconds": 848, "R2_seed_sd": 0.002794356442431974, "r_with_effect": 0.5226643866863943}

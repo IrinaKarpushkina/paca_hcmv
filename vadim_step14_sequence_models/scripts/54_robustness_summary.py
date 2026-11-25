@@ -48,7 +48,7 @@ for t in ['syn_count', 'real']:
                 IS.append(dict(target=t, arch=a, edit=nm, k=k, mean=g[k].mean(), se=g[k].std() / np.sqrt(len(g)), share_neg=(g[k] < 0).mean(), n=len(g)))
 IS = pd.DataFrame(IS); IS.to_csv(OUT / 'robustness_insilico.tsv', sep='\t', index=False); log(IS.round(4).to_string(index=False))
 
-fig, ax = plt.subplots(1, 4, figsize=(22, 5), gridspec_kw=dict(wspace=0.4))
+fig, ax = plt.subplots(1, 4, figsize=(22, 5), gridspec_kw=dict(wspace=0.75))
 C = {'cnn_bilstm': '#4C78A8', 'cnn_transformer': '#E45756'}
 a = ax[0]; modes = ['true', 'shuffled', 'shuffled_pos']; tg = ['syn_order', 'syn_dist', 'syn_count']
 x = np.arange(len(tg)); wdt = 0.13
@@ -56,9 +56,9 @@ for j, (ar, m) in enumerate([(ar, m) for ar in C for m in modes]):
     v = [res[(res.target == t) & (res.arch == ar) & (res['mode'] == m)].R2.mean() for t in tg]
     a.bar(x + (j - 2.5) * wdt, v, wdt, color=C[ar], alpha={'true': 1, 'shuffled': 0.35, 'shuffled_pos': 0.65}[m],
           label=f'{ar.replace("cnn_", "CNN+")} {m}')
-a.axhline(0.10, color='k', ls=':', lw=1); a.text(2.45, 0.102, 'ceiling', fontsize=8, ha='right')
-a.set_xticks(x); a.set_xticklabels(['needs ORDER', 'needs POSITION', 'needs COUNT only']); a.set_ylabel('out-of-fold R² (synthetic)')
-a.legend(fontsize=7, ncol=2); a.set_title('A  Positive controls: can each model see a planted effect?', fontsize=10)
+a.axhline(0.10, color='k', ls=':', lw=1); a.text(-0.4, 0.102, 'attainable', fontsize=8)
+a.set_xticks(x); a.set_xticklabels(['needs\nORDER', 'needs\nPOSITION', 'needs\nCOUNT only']); a.set_ylabel('out-of-fold R² (synthetic)')
+a.set_ylim(0, 0.13); a.legend(fontsize=7, ncol=2, loc='upper left'); a.set_title('A  Positive controls: can each model see a planted effect?', fontsize=10)
 b = ax[1]
 for i, ar in enumerate(C):
     d = RM[RM.arch == ar]
@@ -75,7 +75,7 @@ c.set_title('C  Does a longer window dilute the signal?', fontsize=10)
 d_ = ax[3]
 for (t, ar), g in IS[IS.edit == 'insertion'].groupby(['target', 'arch']):
     d_.errorbar(g.k, g['mean'], yerr=1.96 * g.se, marker='o', color=C[ar], ls='-' if t == 'syn_count' else '--', capsize=3,
-                label=f'{ar.replace("cnn_", "CNN+")} — {"synthetic count (known: negative)" if t == "syn_count" else "real ΔRNA"}')
+                label=f'{ar.replace("cnn_", "CNN+")} — {"synthetic count (planted: positive)" if t == "syn_count" else "real ΔRNA"}')
 d_.axhline(0, color='grey', lw=0.8); d_.set_xscale('log', base=2); d_.set_xticks([1, 2, 4, 8]); d_.set_xticklabels([1, 2, 4, 8])
 d_.set_xlabel('k copies of own linked active bins inserted'); d_.set_ylabel('change in prediction'); d_.legend(fontsize=7)
 d_.set_title('D  Does the insertion test work when the answer is known?', fontsize=10)

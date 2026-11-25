@@ -1,0 +1,14 @@
+synthetic syn_count: effect mean 4.640, sd 4.248, share > 0 0.844; ceiling R2 0.10
+syn_count__cnn_transformer__true__w500: tracks (6995, 500, 11), genes 6995
+  fold 0 done (572s)
+  fold 1 done (1056s)
+  fold 2 done (1698s)
+  fold 3 done (2372s)
+  fold 4 done (2925s)
+{"target": "syn_count", "arch": "cnn_transformer", "mode": "true", "window_kb": 500, "R2": 0.09609958271018415, "R2_seeds": [0.0893221466359343, 0.09302363796859792, 0.08922656314347643], "seconds": 2925, "R2_seed_sd": 0.0017678597077755312, "r_with_effect": 0.901925941958762}
+in silico insertion k=1: mean +0.0111 (se 0.0002), share < 0 0.03, n 5193
+in silico insertion k=2: mean +0.0225 (se 0.0003), share < 0 0.01, n 5193
+in silico insertion k=4: mean +0.0490 (se 0.0006), share < 0 0.00, n 5193
+in silico insertion k=8: mean +0.1066 (se 0.0010), share < 0 0.00, n 5193
+in silico deletion k=1: mean -0.0447 (se 0.0003), share < 0 1.00, n 5193
+in silico deletion k=2: mean -0.0916 (se 0.0006), share < 0 1.00, n 5193

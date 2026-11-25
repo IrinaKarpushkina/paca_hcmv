@@ -1,0 +1,7 @@
+real__cnn_transformer__shuffled_pos__w500: tracks (6995, 500, 12), genes 6995
+  fold 0 done (1130s)
+  fold 1 done (2244s)
+  fold 2 done (3524s)
+  fold 3 done (4435s)
+  fold 4 done (5074s)
+{"target": "real", "arch": "cnn_transformer", "mode": "shuffled_pos", "window_kb": 500, "R2": 0.36185467968876617, "R2_seeds": [0.34810262395023617, 0.347831930676613, 0.3230642444079467], "seconds": 5074, "R2_seed_sd": 0.011739922430442242}

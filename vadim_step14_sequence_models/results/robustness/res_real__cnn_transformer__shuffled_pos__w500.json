@@ -1,0 +1,1 @@
+{"target": "real", "arch": "cnn_transformer", "mode": "shuffled_pos", "window_kb": 500, "R2": 0.36185467968876617, "R2_seeds": [0.34810262395023617, 0.347831930676613, 0.3230642444079467], "seconds": 5074, "R2_seed_sd": 0.011739922430442242}

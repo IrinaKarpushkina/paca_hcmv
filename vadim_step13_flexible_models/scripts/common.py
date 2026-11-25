@@ -95,3 +95,19 @@ def ols_fit_predict(Xtr, ytr, Xte):
     A = np.column_stack([np.ones(len(Xtr)), (Xtr - mu) / sd]); B = np.column_stack([np.ones(len(Xte)), (Xte - mu) / sd])
     b = np.linalg.lstsq(A, ytr, rcond=None)[0]
     return B @ b
+
+
+# ---- v2 (comparable with step 11): 6 chromosome blocks via GroupKFold, chromosome bootstrap, no baseMean
+def folds6(G):
+    from sklearn.model_selection import GroupKFold
+    f = np.full(len(G), -1)
+    for k, (_, te) in enumerate(GroupKFold(n_splits=6).split(G, groups=G.chr.values)): f[te] = k
+    return f
+
+
+def chrom_boot(chrs, idx, rng):
+    """Resample whole chromosomes (with replacement) among the genes in idx."""
+    by = {}
+    for i in idx: by.setdefault(chrs[i], []).append(i)
+    keys = list(by)
+    return np.concatenate([by[k] for k in rng.choice(keys, len(keys))])
