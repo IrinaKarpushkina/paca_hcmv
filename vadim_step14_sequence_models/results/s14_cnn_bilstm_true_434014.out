@@ -1,0 +1,31 @@
+Wed Nov 25 01:01:17 +04 2026
+cnn_bilstm_true: genes 6995, tracks (6995, 500, 11), channels [np.str_('ATAC_UI'), np.str_('ATAC_HCMV'), np.str_('K27_UI'), np.str_('K27_HCMV'), np.str_('TEAD1_UI'), np.str_('TEAD1_HCMV'), np.str_('CTCF_UI'), np.str_('CTCF_HCMV'), np.str_('HiChIP_UI'), np.str_('HiChIP_HCMV'), np.str_('TSS_other')]; active bins per gene median 29
+  fold 0 seed 1: 29 epochs (60s)
+  fold 0 seed 2: 24 epochs (105s)
+  fold 1 seed 1: 22 epochs (147s)
+  fold 1 seed 2: 38 epochs (219s)
+  fold 2 seed 1: 36 epochs (294s)
+  fold 2 seed 2: 20 epochs (337s)
+  fold 3 seed 1: 38 epochs (410s)
+  fold 3 seed 2: 16 epochs (442s)
+  fold 4 seed 1: 21 epochs (482s)
+  fold 4 seed 2: 18 epochs (518s)
+
+cnn_bilstm_true: out-of-fold R2 = 0.3640
+H1 contrast on OOF predictions (manyAlt - TEAD1-only): -0.071 (observed -0.246)
+share of |attribution| on active bins: 0.280 (active bins are 0.066 of all bins)
+|attribution| upstream 0.628 vs downstream 0.642; within +-20 kb 0.075 of total
+
+in silico deletion of k own active bins (held-out genes with >= 4 active bins, n = 6830): change in prediction
+  k = 1: mean +0.0020 [+0.0013; +0.0025], share > 0: 0.65
+  k = 2: mean +0.0042 [+0.0034; +0.0050], share > 0: 0.67
+  k = 4: mean +0.0064 [+0.0052; +0.0075], share > 0: 0.68
+
+in silico insertion of k own active bins (held-out genes with >= 4 active bins, n = 6830): change in prediction
+  k = 1: mean +0.0031 [+0.0026; +0.0036], share > 0: 0.54
+  k = 2: mean +0.0059 [+0.0052; +0.0067], share > 0: 0.57
+  k = 4: mean +0.0101 [+0.0089; +0.0112], share > 0: 0.58
+  k = 8: mean +0.0163 [+0.0149; +0.0180], share > 0: 0.58
+
+done in 522s
+Wed Nov 25 01:10:03 +04 2026

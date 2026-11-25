@@ -1,0 +1,6 @@
+variant	beta	lo	hi
+context_only	-0.095	-0.18	-0.011
+mean	-0.09	-0.168	-0.012
+sum	-0.044	-0.124	0.036
+mean+sum	-0.088	-0.164	-0.012
+sum_noTEAD1	-0.095	-0.174	-0.017
