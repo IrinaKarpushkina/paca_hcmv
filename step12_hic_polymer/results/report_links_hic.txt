@@ -1,0 +1,25 @@
+Links placed in hg38: 35469; median Hi-C 3x3 count mock72 r1 38, r2 49; links with >=10 reads in pooled mock: 0.97
+
+=== Hi-C contact change at HiChIP links, inf72 vs mock72 (log2 CPM) ===
+               n  HiChIP_dC  HiChIP_dC_kr  HiC_dH  HiC_expected  HiC_obs_minus_exp
+bin                                                                               
+<50kb       4424      0.148         0.249   0.100         0.033              0.056
+50-200kb   11889     -0.224        -0.004  -0.016         0.030             -0.045
+200-500kb  11415     -0.496        -0.219  -0.123         0.050             -0.170
+>500kb      7741     -0.822        -0.391  -0.289        -0.003             -0.266
+  dH_72: slope per 10x distance -0.294 [-0.314;-0.274]; + own dK27/dATAC -0.291; dK27 +0.012 p=2.1e-02
+  dH_obsexp_72: slope per 10x distance -0.255 [-0.275;-0.235]; + own dK27/dATAC -0.252; dK27 +0.010 p=6.0e-02
+  corr(HiChIP dC, Hi-C dH) over links: pearson 0.406, spearman 0.383; with obs-exp 0.371
+  well-covered links (>=20 mock reads, n=31996): spearman(dC, dH) 0.396; median dH by bin <50kb +0.100, 50-200kb -0.017, 200-500kb -0.131, >500kb -0.305
+
+=== Hi-C contact change at HiChIP links, inf96 vs mock72 (log2 CPM) ===
+               n  HiChIP_dC  HiChIP_dC_kr  HiC_dH  HiC_expected  HiC_obs_minus_exp
+bin                                                                               
+<50kb       4424      0.148         0.249   0.225         0.051              0.166
+50-200kb   11889     -0.224        -0.004  -0.075        -0.052             -0.027
+200-500kb  11415     -0.496        -0.219  -0.167        -0.053             -0.113
+>500kb      7741     -0.822        -0.391  -0.305        -0.101             -0.187
+  dH_96: slope per 10x distance -0.427 [-0.449;-0.404]; + own dK27/dATAC -0.418; dK27 +0.026 p=1.2e-05
+  dH_obsexp_96: slope per 10x distance -0.311 [-0.333;-0.289]; + own dK27/dATAC -0.302; dK27 +0.026 p=1.2e-05
+  corr(HiChIP dC, Hi-C dH) over links: pearson 0.368, spearman 0.354; with obs-exp 0.321
+  well-covered links (>=20 mock reads, n=31996): spearman(dC, dH) 0.357; median dH by bin <50kb +0.225, 50-200kb -0.075, 200-500kb -0.172, >500kb -0.286

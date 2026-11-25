@@ -1,0 +1,62 @@
+active distal elements: 44012; TEAD1 peak 0.58; HiChIP-linked 0.47
+motif frequency (TEAD1-peak / non-peak): TEADany 0.41/0.15; AP1any 0.48/0.40; TWIST 0.03/0.03; TCF4 0.31/0.33
+continuous TEAD1 (±250 bp): rho(dT_cont, DiffBind dT) on peak elements = 0.93; replicate agreement of dT_cont r = 0.69
+median dT_cont and dAct by decile of UI TEAD1 signal (non-peak elements in deciles 1-9 show the sub-threshold continuum):
+       peak_share  dT_cont   dAct     n
+T_dec                                  
+0           0.011    0.273 -0.041  4402
+1           0.020   -0.123 -0.333  4401
+2           0.048   -0.368 -0.498  4401
+3           0.195   -0.611 -0.652  4401
+4           0.616   -0.850 -0.768  4401
+5           0.896   -1.104 -0.866  4401
+6           0.978   -1.351 -0.935  4401
+7           0.996   -1.610 -1.028  4401
+8           1.000   -1.941 -1.133  4401
+9           1.000   -2.161 -1.206  4402
+
+=== G7.1 element activity change by class (all active elements; medians) ===
+                                     n   dAct   dK27  dATAC  dT_cont  lT_UI
+cl                                                                         
+1 TEAD1 peak                     25350 -0.981 -1.293 -0.612   -1.442 -1.978
+2 composite TEAD+AP-1 (no peak)    921 -0.564 -0.938 -0.168   -0.474 -3.332
+3 TEAD motif only (no peak)       1810 -0.624 -0.788 -0.369   -0.398 -3.390
+4 AP-1 only (no peak)             6457 -0.508 -0.950 -0.053   -0.370 -3.524
+5 neither (ref)                   9474 -0.323 -0.618  0.048   -0.178 -3.703
+  dAct    (n=44012) vs 'neither', adj GC,GC²,baseline: c_1:-0.035[-0.05;-0.02] | c_2:+0.083[+0.04;+0.12] | c_3:-0.135[-0.16;-0.11] | c_4:+0.137[+0.12;+0.16]
+  dK27    (n=44009) vs 'neither', adj GC,GC²,baseline: c_1:-0.122[-0.14;-0.11] | c_2:-0.077[-0.11;-0.04] | c_3:-0.061[-0.09;-0.04] | c_4:-0.064[-0.08;-0.05]
+  dATAC   (n=43974) vs 'neither', adj GC,GC²,baseline: c_1:+0.052[+0.03;+0.08] | c_2:+0.242[+0.18;+0.30] | c_3:-0.209[-0.25;-0.16] | c_4:+0.337[+0.31;+0.36]
+  dT_cont (n=44012) vs 'neither', adj GC,GC²,baseline: c_1:-0.861[-0.88;-0.85] | c_2:-0.092[-0.12;-0.06] | c_3:-0.126[-0.15;-0.10] | c_4:+0.020[+0.00;+0.04]
+  dAct + continuous UI TEAD1 signal: c_1:+0.026 | c_2:+0.093 | c_3:-0.123 | c_4:+0.135 | lT_UI -0.045 [-0.053;-0.036] p=1.3e-24
+  dAct + continuous TEAD1 loss:      c_1:+0.257 | c_2:+0.114 | c_3:-0.093 | c_4:+0.130 | dT_cont +0.339 [+0.330;+0.348] p=0.0e+00
+  dAct: TEAD1-peak minus composite = -0.117, p=3.8e-09
+  dAct: AP-1-only vs neither = +0.137, p=4.6e-47
+/sessions/rcw-01b6sm4xq4h88y9xjthu2bsa/mnt/paca_studying_hcmv/step11_nonlinear/scripts/h_hyp_batch2.py:99: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  A=L.groupby('gene_id').apply(agg).reset_index()
+
+=== G7.2 gene level (n genes with aggregates 6995) ===
+  correlations: cT_load~abc_TEAD1_share_HiChIP +0.65, cT_loss~dT_dist +0.82, sh_comp~sh_peak -0.11, cT_load~l_sum_cc +0.17
+-- HS68 n=6426
+   peak-based (model 2 style): l_sum_cc -0.122 [-0.149;-0.095] p=3.9e-19 | dT_dist +0.062 [+0.026;+0.099] p=7.5e-04  R2=0.1929
+   + binary TEAD1 share:       abc_TEAD1_share_HiChIP +0.024 [-0.060;+0.109] p=5.7e-01  R2=0.1930
+   continuous composition:     l_sum_cc -0.127 [-0.154;-0.101] p=1.9e-21 | cT_loss +0.161 [+0.104;+0.217] p=2.7e-08 | cT_load +0.058 [+0.019;+0.097] p=3.8e-03 | sh_comp +0.153 [-0.146;+0.453] p=3.2e-01 | sh_AP1 +0.032 [-0.034;+0.098] p=3.5e-01  R2=0.1961
+-- NHDF tot72 n=6304
+   peak-based (model 2 style): l_sum_cc -0.088 [-0.114;-0.061] p=1.1e-10 | dT_dist +0.095 [+0.061;+0.130] p=6.1e-08  R2=0.1682
+   + binary TEAD1 share:       abc_TEAD1_share_HiChIP -0.024 [-0.105;+0.057] p=5.6e-01  R2=0.1682
+   continuous composition:     l_sum_cc -0.098 [-0.124;-0.072] p=2.1e-13 | cT_loss +0.187 [+0.133;+0.241] p=8.7e-12 | cT_load +0.062 [+0.024;+0.099] p=1.2e-03 | sh_comp +0.213 [-0.090;+0.516] p=1.7e-01 | sh_AP1 -0.045 [-0.110;+0.020] p=1.8e-01  R2=0.1721
+-- NHDF TT72 n=6324
+   peak-based (model 2 style): l_sum_cc -0.127 [-0.152;-0.101] p=1.1e-22 | dT_dist +0.075 [+0.042;+0.108] p=6.5e-06  R2=0.2363
+   + binary TEAD1 share:       abc_TEAD1_share_HiChIP -0.046 [-0.123;+0.031] p=2.4e-01  R2=0.2364
+   continuous composition:     l_sum_cc -0.135 [-0.160;-0.110] p=3.3e-26 | cT_loss +0.153 [+0.102;+0.203] p=4.1e-09 | cT_load +0.050 [+0.014;+0.086] p=6.4e-03 | sh_comp +0.132 [-0.129;+0.392] p=3.2e-01 | sh_AP1 -0.038 [-0.101;+0.025] p=2.4e-01  R2=0.2391
+-- NHDF TT96 n=6289
+   peak-based (model 2 style): l_sum_cc -0.104 [-0.132;-0.077] p=6.8e-14 | dT_dist +0.110 [+0.075;+0.145] p=8.2e-10  R2=0.2224
+   + binary TEAD1 share:       abc_TEAD1_share_HiChIP -0.049 [-0.133;+0.035] p=2.5e-01  R2=0.2226
+   continuous composition:     l_sum_cc -0.115 [-0.142;-0.089] p=2.7e-17 | cT_loss +0.225 [+0.169;+0.281] p=2.5e-15 | cT_load +0.071 [+0.031;+0.111] p=4.7e-04 | sh_comp +0.055 [-0.254;+0.364] p=7.3e-01 | sh_AP1 -0.048 [-0.116;+0.019] p=1.6e-01  R2=0.2278
+
+  chromosome-blocked CV R2, base (size+covariates+activity shape) vs + continuous composition:
+   HS68                                     ols: 0.1868 -> 0.1869  dR2 +0.0001 [-0.0022;+0.0023]
+   HS68                                     gbm: 0.2300 -> 0.2312  dR2 +0.0012 [-0.0022;+0.0039]
+   NHDF TT72 (trained on NHDF, same features) ols: 0.2300 -> 0.2316  dR2 +0.0016 [-0.0009;+0.0036]
+   NHDF TT72 (trained on NHDF, same features) gbm: 0.2573 -> 0.2638  dR2 +0.0065 [+0.0014;+0.0113]
+
+done

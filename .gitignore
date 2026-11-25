@@ -17,3 +17,11 @@ results/data/*.tar*
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Локальные данные и окружения (не для git)
+_data_local/
+paca_studying_hcmv/
+wheels/
+*.whl
+*.part.*
+Molecular Biology.pdf

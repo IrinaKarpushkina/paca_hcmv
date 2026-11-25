@@ -1,0 +1,22 @@
+dC_gene = gene-level HiChIP contact change (step 9). Question: does contact loss carry the size and distance effects?
+corr(wdist, dC_gene) -0.49; corr(l_sum_cc, dC_gene) -0.03; corr(wdist,l_sum_cc) -0.37; corr(wdist,log_len) -0.01
+-- HS68
+   bins+wdist n=6426 ln_far -0.117 [-0.158;-0.077] p=1.6e-08 | wdist +0.063 [-0.037;+0.163] p=2.1e-01
+   no dC   : l_sum_cc -0.136 [-0.165;-0.108] p=4.0e-21 | wdist -0.116 [-0.184;-0.048] p=7.8e-04
+   with dC : l_sum_cc -0.116 [-0.144;-0.088] p=7.7e-16 | wdist +0.140 [+0.058;+0.222] p=8.3e-04 | dC_gene +0.322 [+0.268;+0.376] p=3.5e-31  R2=0.214
+-- NHDF tot72
+   bins+wdist n=6304 ln_far -0.072 [-0.111;-0.033] p=3.3e-04 | wdist -0.001 [-0.097;+0.095] p=9.8e-01
+   no dC   : l_sum_cc -0.102 [-0.131;-0.074] p=2.1e-12 | wdist -0.118 [-0.185;-0.051] p=5.9e-04
+   with dC : l_sum_cc -0.087 [-0.116;-0.059] p=1.8e-09 | wdist +0.068 [-0.013;+0.149] p=1.0e-01 | dC_gene +0.233 [+0.180;+0.286] p=9.2e-18  R2=0.181
+-- NHDF tot96
+   bins+wdist n=6178 ln_far -0.067 [-0.109;-0.025] p=1.6e-03 | wdist +0.034 [-0.068;+0.136] p=5.1e-01
+   no dC   : l_sum_cc -0.090 [-0.120;-0.060] p=2.8e-09 | wdist -0.061 [-0.130;+0.007] p=8.0e-02
+   with dC : l_sum_cc -0.075 [-0.105;-0.046] p=7.3e-07 | wdist +0.131 [+0.047;+0.214] p=2.1e-03 | dC_gene +0.240 [+0.184;+0.296] p=4.9e-17  R2=0.203
+-- NHDF TT72
+   bins+wdist n=6324 ln_far -0.096 [-0.133;-0.059] p=5.0e-07 | wdist +0.045 [-0.048;+0.137] p=3.4e-01
+   no dC   : l_sum_cc -0.139 [-0.166;-0.112] p=3.0e-24 | wdist -0.097 [-0.161;-0.034] p=2.6e-03
+   with dC : l_sum_cc -0.123 [-0.150;-0.096] p=3.3e-19 | wdist +0.106 [+0.031;+0.182] p=5.8e-03 | dC_gene +0.256 [+0.206;+0.306] p=2.4e-23  R2=0.251
+-- NHDF TT96
+   bins+wdist n=6289 ln_far -0.117 [-0.157;-0.077] p=1.2e-08 | wdist +0.065 [-0.033;+0.163] p=1.9e-01
+   no dC   : l_sum_cc -0.119 [-0.148;-0.090] p=5.0e-16 | wdist -0.120 [-0.185;-0.054] p=3.6e-04
+   with dC : l_sum_cc -0.108 [-0.137;-0.079] p=2.6e-13 | wdist +0.023 [-0.058;+0.104] p=5.7e-01 | dC_gene +0.178 [+0.123;+0.233] p=2.0e-10  R2=0.230

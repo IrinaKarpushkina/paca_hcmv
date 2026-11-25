@@ -1,0 +1,21 @@
+genes with a clean >=10 kb downstream window: 7153
+TT96_mA median body 0.61 down 0.15
+TT96_mB median body 0.58 down 0.15
+TT96_iA median body 0.82 down 0.26
+TT96_iB median body 0.94 down 0.26
+TT72_mA median body 0.63 down 0.15
+TT72_mB median body 0.70 down 0.16
+TT72_iA median body 0.66 down 0.19
+TT72_iB median body 0.89 down 0.23
+tot96_mA median body 0.57 down 0.09
+tot96_mB median body 0.58 down 0.10
+tot96_iA median body 0.59 down 0.11
+tot96_iB median body 0.58 down 0.10
+tot72_mA median body 0.68 down 0.17
+tot72_mB median body 0.66 down 0.11
+tot72_iA median body 0.61 down 0.10
+tot72_iB median body 0.71 down 0.13
+TT72 expressed genes 3143 median RT mock -2.72, median dRT +0.401 (IQR -0.07..0.87), frac dRT>0 0.71; median log2 down inf/mock +0.10, body -0.28
+TT96 expressed genes 3143 median RT mock -2.73, median dRT +0.716 (IQR 0.17..1.24), frac dRT>0 0.80; median log2 down inf/mock +0.42, body -0.25
+tot72 expressed genes 3143 median RT mock -2.70, median dRT -0.072 (IQR -0.93..0.57), frac dRT>0 0.48; median log2 down inf/mock -0.35, body -0.22
+tot96 expressed genes 3143 median RT mock -2.88, median dRT +0.336 (IQR -0.43..0.99), frac dRT>0 0.62; median log2 down inf/mock -0.10, body -0.42

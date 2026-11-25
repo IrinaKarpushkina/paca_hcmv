@@ -2,9 +2,11 @@
 
 Ответы на вопросы о `_data_local/`, шаге 8, окружениях и состоянии ветки. Цель — чтобы по этому файлу,
 [`SETUP.md`](../SETUP.md) (раздел 5) и содержимому GitHub можно было восстановить репозиторий до того же
-состояния. Ветка `vadim/step1-distal-landscape`, коммит `06e84d0`.
+состояния. Ветка `vadim/step1-distal-landscape`, коммиты `06e84d0` и `ba282db`.
 
 ## 1. Архив `_data_local/` и контрольные суммы
+
+> Можешь выложить `_data_local/` архивом (Drive или DANA)? Или хотя бы прислать контрольные суммы: `cd _data_local && find . -type f | sort | xargs sha256sum > SHA256SUMS`.
 
 * Целиком (≈ 6,2 ГБ) каталог не выкладывался: все тяжёлые файлы публичные и скачиваются заново.
 * Контрольные суммы всех 36 файлов посчитаны 24.10.2026 командой
@@ -14,6 +16,8 @@
   `ext/`, `geo/*.loops.tsv.gz`, `bw/urls.txt`, `bw/dl.sh`, `SHA256SUMS`.
 
 ## 2. Откуда `supp5.xlsx`
+
+> Откуда `supp5.xlsx`? В нашем манифесте написано, что supp5 и supp7 в статье не опубликованы. Какая это версия или источник?
 
 | | |
 |---|---|
@@ -30,6 +34,8 @@ supp7 v1 тоже опубликован: SHA-256 `a7165e64870b8fd61e106f3f8de1c
 
 ## 3. HRT Atlas и refGene
 
+> Откуда `HRT_Atlas_Housekeeping_GenesHuman.csv` и когда ты скачивал его и `refGene.txt.gz`?
+
 | файл | источник | загружен (UTC) |
 |---|---|---|
 | `ext/HRT_Atlas_Housekeeping_GenesHuman.csv` | `https://housekeeping.unicamp.br/Housekeeping_GenesHuman.csv` (HRT Atlas; при сохранении переименован) | 18.10.2026, 22:33 |
@@ -38,6 +44,8 @@ supp7 v1 тоже опубликован: SHA-256 `a7165e64870b8fd61e106f3f8de1c
 URL HRT Atlas восстановлен по логам Claude Code в WSL; refGene — из `bw/urls.txt`.
 
 ## 4. Джоб 324408 (шаг 8)
+
+> Чем закончилась задача 324408 (шаг 8)? Если досчиталась, пришли, пожалуйста, `viral_fraction.tsv` и логи.
 
 Досчитался: старт 19.10.2026 02:29, `DONE` 12:52 (+04). В stderr только предупреждения bowtie2 о наборе инструкций CPU.
 Первая попытка 324407 упала при распаковке micromamba (`tar: Child returned status 2`).
@@ -61,11 +69,15 @@ bigWig в GEO нормированы BPM по выравниванию толь�
 
 ## 5. Незапушенные изменения и README шага 6
 
-* После `aa7606c` всё, что было локально, закоммичено в `06e84d0` (шаг 10, результаты джоба 324408, SETUP.md раздел 5,
-  `docs/data_local/`, `docs/environments/`, README шагов 4–5, backup-слайды, handoff 20.10).
+> Есть ли незапушенные изменения после `aa7606c`? Будет ли README шага 6?
+
+* После `aa7606c` всё, что было локально, закоммичено и запушено: `06e84d0` (шаг 10, результаты джоба 324408, SETUP.md раздел 5,
+  `docs/data_local/`, `docs/environments/`, README шагов 4–5, backup-слайды, handoff 20.10) и `ba282db` (этот файл). Незапушенных изменений нет.
 * README шага 6 пока нет: есть `vadim_step6_h1_explain/scripts/26_h1_explain.py` и `results/report.txt`.
 
 ## 6. Окружения и HOMER
+
+> Можешь прислать `pip freeze` окружения, где считались шаги 4–9, и версию HOMER?
 
 Подробно — [`docs/environments/README.md`](environments/README.md), там же `pip freeze` и `conda env`.
 
@@ -80,6 +92,8 @@ bigWig в GEO нормированы BPM по выравниванию толь�
 `scenic_stable`) использовалось, не записано (их `pip freeze` сохранены). `twobitreader` ни в одном окружении не найден.
 
 ## 7. Чем качался `_data_local/`
+
+> Чем ты качал `_data_local/`?
 
 Отдельного скрипта-загрузчика нет: `fetch_data_local.sh` не существует ни в одной ветке, ни в WSL, ни на DANA.
 SETUP.md до 24.10 описывал только `results/data/` (данные воспроизведения статьи).
