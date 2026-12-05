@@ -1,0 +1,82 @@
+A2 ATAC: 44012 active distal elements; classes unlinked 23145, private 10746, shared 6990, SE 3131
+reliability of log mock signal between UI replicates: r = 0.982 (noise in x attenuates M1 toward M0: conservative)
+  pairing UI1->HCMV1 done (2 s)
+  pairing UI1->HCMV2 done (4 s)
+  pairing UI2->HCMV1 done (7 s)
+  pairing UI2->HCMV2 done (9 s)
+noise (BPM*bp units): UI kappa 1.17 phi 0.000898; HCMV kappa 3.17 phi 0.0008; HCMV/UI kappa ratio 2.72 (~ inverse effective depth ratio); global retention c = 0.858
+
+Models (cross-validated log-likelihood, folds = chromosomes; SE from element-level paired differences):
+   pairing model  npar      aic  d_cvll_vs_M0  d_cvll_vs_M0_se  d_cvll_vs_M1  d_cvll_vs_M1_se
+UI1->HCMV1    M0     5 -16536.0           0.0              0.0       -2497.2             63.1
+UI1->HCMV1    M1     7 -21533.1        2497.2             63.1           0.0              0.0
+UI1->HCMV1   M1c     7 -16532.0          -0.0              0.0       -2497.2             63.1
+UI1->HCMV1    M2    10 -21529.3        2493.1             63.1          -4.2              1.8
+UI1->HCMV1  Mmix     6 -21499.6        2481.9             63.4         -15.3              5.5
+UI1->HCMV1  Mspl    11 -21570.0        2515.1             63.7          17.9              6.5
+UI1->HCMV2    M0     5 -15509.5           0.0              0.0       -2242.2             60.0
+UI1->HCMV2    M1     7 -19996.0        2242.2             60.0           0.0              0.0
+UI1->HCMV2   M1c     7 -15505.5          -0.0              0.0       -2242.2             60.0
+UI1->HCMV2    M2    10 -19993.0        2240.4             60.1          -1.8              1.9
+UI1->HCMV2  Mmix     6 -19941.9        2216.4             60.4         -25.8              6.9
+UI1->HCMV2  Mspl    11 -20033.7        2261.0             60.6          18.8              6.7
+UI2->HCMV1    M0     5 -19577.0           0.0              0.0       -1276.0             46.5
+UI2->HCMV1    M1     7 -22132.5        1276.0             46.5           0.0              0.0
+UI2->HCMV1   M1c     7 -19573.0          -0.0              0.0       -1276.0             46.5
+UI2->HCMV1    M2    10 -22128.0        1272.5             46.5          -3.5              1.6
+UI2->HCMV1  Mmix     6 -21528.0         974.7             43.1        -301.3             20.3
+UI2->HCMV1  Mspl    11 -22276.2        1345.1             48.1          69.1             11.9
+UI2->HCMV2    M0     5 -18247.4           0.0              0.0       -1111.8             43.4
+UI2->HCMV2    M1     7 -20474.3        1111.8             43.4           0.0              0.0
+UI2->HCMV2   M1c     7 -18243.4          -0.0              0.0       -1111.8             43.4
+UI2->HCMV2    M2    10 -20471.2        1110.4             43.4          -1.4              1.9
+UI2->HCMV2  Mmix     6 -19868.8         809.1             39.4        -302.7             20.3
+UI2->HCMV2  Mspl    11 -20605.8        1173.7             45.0          61.9             11.5
+
+Parameters (95% CI, Gauss-Newton on log scale):
+   pairing model    f  f_lo  f_hi   x50  x50_lo  x50_hi    fc  fc_lo  fc_hi     x50c  x50c_lo  x50c_hi  f_unlinked  f_unlinked_lo  f_unlinked_hi  f_private  f_private_lo  f_private_hi  f_shared  f_shared_lo  f_shared_hi  f_SE  f_SE_lo  f_SE_hi      g   g_lo  g_hi
+UI1->HCMV1    M1 3.55  3.33  3.79 0.327   0.285   0.375   NaN    NaN    NaN      NaN      NaN      NaN         NaN            NaN            NaN        NaN           NaN           NaN       NaN          NaN          NaN   NaN      NaN      NaN    NaN    NaN   NaN
+UI1->HCMV1   M1c  NaN   NaN   NaN   NaN     NaN     NaN     1      1      1 2.63e-07 2.63e-07 2.63e-07         NaN            NaN            NaN        NaN           NaN           NaN       NaN          NaN          NaN   NaN      NaN      NaN    NaN    NaN   NaN
+UI1->HCMV1    M2  NaN   NaN   NaN 0.328   0.286   0.376   NaN    NaN    NaN      NaN      NaN      NaN        3.55           3.32           3.78       3.57          3.32          3.84      3.46         3.19         3.75  3.29     2.87     3.78    NaN    NaN   NaN
+UI1->HCMV1  Mmix  NaN   NaN   NaN   NaN     NaN     NaN   NaN    NaN    NaN      NaN      NaN      NaN         NaN            NaN            NaN        NaN           NaN           NaN       NaN          NaN          NaN   NaN      NaN      NaN  0.174  0.167 0.182
+UI1->HCMV2    M1 3.26  3.08  3.44 0.355   0.307    0.41   NaN    NaN    NaN      NaN      NaN      NaN         NaN            NaN            NaN        NaN           NaN           NaN       NaN          NaN          NaN   NaN      NaN      NaN    NaN    NaN   NaN
+UI1->HCMV2   M1c  NaN   NaN   NaN   NaN     NaN     NaN     1      1      1 1.16e+06 1.16e+06 1.16e+06         NaN            NaN            NaN        NaN           NaN           NaN       NaN          NaN          NaN   NaN      NaN      NaN    NaN    NaN   NaN
+UI1->HCMV2    M2  NaN   NaN   NaN 0.355   0.307    0.41   NaN    NaN    NaN      NaN      NaN      NaN        3.24           3.07           3.43        3.3          3.09          3.53       3.2         2.98         3.44  3.01     2.66     3.41    NaN    NaN   NaN
+UI1->HCMV2  Mmix  NaN   NaN   NaN   NaN     NaN     NaN   NaN    NaN    NaN      NaN      NaN      NaN         NaN            NaN            NaN        NaN           NaN           NaN       NaN          NaN          NaN   NaN      NaN      NaN  0.164  0.158 0.171
+UI2->HCMV1    M1 2.22  2.14  2.32  1.39    1.12    1.71   NaN    NaN    NaN      NaN      NaN      NaN         NaN            NaN            NaN        NaN           NaN           NaN       NaN          NaN          NaN   NaN      NaN      NaN    NaN    NaN   NaN
+UI2->HCMV1   M1c  NaN   NaN   NaN   NaN     NaN     NaN     1      1      1 2.16e-07 2.16e-07 2.16e-07         NaN            NaN            NaN        NaN           NaN           NaN       NaN          NaN          NaN   NaN      NaN      NaN    NaN    NaN   NaN
+UI2->HCMV1    M2  NaN   NaN   NaN  1.38    1.12    1.71   NaN    NaN    NaN      NaN      NaN      NaN        2.22           2.13           2.31       2.24          2.14          2.34       2.2          2.1         2.31  2.19     2.05     2.35    NaN    NaN   NaN
+UI2->HCMV1  Mmix  NaN   NaN   NaN   NaN     NaN     NaN   NaN    NaN    NaN      NaN      NaN      NaN         NaN            NaN            NaN        NaN           NaN           NaN       NaN          NaN          NaN   NaN      NaN      NaN  0.109  0.103 0.115
+UI2->HCMV2    M1 2.19  2.08   2.3  1.62    1.28    2.05   NaN    NaN    NaN      NaN      NaN      NaN         NaN            NaN            NaN        NaN           NaN           NaN       NaN          NaN          NaN   NaN      NaN      NaN    NaN    NaN   NaN
+UI2->HCMV2   M1c  NaN   NaN   NaN   NaN     NaN     NaN 0.999  0.999  0.999 1.28e+09 1.28e+09 1.28e+09         NaN            NaN            NaN        NaN           NaN           NaN       NaN          NaN          NaN   NaN      NaN      NaN    NaN    NaN   NaN
+UI2->HCMV2    M2  NaN   NaN   NaN  1.62    1.28    2.04   NaN    NaN    NaN      NaN      NaN      NaN        2.18           2.07           2.29       2.21           2.1          2.33      2.17         2.06         2.29  2.15        2     2.32    NaN    NaN   NaN
+UI2->HCMV2  Mmix  NaN   NaN   NaN   NaN     NaN     NaN   NaN    NaN    NaN      NaN      NaN      NaN         NaN            NaN            NaN        NaN           NaN           NaN       NaN          NaN          NaN   NaN      NaN      NaN 0.0988 0.0932 0.105
+
+Sensitivity, M1 vs M0:
+assay                  check    pairing     n   d_cvll  d_cvll_se    f  f_lo  f_hi   x50
+ ATAC       pseudocount 0.01 UI1->HCMV1 44012 1.43e+03       50.1 3.27  2.98  3.58  0.27
+ ATAC       pseudocount 0.01 UI1->HCMV2 44012 1.37e+03       49.2 3.04  2.82  3.28 0.308
+ ATAC       pseudocount 0.01 UI2->HCMV1 44012      846       37.9 2.17  2.07  2.27   1.3
+ ATAC       pseudocount 0.01 UI2->HCMV2 44012      810         37 2.18  2.07  2.31  1.51
+ ATAC        pseudocount 0.2 UI1->HCMV1 44012 4.68e+03       86.6 3.11  3.03  3.18 0.562
+ ATAC        pseudocount 0.2 UI1->HCMV2 44012 3.95e+03       79.8 2.88  2.82  2.95  0.58
+ ATAC        pseudocount 0.2 UI2->HCMV1 44012 1.79e+03       58.7 2.11  2.01  2.21  2.18
+ ATAC        pseudocount 0.2 UI2->HCMV2 44012 1.38e+03       51.7 2.05  1.93  2.19  2.61
+ ATAC mock signal > 20th pct UI1->HCMV1 35209 1.26e+03       46.7 8.23  3.22  21.1  0.19
+ ATAC mock signal > 20th pct UI1->HCMV2 35209 1.17e+03       45.2 5.63  3.25  9.76 0.214
+ ATAC mock signal > 20th pct UI2->HCMV1 35209      878       39.2 2.47  2.28  2.67 0.685
+ ATAC mock signal > 20th pct UI2->HCMV2 35209      798       37.4 2.32  2.19  2.46 0.811
+
+Null (uniform retention + calibrated count noise), 8 simulations:
+      sim  d_cvll_M1  d_cvll_M1c  d_cvll_Mmix    f    x50    fc
+mean  3.5        101    1.69e-06          101 1.11 0.0995 0.904
+min     0       74.4   -4.15e-06         71.4 1.06  0.051 0.234
+max     7        117    2.02e-05          118 1.14  0.188     1
+
+Verdict inputs:
+  M1 (free f) vs M0 dCVLL per pairing: 2497.2, 2242.2, 1276.0, 1111.8; null range 74.4..116.8
+  M1 f per pairing: 3.550, 3.258, 2.224, 2.188  (f > 1: retention FALLS with strength); null f 1.064..1.144
+  M1c (f<1, hypothesis) vs M0 dCVLL per pairing: -0.0, -0.0, -0.0, -0.0; fc 1.000, 1.000, 1.000, 0.999; null -0.0..0.0
+  M2 vs M1 dCVLL per pairing: -4.2, -1.8, -3.5, -1.4
+  Mmix vs M0 dCVLL per pairing: 2481.9, 2216.4, 974.7, 809.1
+done in 32 s
