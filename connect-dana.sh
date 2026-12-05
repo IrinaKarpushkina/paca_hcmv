@@ -5,7 +5,7 @@ set -euo pipefail
 
 HOSTALIAS=dana
 USER_DANA=${USER_DANA:-vadim.gvozdev}
-HOSTNAME_DANA=cscc.mbzuai.ac.ae
+HOSTNAME_DANA=ciai.mbzuai.ac.ae  # cscc.* resolves but port 22 is closed (05.12.2026)
 KEY="$HOME/.ssh/id_ed25519_dana"
 
 if ! ssh -G "$HOSTALIAS" 2>/dev/null | grep -qi "^hostname $HOSTNAME_DANA"; then

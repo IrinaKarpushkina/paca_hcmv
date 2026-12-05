@@ -5,8 +5,8 @@
 Задача шага — не подтвердить её, а отделить механизм от артефактов нормировки и разрешить противоречие
 «единый k» против «защиты сильных элементов».
 
-Статус: **A1, A2 и A2b–c сделаны.** A1 — инвентаризация, дифференциал по элементам, идентифицируемость k. A2 — кривая удержания от исходной силы:
-**«защита сильных» отвергнута, знак обратный**. A2b–c — при равной силе дистальные теряют на 0,9–1,0 log2 больше промоторов;
+Статус: **A1, A2, A2b–d сделаны**; на DANA идёт доля вирусных ридов CTCF (задача 458208). A1 — инвентаризация, дифференциал по элементам, идентифицируемость k. A2 — кривая удержания от исходной силы:
+**«защита сильных» отвергнута, знак обратный**. A2d — у CTCF из тех же клеток падения с силой нет. A2b–c — при равной силе дистальные теряют на 0,9–1,0 log2 больше промоторов;
 около половины разрыва связано с GC, часть — GC-bias библиотек. A3–A4 — план в § 5а.
 
 ## 1. Инвентаризация данных и нормировки (A1.1)
@@ -269,6 +269,41 @@ classes (1 kb), centred within each set; band: range over 4 replicate pairings.*
   на 0,9–1,0 log2 больше промоторов; около половины разрыва связано с GC-составом, из него 0,15–0,4 log2 — GC-bias библиотек».
 * **HK-промоторы не отличаются от прочих** при равной силе и GC (−0,02…+0,06). Отдельной «домашней» защиты на уровне хроматина нет.
 
+### 4.6. A2d: CTCF ChIP как контроль ассея
+
+Вопрос: падение удержания с силой (A2) — свойство активного хроматина или любой ChIP из инфицированных клеток
+(сшивка, обработка ультразвуком, гибель клеток, падение FRiP)? Связывание CTCF от коактиваторов почти не зависит.
+Input-контролей в серии нет (GSE254741: 30 образцов, только ChIP, ATAC, HiChIP, RNA), поэтому CTCF — единственный доступный контроль.
+
+Данные: bigWig CTCF по репликам GSM8056991–94 скачаны на DANA (задача 458208, md5 в `$W/qc/ctcf_bigwig_md5.txt`), скопированы
+в `_data_local/bw/`. 57 885 пиков CTCF UI (conservative overlap), окна ± 250 п. н. от вершины. Методика, модели и нуль те же, что в A2
+(скрипт `scripts/56_ctcf_assay_control.py` импортирует функции из `52_a2_occupancy_curve.py`).
+
+| | H3K27ac | ATAC | **CTCF** |
+|---|---|---|---|
+| общий сдвиг log2 HCMV/UI (медиана) | −0,91 (дистальные) | −0,55 (дистальные) | −0,24 (все пики) |
+| размах удержания, дециль силы 1 → 10 | +0,54 (падение) | +0,58 (падение) | **−0,17 (не монотонно, слабый подъём у сильнейших)** |
+| то же на нуле | +0,34 | +0,05 | +0,06 |
+| M1 (свободный f) − M0, ΔCVLL по 4 парам | +6 929…+6 999 | +1 112…+2 497 | +1…+264, **на нуле +139…+206** |
+| f в M1 | 5,4–5,5 | 2,2–3,6 | не идентифицирован (0,0–2,4, CI до 15) |
+| надёжность log силы между репликами UI | 0,93 | 0,98 | 0,98 |
+
+![A2d](results/fig_a2d_ctcf_control.png)
+
+*Figure A2d. Mean log2 retention by decile of mock signal (split replicate, centred; grey band: range over 4 replicate pairings) for distal
+H3K27ac and ATAC elements and for CTCF peaks from the same infected cultures; green: null simulation (uniform retention + calibrated count noise).
+For CTCF the free saturating f is not identified.*
+
+**Вывод.** У CTCF нет падения удержания с силой: кривая в пределах шума, без монотонного тренда. Значит, A2 — свойство активного хроматина
+(H3K27ac и доступности), а не общее свойство ChIP в инфицированных клетках. Общеклеточные технические причины (сшивка, обработка ультразвуком,
+гибель клеток, глубина) отпадают.
+
+Остаётся неисключённым **титрование конкретного реагента**. Антитело к H3K27ac и Tn5 могут расходоваться на вирусный хроматин,
+антитело к CTCF — нет, если вирусный геном связывает CTCF слабо. Различит доля вирусных ридов в библиотеках CTCF
+(та же задача 458208, `qc/viral_fraction_ctcf.tsv`):
+* высокая доля вирусных ридов в CTCF при ровной кривой → вирусный хроматин в библиотеке сам по себе ландшафт не сплющивает, титрование маловероятно;
+* низкая доля → вирусный геном не «ест» антитело к CTCF, и контроль не различает титрование H3K27ac/Tn5 и биологию.
+
 **Следствие для A3.** Мотивы GABPA (CCGGAAG) и YY1 (AA.ATGGCG) GC-богатые. В A3 GC и CpG промотора обязательны как ковариаты:
 иначе «защита GABPA/YY1» может оказаться частью общей GC-зависимости, включая GC-bias библиотек RNA.
 
@@ -293,6 +328,26 @@ classes (1 kb), centred within each set; band: range over 4 replicate pairings.*
    одну и ту же форму в BPM. Нужны input/spike-in или FRiP по BAM. Частичный ответ уже есть: дистальная потеря при равной силе сохраняется (§ 4.5),
    то есть она не следствие силы; непроверенной остаётся только класс-специфичная техника.
 
+## 5б. Доступ к DANA и окружение (05.12.2026)
+
+* Цепочка: облачная сессия → VM на ПК Вадима (десктоп-приложение Claude) → `ssh dana` → кластер. У каждой сессии VM свой ключ
+  `claude-vm-dana`; в `authorized_keys` на кластере всегда одна строка `claude-vm-dana` (ключ заменяется, а не добавляется).
+* **Адрес — `ciai.mbzuai.ac.ae`** (login-узел `ciai-login-1`). `cscc.mbzuai.ac.ae` резолвится, но порт 22 закрыт; в `connect-dana.sh` исправлено.
+* **Корень проекта переехал**: `R=/nfs-stor/vadim.gvozdev/molecularka_reproduction_20260922`; `/l/users/...` больше недоступен.
+  Последствия: `scripts/lustre_env.sh` на кластере ещё указывает на `/l/users` (не трогал; в sbatch шага 16 переменные выставлены явно);
+  в окружении `envs/align` зашит старый путь к CA-сертификатам → в sbatch выставлены `CURL_CA_BUNDLE`/`SSL_CERT_FILE` на `$R/envs/align/ssl/cacert.pem`.
+  В `SETUP.md` и README шагов 1–8 пути `/l/users/...` устарели.
+* Репозиторий на кластере (`$R/repo`) на коммите шага 7, с локальными изменениями — `git pull` не делался. Рабочая папка шага 16 на кластере:
+  `$R/step16_coactivator_competition/{scripts,logs,qc}`; скрипты передаются через `scp` со сверкой md5.
+* SLURM (по sbatch шагов 8 и 13 и `cluster_rules_review.md`): `cscc-cpu-p`, `cscc-cpu-qos`; на login-узле только лёгкие команды.
+  Окружения: `envs/analysis` (numpy, pandas, scipy, statsmodels, pyBigWig, matplotlib), `envs/ml` (+ sklearn), `envs/align`
+  (bowtie2 2.5.5, samtools 1.24, sra-tools). Гибридный индекс hg19 + TB40/E: `$R/ref/hg19_TB40`.
+
+| задача | что | ресурсы | статус |
+|---|---|---|---|
+| 458206 | 55_ctcf_control, первая попытка | 16 CPU / 32 ГБ / 8 ч | упала сразу: устаревший путь CA в `envs/align` |
+| 458208 | 55_ctcf_control: bigWig CTCF + доля вирусных ридов в 6 ранах CTCF | 16 CPU / 32 ГБ / 8 ч | идёт (старт 05:51) |
+
 ## 6. Воспроизведение
 
 ```bash
@@ -307,6 +362,8 @@ python3 vadim_step16_coactivator_competition/scripts/53_a2b_matched_strength.py 
 python3 vadim_step16_coactivator_competition/scripts/53_a2b_matched_strength.py 2000
 python3 vadim_step16_coactivator_competition/scripts/53_a2b_matched_strength.py figure
 python3 vadim_step16_coactivator_competition/scripts/54_a2c_gc_bias.py            # после 53 ... 1000
+# DANA: sbatch $R/step16_coactivator_competition/scripts/55_ctcf_control.sbatch; затем scp bigWig CTCF и пиков в _data_local/bw/
+python3 vadim_step16_coactivator_competition/scripts/56_ctcf_assay_control.py 8
 ```
 
 ## Файлы
@@ -325,3 +382,5 @@ python3 vadim_step16_coactivator_competition/scripts/54_a2c_gc_bias.py          
 | `results/a2b_w{1000,2000}_signal.tsv.gz`, `_matched.tsv`, `_curves.tsv`, `report_a2b_w*.txt` | § 4.5, сопоставление по силе |
 | `results/a2c_background_windows.tsv.gz`, `a2c_gc_bias.tsv`, `a2c_gc_curves.tsv`, `report_a2c_gc_bias.txt` | § 4.5, GC-bias |
 | `results/fig_a2b_matched_strength.png`, `fig_a2c_gc_bias.png` | рисунки A2b, A2c |
+| `results/a2d_ctcf_peaks.tsv.gz`, `a2d_ctcf_models.tsv`, `a2d_ctcf_null.tsv`, `a2d_ctcf_binned.tsv`, `report_a2d_ctcf.txt`, `fig_a2d_ctcf_control.png` | § 4.6 |
+| `scripts/55_ctcf_control.sbatch` | DANA: bigWig CTCF + доля вирусных ридов CTCF |
