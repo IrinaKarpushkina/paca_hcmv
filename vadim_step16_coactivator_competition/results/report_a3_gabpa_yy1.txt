@@ -1,0 +1,55 @@
+genes 6995; motif genes 1376 (0.20); GABPA 0.15, YY1 0.06; mRNA GC available 0.90
+  win_GC   motif 0.630  others 0.610
+  win_CpG  motif 0.842  others 0.706
+  prom_GC  motif 0.558  others 0.563
+  CGI      motif 0.451  others 0.485
+  mrna_GC  motif 0.481  others 0.485
+  lEP      motif 4.669  others 5.093
+
+   outcome                                   test                        spec    n   beta     lo     hi      p
+      HS68 residual protection at matched E/(P+E) A: motif + decile FE + base 6426 +0.206 +0.155 +0.258 +0.000
+      HS68 residual protection at matched E/(P+E)          B: A + GC controls 6329 +0.153 +0.101 +0.205 +0.000
+      HS68                         motif x ln_win     IA: motif x size + base 6426 +0.187 +0.102 +0.272 +0.000
+      HS68                         motif x ln_win        IB: IA + GC controls 6329 +0.191 +0.107 +0.274 +0.000
+      HS68                       motif x l_sum_cc     IA: motif x size + base 6426 +0.077 +0.028 +0.126 +0.002
+      HS68                       motif x l_sum_cc        IB: IA + GC controls 6329 +0.082 +0.034 +0.130 +0.001
+      HS68                         motif x ln_win IB within core-GC tercile 1 2136 +0.087 -0.079 +0.253 +0.305
+      HS68                         motif x ln_win IB within core-GC tercile 2 2092 +0.168 +0.038 +0.298 +0.011
+      HS68                         motif x ln_win IB within core-GC tercile 3 2101 +0.302 +0.155 +0.448 +0.000
+NHDF tot72 residual protection at matched E/(P+E) A: motif + decile FE + base 6304 +0.183 +0.134 +0.233 +0.000
+NHDF tot72 residual protection at matched E/(P+E)          B: A + GC controls 6223 +0.157 +0.106 +0.209 +0.000
+NHDF tot72                         motif x ln_win     IA: motif x size + base 6304 +0.121 +0.042 +0.200 +0.003
+NHDF tot72                         motif x ln_win        IB: IA + GC controls 6223 +0.116 +0.036 +0.196 +0.004
+NHDF tot72                       motif x l_sum_cc     IA: motif x size + base 6304 +0.063 +0.017 +0.110 +0.008
+NHDF tot72                       motif x l_sum_cc        IB: IA + GC controls 6223 +0.055 +0.009 +0.101 +0.019
+NHDF tot72                         motif x ln_win IB within core-GC tercile 1 2099 +0.085 -0.066 +0.236 +0.270
+NHDF tot72                         motif x ln_win IB within core-GC tercile 2 2051 +0.072 -0.059 +0.202 +0.281
+NHDF tot72                         motif x ln_win IB within core-GC tercile 3 2073 +0.202 +0.059 +0.345 +0.006
+NHDF tot96 residual protection at matched E/(P+E) A: motif + decile FE + base 6178 +0.181 +0.129 +0.232 +0.000
+NHDF tot96 residual protection at matched E/(P+E)          B: A + GC controls 6108 +0.156 +0.102 +0.209 +0.000
+NHDF tot96                         motif x ln_win     IA: motif x size + base 6178 +0.097 +0.016 +0.178 +0.019
+NHDF tot96                         motif x ln_win        IB: IA + GC controls 6108 +0.092 +0.010 +0.173 +0.027
+NHDF tot96                       motif x l_sum_cc     IA: motif x size + base 6178 +0.040 -0.008 +0.087 +0.099
+NHDF tot96                       motif x l_sum_cc        IB: IA + GC controls 6108 +0.038 -0.010 +0.085 +0.119
+NHDF tot96                         motif x ln_win IB within core-GC tercile 1 2049 +0.113 -0.055 +0.281 +0.187
+NHDF tot96                         motif x ln_win IB within core-GC tercile 2 2013 +0.030 -0.090 +0.151 +0.623
+NHDF tot96                         motif x ln_win IB within core-GC tercile 3 2046 +0.147 -0.006 +0.300 +0.060
+ NHDF TT72 residual protection at matched E/(P+E) A: motif + decile FE + base 6324 +0.193 +0.148 +0.239 +0.000
+ NHDF TT72 residual protection at matched E/(P+E)          B: A + GC controls 6240 +0.146 +0.099 +0.193 +0.000
+ NHDF TT72                         motif x ln_win     IA: motif x size + base 6324 +0.173 +0.099 +0.247 +0.000
+ NHDF TT72                         motif x ln_win        IB: IA + GC controls 6240 +0.161 +0.086 +0.235 +0.000
+ NHDF TT72                       motif x l_sum_cc     IA: motif x size + base 6324 +0.104 +0.061 +0.146 +0.000
+ NHDF TT72                       motif x l_sum_cc        IB: IA + GC controls 6240 +0.094 +0.052 +0.136 +0.000
+ NHDF TT72                         motif x ln_win IB within core-GC tercile 1 2103 +0.115 -0.041 +0.271 +0.148
+ NHDF TT72                         motif x ln_win IB within core-GC tercile 2 2059 +0.128 +0.011 +0.245 +0.032
+ NHDF TT72                         motif x ln_win IB within core-GC tercile 3 2078 +0.256 +0.131 +0.381 +0.000
+ NHDF TT96 residual protection at matched E/(P+E) A: motif + decile FE + base 6289 +0.172 +0.122 +0.223 +0.000
+ NHDF TT96 residual protection at matched E/(P+E)          B: A + GC controls 6208 +0.157 +0.107 +0.208 +0.000
+ NHDF TT96                         motif x ln_win     IA: motif x size + base 6289 +0.121 +0.040 +0.201 +0.003
+ NHDF TT96                         motif x ln_win        IB: IA + GC controls 6208 +0.110 +0.032 +0.189 +0.006
+ NHDF TT96                       motif x l_sum_cc     IA: motif x size + base 6289 +0.078 +0.030 +0.125 +0.001
+ NHDF TT96                       motif x l_sum_cc        IB: IA + GC controls 6208 +0.060 +0.015 +0.105 +0.009
+ NHDF TT96                         motif x ln_win IB within core-GC tercile 1 2094 +0.112 -0.048 +0.273 +0.170
+ NHDF TT96                         motif x ln_win IB within core-GC tercile 2 2043 +0.093 -0.025 +0.211 +0.123
+ NHDF TT96                         motif x ln_win IB within core-GC tercile 3 2071 +0.139 -0.008 +0.286 +0.064
+wrote fig_a3_gabpa_yy1.png
