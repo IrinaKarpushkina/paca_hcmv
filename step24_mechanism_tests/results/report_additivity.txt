@@ -1,0 +1,56 @@
+=== step 24 / D1: are the promoter protection and the CTCF landscape additive? ===
+genes with both: 6995
+promoter protection (0/1/2 of GABPA, NRF1 bound): {0.0: 3051, 1.0: 2508, 2.0: 1436}
+share of CTCF elements: median 0.000, Pearson with promoter protection -0.005
+
+1. each interaction alone, then both together
+   dRNA:
+      promoter alone   n= 6426  promoter +0.173 [+0.125; +0.220]
+      CTCF alone       n= 6426  CTCF +0.582 [+0.368; +0.797]
+      both together    n= 6426  promoter +0.170 [+0.123; +0.217]   CTCF +0.566 [+0.353; +0.779]
+   mle_TT_72h:
+      promoter alone   n= 6324  promoter +0.180 [+0.133; +0.228]
+      CTCF alone       n= 6324  CTCF +0.435 [+0.220; +0.649]
+      both together    n= 6324  promoter +0.178 [+0.131; +0.225]   CTCF +0.418 [+0.204; +0.632]
+   mle_total_72h:
+      promoter alone   n= 6304  promoter +0.152 [+0.104; +0.199]
+      CTCF alone       n= 6304  CTCF +0.570 [+0.357; +0.782]
+      both together    n= 6304  promoter +0.149 [+0.102; +0.196]   CTCF +0.555 [+0.343; +0.767]
+
+2. is a three-way term needed? (does one protection depend on the other?)
+   dRNA           three-way -0.093 [-0.283; +0.098]  p=0.34
+   mle_TT_72h     three-way -0.106 [-0.303; +0.092]  p=0.29
+   mle_total_72h  three-way -0.085 [-0.273; +0.103]  p=0.37
+
+3. is the CTCF interaction an artefact of genes with very few elements?
+   share_CTCF: zero for 54% of genes; among the rest, median 0.25
+   share = 1 (the whole landscape is CTCF) for 283 genes, of which 280 have at most 2 elements
+   the interaction restricted to genes with enough elements for the share to mean anything:
+      dRNA         n_all >= 1: n= 6426  CTCF +0.566 [+0.353; +0.779]   promoter +0.170 [+0.123; +0.217]
+      dRNA         n_all >= 4: n= 3372  CTCF +1.166 [+0.382; +1.950]   promoter +0.218 [+0.117; +0.318]
+      dRNA         n_all >= 8: n= 1371  CTCF +1.644 [-0.435; +3.724]   promoter +0.279 [+0.057; +0.501]
+      mle_TT_72h   n_all >= 1: n= 6324  CTCF +0.418 [+0.204; +0.632]   promoter +0.178 [+0.131; +0.225]
+      mle_TT_72h   n_all >= 4: n= 3331  CTCF +0.804 [+0.065; +1.543]   promoter +0.182 [+0.085; +0.278]
+      mle_TT_72h   n_all >= 8: n= 1362  CTCF +1.639 [-0.430; +3.709]   promoter +0.181 [-0.025; +0.387]
+
+4. the penalty in the four corners (the readable form)
+   CTCF 'high' = the top fifth of the share among genes that have any CTCF element,
+   'low' = no CTCF element at all; genes in between are left out of this table.
+   threshold: share_CTCF >= 0.50
+   dRNA:
+      promoter no , CTCF low : n= 1412  beta=-0.325 [-0.445; -0.205]
+      promoter no , CTCF high: n=  286  beta=-0.035 [-0.467; +0.396]
+      promoter yes, CTCF low : n= 2032  beta=-0.111 [-0.176; -0.046]
+      promoter yes, CTCF high: n=  443  beta=+0.031 [-0.178; +0.240]
+   mle_TT_72h:
+      promoter no , CTCF low : n= 1373  beta=-0.303 [-0.426; -0.180]
+      promoter no , CTCF high: n=  280  beta=+0.149 [-0.241; +0.540]
+      promoter yes, CTCF low : n= 2011  beta=-0.071 [-0.138; -0.004]
+      promoter yes, CTCF high: n=  437  beta=+0.028 [-0.195; +0.251]
+
+5. how to read this
+   both interactions keep their size when put together, and no three-way term is needed
+   -> two independent routes to protection, and the conclusion gains a second axis.
+   one absorbs the other -> a single mechanism described twice.
+
+done

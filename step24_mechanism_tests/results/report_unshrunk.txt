@@ -1,0 +1,32 @@
+=== step 24 / A1: the HS68 response without shrinkage ===
+transcripts in GENCODE v19: 205029
+   UI_rep1: 196354 transcripts mapped, 57773 genes, 91.6M reads
+   UI_rep2: 196354 transcripts mapped, 57773 genes, 69.4M reads
+   HCMV_rep1: 196354 transcripts mapped, 57773 genes, 58.3M reads
+   HCMV_rep2: 196354 transcripts mapped, 57773 genes, 58.1M reads
+gene x sample count matrix: (57773, 4)
+after filtering (>=10 reads in total, human genes only): (19751, 4)
+
+DESeq2 (pydeseq2, MLE, no shrinkage): 19751 genes, 11269 with padj < 0.05
+
+genes matched to our table: 6994
+   Pearson(authors' shrunk LFC, our MLE)  = +0.950
+   Spearman                                = +0.983
+   spread: SD shrunk 1.101 vs SD MLE 1.159  (shrinkage narrows it, as expected)
+
+1. the penalty on both responses, same model 2 of step 7
+   dRNA         n= 6426  beta ln(1+n) = -0.224 [-0.267; -0.182]  R2=0.181
+   dRNA_mle     n= 6426  beta ln(1+n) = -0.210 [-0.256; -0.164]  R2=0.159
+
+2. restricted to well-measured genes, where shrinkage barely acts anyway
+   baseMean >=    50: n= 6415   MLE -0.202 [-0.247; -0.156]   shrunk -0.219
+   baseMean >=   200: n= 6370   MLE -0.193 [-0.239; -0.147]   shrunk -0.211
+   baseMean >=  1000: n= 5228   MLE -0.216 [-0.261; -0.171]   shrunk -0.228
+
+3. is the slope driven by the weakly expressed genes that shrinkage touches most?
+   expression quartile 1: n= 1516  MLE -0.146 [-0.270; -0.022]
+   expression quartile 2: n= 1621  MLE -0.212 [-0.292; -0.132]
+   expression quartile 3: n= 1637  MLE -0.149 [-0.222; -0.077]
+   expression quartile 4: n= 1652  MLE -0.253 [-0.338; -0.168]
+
+done

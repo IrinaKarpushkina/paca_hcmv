@@ -1,0 +1,48 @@
+cells after QC: 11771
+grp
+infected     5487
+bystander    5441
+reference     843
+
+interferon genes found in the matrix: 221 of 224 in the hallmark sets
+
+ISG score by group (median):
+              isg      vf  viral_UMI     n
+grp                                       
+bystander  9.2302  0.0104      182.0  5441
+infected   8.0895  0.0689     1434.0  5487
+reference  7.2517  0.0095      203.0   843
+
+bystanders: 5441; Spearman(ISG, viral UMI) among them = -0.214
+
+cells per group:
+cell_group
+isg_high           1814
+isg_low            1814
+isg_mid            1813
+lowvir_isg_high     605
+lowvir_isg_low      605
+lowvir_isg_mid      604
+vumi_high          1814
+vumi_low           1814
+vumi_mid           1813
+
+genes with features and >= 10 CPM in the reference: 5166
+
+Size penalty among bystanders:
+  isg_high             cells  1814 ISG 9.717 viralUMI 161.0 | beta ln(1+n) -0.029 [-0.060; +0.002] p=6.3e-02 | median resp -0.083
+  isg_low              cells  1814 ISG 8.286 viralUMI 199.0 | beta ln(1+n) -0.028 [-0.043; -0.012] p=4.4e-04 | median resp -0.045
+  isg_mid              cells  1813 ISG 9.230 viralUMI 191.0 | beta ln(1+n) -0.044 [-0.067; -0.021] p=1.7e-04 | median resp -0.053
+  lowvir_isg_high      cells   605 ISG 9.840 viralUMI 132.0 | beta ln(1+n) -0.028 [-0.065; +0.010] p=1.5e-01 | median resp -0.092
+  lowvir_isg_low       cells   605 ISG 8.121 viralUMI 133.0 | beta ln(1+n) -0.019 [-0.038; -0.000] p=4.4e-02 | median resp -0.046
+  lowvir_isg_mid       cells   604 ISG 9.411 viralUMI 133.0 | beta ln(1+n) -0.032 [-0.060; -0.004] p=2.4e-02 | median resp -0.036
+  vumi_high            cells  1814 ISG 9.055 viralUMI 253.0 | beta ln(1+n) -0.041 [-0.061; -0.021] p=5.2e-05 | median resp -0.062
+  vumi_low             cells  1814 ISG 9.411 viralUMI 133.0 | beta ln(1+n) -0.025 [-0.052; +0.002] p=6.8e-02 | median resp -0.048
+  vumi_mid             cells  1813 ISG 9.263 viralUMI 182.0 | beta ln(1+n) -0.034 [-0.057; -0.012] p=2.8e-03 | median resp -0.053
+
+high minus low, within each split (genes are shared, so the CI is approximate):
+  isg          low -0.028, high -0.029, difference -0.002 [-0.036; +0.033]
+  vumi         low -0.025, high -0.041, difference -0.016 [-0.049; +0.018]
+  lowvir_isg   low -0.019, high -0.028, difference -0.008 [-0.051; +0.034]
+
+done

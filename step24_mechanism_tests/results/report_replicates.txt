@@ -1,0 +1,40 @@
+=== step 24 / D3: the viral interaction on every Hi-C library ===
+   inf72_r1   genes=  6390  viral_norm > 0 in 100.0% of genes  median 7.781
+   inf72_r2   genes=  6390  viral_norm > 0 in 100.0% of genes  median 8.372
+   inf96_r1   genes=  6390  viral_norm > 0 in 100.0% of genes  median 3.329
+   inf96_r2   genes=  6390  viral_norm > 0 in 100.0% of genes  median 5.884
+   mock72_r2  genes=  6390  viral_norm > 0 in 100.0% of genes  median 0.7211
+
+1. correlation of the per-gene viral contact between libraries (Spearman)
+           inf72_r1  inf72_r2  inf96_r1  inf96_r2  mock72_r2
+inf72_r1      1.000     0.973     0.721     0.912      0.020
+inf72_r2      0.973     1.000     0.724     0.912      0.020
+inf96_r1      0.721     0.724     1.000     0.674      0.036
+inf96_r2      0.912     0.912     0.674     1.000      0.022
+mock72_r2     0.020     0.020     0.036     0.022      1.000
+
+2. the interaction ln(1+n) x viral contact, same model on each library
+   (viral contact standardised inside each library, so the coefficients are comparable)
+   inf72_r1   dRNA           n=  6390  interaction +0.1815 [+0.1403; +0.2228]  p=6.4e-18
+   inf72_r1   mle_TT_72h     n=  6323  interaction +0.0851 [+0.0430; +0.1273]  p=7.6e-05
+   inf72_r1   mle_total_72h  n=  6303  interaction +0.1326 [+0.0908; +0.1744]  p=4.9e-10
+   inf72_r2   dRNA           n=  6390  interaction +0.1760 [+0.1355; +0.2166]  p=1.8e-17
+   inf72_r2   mle_TT_72h     n=  6323  interaction +0.0789 [+0.0373; +0.1205]  p=2.0e-04
+   inf72_r2   mle_total_72h  n=  6303  interaction +0.1242 [+0.0827; +0.1656]  p=4.3e-09
+   inf96_r1   dRNA           n=  6374  interaction +0.1211 [+0.0799; +0.1623]  p=8.2e-09
+   inf96_r1   mle_TT_72h     n=  6307  interaction +0.0394 [-0.0010; +0.0797]  p=5.6e-02
+   inf96_r1   mle_total_72h  n=  6287  interaction +0.0722 [+0.0310; +0.1134]  p=5.9e-04
+   inf96_r2   dRNA           n=  6390  interaction +0.1489 [+0.1075; +0.1903]  p=1.8e-12
+   inf96_r2   mle_TT_72h     n=  6323  interaction +0.0545 [+0.0121; +0.0970]  p=1.2e-02
+   inf96_r2   mle_total_72h  n=  6303  interaction +0.1018 [+0.0580; +0.1456]  p=5.2e-06
+
+3. infected against mock, per response
+   dRNA           infected: +0.1815, +0.1760, +0.1211, +0.1489   mean +0.1569
+   mle_TT_72h     infected: +0.0851, +0.0789, +0.0394, +0.0545   mean +0.0645
+   mle_total_72h  infected: +0.1326, +0.1242, +0.0722, +0.1018   mean +0.1077
+
+4. how to read this
+   same sign and size on every infected library, and nothing in the mock -> step 19 is a
+   property of the infection, not of one library's depth or one day's experiment.
+
+done

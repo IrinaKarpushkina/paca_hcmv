@@ -1,0 +1,26 @@
+=== checks on steps 19 and 22 ===
+
+1. do CTCF-bound elements keep their contact with the gene better?
+   Delta contact (HiChIP)   n= 36514 CTCF +0.116 [+0.098; +0.134] p=4.2e-36
+   Delta H3K27ac            n= 36514 CTCF +0.217 [+0.199; +0.235] p=9.6e-121
+   Delta ATAC               n= 36514 CTCF +0.496 [+0.475; +0.516] p=0.0e+00
+   medians of Delta contact by CTCF status:
+   CTCF
+   False   -0.399
+   True    -0.211
+
+2. is the penalty carried by near or by far elements?
+   genes: 6995; median near 0, median far 3
+   dRNA           n= 6426  near -0.183 [-0.235; -0.132]   far -0.190 [-0.229; -0.152]
+   mle_TT_72h     n= 6324  near -0.219 [-0.273; -0.164]   far -0.174 [-0.214; -0.134]
+
+3. number of elements at matched total activity (the sharpest form of 'obligation'):
+   Pearson(ln(1+n), ln(1+total activity)) = 0.900 - they are collinear by construction, so the joint model is read with care
+   dRNA           n alone                n= 6426  ln1n=-0.260 [-0.303; -0.217]
+   dRNA           total activity alone   n= 6426  ln_sum_act=-0.215 [-0.262; -0.168]
+   dRNA           both together          n= 6426  ln1n=-0.411 [-0.506; -0.316]  ln_sum_act=+0.183 [+0.082; +0.285]
+   mle_TT_72h     n alone                n= 6324  ln1n=-0.245 [-0.290; -0.201]
+   mle_TT_72h     total activity alone   n= 6324  ln_sum_act=-0.189 [-0.237; -0.141]
+   mle_TT_72h     both together          n= 6324  ln1n=-0.444 [-0.543; -0.344]  ln_sum_act=+0.240 [+0.134; +0.346]
+
+done

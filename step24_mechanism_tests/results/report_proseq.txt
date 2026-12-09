@@ -1,0 +1,84 @@
+=== step 24 / B2: nascent polymerase (PRO-seq, GSE113394, HFF, hg38) ===
+genes with an hg38 TSS: 6912;  elements with an hg38 position: 36166
+bigWig chromosomes: 108, example names ['chr1', 'chr10', 'chr11']
+   mock_Towne   total promoter-body signal 1.26e+08; elements with signal > 0: 94.2%
+   inf96_Towne  total promoter-body signal 5.09e+07; elements with signal > 0: 86.3%
+   mock_TB40E   total promoter-body signal 3.3e+08; elements with signal > 0: 90.8%
+   inf4_TB40E   total promoter-body signal 2.56e+08; elements with signal > 0: 92.5%
+   Towne_96h: genes with usable coverage in both libraries 5158 of 6912
+   TB40E_4h: genes with usable coverage in both libraries 5122 of 6912
+   mockVmock: genes with usable coverage in both libraries 5122 of 6912
+
+0. sanity: does the public dataset agree with our own responses at all?
+   Towne_96h  (primary, 96 h      ) Spearman(d body PolII, dRNA          ) = +0.452  n=6912
+   Towne_96h  (primary, 96 h      ) Spearman(d body PolII, mle_TT_72h    ) = +0.495  n=6808
+   Towne_96h  (primary, 96 h      ) Spearman(d body PolII, mle_total_72h ) = +0.472  n=6778
+   TB40E_4h   (early control, 4 h ) Spearman(d body PolII, dRNA          ) = +0.277  n=6912
+   TB40E_4h   (early control, 4 h ) Spearman(d body PolII, mle_TT_72h    ) = +0.339  n=6808
+   TB40E_4h   (early control, 4 h ) Spearman(d body PolII, mle_total_72h ) = +0.286  n=6778
+   mockVmock  (TECHNICAL NULL     ) Spearman(d body PolII, dRNA          ) = +0.063  n=6912
+   mockVmock  (TECHNICAL NULL     ) Spearman(d body PolII, mle_TT_72h    ) = +0.080  n=6808
+   mockVmock  (TECHNICAL NULL     ) Spearman(d body PolII, mle_total_72h ) = +0.065  n=6778
+
+1. does the landscape penalty exist in nascent polymerase, and at which step?
+   body  = polymerase elongating (release and beyond)
+   pause = polymerase loaded at the promoter (initiation)
+   index = pause - body: positive means polymerase arrives but does not leave
+   Towne_96h (primary, 96 h): d body              n= 6390  ln1n=-0.133 [-0.168; -0.097] p=1.7e-13
+   Towne_96h (primary, 96 h): d pause             n= 6390  ln1n=-0.071 [-0.104; -0.038] p=2.7e-05
+   Towne_96h (primary, 96 h): d index             n= 6390  ln1n=+0.062 [+0.031; +0.092] p=9.2e-05
+      the same, restricted to genes with real coverage in both libraries:
+      Towne_96h, covered only: d body             n= 4773  ln1n=-0.172 [-0.212; -0.132] p=5.3e-17
+      Towne_96h, covered only: d pause            n= 4773  ln1n=-0.092 [-0.131; -0.053] p=3.4e-06
+      Towne_96h, covered only: d index            n= 4773  ln1n=+0.080 [+0.045; +0.114] p=6.9e-06
+   TB40E_4h (early control, 4 h): d body          n= 6390  ln1n=-0.140 [-0.164; -0.117] p=2.8e-32
+   TB40E_4h (early control, 4 h): d pause         n= 6390  ln1n=-0.064 [-0.090; -0.039] p=9.8e-07
+   TB40E_4h (early control, 4 h): d index         n= 6390  ln1n=+0.076 [+0.051; +0.101] p=3.7e-09
+      the same, restricted to genes with real coverage in both libraries:
+      TB40E_4h, covered only: d body              n= 4742  ln1n=-0.166 [-0.192; -0.140] p=1.4e-35
+      TB40E_4h, covered only: d pause             n= 4742  ln1n=-0.079 [-0.108; -0.050] p=8.9e-08
+      TB40E_4h, covered only: d index             n= 4742  ln1n=+0.086 [+0.057; +0.116] p=1.3e-08
+   mockVmock (TECHNICAL NULL): d body             n= 6390  ln1n=-0.009 [-0.033; +0.015] p=4.7e-01
+   mockVmock (TECHNICAL NULL): d pause            n= 6390  ln1n=-0.013 [-0.048; +0.023] p=4.9e-01
+   mockVmock (TECHNICAL NULL): d index            n= 6390  ln1n=-0.004 [-0.042; +0.035] p=8.5e-01
+      the same, restricted to genes with real coverage in both libraries:
+      mockVmock, covered only: d body             n= 4742  ln1n=-0.018 [-0.043; +0.008] p=1.7e-01
+      mockVmock, covered only: d pause            n= 4742  ln1n=+0.012 [-0.028; +0.052] p=5.7e-01
+      mockVmock, covered only: d index            n= 4742  ln1n=+0.029 [-0.014; +0.073] p=1.9e-01
+
+2. elements: polymerase against contact with the virus, with the distance interaction
+   this is the same model as B1, with d PolII in place of d contact
+   Towne_96h: d PolII at elements                 n=36166  c_v=+0.256 [+0.229; +0.283] p=1.4e-77  c_ld=-0.059 [-0.089; -0.030] p=7.7e-05  v_ld=+0.010 [-0.032; +0.052] p=6.4e-01
+   TB40E_4h: d PolII at elements                  n=36166  c_v=+0.100 [+0.083; +0.118] p=2.3e-28  c_ld=-0.085 [-0.105; -0.065] p=2.2e-16  v_ld=+0.013 [-0.015; +0.041] p=3.5e-01
+   mockVmock: d PolII at elements                 n=36166  c_v=+0.052 [+0.031; +0.073] p=9.1e-07  c_ld=-0.073 [-0.095; -0.050] p=1.5e-10  v_ld=+0.035 [+0.001; +0.068] p=4.1e-02
+
+   and inside distance bins, as B1 did
+   median element distance: 218 kb; bin sizes {0: 1345, 1: 3776, 2: 8653, 3: 22392}
+   Towne_96h, <20 kb                              n= 1345  c_v=+0.246 [+0.106; +0.385] p=5.6e-04
+   Towne_96h, 20-50 kb                            n= 3776  c_v=+0.316 [+0.235; +0.397] p=2.1e-14
+   Towne_96h, 50-150 kb                           n= 8653  c_v=+0.205 [+0.154; +0.257] p=4.0e-15
+   Towne_96h, >150 kb                             n=22392  c_v=+0.275 [+0.240; +0.310] p=9.8e-55
+   TB40E_4h, <20 kb                               n= 1345  c_v=+0.111 [+0.011; +0.210] p=2.9e-02
+   TB40E_4h, 20-50 kb                             n= 3776  c_v=+0.077 [+0.023; +0.130] p=5.1e-03
+   TB40E_4h, 50-150 kb                            n= 8653  c_v=+0.074 [+0.040; +0.109] p=2.5e-05
+   TB40E_4h, >150 kb                              n=22392  c_v=+0.123 [+0.100; +0.145] p=2.8e-26
+   mockVmock, <20 kb                              n= 1345  c_v=+0.060 [-0.047; +0.167] p=2.7e-01
+   mockVmock, 20-50 kb                            n= 3776  c_v=-0.004 [-0.068; +0.060] p=9.0e-01
+   mockVmock, 50-150 kb                           n= 8653  c_v=+0.043 [+0.002; +0.085] p=4.0e-02
+   mockVmock, >150 kb                             n=22392  c_v=+0.069 [+0.042; +0.095] p=3.0e-07
+
+3. per-element polymerase loss against how many elements the gene has
+   a model where every distal element simply becomes less productive predicts no slope here
+   Towne_96h: mean d PolII per element            n= 6390  ln1n=-0.171 [-0.209; -0.133] p=1.1e-18
+   TB40E_4h: mean d PolII per element             n= 6390  ln1n=-0.133 [-0.159; -0.107] p=1.6e-23
+   mockVmock: mean d PolII per element            n= 6390  ln1n=-0.081 [-0.110; -0.051] p=7.6e-08
+
+4. how to read this
+   penalty in `body` but not in `pause` -> the landscape acts after initiation: polymerase is
+   loaded and fails to be released or to elongate.
+   penalty in `pause` too -> fewer polymerases are loaded, i.e. the landscape acts on
+   initiation itself, which is what an enhancer is classically supposed to control.
+   the 4 h pair should show much less of whatever the 96 h pair shows; if it shows the same,
+   the signal is not infection-driven and nothing here can be concluded.
+
+done

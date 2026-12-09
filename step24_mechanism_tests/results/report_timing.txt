@@ -1,0 +1,39 @@
+=== step 24 / C1: replication timing as a control for step 19 ===
+bigWig: _data_local/cache/ImR90_repliChip_hg19.bigWig (14.5 MB)
+chain: _data_local/cache/hg38ToHg19.over.chain.gz (1.2 MB)
+host bins (hg38, 100 kb): 29022
+bins lifted to hg19: 28406 (97.9%); with a timing value: 28220 (97.2%)
+timing: median -0.209, IQR -0.775..0.812 (positive = early replication)
+Spearman(timing, viral contact) = +0.746
+Spearman(timing, E1)            = +0.618
+
+genes: 6390; with timing: 6382
+
+1. does the viral interaction survive replication timing?
+   dRNA:
+   viral alone                            n= 6390  penalty -0.313   viral_norm +0.189 [+0.146; +0.232]
+   timing alone                           n= 6382  penalty -0.373   timing +0.040 [-0.006; +0.086]
+   viral + timing                         n= 6382  penalty -0.287   viral_norm +0.215 [+0.161; +0.268]   timing -0.061 [-0.117; -0.006]
+   viral + timing + E1 + expr + pseudo    n= 6382  penalty -0.275   viral_norm +0.213 [+0.158; +0.267]   timing -0.048 [-0.100; +0.005]   E1 -0.015 [-0.058; +0.029]   logTPM -0.099 [-0.144; -0.055]   pseudo_norm -0.001 [-0.047; +0.044]
+   mle_TT_72h:
+   viral alone                            n= 6323  penalty -0.400   viral_norm +0.089 [+0.046; +0.131]
+   timing alone                           n= 6315  penalty -0.458   timing -0.045 [-0.088; -0.003]
+   viral + timing                         n= 6315  penalty -0.370   viral_norm +0.135 [+0.085; +0.186]   timing -0.099 [-0.149; -0.049]
+   viral + timing + E1 + expr + pseudo    n= 6315  penalty -0.364   viral_norm +0.135 [+0.080; +0.190]   timing -0.089 [-0.138; -0.040]   E1 -0.013 [-0.058; +0.032]   logTPM -0.076 [-0.121; -0.031]   pseudo_norm -0.003 [-0.047; +0.041]
+   mle_total_72h:
+   viral alone                            n= 6303  penalty -0.280   viral_norm +0.137 [+0.095; +0.180]
+   timing alone                           n= 6295  penalty -0.356   timing +0.004 [-0.039; +0.047]
+   viral + timing                         n= 6295  penalty -0.259   viral_norm +0.166 [+0.115; +0.217]   timing -0.065 [-0.116; -0.013]
+   viral + timing + E1 + expr + pseudo    n= 6295  penalty -0.251   viral_norm +0.174 [+0.118; +0.230]   timing -0.052 [-0.102; -0.002]   E1 -0.031 [-0.077; +0.016]   logTPM -0.064 [-0.107; -0.022]   pseudo_norm -0.001 [-0.046; +0.044]
+
+2. the penalty by tercile of viral contact, inside terciles of timing
+   timing tercile 0 (late): -0.450   -0.253     n/a    (viral terciles, low -> high)
+   timing tercile 1 (middle): -0.493   -0.299   -0.128   (viral terciles, low -> high)
+   timing tercile 2 (early): -0.472   -0.417   -0.094   (viral terciles, low -> high)
+
+3. how to read this
+   the viral interaction keeps its size with timing in the model -> step 19 survives the
+   last control we have data for. If it collapses, the result was a property of early
+   replicating territory and the report has to say so.
+
+done

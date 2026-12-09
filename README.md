@@ -5,6 +5,9 @@
 **Опорное исследование:** [Sayeed, Parameswaran et al., *eLife* 2024](https://doi.org/10.7554/eLife.101578.3)  
 **Репозиторий:** `HCMV-TEAD1-HiChIP-Regulation`
 
+> **Свежее (09.12.2026):** шаги 17–24, итоговый отчёт и сводка — индекс в [`CHANGES_2026-12-09.md`](CHANGES_2026-12-09.md);
+> актуальные выводы — `docs/SYNTHESIS_2026-12-05.md` и `PROJECT_SUMMARY.md`.
+
 ---
 
 ## 1. Введение и научный вопрос

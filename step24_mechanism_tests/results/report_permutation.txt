@@ -1,0 +1,18 @@
+=== step 24 / D2: permutation null inside compartment deciles ===
+genes: 6390; permutations: 1000
+
+   dRNA: n=6390
+      observed interaction      +0.1815
+      null mean / SD            +0.0685 / 0.0149
+      null 2.5% / 97.5%         +0.0399 / +0.0982
+      z against the null        +7.6
+      two-sided empirical p     0.0010  (no permutation reached the observed value)
+
+   mle_TT_72h: n=6323
+      observed interaction      +0.0851
+      null mean / SD            +0.0173 / 0.0148
+      null 2.5% / 97.5%         -0.0125 / +0.0468
+      z against the null        +4.6
+      two-sided empirical p     0.0010  (no permutation reached the observed value)
+
+done

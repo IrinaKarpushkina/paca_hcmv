@@ -1,0 +1,38 @@
+=== step 19c, mock72_r1 ===
+pseudo-virus = trans contacts with chr2, chr12, chr18 at 100 kb
+trans contacts with the reference chromosomes: 5,207,872
+
+genes with both scores: 6390; Spearman(viral, pseudo) = 0.366
+
+1. response ~ each score, with the other one held fixed:
+   viral only                         n= 6390  viral_norm=+0.182 [+0.134; +0.230]  E1=+0.034 [-0.006; +0.073]
+   pseudo-virus only                  n= 6390  pseudo_norm=-0.019 [-0.062; +0.024]  E1=+0.113 [+0.079; +0.148]
+   both together                      n= 6390  viral_norm=+0.201 [+0.150; +0.251]  pseudo_norm=-0.065 [-0.111; -0.020]
+
+2. landscape-size penalty inside terciles of each score:
+   viral_norm low                     n= 2130  ln1n=-0.492 [-0.559; -0.424]
+      median elements 4, median logTPM 1.24, median E1 -0.07
+   viral_norm mid                     n= 2130  ln1n=-0.339 [-0.403; -0.274]
+      median elements 4, median logTPM 1.39, median E1 +0.71
+   viral_norm high                    n= 2130  ln1n=-0.110 [-0.176; -0.045]
+      median elements 3, median logTPM 1.31, median E1 +1.00
+   pseudo_norm low                    n= 2130  ln1n=-0.429 [-0.495; -0.363]
+      median elements 4, median logTPM 1.29, median E1 +0.60
+   pseudo_norm mid                    n= 2130  ln1n=-0.345 [-0.414; -0.276]
+      median elements 4, median logTPM 1.30, median E1 +0.68
+   pseudo_norm high                   n= 2130  ln1n=-0.270 [-0.342; -0.199]
+      median elements 3, median logTPM 1.32, median E1 +0.84
+
+3. interaction in one model (does the penalty really depend on the score?):
+   viral_norm   ln(1+n) x score = +0.182 [+0.140; +0.223] p=6.4e-18
+   pseudo_norm  ln(1+n) x score = +0.028 [-0.013; +0.069] p=1.9e-01
+
+4. all interactions at once: viral contact is far more A-compartment-skewed than the
+   pseudo-virus, so the compartment and the expression level get their own interactions:
+   penalty at the mean of every score: -0.300 [-0.338; -0.262]
+   ln(1+n) x viral_norm   +0.197 [+0.146; +0.247] p=2.1e-14
+   ln(1+n) x pseudo_norm  -0.007 [-0.052; +0.038] p=7.6e-01
+   ln(1+n) x E1           -0.023 [-0.067; +0.020] p=2.9e-01
+   ln(1+n) x logTPM       -0.102 [-0.147; -0.058] p=6.7e-06
+
+done

@@ -1,0 +1,31 @@
+=== step 24 / A3: one big unit or many small ones, at matched total activity ===
+elements: 36514 -> stitched units: 14157 (gap <= 12 kb)
+genes: 6995; units per gene: median 3, max 32
+share of the landscape in its biggest unit: median 0.59
+
+1. does the penalty follow the number of UNITS as well as the number of elements?
+   dRNA           elements only  n= 6426  ln1n=-0.224 [-0.267; -0.182]
+   dRNA           units only     n= 6426  ln_units=-0.270 [-0.321; -0.218]
+   dRNA           both           n= 6426  ln1n=-0.055 [-0.178; +0.067]  ln_units=-0.209 [-0.358; -0.061]
+   mle_TT_72h     elements only  n= 6324  ln1n=-0.199 [-0.243; -0.155]
+   mle_TT_72h     units only     n= 6324  ln_units=-0.252 [-0.304; -0.200]
+   mle_TT_72h     both           n= 6324  ln1n=+0.037 [-0.088; +0.161]  ln_units=-0.292 [-0.441; -0.143]
+   mle_total_72h  elements only  n= 6304  ln1n=-0.146 [-0.189; -0.102]
+   mle_total_72h  units only     n= 6304  ln_units=-0.185 [-0.237; -0.133]
+   mle_total_72h  both           n= 6304  ln1n=+0.028 [-0.093; +0.150]  ln_units=-0.216 [-0.360; -0.071]
+
+2. concentrated against scattered, matched on total activity and expression decile
+   concentrated = the biggest unit holds most of the landscape's activity (top tercile of
+   top_share); scattered = bottom tercile. Pairs are matched within expression deciles.
+   top_share thresholds: 0.47, 0.77; group sizes {0: 2332, 1: 2331, 2: 2332}
+   pairs formed: 771
+   units: concentrated 2 vs scattered 4 (median)
+   dRNA           pairs=  771  median(concentrated - scattered) = +0.059  Wilcoxon p=1.5e-01  share where concentrated is better: 52%
+   mle_TT_72h     pairs=  736  median(concentrated - scattered) = +0.169  Wilcoxon p=8.6e-07  share where concentrated is better: 56%
+   mle_total_72h  pairs=  723  median(concentrated - scattered) = +0.133  Wilcoxon p=8.4e-04  share where concentrated is better: 55%
+
+3. how to read this
+   concentrated better than scattered at equal total activity -> the obligation is carried
+   by the number of independent units, and A2 is not an artefact of peak calling.
+
+done

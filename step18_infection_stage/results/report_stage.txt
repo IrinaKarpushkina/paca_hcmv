@@ -1,0 +1,60 @@
+cells after QC: 11771 of 14514
+IE: 3 features -> ORFL264C_(UL123), ORFL265C_(UL122), ORFS329C_(US3)
+E: 7 features -> ORFL102C_(UL38), ORFL104C_(UL37), ORFL143C_(UL54), ORFL149C_(UL57), ORFL208C_(UL84), ORFL243W_(UL105), ORFL253W_(UL112)
+L: 9 features -> ORFL92C_(UL32), ORFL145C_(UL55), ORFL184C_(UL75), ORFL199W_(UL80), ORFL212C_(UL86), ORFL222W_(UL94), ORFL230W_(UL99), ORFL232C_(UL100), ORFL255C_(UL115)
+
+viral load bins and stage within them:
+          cells     vf  late_frac  stage  umi_IE  umi_L
+load_bin                                               
+1.0        1098  0.015      0.044  2.161     1.0    9.0
+2.0        1097  0.038      0.037  1.222    13.0   28.0
+3.0        1097  0.069      0.035  2.202    11.0   50.0
+4.0        1097  0.129      0.029  2.829    11.0   82.0
+5.0        1098  0.368      0.022  3.681    24.5  268.0
+
+cells per (load bin x stage tercile):
+stage_t   early  late  mid
+load_bin                  
+1.0         378   311  409
+2.0         366   359  372
+3.0         368   366  363
+4.0         367   366  364
+5.0         366   366  366
+
+median viral fraction per cell group (should be matched within a load bin):
+stage_t    early    late     mid
+load_bin                        
+1.0       0.0159  0.0163  0.0146
+2.0       0.0371  0.0402  0.0377
+3.0       0.0662  0.0716  0.0693
+4.0       0.1229  0.1308  0.1331
+5.0       0.2788  0.5074  0.3725
+
+genes with landscape features and >= 10 CPM in the reference: 5166
+
+Size penalty by (viral load x stage):
+  bystander          cells  5441 vf 0.010 late_frac 0.043 stage +2.17 | beta ln(1+n) -0.033 [-0.054; -0.011] p=3.1e-03 | median resp -0.054
+  load1_early        cells   378 vf 0.016 late_frac 0.034 stage +0.81 | beta ln(1+n) -0.053 [-0.078; -0.028] p=3.3e-05 | median resp +0.038
+  load1_late         cells   311 vf 0.016 late_frac 0.053 stage +3.17 | beta ln(1+n) -0.019 [-0.048; +0.010] p=2.1e-01 | median resp -0.028
+  load1_mid          cells   409 vf 0.015 late_frac 0.046 stage +2.17 | beta ln(1+n) -0.027 [-0.056; +0.002] p=6.9e-02 | median resp -0.018
+  load2_early        cells   366 vf 0.037 late_frac 0.031 stage -1.34 | beta ln(1+n) -0.146 [-0.173; -0.119] p=0.0e+00 | median resp -0.007
+  load2_late         cells   359 vf 0.040 late_frac 0.041 stage +2.68 | beta ln(1+n) -0.084 [-0.111; -0.057] p=7.8e-10 | median resp +0.187
+  load2_mid          cells   372 vf 0.038 late_frac 0.038 stage +1.26 | beta ln(1+n) -0.107 [-0.132; -0.082] p=0.0e+00 | median resp +0.170
+  load3_early        cells   368 vf 0.066 late_frac 0.033 stage -0.57 | beta ln(1+n) -0.169 [-0.200; -0.137] p=0.0e+00 | median resp +0.030
+  load3_late         cells   366 vf 0.072 late_frac 0.037 stage +3.13 | beta ln(1+n) -0.114 [-0.145; -0.084] p=1.9e-13 | median resp +0.230
+  load3_mid          cells   363 vf 0.069 late_frac 0.035 stage +2.20 | beta ln(1+n) -0.133 [-0.164; -0.102] p=0.0e+00 | median resp +0.222
+  load4_early        cells   367 vf 0.123 late_frac 0.030 stage +2.01 | beta ln(1+n) -0.147 [-0.180; -0.114] p=0.0e+00 | median resp +0.237
+  load4_late         cells   366 vf 0.131 late_frac 0.029 stage +3.49 | beta ln(1+n) -0.115 [-0.148; -0.082] p=8.4e-12 | median resp +0.284
+  load4_mid          cells   364 vf 0.133 late_frac 0.028 stage +2.83 | beta ln(1+n) -0.122 [-0.155; -0.089] p=5.3e-13 | median resp +0.271
+  load5_early        cells   366 vf 0.279 late_frac 0.019 stage +2.83 | beta ln(1+n) -0.118 [-0.154; -0.083] p=8.6e-11 | median resp +0.289
+  load5_late         cells   366 vf 0.507 late_frac 0.033 stage +4.43 | beta ln(1+n) -0.090 [-0.133; -0.048] p=3.3e-05 | median resp +0.099
+  load5_mid          cells   366 vf 0.373 late_frac 0.022 stage +3.68 | beta ln(1+n) -0.113 [-0.153; -0.072] p=5.1e-08 | median resp +0.186
+
+Within each load bin: beta(late) - beta(early)
+  load bin 1: early -0.053, late -0.019, difference +0.034 [-0.004; +0.073] (genes are shared, so the CI is approximate)
+  load bin 2: early -0.146, late -0.084, difference +0.062 [+0.024; +0.100] (genes are shared, so the CI is approximate)
+  load bin 3: early -0.169, late -0.114, difference +0.055 [+0.011; +0.098] (genes are shared, so the CI is approximate)
+  load bin 4: early -0.147, late -0.115, difference +0.032 [-0.015; +0.079] (genes are shared, so the CI is approximate)
+  load bin 5: early -0.118, late -0.090, difference +0.028 [-0.028; +0.084] (genes are shared, so the CI is approximate)
+
+done

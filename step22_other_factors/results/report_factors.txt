@@ -1,0 +1,112 @@
+=== step 22, factors besides TEAD1 (fibroblast ChIP, hg19) ===
+unique elements: 20867; element-gene pairs: 36514
+  BRD4   8 experiments, elements bound: 2.3%
+  CEBPB  8 experiments, elements bound: 20.1%
+  CEBPD  6 experiments, elements bound: 24.5%
+  CTCF   8 experiments, elements bound: 12.4%
+  EGR1   8 experiments, elements bound: 1.3%
+  EP300  8 experiments, elements bound: 15.4%
+  EZH2   8 experiments, elements bound: 0.0%
+  JUN    8 experiments, elements bound: 0.0%
+  LMNA   8 experiments, elements bound: 0.0%
+  MYC    8 experiments, elements bound: 0.0%
+  RAD21  8 experiments, elements bound: 23.7%
+  SP1    6 experiments, elements bound: 0.4%
+  TEAD4  4 experiments, elements bound: 1.3%
+  TP53   8 experiments, elements bound: 0.1%
+  YAP1   6 experiments, elements bound: 21.3%
+
+1. element level: Delta H3K27ac against the factor's presence
+   (covariates: mock strength, GC, CpG o/e, distance to the TSS, TEAD1 peak)
+   BRD4   bound   1114  effect on Delta H3K27ac +0.069 [+0.032; +0.106] p=2.4e-04
+   CEBPB  bound   7515  effect on Delta H3K27ac +0.075 [+0.060; +0.090] p=1.1e-22
+   CEBPD  bound   9297  effect on Delta H3K27ac +0.080 [+0.065; +0.094] p=1.0e-27
+   CTCF   bound   4840  effect on Delta H3K27ac +0.217 [+0.199; +0.235] p=9.6e-121
+   EGR1   bound    604  effect on Delta H3K27ac +0.120 [+0.077; +0.163] p=3.5e-08
+   EP300  bound   6150  effect on Delta H3K27ac +0.096 [+0.077; +0.114] p=1.2e-24
+   EZH2   skipped (bound 14)
+   JUN    skipped (bound 0)
+   LMNA   skipped (bound 0)
+   MYC    skipped (bound 0)
+   RAD21  bound   8952  effect on Delta H3K27ac +0.138 [+0.124; +0.153] p=9.9e-79
+   SP1    bound    219  effect on Delta H3K27ac +0.236 [+0.172; +0.300] p=4.2e-13
+   TEAD4  bound    552  effect on Delta H3K27ac +0.195 [+0.147; +0.244] p=2.6e-15
+   TP53   skipped (bound 41)
+   YAP1   bound   8297  effect on Delta H3K27ac +0.009 [-0.007; +0.025] p=2.9e-01
+
+   the same for Delta ATAC:
+   BRD4   +0.363 [+0.320; +0.407] p=1.6e-59
+   CEBPB  -0.149 [-0.170; -0.127] p=3.6e-42
+   CEBPD  -0.111 [-0.131; -0.090] p=3.9e-26
+   CTCF   +0.496 [+0.475; +0.516] p=0.0e+00
+   EGR1   +0.086 [+0.039; +0.133] p=3.6e-04
+   EP300  +0.224 [+0.200; +0.247] p=1.2e-75
+   RAD21  +0.389 [+0.372; +0.407] p=0.0e+00
+   SP1    -0.160 [-0.217; -0.102] p=5.1e-08
+   TEAD4  +0.237 [+0.178; +0.297] p=4.1e-15
+   YAP1   -0.062 [-0.085; -0.038] p=2.1e-07
+
+2. gene level: does the penalty depend on the share of elements carrying the factor?
+   genes: 6995
+
+   response dRNA:
+     BRD4   interaction -0.037 [-0.083; +0.009] p=1.2e-01   main -0.039
+     CEBPB  interaction -0.011 [-0.059; +0.038] p=6.7e-01   main -0.018
+     CEBPD  interaction +0.022 [-0.027; +0.071] p=3.8e-01   main +0.019
+     CTCF   interaction +0.153 [+0.101; +0.204] p=7.1e-09   main +0.097
+     EGR1   interaction +0.076 [+0.024; +0.128] p=4.4e-03   main +0.060
+     EP300  interaction -0.069 [-0.115; -0.023] p=3.1e-03   main -0.062
+     EZH2   interaction -0.025 [-0.182; +0.133] p=7.6e-01   main -0.019
+     RAD21  interaction -0.010 [-0.062; +0.042] p=7.0e-01   main -0.029
+     SP1    interaction +0.072 [+0.019; +0.125] p=7.5e-03   main +0.059
+     TEAD4  interaction +0.024 [-0.021; +0.069] p=3.0e-01   main +0.030
+     TP53   interaction -0.005 [-0.054; +0.043] p=8.3e-01   main +0.016
+     YAP1   interaction -0.086 [-0.134; -0.039] p=4.1e-04   main -0.042
+
+   response mle_TT_72h:
+     BRD4   interaction -0.049 [-0.095; -0.002] p=4.2e-02   main -0.031
+     CEBPB  interaction -0.031 [-0.080; +0.018] p=2.1e-01   main -0.029
+     CEBPD  interaction -0.009 [-0.059; +0.040] p=7.2e-01   main +0.011
+     CTCF   interaction +0.120 [+0.068; +0.172] p=5.8e-06   main +0.062
+     EGR1   interaction +0.049 [-0.005; +0.102] p=7.6e-02   main +0.037
+     EP300  interaction -0.084 [-0.131; -0.037] p=4.5e-04   main -0.064
+     EZH2   interaction +0.024 [-0.200; +0.249] p=8.3e-01   main +0.015
+     RAD21  interaction -0.032 [-0.083; +0.020] p=2.3e-01   main -0.041
+     SP1    interaction +0.106 [+0.041; +0.171] p=1.4e-03   main +0.083
+     TEAD4  interaction +0.002 [-0.044; +0.049] p=9.3e-01   main +0.021
+     TP53   interaction -0.008 [-0.053; +0.037] p=7.2e-01   main +0.016
+     YAP1   interaction -0.098 [-0.146; -0.050] p=6.9e-05   main -0.037
+
+3. the factors that came out, all in one model (are they one signal or several?)
+   correlations between the shares:
+                share_YAP1  share_EP300  share_CTCF  share_TEAD4
+   share_YAP1        1.000        0.452      -0.141        0.159
+   share_EP300       0.452        1.000      -0.115        0.079
+   share_CTCF       -0.141       -0.115       1.000        0.058
+   share_TEAD4       0.159        0.079       0.058        1.000
+   dRNA (n=6426), penalty at the mean share -0.235:
+     ln(1+n) x YAP1   -0.056 [-0.112; +0.000] p=5.1e-02
+     ln(1+n) x EP300  -0.035 [-0.087; +0.018] p=2.0e-01
+     ln(1+n) x CTCF   +0.141 [+0.088; +0.193] p=1.4e-07
+     ln(1+n) x TEAD4  +0.027 [-0.019; +0.073] p=2.4e-01
+   mle_TT_72h (n=6324), penalty at the mean share -0.221:
+     ln(1+n) x YAP1   -0.062 [-0.118; -0.006] p=2.9e-02
+     ln(1+n) x EP300  -0.048 [-0.101; +0.006] p=8.0e-02
+     ln(1+n) x CTCF   +0.107 [+0.055; +0.159] p=5.5e-05
+     ln(1+n) x TEAD4  +0.009 [-0.038; +0.057] p=7.0e-01
+
+4. YAP1 against TEAD1: are YAP1-bound elements simply the TEAD1 ones?
+   share of elements bound, by TEAD1 status:
+   TEAD1_peak
+   0    0.005
+   1    0.364
+   TEAD1+ elements  n= 22574  YAP1 effect on Delta H3K27ac -0.003 [-0.019; +0.014] p=7.4e-01
+   TEAD1- elements  n= 13940  YAP1 effect on Delta H3K27ac +0.087 [-0.046; +0.221] p=2.0e-01
+
+Bonferroni over 15 factors: alpha = 0.0033
+  element: 9 of 10 -> BRD4 +0.069, CEBPB +0.075, CEBPD +0.080, EP300 +0.096, EGR1 +0.120, RAD21 +0.138, TEAD4 +0.195, CTCF +0.217, SP1 +0.236
+  element_ATAC: 10 of 10 -> SP1 -0.160, CEBPB -0.149, CEBPD -0.111, YAP1 -0.062, EGR1 +0.086, EP300 +0.224, TEAD4 +0.237, BRD4 +0.363, RAD21 +0.389, CTCF +0.496
+  gene_dRNA: 3 of 12 -> YAP1 -0.086, EP300 -0.069, CTCF +0.153
+  gene_mle_TT_72h: 4 of 12 -> YAP1 -0.098, EP300 -0.084, SP1 +0.106, CTCF +0.120
+
+done

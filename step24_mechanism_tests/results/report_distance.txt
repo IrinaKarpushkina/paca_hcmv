@@ -1,0 +1,31 @@
+=== step 24 / B1 final: viral proximity, distance, and what survives ===
+elements: 36166; log_dist is log10 of the distance to the TSS; both terms centred
+median distance: 218 kb
+
+1. interaction viral contact x distance
+   delta                       viral               distance              interaction    p(int)
+   contact      -0.042 [-0.053;-0.030]   -0.580 [-0.593;-0.568]   -0.235 [-0.253;-0.217]  2.4e-144
+   H3K27ac      +0.114 [+0.102;+0.126]   -0.064 [-0.076;-0.052]   +0.035 [+0.017;+0.053]   1.5e-04
+   ATAC         +0.019 [+0.002;+0.037]   -0.007 [-0.025;+0.011]   +0.037 [+0.010;+0.063]   6.6e-03
+
+2. the effect of viral contact inside distance bins (same covariates, no interaction)
+   contact:
+      < 20 kb    n=  1345  +0.216 [+0.166; +0.266]  p=3.3e-17
+      20-50 kb   n=  3776  +0.183 [+0.152; +0.214]  p=5.3e-31
+      50-150 kb  n=  8653  +0.085 [+0.063; +0.107]  p=2.3e-14
+      > 150 kb   n= 22392  -0.154 [-0.169; -0.138]  p=4.1e-84
+   H3K27ac:
+      < 20 kb    n=  1345  +0.157 [+0.101; +0.212]  p=3.2e-08
+      20-50 kb   n=  3776  +0.121 [+0.085; +0.156]  p=3.6e-11
+      50-150 kb  n=  8653  +0.094 [+0.071; +0.117]  p=3.2e-15
+      > 150 kb   n= 22392  +0.115 [+0.100; +0.130]  p=5.7e-49
+
+3. at what distance does the effect on the contact cross zero?
+   -beta_viral / beta_interaction, back on the raw scale: 127 kb
+   closer than that, viral proximity helps the contact; further, it hurts it
+
+4. the same split for the gene-level response, as a sanity check
+   near elements (<50 kb)   genes= 2971  Spearman(viral, mean dContact) = +0.165   (mean dH3K27ac) = +0.317
+   far elements (>50 kb)    genes= 6455  Spearman(viral, mean dContact) = +0.007   (mean dH3K27ac) = +0.371
+
+done

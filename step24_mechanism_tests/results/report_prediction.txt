@@ -1,0 +1,23 @@
+=== step 24: testing the report's own prediction about Pol II near the virus ===
+prediction: polymerase FALLS at promoters near the virus, while the neighbouring distal
+elements keep their mark. A negative coefficient below is the prediction coming true.
+
+1. promoters: polymerase against the gene's contact with the virus
+   96 h, primary  loaded at the promoter                n=  6390  c_v=+0.0513 [+0.0142; +0.0883]  p=6.7e-03
+   96 h, primary  elongating                            n=  6390  c_v=+0.1077 [+0.0697; +0.1456]  p=2.7e-08
+   4 h            loaded at the promoter                n=  6390  c_v=+0.0929 [+0.0651; +0.1208]  p=5.9e-11
+   4 h            elongating                            n=  6390  c_v=+0.0989 [+0.0737; +0.1242]  p=1.6e-14
+   TECHNICAL NULL loaded at the promoter                n=  6390  c_v=+0.0081 [-0.0308; +0.0470]  p=6.8e-01
+   TECHNICAL NULL elongating                            n=  6390  c_v=+0.0304 [+0.0048; +0.0560]  p=2.0e-02
+
+2. the same elements, for the comparison the prediction is about
+   96 h, primary  polymerase on distal elements         n= 36166  c_v=+0.2556 [+0.2287; +0.2824]  p=1.1e-77
+   4 h            polymerase on distal elements         n= 36166  c_v=+0.1002 [+0.0824; +0.1180]  p=2.7e-28
+   TECHNICAL NULL polymerase on distal elements         n= 36166  c_v=+0.0514 [+0.0306; +0.0721]  p=1.2e-06
+
+3. verdict
+   promoters negative and elements positive -> the prediction holds as written.
+   both positive -> the virus raises polymerase on everything nearby, and the part of the
+   report that predicted a promoter deficit has to be corrected, not confirmed.
+
+done

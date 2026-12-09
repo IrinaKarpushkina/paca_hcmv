@@ -1,0 +1,59 @@
+=== step 19, inf72_r1 ===
+viral contig chrTB40E: 236,482 bp -> 24 windows of 10 kb
+host-viral trans contacts: 3,610,031 over 2,490 host bins
+
+A. contacts per viral window (10 kb):
+ window  start_kb  contacts  share
+      0         0  172606.0 0.0478
+      1        10  171325.0 0.0475
+      2        20  164911.0 0.0457
+      3        30  157689.0 0.0437
+      4        40  150580.0 0.0417
+      5        50  157578.0 0.0437
+      6        60  174002.0 0.0482
+      7        70  142327.0 0.0394
+      8        80  187767.0 0.0520
+      9        90  170491.0 0.0472
+     10       100  148688.0 0.0412
+     11       110  158370.0 0.0439
+     12       120  147720.0 0.0409
+     13       130  164180.0 0.0455
+     14       140  135428.0 0.0375
+     15       150  159389.0 0.0442
+     16       160  162649.0 0.0451
+     17       170  170373.0 0.0472
+     18       180  181324.0 0.0502
+     19       190   68435.0 0.0190
+     20       200  114370.0 0.0317
+     21       210  160730.0 0.0445
+     22       220  175289.0 0.0486
+     23       230   13810.0 0.0038
+
+pairwise Spearman between viral windows' host profiles: median 0.602, min 0.204, max 0.635
+if the median correlation is close to 1, the viral genome behaves as one object
+
+B. genes mapped to hg38 bins: 6390 (with viral contact: 6390)
+
+viral contact (log2, normalised) by group within input-size quartile:
+grp     as_expected  resistant  vulnerable
+size_q                                    
+Q1            7.766      7.737       7.666
+Q2            7.764      7.825       7.782
+Q3            7.915      7.931       7.701
+Q4            7.855      7.961       7.557
+
+median response (HS68 dRNA) by decile of viral contact:
+       dRNA  n_all     E1    n
+vdec                          
+1    -0.429    4.0 -0.652  639
+2    -0.191    4.0 -0.082  639
+3    -0.126    4.0  0.206  639
+4    -0.020    4.0  0.432  639
+5    -0.144    4.0  0.619  639
+6    -0.056    4.0  0.820  639
+7    -0.045    4.0  0.915  639
+8    -0.060    3.0  0.963  639
+9     0.058    3.0  1.016  639
+10   -0.108    3.0  1.005  639
+
+done

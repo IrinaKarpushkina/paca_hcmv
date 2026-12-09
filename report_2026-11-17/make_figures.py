@@ -81,7 +81,7 @@ for i,(l,k0,k1,p) in enumerate(rows):
     yy=len(rows)-1-i; ax.hlines(yy,min(k0,k1),max(k0,k1),color='#c3c2b7',lw=2)
     ax.plot(k0,yy,'o',ms=8,color=GR,mec='white',mew=1.5); ax.plot(k1,yy,'o',ms=8,color=B,mec='white',mew=1.5)
     ax.text(0.70,yy+0.22,p,va='center',fontsize=8,color=INK2)
-ax.axvline(0.50,color=O,ls='--',lw=1.2); ax.text(0.505,-0.75,'общий k = 0,50 ≈ 2^(−0,91) — падение H3K27ac энхансеров',fontsize=7.5,color=O)
+ax.axvline(0.50,color=O,ls='--',lw=1.2); ax.text(0.505,-0.75,'общий k = 0,50 (спецификация S1; 0,21–0,58 по спецификациям)',fontsize=7.5,color=O)
 ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[0] for r in rows][::-1],fontsize=8.5); ax.set_xlim(0.2,0.82); ax.set_ylim(-0.9,4.5)
 ax.set_xlabel('k — доля выхода, которую сохраняет энхансерный вход'); grid(ax)
 ax.plot([],[],'o',color=GR,label='первая группа'); ax.plot([],[],'o',color=B,label='вторая группа'); ax.legend(frameon=False,fontsize=8,loc='lower left')

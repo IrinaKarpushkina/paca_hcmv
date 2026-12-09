@@ -1,0 +1,54 @@
+=== step 24 / D4: synthesis or stability, and why the two answers differed ===
+genes: 6912
+   D_72h = TT - total: median -0.048, mean -0.042, SD 0.653, n 6758
+      Pearson(TT, total) = +0.827
+   D_96h = TT - total: median -0.031, mean -0.030, SD 0.653, n 6606
+      Pearson(TT, total) = +0.834
+
+1. the two slopes, and a paired bootstrap for their difference
+   the same genes enter both slopes, so the bootstrap resamples GENES, not fits
+   72h: n=6285
+      slope on TT-seq (nascent)      -0.1979
+      slope on total RNA             -0.1452
+      difference TT - total          -0.0527  bootstrap 95% [-0.0771; -0.0279]  (excludes 0)
+      the same from the model on D   -0.0527 [-0.0786; -0.0268]  p=6.7e-05
+   96h: n=6159
+      slope on TT-seq (nascent)      -0.1657
+      slope on total RNA             -0.1288
+      difference TT - total          -0.0370  bootstrap 95% [-0.0639; -0.0101]  (excludes 0)
+      the same from the model on D   -0.0370 [-0.0639; -0.0100]  p=7.3e-03
+
+2. the group contrasts, on every grouping column the table carries
+   group_H2  D_72h:  TEAD1_only: +0.002 (n=1647)  other: -0.086 (n=4290)  smallTEAD1_manyAlt: -0.006 (n=257)   |  smallTEAD1_manyAlt - TEAD1_only = -0.008
+   group_H2  D_96h:  TEAD1_only: -0.042 (n=1647)  other: -0.061 (n=4290)  smallTEAD1_manyAlt: +0.051 (n=257)   |  smallTEAD1_manyAlt - TEAD1_only = +0.093
+   h1_set    D_72h:  0: -0.063 (n=5795)  1: +0.001 (n=1117)   |  1 - 0 = +0.065
+   h1_set    D_96h:  0: -0.032 (n=5795)  1: -0.028 (n=1117)   |  1 - 0 = +0.003
+   manyAlt   D_72h:  0: -0.050 (n=6655)  1: -0.006 (n=257)   |  1 - 0 = +0.044
+   manyAlt   D_96h:  0: -0.035 (n=6655)  1: +0.051 (n=257)   |  1 - 0 = +0.086
+   T         D_72h:  large: -0.159 (n=2075)  medium: -0.045 (n=2067)  small: +0.030 (n=2052)   |  small - large = +0.188
+   T         D_96h:  large: -0.071 (n=2075)  medium: -0.060 (n=2067)  small: -0.021 (n=2052)   |  small - large = +0.050
+   alt       D_72h:  high: -0.149 (n=2280)  low: -0.016 (n=2267)  none: +0.002 (n=1647)   |  none - high = +0.151
+   alt       D_96h:  high: -0.040 (n=2280)  low: -0.061 (n=2267)  none: -0.042 (n=1647)   |  none - high = -0.003
+   cls       D_72h:  0.0: -0.039 (n=6617)  1.0: -0.303 (n=295)   |  1.0 - 0.0 = -0.264
+   cls       D_96h:  0.0: -0.032 (n=6617)  1.0: -0.024 (n=295)   |  1.0 - 0.0 = +0.008
+
+3. the shape: D by decile of ln(1+n)
+   a group contrast reads the ends; a slope averages. If this is non-monotone, both the
+   +0.11 and the -0.05 are arithmetically right and both are the wrong summary.
+   72h: [1el +0.048]  [1el -0.017]  [2el +0.043]  [3el -0.008]  [3el -0.003]  [4el -0.021]  [5el -0.076]  [7el -0.076]  [9el -0.193]  [15el -0.172]
+      Spearman(ln(1+n), D) = -0.119  p=1.2e-22  (no covariates)
+   96h: [1el +0.105]  [1el -0.025]  [2el +0.042]  [3el -0.026]  [3el -0.062]  [4el -0.008]  [5el -0.012]  [7el -0.089]  [9el -0.098]  [15el -0.123]
+      Spearman(ln(1+n), D) = -0.088  p=7.1e-13  (no covariates)
+
+4. matched pairs: same expression decile, number of elements differing at least 2x
+   72h: pairs=3355  elements 7 vs 2  median(D rich - D poor) = -0.098  Wilcoxon p=3.2e-11
+   96h: pairs=3279  elements 7 vs 2  median(D rich - D poor) = -0.065  Wilcoxon p=1.2e-07
+
+5. how to read this
+   difference of slopes with a CI that includes 0 -> the penalty is on synthesis, and the
+   +0.11 group contrast was reading the groups' edges, not a stability effect. That sentence
+   then comes out of the report.
+   CI away from 0 and the matched pairs agreeing -> there is a real stability component, and
+   it should be stated with the slope difference, not the group contrast.
+
+done
