@@ -79,9 +79,9 @@
 ## Запуск
 
 ```bash
-P=/nfs-stor/irina.karpushkina/sw/conda/envs/hcmv/bin/python     # на DANA
+P=python   # окружение hcmv из environment.yml, запускать из корня репозитория
 R=step18_infection_stage/results
-$P vadim_step15_single_cell/scripts/60_load_qc.py _data_local/geo/GSE165291/processed $R   # через sbatch, 64 ГБ
-$P step18_infection_stage/scripts/80_stage.py $R vadim_step15_single_cell/inputs/predefined_gene_sets.tsv $R stage
-$P step18_infection_stage/scripts/80_stage.py $R vadim_step15_single_cell/inputs/predefined_gene_sets.tsv $R ie_frac
+$P step15_single_cell/scripts/60_load_qc.py _data_local/geo/GSE165291/processed $R   # через sbatch, 64 ГБ
+$P step18_infection_stage/scripts/80_stage.py $R step15_single_cell/inputs/predefined_gene_sets.tsv $R stage
+$P step18_infection_stage/scripts/80_stage.py $R step15_single_cell/inputs/predefined_gene_sets.tsv $R ie_frac
 ```

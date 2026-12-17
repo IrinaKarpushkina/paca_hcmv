@@ -15,7 +15,7 @@ import statsmodels.api as sm
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = pathlib.Path(__file__).resolve().parents[1] / "results"
 OUT.mkdir(exist_ok=True)
-G = pd.read_csv(ROOT / "vadim_step13_flexible_models/inputs/genes.tsv.gz", sep="\t")
+G = pd.read_csv(ROOT / "step13_flexible_models/inputs/genes.tsv.gz", sep="\t")
 
 RESP = {"HS68": "dRNA", "NHDF_TT72": "mle_TT_72h", "NHDF_TT96": "mle_TT_96h",
         "NHDF_tot72": "mle_total_72h", "NHDF_tot96": "mle_total_96h"}

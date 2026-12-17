@@ -216,7 +216,7 @@ Mock даёт 70 контактов на весь геном — чистый о
 ## Запуск
 
 ```bash
-P=/nfs-stor/irina.karpushkina/sw/conda/envs/hcmv/bin/python     # на DANA
+P=python   # окружение hcmv из environment.yml, запускать из корня репозитория
 R=step19_viral_contacts/results
 D=_data_local/geo/GSE284783
 $P step19_viral_contacts/scripts/90_viral.py $D/GSM8693338_HiC02.hic inf72_r1 $R

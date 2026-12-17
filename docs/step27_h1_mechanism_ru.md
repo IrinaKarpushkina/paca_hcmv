@@ -1,6 +1,6 @@
 # Шаг 7 — механизм эффекта H1 (19 октября 2026)
 
-Скрипт `vadim_step7_h1_mechanism/scripts/27_h1_mechanism.py`, стадии `core|dose|neigh|nhdf|why|final`.
+Скрипт `step07_h1_mechanism/scripts/27_h1_mechanism.py`, стадии `core|dose|neigh|nhdf|why|final`.
 Посчитано **локально** на рабочей копии, без облака и кластера. Статистика на numpy (OLS + HC3, бутстрап,
 ранговые тесты): на машине нет scipy/statsmodels, pip закрыт прокси.
 Исход — `dRNA` (log2FC HCMV/mock), ковариаты: dT_dist, dT_prom, logTPM, prom_CpG_oe, prom_ATAC, prom_K27, log_len, cls. n = 6 426.

@@ -147,9 +147,9 @@ TWIST1, TCF4 или PRRX1 **в фибробластах**. Проверку «в
 ## Запуск
 
 ```bash
-P=/nfs-stor/irina.karpushkina/sw/conda/envs/hcmv/bin/python     # на DANA
+P=python   # окружение hcmv из environment.yml, запускать из корня репозитория
 $P step21_promoter_motifs/scripts/110_motifs.py \
-   vadim_step13_flexible_models/inputs/genes.tsv.gz \
+   step13_flexible_models/inputs/genes.tsv.gz \
    _data_local/bw/hg19.2bit _data_local/ext/jaspar \
    step21_promoter_motifs/results
 ```

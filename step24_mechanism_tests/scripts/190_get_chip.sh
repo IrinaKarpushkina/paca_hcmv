@@ -6,7 +6,7 @@
 #   GSE185618 (Ball et al.): UL87, a late viral protein proposed to act as a late-gene factor, and
 #     an uninfected/infected Pol II ChIP pair in HFF - an independent assay for the B2 result.
 set -euo pipefail
-D=/nfs-stor/irina.karpushkina/hcmv/repo/_data_local/geo/chip_viral
+D=${HCMV_DATA:-_data_local}/geo/chip_viral
 mkdir -p "$D"; cd "$D"
 get() {  # $1 = GSMnnn dir, $2 = file name
   [ -s "$2" ] && { echo "have $2"; return; }

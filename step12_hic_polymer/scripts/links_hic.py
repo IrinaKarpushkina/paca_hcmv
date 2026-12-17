@@ -6,7 +6,7 @@ import numpy as np, pandas as pd, hicstraw, statsmodels.api as sm
 OUT = 'step12_hic_polymer/results/'
 S = {'mock72_r1': 'GSM8693337_HiC01', 'mock72_r2': 'GSM8693341_HiC05', 'inf72_r1': 'GSM8693338_HiC02',
      'inf72_r2': 'GSM8693342_HiC06', 'inf96_r1': 'GSM8693349_HiC15', 'inf96_r2': 'GSM8693350_HiC16'}
-L = pd.read_csv('vadim_step9_contact_vs_mark/results/links_contact.tsv.gz', sep='\t',
+L = pd.read_csv('step09_contact_vs_mark/results/links_contact.tsv.gz', sep='\t',
                 usecols=['gene_id', 'element_id', 'chr', 'start', 'end', 'distance', 'gene_tss', 'dC', 'dC_kr', 'dK27', 'dATAC', 'raw9_UI', 'raw9_HCMV'])
 A = pd.read_csv(OUT + 'hg38_genes_ens110.tsv.gz', sep='\t')[['gid', 'chr', 'tss']].rename(columns={'chr': 'chr38', 'tss': 'tss38'})
 L['gid'] = L.gene_id.str.split('.').str[0]

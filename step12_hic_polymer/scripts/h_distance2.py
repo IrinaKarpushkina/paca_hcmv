@@ -2,7 +2,7 @@ import numpy as np, pandas as pd, statsmodels.api as sm
 OUT='step12_hic_polymer/results/'; LOG=open(OUT+'report_distance2.txt','w')
 def log(*a):
     s=' '.join(str(x) for x in a); print(s,flush=True); LOG.write(s+'\n')
-G=pd.read_csv('vadim_step9_contact_vs_mark/results/genes_contact.tsv.gz',sep='\t')
+G=pd.read_csv('step09_contact_vs_mark/results/genes_contact.tsv.gz',sep='\t')
 for c in ['dT_dist','dT_prom','cls']: G[c]=G[c].fillna(0)
 G['ln_win']=np.log1p(G.n_distal_win)
 X=pd.read_csv(OUT+'genes_distance.tsv.gz',sep='\t').drop(columns='gene_name')

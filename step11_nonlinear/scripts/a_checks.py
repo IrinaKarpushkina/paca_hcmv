@@ -1,7 +1,7 @@
 import numpy as np, pandas as pd, statsmodels.api as sm
 from scipy.stats import spearmanr, pearsonr
 P="./"  # run from repo root; writes D.tsv.gz to cwd
-G=pd.read_csv(P+"vadim_step9_contact_vs_mark/results/genes_contact.tsv.gz",sep="\t")
+G=pd.read_csv(P+"step09_contact_vs_mark/results/genes_contact.tsv.gz",sep="\t")
 for c in ['dT_dist','dT_prom','cls']: G[c]=G[c].fillna(0)
 G['ln_win']=np.log1p(G.n_distal_win)
 BASE=['logTPM','prom_CpG_oe','log_len','prom_ATAC','prom_K27','cls']; TE=['dT_dist','dT_prom']
@@ -15,7 +15,7 @@ def fit(d,y,xs,show,w=None):
 m,n,s=fit(D,'dRNA',['ln_all']+TE+BASE,['ln_all']); print("REPRO model2:",n,s,"R2=%.3f"%m.rsquared)
 m0,_,_=fit(D,'dRNA',TE+BASE,[]); print("covariates only R2=%.3f -> landscape adds %.3f"%(m0.rsquared,m.rsquared-m0.rsquared))
 # --- noise ceiling from Salmon TPM replicates
-T=pd.read_csv(P+"results/tables/gene_TPM_from_Salmon.tsv.gz",sep="\t").drop_duplicates('gene_id').set_index('gene_id')
+T=pd.read_csv(P+"step00_paper_reproduction/tables/gene_TPM_from_Salmon.tsv.gz",sep="\t").drop_duplicates('gene_id').set_index('gene_id')
 T=T.loc[T.index.intersection(D.gene_id)]
 l1=np.log2((T.HCMV_rep1+1)/(T.UI_rep1+1)); l2=np.log2((T.HCMV_rep2+1)/(T.UI_rep2+1))
 l1b=np.log2((T.HCMV_rep1+1)/(T.UI_rep2+1)); l2b=np.log2((T.HCMV_rep2+1)/(T.UI_rep1+1))

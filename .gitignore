@@ -1,27 +1,46 @@
-# Игнорируем сырые данные и тяжелые форматы
+# Downloaded data. Fetch them with `make data`, see DATA.md.
+_data_local/
+step00_paper_reproduction/data/
+step00_first_regression/data/
 data/
+
+# Heavy formats that never belong in git, wherever they show up.
+*.bam
+*.bai
+*.bw
+*.bigWig
+*.hic
+*.mtx
+*.bedGraph
+*.2bit
+*.fa.gz
 *.tar
 *.tar.gz
 *.zip
-*.bam
-*.bw
-*.bedGraph
 *.sf.gz
+*.whl
+*.part
+*.part.*
 
-# Игнорируем временные промежуточные файлы
-results/data/tmp*
-results/data/GEO*
-results/data/*.tar*
+# Cluster job output. The few logs kept as part of the step 0 lab journal are tracked explicitly.
+logs/
+slurm-*.out
+*.out
+*.err
 
-# Игнорируем кэш Python
+# Python and editors
 __pycache__/
 *.pyc
+*.egg-info/
 .ipynb_checkpoints/
+.venv/
+venv*/
+.vscode/
+.idea/
 
-# Локальные данные и окружения (не для git)
-_data_local/
+# Personal files that used to sit next to the clone
 paca_studying_hcmv/
-wheels/
-*.whl
-*.part.*
 Molecular Biology.pdf
+.env
+*.pem
+id_*

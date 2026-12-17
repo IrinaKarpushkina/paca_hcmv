@@ -77,10 +77,10 @@
 ## Запуск
 
 ```bash
-P=/nfs-stor/irina.karpushkina/sw/conda/envs/hcmv/bin/python     # на DANA
+P=python   # окружение hcmv из environment.yml, запускать из корня репозитория
 $P step20_bystanders/scripts/100_bystanders.py \
    step18_infection_stage/results \
-   vadim_step15_single_cell/inputs/predefined_gene_sets.tsv \
+   step15_single_cell/inputs/predefined_gene_sets.tsv \
    _data_local/ext/h.all.v7.0.symbols.gmt \
    step20_bystanders/results
 ```

@@ -31,8 +31,8 @@ def log(*a):
     REP.flush()
 
 
-E = pd.read_csv(ROOT / "vadim_step13_flexible_models/inputs/elements.tsv.gz", sep="\t")
-G = pd.read_csv(ROOT / "vadim_step13_flexible_models/inputs/genes.tsv.gz", sep="\t")
+E = pd.read_csv(ROOT / "step13_flexible_models/inputs/elements.tsv.gz", sep="\t")
+G = pd.read_csv(ROOT / "step13_flexible_models/inputs/genes.tsv.gz", sep="\t")
 H = pd.read_csv(ROOT / "step12_hic_polymer/results/hg38_genes_ens110.tsv.gz", sep="\t")
 B = pd.read_csv(OUT / f"host_bins_viral_{LAB}.tsv.gz", sep="\t")
 log(f"=== step 19f, elements, viral contact from {LAB} ===")

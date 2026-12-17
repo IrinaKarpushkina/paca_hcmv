@@ -9,8 +9,8 @@ OUT='step12_hic_polymer/results/'; os.makedirs(OUT,exist_ok=True)
 LOG=open(OUT+'report_distance.txt','w')
 def log(*a):
     s=' '.join(str(x) for x in a); print(s,flush=True); LOG.write(s+'\n')
-L=pd.read_csv('vadim_step9_contact_vs_mark/results/links_contact.tsv.gz',sep='\t')
-G=pd.read_csv('vadim_step9_contact_vs_mark/results/genes_contact.tsv.gz',sep='\t')
+L=pd.read_csv('step09_contact_vs_mark/results/links_contact.tsv.gz',sep='\t')
+G=pd.read_csv('step09_contact_vs_mark/results/genes_contact.tsv.gz',sep='\t')
 for c in ['dT_dist','dT_prom','cls']: G[c]=G[c].fillna(0)
 G['ln_win']=np.log1p(G.n_distal_win)
 BASE=['logTPM','prom_CpG_oe','log_len','prom_ATAC','prom_K27','cls']; TE=['dT_dist','dT_prom']

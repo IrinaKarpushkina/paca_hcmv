@@ -4,7 +4,7 @@
 #   GSM3104909 uninfected (TB40/E experiment)      GSM3104910 4 h TB40/E
 #   GSM3104912 uninfected (Towne experiment)       GSM3104914 96 h Towne
 set -euo pipefail
-D=/nfs-stor/irina.karpushkina/hcmv/repo/_data_local/geo/GSE113394
+D=${HCMV_DATA:-_data_local}/geo/GSE113394
 mkdir -p "$D"; cd "$D"
 for F in \
   GSM3104909/GSM3104909_PRO-Seq-DMSO-UninfTB40E-hg38-FW.bw \

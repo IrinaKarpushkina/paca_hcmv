@@ -11,7 +11,7 @@ from scipy.stats import chi2
 OUT='step11_nonlinear/results/'; LOG=open(OUT+'report_hyp_batch1.txt','w')
 def log(*a):
     s=' '.join(str(x) for x in a); print(s,flush=True); LOG.write(s+'\n')
-G=pd.read_csv('vadim_step9_contact_vs_mark/results/genes_contact.tsv.gz',sep='\t')
+G=pd.read_csv('step09_contact_vs_mark/results/genes_contact.tsv.gz',sep='\t')
 for c in ['dT_dist','dT_prom','cls']: G[c]=G[c].fillna(0)
 G['ln_win']=np.log1p(G.n_distal_win)
 D=G[np.isfinite(G.dRNA)&(G.n_all>=1)].copy()

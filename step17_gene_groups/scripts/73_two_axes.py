@@ -17,8 +17,8 @@ import statsmodels.api as sm
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = pathlib.Path(__file__).resolve().parents[1] / "results"
-G = pd.read_csv(ROOT / "vadim_step13_flexible_models/inputs/genes.tsv.gz", sep="\t")
-HIPPO = pd.read_csv(ROOT / "results/tables/supp13_hippo_pathway_genes.tsv.gz", sep="\t")
+G = pd.read_csv(ROOT / "step13_flexible_models/inputs/genes.tsv.gz", sep="\t")
+HIPPO = pd.read_csv(ROOT / "step00_paper_reproduction/tables/supp13_hippo_pathway_genes.tsv.gz", sep="\t")
 HIGHLIGHT = ["THBS1", "CCN2", "CTGF", "CCN1", "CYR61", "AMOTL2", "ANKRD1", "TEAD1", "YAP1",
              "WWTR1", "LATS1", "LATS2", "SERPINE1", "TGFB2", "WNT5A", "WNT5B", "AXL", "EDN1"]
 COV = ["dT_dist", "dT_prom", "logTPM", "prom_CpG_oe", "log_len", "prom_ATAC", "prom_K27"]

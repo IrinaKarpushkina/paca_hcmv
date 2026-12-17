@@ -1,7 +1,7 @@
 # Step 11: robustness checks and nonlinear models (4 Nov 2026)
 
-Input: `vadim_step9_contact_vs_mark/results/genes_contact.tsv.gz` (6,995 genes with ≥1 distal HiChIP link; it is the step-7
-table plus contact change) and `results/tables/gene_TPM_from_Salmon.tsv.gz`. Computed in the cloud container with Python 3,
+Input: `step09_contact_vs_mark/results/genes_contact.tsv.gz` (6,995 genes with ≥1 distal HiChIP link; it is the step-7
+table plus contact change) and `step00_paper_reproduction/tables/gene_TPM_from_Salmon.tsv.gz`. Computed in the cloud container with Python 3,
 statsmodels, scikit-learn 1.x, pygam. Scripts are in `scripts/` (`a_checks.py`, `c_models.py`, `d_extra.py`), run from the repo root.
 Model 2 is reproduced exactly: `ln_all` −0.225 [−0.268; −0.183], n = 6,426, R² 0.181.
 **Overlap with Vadim's step 10 (read after pulling):** step 10 already covers shrinkage (more thoroughly: baseMean quartiles, permutation null, NHDF MLE vs apeglm) and count vs contact (same conclusion). Step 10 also shows super-enhancer genes and genes with *shared* elements fall **less**, while the number of independent private inputs carries the penalty. The 'crowded hubs' wording below is corrected accordingly.

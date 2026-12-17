@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hcmv-tead1"
+version = "1.0.0"
+description = "Distal regulatory landscape and gene vulnerability after HCMV infection: analysis code for the CBIO7102 project"
+authors = [{ name = "Irina Karpushkina" }, { name = "Vadim Gvozdev" }]
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]

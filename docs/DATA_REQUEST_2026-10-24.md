@@ -1,6 +1,6 @@
 # Данные, которых не хватает для продолжения работы (24.10.2026)
 
-> Составлено по скриптам шагов 1–9, манифестам `results/metadata/` и handoff от 19.10.
+> Составлено по скриптам шагов 1–9, манифестам `step00_paper_reproduction/metadata/` и handoff от 19.10.
 > Ветка `vadim/step1-distal-landscape`, последний коммит `aa7606c` (19.10, VadimG2).
 
 ## 0. Что произошло при попытке скачать
@@ -36,7 +36,7 @@
 | 2.2 | `_data_local/ext/HRT_Atlas_Housekeeping_GenesHuman.csv` | источник и дата скачивания нигде не записаны | 8 (этап 2a) |
 | 2.3 | `_data_local/bw/refGene.txt.gz` — **именно та копия** | UCSC обновляет refGene; свежая копия может дать другие TSS и длины генов | 5, 6, 8, 9 |
 | 2.4 | Контрольные суммы всех файлов `_data_local/` | без них нельзя доказать, что перекачанные BigWig/`.hic` те же | 4–9 |
-| 2.5 | Версии окружения шагов 4–9 (Python 3.10, pandas, numpy, scipy, statsmodels, pyBigWig, twobitreader, hicstraw, matplotlib) и HOMER | `pip freeze` есть только для шагов 1–3 (`results/metadata/python-packages.txt`), `sessionInfo` — для R шага 3 | 4–9 |
+| 2.5 | Версии окружения шагов 4–9 (Python 3.10, pandas, numpy, scipy, statsmodels, pyBigWig, twobitreader, hicstraw, matplotlib) и HOMER | `pip freeze` есть только для шагов 1–3 (`step00_paper_reproduction/metadata/python-packages.txt`), `sessionInfo` — для R шага 3 | 4–9 |
 | 2.6 | Скрипт `dl.sh`, которым качались файлы `_data_local/` | в репозитории нет | — |
 
 ## 3. Результаты, которые остались только у Вадима или на DANA
@@ -45,17 +45,17 @@
 |---|---|---|---|
 | 3.1 | `qc/viral_fraction.tsv` — доля вирусных ридов в ATAC и H3K27ac (шаг 8, этап 1) | DANA, `$ROOT/step8_normalisation/qc/` | джоб 324408; закончился ли — неизвестно |
 | 3.2 | Логи джоба (`logs/28_viral_load_*.out/.err`, `env_build.log`) | DANA, `repo/logs/`, `$WORK/logs/` | неизвестно |
-| 3.3 | README шага 6 | `vadim_step6_h1_explain/README.md` | отсутствует (есть только скрипт и результаты) |
+| 3.3 | README шага 6 | `step06_h1_explain/README.md` | отсутствует (есть только скрипт и результаты) |
 | 3.4 | Незапушенные правки после `aa7606c` | клон Вадима `D:\paca_studying_hcmv` | неизвестно |
 | 3.5 | Файлы из проекта claude.ai «Molecularka» (`step20…step25_*.md`, `midterm_slide_plan.md`, PDF правил DANA) | claude.ai | к репозиторию не приложены |
 
 ## 4. Не нужно скачивать — уже в git
 
-Таблицы и отчёты шагов 1–9; матрицы counts NHDF (`vadim_step3_nhdf_external/results/step20_nhdf_qc/`);
+Таблицы и отчёты шагов 1–9; матрицы counts NHDF (`step03_nhdf_external/results/step20_nhdf_qc/`);
 результаты DESeq2/limma NHDF; группы H2; рисунки презентации.
 
 Для **перезапуска шагов 1–3** дополнительно нужны (источник и SHA-256 есть, качаются `setup_workspace.sh`):
-66 обработанных файлов GSE254741 (~7,5 ГБ, `results/metadata/geo_download_list.tsv`), supp1–4, 6, 8–14
+66 обработанных файлов GSE254741 (~7,5 ГБ, `step00_paper_reproduction/metadata/geo_download_list.tsv`), supp1–4, 6, 8–14
 и GENCODE v19 (`non_geo_inputs_manifest.json`), чёрный список ENCODE hg19 v2, библиотеки Enrichr
 `GO_Biological_Process_2023`, `KEGG_2021_Human`, `MSigDB_Hallmark_2020`; для шага 3 — `supp11-v1`,
 `supp13-v1`, R-окружение `envs/r_de.yml` (msigdbr 26.1.1). Пути в скриптах 13–22 — DANA Вадима,

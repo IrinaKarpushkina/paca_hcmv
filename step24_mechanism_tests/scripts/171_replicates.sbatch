@@ -4,7 +4,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64G
 #SBATCH --time=08:00:00
-#SBATCH --output=/nfs-stor/irina.karpushkina/hcmv/repo/logs/viral_reps_%j.out
+#SBATCH --output=logs/viral_reps_%j.out
 # Step 24, D3 of the plan: the viral-contact map on the Hi-C replicates step 19 did not use.
 #
 # GEO titles, checked 2026-12-06:
@@ -15,8 +15,8 @@
 #   HiC15 = 96h MOI5 Rep1   <- new
 #   HiC16 = 96h MOI5 Rep2   (step 19's inf96_r2)
 set -euo pipefail
-P=/nfs-stor/irina.karpushkina/sw/conda/envs/hcmv/bin/python
-R=/nfs-stor/irina.karpushkina/hcmv/repo
+P=${PYTHON:-python}
+R=${HCMV_REPO:-$SLURM_SUBMIT_DIR}  # submit from the repository root
 D=$R/_data_local/geo/GSE284783
 O=$R/step19_viral_contacts/results
 cd "$R"

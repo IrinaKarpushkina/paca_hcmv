@@ -101,10 +101,10 @@ YAP1 −0,056 [−0,112; +0,000] и EP300 −0,035 [−0,087; +0,018] в HS68. �
 ## Запуск
 
 ```bash
-P=/nfs-stor/irina.karpushkina/sw/conda/envs/hcmv/bin/python     # на DANA
+P=python   # окружение hcmv из environment.yml, запускать из корня репозитория
 $P step22_other_factors/scripts/120_factors.py \
-   vadim_step13_flexible_models/inputs/elements.tsv.gz \
-   vadim_step13_flexible_models/inputs/genes.tsv.gz \
+   step13_flexible_models/inputs/elements.tsv.gz \
+   step13_flexible_models/inputs/genes.tsv.gz \
    _data_local/ext/chipatlas/fibpeaks step22_other_factors/results
 ```
 

@@ -25,9 +25,9 @@
 | проверка | 24.10.2026 скачан с CDN заново — совпадает с локальным побайтно |
 | SHA-256 | `bd2b7b7931de78e22bd006de8a3fe2282e1cb01685e0cd08bcb9ba02f79b6949`, 41,6 МБ |
 | содержимое | петли H3K27ac HiChIP, FDR < 0,01: README, Uninfected loops, HCMV loops, Loops only in uninfected, Loops only in HCMV |
-| используется | `vadim_step6_h1_explain/scripts/26_h1_explain.py` |
+| используется | `step06_h1_explain/scripts/26_h1_explain.py` |
 
-**Запись в манифесте «supp5 и supp7 не опубликованы» ошибочна.** В логах кластера (`results/logs/bootstrap-273596.log`
+**Запись в манифесте «supp5 и supp7 не опубликованы» ошибочна.** В логах кластера (`step00_paper_reproduction/logs/bootstrap-273596.log`
 и др.) для v3 и v2 — 404, а для v1 — *таймаут чтения*, не 404; скрипт засчитал это как отсутствие файла.
 supp7 v1 тоже опубликован: SHA-256 `a7165e64870b8fd61e106f3f8de1c046a9dd69cbd3d1b4a3dd626a041b6e60e5`, 12,8 МБ
 (локально не хранится).
@@ -51,7 +51,7 @@ URL HRT Atlas восстановлен по логам Claude Code в WSL; refGe
 Первая попытка 324407 упала при распаковке micromamba (`tar: Child returned status 2`).
 
 Файлы скопированы с DANA (md5 сверены) в
-[`vadim_step8_normalisation/results/dana_324408/`](../vadim_step8_normalisation/results/dana_324408/):
+[`step08_normalisation/results/dana_324408/`](../step08_normalisation/results/dana_324408/):
 `viral_fraction.tsv`, `runs.tsv`, `28_viral_load_324408.out/.err`, `28_viral_load_324407.err`, README.
 Инструменты: bowtie2 2.5.5, samtools 1.24, fastq-dump 3.4.1; гибридный референс hg19 + HCMV TB40/E (EF999921.1);
 первые 20 млн спотов на ран.
@@ -73,7 +73,7 @@ bigWig в GEO нормированы BPM по выравниванию толь�
 
 * После `aa7606c` всё, что было локально, закоммичено и запушено: `06e84d0` (шаг 10, результаты джоба 324408, SETUP.md раздел 5,
   `docs/data_local/`, `docs/environments/`, README шагов 4–5, backup-слайды, handoff 20.10) и `ba282db` (этот файл). Незапушенных изменений нет.
-* README шага 6 пока нет: есть `vadim_step6_h1_explain/scripts/26_h1_explain.py` и `results/report.txt`.
+* README шага 6 пока нет: есть `step06_h1_explain/scripts/26_h1_explain.py` и `results/report.txt`.
 
 ## 6. Окружения и HOMER
 
@@ -96,7 +96,7 @@ bigWig в GEO нормированы BPM по выравниванию толь�
 > Чем ты качал `_data_local/`?
 
 Отдельного скрипта-загрузчика нет: `fetch_data_local.sh` не существует ни в одной ветке, ни в WSL, ни на DANA.
-SETUP.md до 24.10 описывал только `results/data/` (данные воспроизведения статьи).
+SETUP.md до 24.10 описывал только `step00_paper_reproduction/data/` (данные воспроизведения статьи).
 
 | файлы | откуда и чем | дата (UTC) |
 |---|---|---|

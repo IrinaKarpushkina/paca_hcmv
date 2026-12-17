@@ -17,7 +17,7 @@ def fit(d,y,xs):
     d=d[[y]+xs].replace([np.inf,-np.inf],np.nan).dropna()
     return sm.OLS(d[y],sm.add_constant(d[xs].astype(float))).fit(cov_type='HC3'),len(d)
 def fmt(m,k): ci=m.conf_int().loc[k]; return f"{k} {m.params[k]:+.3f} [{ci[0]:+.3f};{ci[1]:+.3f}] p={m.pvalues[k]:.1e}"
-X=pd.read_csv('vadim_step4_nontead1_elements/results/elements_annotated.tsv.gz',sep='\t')
+X=pd.read_csv('step04_nontead1_elements/results/elements_annotated.tsv.gz',sep='\t')
 X=X[X.active].reset_index(drop=True); X['mid']=(X.start+X.end)//2
 log(f"active distal elements: {len(X)}; TEAD1 peak {X.TEAD1_peak.mean():.2f}; HiChIP-linked {X.linked.mean():.2f}")
 # ---------------- motif scan (cached)
@@ -42,7 +42,7 @@ else:
     seqs=[np.frombuffer(tb[r.chr][r.mid-150:r.mid+150].upper().encode(),np.uint8) for r in X.itertuples()]
     codes=lut[np.vstack(seqs)]; M=pd.DataFrame({'element_id':X.element_id})
     for m in MOTIFS:
-        LO,thr=read_motif(f'vadim_step5_ebox_program/scripts/motifs/{m}.motif')
+        LO,thr=read_motif(f'step05_ebox_program/scripts/motifs/{m}.motif')
         M[m]=np.concatenate([scan(codes[i:i+2000],LO,thr) for i in range(0,len(codes),2000)]).astype(int)
     M.to_csv(MF,sep='\t',index=False)
 X=X.merge(M,on='element_id')
@@ -77,7 +77,7 @@ def ecl(r):
 X['cl']=X.apply(ecl,axis=1)
 log("\n=== G7.1 element activity change by class (all active elements; medians) ===")
 log(X.groupby('cl').agg(n=('dAct','size'),dAct=('dAct','median'),dK27=('dK27','median'),dATAC=('dATAC','median'),dT_cont=('dT_cont','median'),lT_UI=('lT_UI','median')).round(3).to_string())
-X['GC']=pd.read_csv('vadim_step9_contact_vs_mark/results/elements_with_composition.tsv.gz',sep='\t').set_index('element_id').GC_full.reindex(X.element_id).values
+X['GC']=pd.read_csv('step09_contact_vs_mark/results/elements_with_composition.tsv.gz',sep='\t').set_index('element_id').GC_full.reindex(X.element_id).values
 X['GC2']=X.GC**2
 for c in sorted(X.cl.unique())[:-1]: X['c_'+c[0]]=(X.cl==c).astype(int)
 CL=['c_1','c_2','c_3','c_4']; ADJ=['GC','GC2','logATAC','logK27']
@@ -89,7 +89,7 @@ m,n=fit(X,'dAct',CL+ADJ+['dT_cont']); log(f"  dAct + continuous TEAD1 loss:     
 m,n=fit(X,'dAct',CL+ADJ); w=m.t_test('c_1 - c_2 = 0'); log(f"  dAct: TEAD1-peak minus composite = {float(np.squeeze(w.effect)):+.3f}, p={float(np.squeeze(w.pvalue)):.1e}")
 w=m.t_test('c_4 = 0'); log(f"  dAct: AP-1-only vs neither = {float(np.squeeze(w.effect)):+.3f}, p={float(np.squeeze(w.pvalue)):.1e}")
 # ---------------- G7.2 gene level with continuous composition
-L=pd.read_csv('vadim_step1_distal_landscape/results/element_gene_links.tsv.gz',sep='\t'); L=L[L.link=='HiChIP']
+L=pd.read_csv('step01_distal_landscape/results/element_gene_links.tsv.gz',sep='\t'); L=L[L.link=='HiChIP']
 L=L.merge(X[['element_id','lT_UI','dT_cont','cl','TEADany','AP1any','dAct']],on='element_id',how='inner')
 L['w']=L.abc_fraction.fillna(0)+1e-9
 def agg(g):
@@ -97,7 +97,7 @@ def agg(g):
         'sh_comp':np.average((g.cl.str[0]=='2'),weights=w),'sh_TEADmotif':np.average(g.TEADany,weights=w),'sh_AP1':np.average(g.AP1any,weights=w),
         'sh_peak':np.average((g.cl.str[0]=='1'),weights=w),'n_el_l':len(g)})
 A=L.groupby('gene_id').apply(agg).reset_index()
-G=pd.read_csv('vadim_step9_contact_vs_mark/results/genes_contact.tsv.gz',sep='\t')
+G=pd.read_csv('step09_contact_vs_mark/results/genes_contact.tsv.gz',sep='\t')
 for c in ['dT_dist','dT_prom','cls']: G[c]=G[c].fillna(0)
 G['ln_win']=np.log1p(G.n_distal_win)
 D=G[np.isfinite(G.dRNA)&(G.n_all>=1)].merge(A,on='gene_id',how='left')

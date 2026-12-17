@@ -5,7 +5,7 @@ OUT = 'step12_hic_polymer/results/'; H = OUT + 'hic/'
 LOG = open(OUT + 'report_gene_hic.txt', 'w')
 def log(*a):
     s = ' '.join(str(x) for x in a); print(s, flush=True); LOG.write(s + '\n')
-G = pd.read_csv('vadim_step9_contact_vs_mark/results/genes_contact.tsv.gz', sep='\t')
+G = pd.read_csv('step09_contact_vs_mark/results/genes_contact.tsv.gz', sep='\t')
 for c in ['dT_dist', 'dT_prom', 'cls']: G[c] = G[c].fillna(0)
 G['ln_win'] = np.log1p(G.n_distal_win); G['gid'] = G.gene_id.str.split('.').str[0]
 A = pd.read_csv(OUT + 'hg38_genes_ens110.tsv.gz', sep='\t').rename(columns={'chr': 'chr38', 'strand': 'str38', 'tss': 'tss38', 'tes': 'tes38'})

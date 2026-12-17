@@ -1,9 +1,9 @@
 # Задание: шаг 9 — «перевёртыш» элементов vs экспрессии + локусные рисунки
 
-Контекст: `CONTEXT_HANDOFF_2026-10-19.md`, `CONTEXT_HANDOFF_2026-10-19b.md`, `vadim_step7_h1_mechanism/README.md`.
+Контекст: `CONTEXT_HANDOFF_2026-10-19.md`, `CONTEXT_HANDOFF_2026-10-19b.md`, `step07_h1_mechanism/README.md`.
 Считать **локально** (WSL, окружение шага 5: pandas, statsmodels, pyBigWig, twobitreader, matplotlib) или на DANA. В облаке не считать.
 Данные: `_data_local/bw/` (12 BigWig ATAC/H3K27ac/TEAD1 + 8 RNA HS68, hg19), петли шага 1, таблицы шагов 1–7.
-Выход: `vadim_step9_contact_vs_mark/` (`scripts/29_paradox.py`, `scripts/30_locus_figures.py`, `results/`, `README.md`).
+Выход: `step09_contact_vs_mark/` (`scripts/29_paradox.py`, `scripts/30_locus_figures.py`, `results/`, `README.md`).
 
 ## Часть A — объяснить перевёртыш
 
@@ -59,4 +59,4 @@ RNA UI/HCMV, модель гена.
 - Шаг 8 (этап 2a) показал: падение H3K27ac сосредоточено на дистальных элементах (−0,91 против
   −0,14 на промоторах), а доступность перетекает от энхансеров к промоторам. Формулировку
   «доступность у не-TEAD1 элементов почти не меняется» из README шага 7 убрать.
-- По итогам дописать `vadim_step9_contact_vs_mark/README.md` и обновить план слайдов.
+- По итогам дописать `step09_contact_vs_mark/README.md` и обновить план слайдов.

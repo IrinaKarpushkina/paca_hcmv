@@ -5,7 +5,7 @@
 
 Считалось на кластере DANA (`ciai-login-2`, узел входа), окружение `/nfs-stor/irina.karpushkina/sw/conda/envs/hcmv`
 (Python 3.12, numpy 2.5.5, pandas 3.1.2, statsmodels 0.15.0, gseapy 1.3.2). Скрипты: `scripts/70_groups.py`,
-`71_enrich.py`, `72_matched.py`. Вход — `vadim_step13_flexible_models/inputs/genes.tsv.gz` (6 426 генов с ≥ 1 дистальным элементом).
+`71_enrich.py`, `72_matched.py`. Вход — `step13_flexible_models/inputs/genes.tsv.gz` (6 426 генов с ≥ 1 дистальным элементом).
 
 ## Схема
 
@@ -154,7 +154,7 @@
 ## Запуск
 
 ```bash
-P=/nfs-stor/irina.karpushkina/sw/conda/envs/hcmv/bin/python   # на DANA
+P=python   # окружение hcmv из environment.yml, запускать из корня репозитория
 $P step17_gene_groups/scripts/70_groups.py
 $P step17_gene_groups/scripts/71_enrich.py     # нужен интернет (Enrichr)
 $P step17_gene_groups/scripts/72_matched.py

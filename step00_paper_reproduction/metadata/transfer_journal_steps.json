@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Архив исходных материалов без GEO для коллеги",
+    "command": "bash step00_paper_reproduction/scripts/submit_non_geo_package.sh\n# Submitted batch job 273742",
+    "scripts": ["scripts/submit_non_geo_package.sh", "scripts/12_package_non_geo.sbatch", "scripts/12_package_non_geo.py"],
+    "logs": ["logs/package-273742.log"],
+    "conclusion": "Через Slurm в Lustre создан ZIP без GEO, матриц, окружений и кешей. Он содержит 12 авторских XLSX, GENCODE v19 и манифест SHA-256. Размер 171615235 байт. Состав соответствует реально использованным материалам; дополнительные файлы eLife 5 и 7, отсутствовавшие и в исходной работе, не добавлялись. Проверены квоты до и после упаковки."
+  },
+  {
+    "title": "Скачивание ZIP через scp",
+    "command": "bash step00_paper_reproduction/scripts/collect_non_geo_package.sh",
+    "scripts": ["scripts/collect_non_geo_package.sh"],
+    "logs": ["logs/non_geo_scp_transfer.log"],
+    "conclusion": "ZIP, контрольная сумма, манифесты и журнал задания скачаны в локальную папку results. Архив оставлен в упакованном виде по запросу пользователя. Файлы GEO локально не скачивались."
+  },
+  {
+    "title": "Проверка архива и подготовка самостоятельной загрузки GEO",
+    "command": "python step00_paper_reproduction/scripts/validate_non_geo_transfer.py\npython step00_paper_reproduction/scripts/prepare_delivery.py\npython step00_paper_reproduction/scripts/build_lab_journal.py",
+    "scripts": ["scripts/validate_non_geo_transfer.py", "scripts/download_geo_portable.py"],
+    "logs": ["logs/non_geo_local_validation.log"],
+    "conclusion": "Совпали SHA-256 архива и всех 13 вложенных исходных файлов; CRC проверены для всех 14 ZIP-записей. Сформирован список 66 GEO-файлов с точными URL, размерами и исходными SHA-256. Скрипт загрузки проверен на разбор манифестов и синтаксис; сетевую загрузку всех GEO локально не запускали. Назначение файлов — data/geo относительно results. Подробные шаги распаковки, установки окружения и повторного анализа записаны в TRANSFER_README.md."
+  }
+]

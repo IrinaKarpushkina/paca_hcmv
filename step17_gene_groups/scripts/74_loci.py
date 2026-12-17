@@ -36,8 +36,8 @@ MARKS = {
 }
 UI, INF = "#2b6cb0", "#c0392b"
 
-G = pd.read_csv(ROOT / "vadim_step13_flexible_models/inputs/genes.tsv.gz", sep="\t")
-E = pd.read_csv(ROOT / "vadim_step13_flexible_models/inputs/elements.tsv.gz", sep="\t")
+G = pd.read_csv(ROOT / "step13_flexible_models/inputs/genes.tsv.gz", sep="\t")
+E = pd.read_csv(ROOT / "step13_flexible_models/inputs/elements.tsv.gz", sep="\t")
 E[["e_chr", "e_rest"]] = E.element_id.str.split(":", expand=True)
 E[["e_start", "e_end"]] = E.e_rest.str.split("-", expand=True).astype(int)
 
