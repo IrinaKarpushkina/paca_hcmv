@@ -1,458 +1,399 @@
-# Шаг 16 — гипотеза конкуренции за коактиваторы: попытка сломать
+# Step 16. Trying to break the coactivator competition hypothesis
 
-Дата: 5 декабря 2026 (дополнено 9 декабря). ТЗ: `claude/HANDOFF_step16_dana.md` — документ проекта Molecularka в Claude, не в репозитории.
-Гипотеза: вирусный геном HCMV — конкурирующий потребитель общего ядерного пула коактиваторов (p300/CBP, BRD4, Mediator).
-Задача шага — не подтвердить её, а отделить механизм от артефактов нормировки и разрешить противоречие
-«единый k» против «защиты сильных элементов».
+Vadim Gvozdev, 5 December 2026 with additions on 9 December.
 
-Статус: **A1, A2, A2b–d, A3 сделаны.** A1 — инвентаризация, дифференциал по элементам, идентифицируемость k. A2 — кривая удержания от исходной силы:
-**«защита сильных» отвергнута, знак обратный**. A2d — у CTCF из тех же клеток падения с силой нет. A2b–c — при равной силе дистальные теряют на 0,9–1,0 log2 больше промоторов;
-около половины разрыва связано с GC, часть — GC-bias библиотек. A3 — защита GABPA/YY1 держится при равной энхансерной зависимости и контролях GC. A4 — план в § 5а′.
+The hypothesis was that the HCMV genome is a competing consumer of a shared nuclear pool of coactivators like p300/CBP,
+BRD4 and Mediator. The goal of this step was not to confirm it but to separate the mechanism from normalisation
+artefacts and to solve a contradiction between one common k and the idea that strong elements are protected. Parts A1,
+A2, A2b to A2d and A3 are done. In short, A1 shows that only class differentials are identifiable and k is not. A2
+rejects the protection of strong elements, the sign is opposite. A2d shows that CTCF from the same cells has no drop
+with strength. A2b and A2c show that at equal strength distal elements lose 0.9 to 1.0 log2 more than promoters and
+about half of that gap is tied to GC, partly a GC bias of libraries. A3 shows that GABPA and YY1 promoter protection holds
+at equal enhancer dependence and with GC controls.
 
-## 1. Инвентаризация данных и нормировки (A1.1)
+## 1. What data and normalisation we have
 
-| что | источник | обработка (метаданные GEO, сверено 05.12.2026) |
+| What | Source | Processing from GEO metadata, checked on 5 December 2026 |
 |---|---|---|
-| ATAC HS68, UI/HCMV × 2 реплики | GSE254734: GSM8056975–78 | ENCODE ATAC pipeline v2.2.0, Bowtie2 → **только hg19**, Picard dedup, `bamCoverage --normalizeUsing BPM --binSize 10` |
-| H3K27ac ChIP HS68, UI/HCMV × 2 | GSE254736: GSM8056987–90 (ab4729) | ENCODE ChIP pipeline v2.2.0, Bowtie2 → **только hg19**, Picard dedup, BPM, bin 10 |
-| пиковые наборы (conservative overlap) | GSE254734/6 | MACS2 → ENCODE IDR/overlap |
+| ATAC HS68, UI and HCMV, 2 replicates each | GSE254734, GSM8056975–78 | ENCODE ATAC pipeline v2.2.0, Bowtie2 to **hg19 only**, Picard dedup, `bamCoverage --normalizeUsing BPM --binSize 10` |
+| H3K27ac ChIP HS68, UI and HCMV, 2 each | GSE254736, GSM8056987–90, antibody ab4729 | ENCODE ChIP pipeline v2.2.0, Bowtie2 to **hg19 only**, Picard dedup, BPM, bin 10 |
+| peak sets, conservative overlap | GSE254734 and GSE254736 | MACS2 then ENCODE IDR or overlap |
 
-Где лежат файлы:
-* по репликам — локально `_data_local/bw/GSM*.hg19.bw` (шаги 8 и 16);
-* pooled — на DANA `$P/data/geo/*.pooled.hg19.bw`, `P=/l/users/vadim.gvozdev/molecularka_reproduction_20260922` (аннотация элементов шага 1: сигнал UI ±1 кб, активность √(ATAC·H3K27ac)).
+Per replicate bigWigs are in `_data_local/bw/GSM*.hg19.bw` and the pooled ones are used by step 1. The normalisation in
+steps 1 to 8 is everywhere the BPM from GEO. A host reads only renormalisation, stage 2b of step 8, was not done and is not
+needed, because with alignment only to hg19 it differs from BPM by one constant per library.
 
-Нормировка в шагах 1–8 — **везде BPM из GEO**. Пересчёт на «только хозяйские риды» (этап 2b шага 8) не делался и не нужен: при выравнивании только на hg19 он отличается от BPM константой на библиотеку.
+**There is no spike-in.** The GEO protocols have neither exogenous chromatin nor a spike-in antibody, and there is no
+other quantitative anchor either, input is not in the bigWigs and total acetylation was not measured. The only internal
+anchor are region classes that we *assume* are stable, the promoters. This is an assumption and not a measurement.
 
-**Spike-in нет.** В протоколах GEO нет ни экзогенного хроматина, ни spike-in-антитела. Нет и другого количественного якоря:
-input не входит в bigWig, суммарное ацетилирование не измерено. Единственный внутренний якорь — классы регионов,
-которые *предполагаются* стабильными (промоторы). Это допущение, а не измерение (см. § 5).
+The viral read fraction from our cluster job on a hybrid hg19 plus TB40/E index, first 20 million spots at q30, is 0.60
+and 0.61 for HCMV ATAC and 0.37 and 0.38 for HCMV H3K27ac, or 0.50 and 0.35 without the MAPQ filter.
 
-Доля вирусных ридов (DANA, джоб 324408, гибридный индекс hg19 + TB40/E, первые 20 млн спотов, q30):
-ATAC HCMV 0,60 / 0,61; H3K27ac HCMV 0,37 / 0,38 (без фильтра MAPQ — 0,50 и 0,35, как в ТЗ).
+## 2. What this changes in the three objections
 
-## 2. Что инвентаризация меняет в трёх возражениях
+The compositional artefact in the form it was raised does not apply, but in a general form it stays. Viral reads are
+not in the BPM denominator because GEO aligned only to hg19, so the expected purely viral shift for our data is **0** and
+not log2(1 − φ). A shift of log2(1 − φ) would appear only with normalisation to all reads, −1.35 for ATAC and −0.68 for
+H3K27ac, and neither promoters at −0.14 nor distal elements at −0.91 sit on that line. The coincidence of −0.91 with
+log2 k = −1.0 and log2(0.5) mixed different assays, since −0.91 is H3K27ac and for H3K27ac the counterfactual shift would
+be −0.62 to −0.68. What stays is that BPM is closed over the host genome, so a uniform change of all host signal is
+invisible and only the difference between classes is identifiable. So the composition robust quantity is the
+differential distal minus promoters.
 
-**(A) Композиционный артефакт — в формулировке ТЗ не применим, но в общей форме остаётся.**
-* Вирусные риды не входят в знаменатель BPM: GEO выравнивал только на hg19. Ожидаемый «чисто вирусный» сдвиг для данных,
-  с которыми мы работали, равен **0**, а не log2(1 − φ). Сдвиг log2(1 − φ) возник бы только при нормировке на все риды
-  (рисунок A1, серая линия: −1,35 для ATAC, −0,68 для H3K27ac). Ни промоторы (−0,14), ни дистальные элементы (−0,91) на этой линии не лежат.
-* Совпадение «−0,91 ≈ log2 k = −1,0 ≈ log2(0,5)» в ТЗ складывало разные ассеи: −0,91 — это H3K27ac, а для H3K27ac
-  контрфактический сдвиг был бы −0,62…−0,68, а не −1,0.
-* Остаётся **замкнутость BPM по хозяйскому геному**: равномерное изменение всего хозяйского сигнала невидимо.
-  Идентифицируется только разность классов. Поэтому композиционно-устойчивая величина — дифференциал
-  «дистальные − промоторы», как и предполагало ТЗ, только по другой причине.
+k was never derived from ChIP. In step 11 k was fitted on RNA with ΔRNA = Xb + log2[(1 + kr)/(1 + r)] and r = E/(cP),
+where E is total **HiChIP contact** and not an H3K27ac change. ChIP normalisation does not affect k, the RNA normalisation
+constant goes into the intercept and k is set by the contrast between genes with small and big r. So refitting k on a
+composition robust signal makes no sense literally, and instead we checked if k is identifiable at all and if it agrees
+with the stable ChIP differential.
 
-**k никогда не выводился из ChIP.** В шаге 11 (Г1.2) k подгонялся по RNA: ΔRNA = Xb + log2[(1 + kr)/(1 + r)], r = E/(cP),
-где E — суммарный **контакт HiChIP**, а не изменение H3K27ac. Нормировка ChIP на k не влияет. Константа нормировки RNA уходит
-в свободный член, а k задаётся контрастом генов с малым и большим r. Поэтому пункт A1.5 ТЗ («перефитить k на композиционно-устойчивом
-сигнале») в буквальном виде лишён смысла. Вместо него проверено, идентифицируем ли k и совпадает ли он с устойчивым ChIP-дифференциалом (§ 3).
+The plateau and k are one number. The top decile of ΔRNA, −0.90, and log2 k = −1.0 describe the same tail of the same HS68
+data. And the tail itself is barely observed, in model S1 only 5 % of genes have r > 4, and in the top r decile the model
+value log2[(1 + kr)/(1 + r)] is −0.74 and not −1.0, so k is an extrapolation of the asymptote.
 
-**(B) Плато и k — одно число.** Подтверждается по построению. Верхний дециль ΔRNA (−0,90) и log2 k = −1,0 описывают
-один и тот же хвост тех же данных HS68. Кроме того, сам хвост почти не наблюдается: в модели S1 у 5 % генов r > 4, а в верхнем
-дециле r модельная величина log2[(1 + kr)/(1 + r)] равна −0,74, а не −1,0. k — экстраполяция асимптоты.
+About one k against protection of strong elements, step 11 already showed that k is **not** one number. It depends on
+TEAD1 loss, 0.65 against 0.43 with p = 2·10⁻¹¹, and on a CGI promoter, 0.61 against 0.31. Homogeneity was only checked
+over input composition like AP-1 or E-box and never over baseline element strength. The direct test of that is A2.
 
-**(C) Противоречие «единый k» против «защиты сильных».** Шаг 11 (Г1.3) уже показал, что k **не единый**: он зависит от потери TEAD1
-(0,65 против 0,43, p = 2·10⁻¹¹) и от CGI-промотора (0,61 против 0,31). Однородность проверялась только по составу входа (AP-1, E-box),
-по исходной силе элемента — никогда. Это третья ветка возражения C: «независимо от состава» и «независимо от силы» были слиты.
-Прямая проверка — A2.
+## 3. A1 results
 
-## 3. A1 — результаты
+Scripts are `scripts/50_a1_element_differential.py` and `scripts/51_a1_k_identifiability.py`, about a minute each on a
+normal computer.
 
-Скрипты: `scripts/50_a1_element_differential.py`, `scripts/51_a1_k_identifiability.py`. Считалось на компьютере Вадима
-(bridge VM, Python 3.10.12, numpy 2.2.6, pandas 2.3.3, scipy 1.15.3, statsmodels 0.15.0, pyBigWig — поставлены `pip --user` 05.12),
-50 — около 1 мин, 51 — около 40 с. DANA для A1 не понадобилась.
+### 3.1. Differential per region class
 
-### 3.1. Дифференциал по классам регионов (A1.2–A1.4)
+Regions are as in step 8, 44 012 active distal elements, 17 204 other promoters and 2 140 housekeeping promoters at TSS ±
+1 kb, taking the top half of each class by UI signal. The estimate is the mean over 4 UI times HCMV replicate pairs, with a
+95 % CI from a hierarchical bootstrap over replicate pairs and then regions, B = 1000. In the split version the selection
+uses one UI replicate and log2FC the other, which protects from regression to the mean.
 
-Регионы как в шаге 8: 44 012 активных дистальных, 17 204 прочих промотора, 2 140 HK-промоторов (TSS ± 1 кб); верхняя половина класса
-по сигналу UI. Оценка — среднее по 4 парам реплик UI × HCMV; 95 % CI — иерархический бутстрап (пара реплик, затем регионы), B = 1000.
-«split» — отбор по одной реплике UI, log2FC по другой (защита от регрессии к среднему).
-
-| ассей | величина | отбор как в шаге 8 | отбор split |
+| Assay | Quantity | selection as in step 8 | split selection |
 |---|---|---|---|
-| H3K27ac | дистальные | −0,91 [−0,92; −0,89] | −0,88 [−0,89; −0,87] |
-| H3K27ac | прочие промоторы | −0,14 [−0,17; −0,11] | −0,14 [−0,17; −0,11] |
-| H3K27ac | HK-промоторы | −0,28 [−0,33; −0,23] | −0,27 [−0,32; −0,23] |
-| H3K27ac | **дистальные − прочие промоторы** | **−0,77 [−0,81; −0,73]** | **−0,74 [−0,78; −0,70]** |
-| H3K27ac | дистальные − HK-промоторы | −0,63 [−0,69; −0,57] | −0,61 [−0,66; −0,55] |
-| ATAC | дистальные | −0,55 [−0,95; −0,17] | −0,55 [−0,93; −0,17] |
-| ATAC | прочие промоторы | +0,47 [+0,10; +0,83] | +0,47 [+0,10; +0,83] |
-| ATAC | **дистальные − прочие промоторы** | **−1,02 [−1,05; −0,99]** | **−1,02 [−1,04; −0,99]** |
+| H3K27ac | distal | −0.91 [−0.92; −0.89] | −0.88 [−0.89; −0.87] |
+| H3K27ac | other promoters | −0.14 [−0.17; −0.11] | −0.14 [−0.17; −0.11] |
+| H3K27ac | HK promoters | −0.28 [−0.33; −0.23] | −0.27 [−0.32; −0.23] |
+| H3K27ac | **distal minus other promoters** | **−0.77 [−0.81; −0.73]** | **−0.74 [−0.78; −0.70]** |
+| H3K27ac | distal minus HK promoters | −0.63 [−0.69; −0.57] | −0.61 [−0.66; −0.55] |
+| ATAC | distal | −0.55 [−0.95; −0.17] | −0.55 [−0.93; −0.17] |
+| ATAC | other promoters | +0.47 [+0.10; +0.83] | +0.47 [+0.10; +0.83] |
+| ATAC | **distal minus other promoters** | **−1.02 [−1.05; −0.99]** | **−1.02 [−1.04; −0.99]** |
 
-Выводы:
-* Дифференциал H3K27ac −0,74…−0,77 устойчив к паре реплик и к способу отбора. Регрессия к среднему добавляла к −0,91 около 0,03 — немного.
-* **Абсолютные значения ATAC по классам не воспроизводятся между репликами** (дистальные −0,17…−0,93; промоторы +0,11…+0,83), а дифференциал
-  держится в пределах 0,04. Причина — UI rep1 ATAC (фон 0,66 против 0,50, шаг 8). Любое утверждение об абсолютном изменении ATAC некорректно;
-  допустим только дифференциал.
-* Якорь имеет значение: относительно HK-промоторов дистальная потеря H3K27ac −0,61…−0,63, относительно прочих −0,74…−0,77.
+The H3K27ac differential of −0.74 to −0.77 is stable over replicate pairs and selection, and regression to the mean added
+only about 0.03 to the −0.91. The absolute ATAC values per class do **not** reproduce between replicates, distal goes from
+−0.17 to −0.93 and promoters from +0.11 to +0.83, while the differential stays within 0.04. The reason is UI rep1 ATAC
+with background 0.66 against 0.50 in step 8. So any claim about absolute ATAC change is wrong and only the differential
+can be used. The anchor matters too, against housekeeping promoters the distal H3K27ac loss is −0.61 to −0.63 and against
+other promoters −0.74 to −0.77.
 
 ![A1](results/fig_a1_element_differential.png)
 
-*Figure A1. Median log2 HCMV/UI per region class (orange) and the distal − promoter differential (blue). Open circles: top-half selection on both
-UI replicates (as in step 8); filled squares: selection on the other UI replicate. Error bars: 95% hierarchical bootstrap CI (replicate pairing, then
-regions). Black line: expected shift under the actual GEO processing (BPM on hg19-only alignments) = 0. Grey band: shift expected if viral reads were
-in the denominator, log2(1 − φ).*
+### 3.2. Is k identifiable
 
-### 3.2. Идентифицируемость k и «два независимых совпадения» (A1.5 в исправленном виде)
+We reproduced the step 11 model exactly, in HS68 k = 0.499, 0.208 and 0.581 with AIC −191.1, −257.8 and −139.2. The 95 % CI
+is from the likelihood profile and from a gene bootstrap, B = 400. The k values implied by H3K27ac are 2^−0.91 = 0.53 for
+the raw distal drop and 2^−0.77 = 0.59 for the stable differential.
 
-Модель шага 11 воспроизведена точно (HS68: k = 0,499 / 0,208 / 0,581, AIC −191,1 / −257,8 / −139,2).
-95 % CI по профилю правдоподобия и по бутстрапу генов (B = 400). k, следующие из H3K27ac: 2^−0,91 = 0,53 (сырое дистальное падение)
-и 2^−0,77 = 0,59 (устойчивый дифференциал).
-
-| набор | спецификация | AIC | k [профиль] | k [бутстрап] | гены с r > 4 | 0,53 в CI? | 0,59 в CI? |
+| Set | Specification | AIC | k with profile CI | bootstrap CI | genes with r > 4 | 0.53 in CI | 0.59 in CI |
 |---|---|---|---|---|---|---|---|
-| HS68 | S1 контакт / P | −191 | 0,50 [0,45; 0,55] | [0,43; 0,57] | 5,0 % | да | **нет** |
-| HS68 | S2 контакт, без P | **−258** | 0,21 [0,08; 0,33] | [0,02; 0,33] | **0,1 %** | нет | нет |
-| HS68 | S3 ABC / P | −139 | 0,58 [0,53; 0,63] | [0,51; 0,66] | 4,7 % | да (на границе) | да |
-| NHDF total 72 ч | S1 | −660 | 0,64 [0,58; 0,70] | [0,55; 0,72] | 3,8 % | нет | да |
-| NHDF total 96 ч | S1 | −181 | 0,61 [0,55; 0,68] | [0,53; 0,70] | 2,8 % | нет (на границе) | да |
-| NHDF TT 72 ч | S1 | −1333 | 0,46 [0,43; 0,50] | [0,40; 0,54] | 3,6 % | нет | нет |
-| NHDF TT 96 ч | S1 | −540 | 0,53 [0,48; 0,58] | [0,44; 0,61] | 3,0 % | да | да |
+| HS68 | S1 contact over P | −191 | 0.50 [0.45; 0.55] | [0.43; 0.57] | 5.0 % | yes | **no** |
+| HS68 | S2 contact without P | **−258** | 0.21 [0.08; 0.33] | [0.02; 0.33] | **0.1 %** | no | no |
+| HS68 | S3 ABC over P | −139 | 0.58 [0.53; 0.63] | [0.51; 0.66] | 4.7 % | yes, borderline | yes |
+| NHDF total 72 h | S1 | −660 | 0.64 [0.58; 0.70] | [0.55; 0.72] | 3.8 % | no | yes |
+| NHDF total 96 h | S1 | −181 | 0.61 [0.55; 0.68] | [0.53; 0.70] | 2.8 % | no, borderline | yes |
+| NHDF TT 72 h | S1 | −1333 | 0.46 [0.43; 0.50] | [0.40; 0.54] | 3.6 % | no | no |
+| NHDF TT 96 h | S1 | −540 | 0.53 [0.48; 0.58] | [0.44; 0.61] | 3.0 % | yes | yes |
 
-Полная таблица (15 строк) — `results/a1_k_fits.tsv`, профили — `results/a1_k_profile.tsv`.
-Колонки «в CI?» — отклонение профиля в ближайшем узле сетки (шаг 0,025: 0,525 и 0,575); пограничные случаи (NHDF total 96 ч, отклонение 4,04)
-при более мелкой сетке могут перейти через порог 3,84.
+The full table of 15 rows is `results/a1_k_fits.tsv` and the profiles are in `results/a1_k_profile.tsv`. The in CI columns
+use the profile deviance at the nearest grid node with a step of 0.025, so borderline cases may cross 3.84 on a finer grid.
 
 ![A1b](results/fig_a1_k_profile.png)
 
-*Figure A1b. Profile deviance of k for three specifications and five outcomes. Dotted line: 95% threshold (χ²₁ = 3.84). Orange: k implied by
-the H3K27ac drop (dashed: raw distal −0.91; dash-dot: composition-robust distal − promoter −0.77).*
+k depends on the specification more than on the data, in HS68 it is 0.21, 0.50 or 0.58. The best specification by AIC, S2,
+gives k = 0.21, but only 0.1 % of its genes are in the saturated regime, so the asymptote is not observed and k is pure
+extrapolation. In S1 k = 0.50 fits the **raw** distal H3K27ac drop, 0.53, and does **not** fit the composition robust
+differential, 0.59. Over five sets in S1 k goes from 0.46 to 0.64 and the stable 0.59 is inside the CI only in three of
+five. So the earlier claim that two independent estimates agree, k ≈ 0.5 from the model and −0.91 from H3K27ac, is
+withdrawn. It relied on one of three specifications, not the best one by AIC, and on an H3K27ac value that depends on the
+anchor.
 
-Выводы:
-* **k зависит от спецификации** сильнее, чем от данных: в HS68 0,21 / 0,50 / 0,58. Лучшая по AIC спецификация (S2) даёт k = 0,21, но у неё
-  в насыщенном режиме 0,1 % генов: асимптота не наблюдается, k — чистая экстраполяция.
-* В S1 k = 0,50 совместим с **сырым** дистальным падением H3K27ac (0,53) и **несовместим** с композиционно-устойчивым дифференциалом (0,59).
-  По пяти наборам в S1 k меняется от 0,46 до 0,64, и устойчивое значение 0,59 попадает в CI только в трёх из пяти.
-* Утверждение «две независимые оценки сходятся: k ≈ 0,5 из модели и −0,91 по H3K27ac» **снимается**. Оно держалось на одной из трёх
-  спецификаций, не лучшей по AIC, и на неустойчивой к якорю величине H3K27ac.
+### 3.3. Verdict of A1
 
-### 3.3. Вердикт по критерию A1
+Formally k from the stable H3K27ac, 0.59 [0.57; 0.60] with a CI from ChIP only, is outside the profile CI of k from RNA,
+0.50 [0.45; 0.55] for S1 in HS68. But a numeric recomputation of the RNA results of steps 1 to 13 is not needed, because the
+plateau, decile medians, the input size β and the benchmarks do not depend on ChIP normalisation, k is fitted on RNA and
+contact. What had to be fixed were the wordings where k or −0.91 are presented as absolute or as an independent
+confirmation. Ira fixed them in the interim report figure caption, in the step 11 notes, in the step 8 README and in
+`PROJECT_SUMMARY.md`.
 
-* k_new (из устойчивого H3K27ac) = 0,59 [0,57; 0,60] (CI — только по ChIP, неопределённость самого якоря не учтена) выходит за профильный CI k_RNA = 0,50 [0,45; 0,55] (S1, HS68). Формально критерий «пересчитать» сработал.
-* Но **числовой пересчёт RNA-результатов шагов 1–13 не нужен**: плато, медианы по децилям, β размера входа и бенчмарки не зависят от нормировки ChIP
-  (k подгоняется по RNA и контакту). Пересматривать надо **формулировки**, где k или −0,91 подаются как абсолютные или как независимое подтверждение:
+## 4. A2, does baseline element strength protect
 
-| где | что сказано | как исправить |
-|---|---|---|
-| `docs/summary_2026-12-04/SUMMARY.md` § 3, табл. H5, § 5.4 «Вывод» (локально у Вадима, на 09.12 не в git; правка не сделана) | «две независимые оценки сходятся: k ≈ 0,5 и −0,91» | k = 0,21–0,58 в зависимости от спецификации; совпадение только в S1 и только с сырым −0,91 |
-| `step11_nonlinear/results_hyp_batch1_ru.md` Г1.2, итог п. 1 | то же | то же; добавить CI k |
-| `reports/2026-11-17_interim_report/make_figures.py` (подпись «общий k = 0,50 ≈ 2^(−0,91)») | то же | убрать «≈ 2^(−0,91)» |
-| `CONTEXT_HANDOFF_2026-12-04.md` (локально, не в git), ТЗ шага 16 § 2 | «H3K27ac дистальных −0,91 log2» как абсолютная величина | «−0,77 [−0,81; −0,73] относительно прочих промоторов; абсолютное изменение неопределимо» |
-| `step08_normalisation/README.md` (ATAC) | «дистальные −0,58, промоторы +0,36…+0,44» | абсолютные значения ATAC не воспроизводятся между репликами; только дифференциал −1,02 |
-| SUMMARY, «плато −0,90» и «k ≈ 0,5» | подаются как два наблюдения | одно наблюдение (возражение B) |
+Script `scripts/52_a2_occupancy_curve.py` with modes `features`, `fit H3K27ac 8`, `fit ATAC 8` and `figure`, about 35
+seconds per assay.
 
-## 4. A2 — защищает ли исходная сила элемента
+### 4.1. Setup
 
-Скрипт `scripts/52_a2_occupancy_curve.py` (режимы `features`, `fit H3K27ac 8`, `fit ATAC 8`, `figure`; около 35 с на ассей, компьютер Вадима).
+In competition for a pool the occupancy is θ = sF/(1 + sF). When the free pool drops from F to fF the retention of an
+element is r = f(1 + u)/(1 + fu), with u = x/x₅₀, where x is the mock signal and x₅₀ one free scale. The hypothesis needs
+**f < 1**, weak elements lose the share f and saturated ones almost nothing.
 
-### 4.1. Постановка
+The outcome y is log2 HCMV/UI in BPM minus the median of other promoters of the same replicate pair, and every model has a
+free shift because the absolute level is not identifiable. We use split replicates, x from UI replicate k and y from HCMV j
+against the **other** UI replicate, over 4 replicate pairs. All models control for GC, CpG o/e, log width and log number of
+neighbours within ±12.5 kb. Mappability is not controlled because we had no track for it.
 
-Конкуренция за пул: занятость θ = sF/(1 + sF). При падении свободного пула F → fF удержание элемента
-r = f(1 + u)/(1 + fu), где u = x/x₅₀ (x — сигнал в mock, x₅₀ — одна свободная шкала). Гипотеза требует **f < 1**:
-слабые элементы теряют долю f, насыщенные почти ничего.
+The models are M0 flat, M1c competition with f in (0, 1) which is the hypothesis itself, M1 the same form with free f, M2
+which is M1 with f per element class from step 10, not looped, private, shared or SE with 23 145, 10 746, 6 990 and 3 131
+elements and a common x₅₀, Mmix a mixing with background like a drop of enrichment where retention falls with strength,
+and Mspl a free spline as a ceiling for any shape. We compare cross validated likelihood over 5 folds of whole
+chromosomes, with SE from paired differences on elements. As a parametric null, data are simulated with *uniform*
+retention and negative binomial count noise calibrated on the replicates of each condition, since HCMV has fewer host
+reads. Depth, pseudocount and the Jensen effect act the same as in real data, 8 simulations per assay.
 
-* y = log2 HCMV/UI (BPM) минус медиана прочих промоторов той же пары реплик. У всех моделей свободный сдвиг: абсолютный уровень не идентифицируется.
-* **Split-replicate:** x — UI-реплика *k*, y — HCMV *j* против **другой** UI-реплики. 4 пары реплик.
-* Контроли во всех моделях: GC, CpG o/e, log ширины, log числа соседей ±12,5 кб. **Mappability не учтена**: трека нет ни локально, ни в репозитории.
-* Модели: **M0** плоская; **M1c** конкуренция, f ∈ (0, 1) — собственно гипотеза; **M1** та же форма со свободным f;
-  **M2** — M1 с f на класс (не связанный петлёй / частный / общий / SE по шагу 10: 23 145 / 10 746 / 6 990 / 3 131 элементов), x₅₀ общий;
-  **Mmix** — смешение с фоном (падение обогащения), удержание падает с силой; **Mspl** — свободный сплайн, потолок для любой формы.
-* Сравнение — кросс-валидированное правдоподобие, 5 фолдов по целым хромосомам; SE — по парным разностям на элементах.
-* **Параметрический нуль**: данные симулируются при *равномерном* удержании, с отрицательно-биномиальным шумом счёта, откалиброванным по репликам
-  каждого условия (у HCMV меньше хозяйских ридов). Глубина, псевдосчёт и эффект Йенсена действуют так же, как в данных. 8 симуляций на ассей.
-
-### 4.2. Результаты
+### 4.2. Results
 
 | | H3K27ac | ATAC |
 |---|---|---|
-| **M1c (гипотеза, f < 1) − M0**, ΔCVLL по 4 парам | 0; −94; 0; 0 (f упирается в 1) | 0; 0; 0; 0 (f упирается в 1) |
-| M1 (свободный f) − M0 | +6 929…+6 999 (SE ≈ 111) | +1 112…+2 497 (SE 43–63) |
-| f в M1 [95 % CI] | 5,36–5,46 (CI каждой пары ±0,18) | 2,19–3,55 |
-| то же на нуле (шум без биологии): ΔCVLL; f | +1 378…+1 567; 1,58–1,66 | +74…+117; 1,06–1,14 |
-| M2 − M1 (классы элементов) | +0,1…+5,1 (SE 3,4–3,9) | −4,2…−1,4 (SE ≈ 1,8) |
-| Mmix − M1 | −177…−242 | −15…−303 |
-| Mspl − M1 | +34…+40 (SE ≈ 9) | +18…+69 |
-| размах удержания, децили силы 1 → 10 (центрировано) | +0,29 → −0,25 (нуль +0,18 → −0,16) | +0,38 → −0,20 (нуль +0,03 → −0,02) |
+| **M1c, hypothesis f < 1, minus M0**, ΔCVLL over 4 pairs | 0, −94, 0, 0, f hits 1 | 0, 0, 0, 0, f hits 1 |
+| M1 free f minus M0 | +6 929 to +6 999, SE ≈ 111 | +1 112 to +2 497, SE 43–63 |
+| f in M1 with 95 % CI | 5.36 to 5.46, CI of each pair ±0.18 | 2.19 to 3.55 |
+| the same on the null, noise without biology, ΔCVLL and f | +1 378 to +1 567, 1.58 to 1.66 | +74 to +117, 1.06 to 1.14 |
+| M2 minus M1, element classes | +0.1 to +5.1, SE 3.4–3.9 | −4.2 to −1.4, SE ≈ 1.8 |
+| Mmix minus M1 | −177 to −242 | −15 to −303 |
+| Mspl minus M1 | +34 to +40, SE ≈ 9 | +18 to +69 |
+| retention range over strength deciles 1 to 10, centred | +0.29 to −0.25, null +0.18 to −0.16 | +0.38 to −0.20, null +0.03 to −0.02 |
 
-Чувствительность (M1 − M0, все 4 пары): псевдосчёт 0,01 и 0,2, элементы выше 20-го перцентиля силы — везде f > 1
-(H3K27ac 3,7–6,4; ATAC 2,1–8,2), ΔCVLL от +800 до +10 700. Надёжность log x между репликами UI: 0,93 (H3K27ac), 0,98 (ATAC).
-Шум в x ослабляет наклон, но не меняет его знак.
+In sensitivity checks with pseudocounts of 0.01 and 0.2 and only elements above the 20th strength percentile, f > 1
+everywhere, 3.7 to 6.4 for H3K27ac and 2.1 to 8.2 for ATAC, with ΔCVLL from +800 to +10 700. The reliability of log x between
+UI replicates is 0.93 for H3K27ac and 0.98 for ATAC, and noise in x weakens the slope but does not flip its sign.
 
 ![A2](results/fig_a2_occupancy_curve.png)
 
-*Figure A2. Left: mean log2 retention (HCMV/UI, anchored, centred) by decile of mock signal; x from one UI replicate, retention from the other
-(split replicate), averaged over 4 replicate pairings; grey band: 95% bootstrap CI; green: null simulation with uniform retention and calibrated
-count noise; coloured lines: model fits (M0 is hidden under M1c, whose curve reflects covariates only). Middle: cross-validated log-likelihood
-gain over the flat model M0 (folds = chromosomes, ±1.96 SE); green band: M1 fitted to null data. Right: M2, f per element class with a
-common x50 (95% CI); grey band: range of M1's common f.*
+### 4.3. Verdict of A2
 
-### 4.3. Вердикт A2
+The criterion was that if M0 is not worse than M1c, the pool is not limiting and the nice part of the hypothesis falls
+off. It is met. The shrinking pool version with f < 1 does not beat the flat model in any of the 8 combinations of assay and
+replicate pair, and f goes to the border of 1. The sign is opposite, retention **falls** with baseline strength, strong
+elements lose more and weak ones less. Depth noise and pseudocount draw the same sign but weaker, about 60 % of the range
+for H3K27ac, 0.34 of 0.54 log2, and about 10 % for ATAC, 0.05 of 0.58. The rest is far outside the null in all replicate
+pairs and all sensitivity checks.
 
-* **Критерий ТЗ «M0 не хуже M1 → пул не лимитирующий, красивая часть гипотезы отваливается» — выполнен.** Версия с сокращающимся пулом (f < 1)
-  не улучшает плоскую модель ни в одной из 8 комбинаций «ассей × пара реплик»; f уходит на границу 1.
-* **Знак обратный.** Удержание **падает** с исходной силой: сильные элементы теряют больше, слабые меньше. Шум глубины и псевдосчёт рисуют
-  тот же знак, но слабее: для H3K27ac около 60 % размаха (0,34 из 0,54 log2), для ATAC около 10 % (0,05 из 0,58). Остаток далеко за пределами нуля
-  во всех парах реплик и при всех проверках чувствительности.
-* **Классы элементов не добавляют ничего сверх силы** (M2 ≈ M1). На уровне элементов SE и общие элементы не защищены: при одинаковой силе
-  f у SE и у общих элементов лежит в пределах CI остальных классов (H3K27ac 5,5–5,7 против 5,4–5,5; ATAC 3,0–3,3 против 3,2–3,6 в парах с UI rep1). Защита SE-генов и генов с общими элементами в RNA (шаг 10) идёт **не через удержание H3K27ac/ATAC**.
-* **Форма «падение обогащения» (Mmix) почти так же хороша, как свободная насыщающая (M1).** Картина похожа на сплющивание ландшафта:
-  сильные пики теряют пропорционально больше.
+Element classes add nothing beyond strength, M2 ≈ M1. On the element level SE and shared elements are not protected, at
+the same strength their f lies inside the CI of other classes, 5.5 to 5.7 against 5.4 to 5.5 for H3K27ac and 3.0 to 3.3
+against 3.2 to 3.6 for ATAC in pairs with UI rep1. So the protection of SE genes and genes with shared elements on RNA
+seen in step 10 does not go through keeping H3K27ac or ATAC. The drop of enrichment shape Mmix is almost as good as the
+free saturating M1. The picture looks like a flattening of the landscape where strong peaks lose proportionally more.
 
-### 4.4. Что это значит для гипотезы и что остаётся неразличимым
+### 4.4. What it means and what stays unresolved
 
-* Падение удержания с силой совместимо с двумя объяснениями, которые на этих данных не различить (§ 5, п. 6):
-  1. **техническое — титрование реагента вирусным геномом.** Антитело или Tn5 расходуются на вирусный хроматин (37 % и 60 % ридов);
-     хозяйское обогащение падает, сигнал смешивается с фоном, и сильные пики теряют больше. По форме это «конкуренция за ограниченный пул»,
-     только пул — реагент ассея, а не коактиваторы;
-  2. **биологическое — сплющивание ландшафта.** Сильные энхансеры (в том числе кооперативные, BRD4/Mediator-зависимые) теряют больше.
-     Это противоположно предсказанию «защиты сильных».
-* Довод против чисто технического объяснения уже есть в A1. Прочие промоторы — сильные пики, и при чистом смешении с фоном они теряли бы больше всех,
-  а теряют −0,14. Следующая проверка: удержание промоторов против дистальных элементов **при сопоставленной силе в mock**
-  (данные готовы, `a1_region_signal_per_rep.tsv.gz`). Если при равной силе дистальные теряют больше, дистальная специфичность — не следствие силы.
-* Прямая проверка титрования реагента — input-библиотеки ChIP или FRiP по BAM (на DANA, из SRA, как джоб 324408). Есть ли input для GSE254736 в SRA —
-  проверить по SraRunTable.
+Falling retention with strength fits two explanations that we can not tell apart on these data. One is technical,
+titration of the reagent by the viral genome. The antibody or Tn5 is spent on viral chromatin, 37 % and 60 % of reads, host
+enrichment drops, signal mixes with background and strong peaks lose more. In form this is competition for a limited pool,
+only the pool is the assay reagent and not coactivators. The other is biological flattening of the landscape, where strong
+enhancers including cooperative BRD4 and Mediator dependent ones lose more, which is the opposite of protection of strong
+elements. One argument against the purely technical one was already in A1, other promoters are strong peaks and with pure
+background mixing they would lose the most, but they lose only −0.14. A2b and A2d below test this further.
 
-### 4.5. A2b–A2c: дистальные против промоторов при равной силе; GC-bias библиотек
+### 4.5. A2b and A2c, distal against promoters at equal strength, and GC bias of libraries
 
-Скрипты `scripts/53_a2b_matched_strength.py` (окна 1 и 2 кб) и `scripts/54_a2c_gc_bias.py`. Компьютер Вадима, ~1,5 мин на окно.
+Scripts `scripts/53_a2b_matched_strength.py` for 1 and 2 kb windows and `scripts/54_a2c_gc_bias.py`, about 1.5 minutes per
+window size.
 
-**Геометрия.** Окна **одинаковой ширины** (1 и 2 кб) вокруг центра дистального элемента и вокруг TSS, так что сигнал на п. н. сопоставим
-(в A1 сравнивались границы ATAC-пика и TSS ± 1 кб). Сила в mock — по одной реплике UI, log2 HCMV/UI — по другой, 4 пары реплик.
-Сопоставление: 20 равночисленных бинов силы (бины с ≥ 30 элементами каждого класса); вариант «сила × GC» — 10 × 5 ячеек (≥ 20 в каждой).
-CI — бутстрап элементов внутри класса; в таблице — оценка, усреднённая по 4 парам, и крайние границы CI по парам.
+We used windows of **equal width**, 1 and 2 kb, around the centre of a distal element and around a TSS, so the signal per
+bp is comparable. Strength in mock comes from one UI replicate and log2 HCMV/UI from the other, over 4 pairs. Matching uses
+20 equal sized strength bins with at least 30 elements of each class, and a strength times GC version with 10 × 5 cells of
+at least 20 each. The CI is a bootstrap of elements inside a class, and the table gives the estimate averaged over 4 pairs
+with the widest CI bounds over pairs.
 
-**GC-bias.** 30 000 фоновых окон по 5 кб, не ближе 5 кб к любому ATAC-элементу UI и к любому TSS: там нет ни энхансеров, ни коактиваторов.
-Наклон log2 HCMV/UI по GC в фоне — это bias библиотек. Его кривую (по бинам GC) вычитали из пиков.
+For the GC bias we took 30 000 background windows of 5 kb that are at least 5 kb from any UI ATAC element and any TSS, so
+there are no enhancers and no coactivators. The slope of log2 HCMV/UI on GC in background is the library bias, and its
+curve over GC bins was subtracted from peaks.
 
-| | H3K27ac, 1 кб | ATAC, 1 кб | H3K27ac, 2 кб | ATAC, 2 кб |
+| | H3K27ac, 1 kb | ATAC, 1 kb | H3K27ac, 2 kb | ATAC, 2 kb |
 |---|---|---|---|---|
-| дистальные − промоторы, без сопоставления | −0,90 | −0,80 | −0,85 | −0,71 |
-| **при равной силе** | **−1,01 [−1,04; −0,97]** | **−1,03 [−1,05; −1,01]** | −0,97 [−1,01; −0,94] | −0,90 [−0,93; −0,88] |
-| при равной силе, после вычитания GC-bias фона | −0,85 [−0,89; −0,81] | −0,65 [−0,79; −0,52] | | |
-| при равной силе **и** GC | −0,45 [−0,47; −0,43] | −0,42 [−0,44; −0,39] | −0,53 [−0,55; −0,51] | −0,48 [−0,50; −0,46] |
-| регрессия: класс + сплайн силы + GC | −0,43 [−0,45; −0,40] | −0,43 [−0,50; −0,36] | −0,52 [−0,54; −0,50] | −0,50 [−0,57; −0,43] |
-| HK-промоторы − прочие промоторы (та же регрессия) | 0,00 | −0,02 | +0,06 | 0,00 |
+| distal minus promoters, no matching | −0.90 | −0.80 | −0.85 | −0.71 |
+| **at equal strength** | **−1.01 [−1.04; −0.97]** | **−1.03 [−1.05; −1.01]** | −0.97 [−1.01; −0.94] | −0.90 [−0.93; −0.88] |
+| at equal strength after removing background GC bias | −0.85 [−0.89; −0.81] | −0.65 [−0.79; −0.52] | | |
+| at equal strength **and** GC | −0.45 [−0.47; −0.43] | −0.42 [−0.44; −0.39] | −0.53 [−0.55; −0.51] | −0.48 [−0.50; −0.46] |
+| regression with class, strength spline and GC | −0.43 [−0.45; −0.40] | −0.43 [−0.50; −0.36] | −0.52 [−0.54; −0.50] | −0.50 [−0.57; −0.43] |
+| HK promoters minus other promoters, same regression | 0.00 | −0.02 | +0.06 | 0.00 |
 
-| наклон log2 HCMV/UI на +0,1 GC (сила как ковариата) | H3K27ac | ATAC |
+| Slope of log2 HCMV/UI per +0.1 GC, strength as covariate | H3K27ac | ATAC |
 |---|---|---|
-| фон (bias библиотек) | +0,20 [+0,17; +0,24] | +0,30 [+0,22; +0,38] |
-| дистальные | +0,52 [+0,49; +0,55] | +0,54 [+0,48; +0,59] |
-| промоторы | +0,35 [+0,33; +0,38] | +0,23 [+0,22; +0,25] |
-| дистальные после вычитания фона | +0,37 [+0,36; +0,38] | +0,25 [+0,11; +0,39] |
-| промоторы после вычитания фона | +0,21 [+0,18; +0,24] | −0,04 [−0,14; +0,06] |
+| background, the library bias | +0.20 [+0.17; +0.24] | +0.30 [+0.22; +0.38] |
+| distal | +0.52 [+0.49; +0.55] | +0.54 [+0.48; +0.59] |
+| promoters | +0.35 [+0.33; +0.38] | +0.23 [+0.22; +0.25] |
+| distal after removing background | +0.37 [+0.36; +0.38] | +0.25 [+0.11; +0.39] |
+| promoters after removing background | +0.21 [+0.18; +0.24] | −0.04 [−0.14; +0.06] |
 
 ![A2b](results/fig_a2b_matched_strength.png)
 
-*Figure A2b. Mean log2 HCMV/UI by bin of mock signal (equal-width windows centred on distal elements and on TSSs; mock signal from the other UI
-replicate); band: range over 4 replicate pairings. Titles: distal − promoter difference at matched strength and at matched strength × GC (95% CI).*
-
 ![A2c](results/fig_a2c_gc_bias.png)
 
-*Figure A2c. GC dependence of log2 HCMV/UI in background windows (5 kb, > 5 kb from any UI ATAC element or TSS; library GC bias) and within peak
-classes (1 kb), centred within each set; band: range over 4 replicate pairings.*
+The distal loss does not come down to strength. At equal mock strength distal elements lose 0.9 to 1.0 log2 more than
+promoters over the whole shared strength range and in both assays. Matching even **widens** the gap, because promoters are
+stronger and strong peaks lose more as in A2. The fall of retention with strength is seen in promoters as well, so the
+strength effect is common to all peaks and the gap between classes is a separate effect. Reagent titration acts through
+strength the same way on any peaks, so it can not explain the gap at equal strength. This is the main argument that the
+distal loss is biology and not assay technique, although class specific technique like different fragment lengths or
+nucleosome positioning at TSSs is not excluded by this.
 
-**Выводы.**
-* **Дистальная потеря не сводится к силе.** При равной силе в mock дистальные теряют на 0,9–1,0 log2 больше промоторов, во всём общем диапазоне силы
-  и в обоих ассеях. Сопоставление разрыв **увеличивает** (промоторы сильнее, а сильные пики теряют больше, A2). Падение удержания с силой видно
-  и у промоторов, то есть эффект силы общий для всех пиков, а разрыв между классами — отдельный эффект. Титрование реагента действует через силу
-  одинаково на любые пики, поэтому разрыв при равной силе им не объясняется. Это главный довод за то, что дистальная потеря — биология,
-  а не техника ассея. Оговорка: класс-специфичная техника (разная длина фрагментов, позиционирование нуклеосом у TSS) этим не исключена.
-* **GC-bias библиотек есть и он заметный**: в фоне +0,20…+0,30 log2 на +0,1 GC (инфицированные библиотеки обогащены GC-фрагментами).
-  Он объясняет 30–55 % наклона по GC внутри дистальных и почти весь наклон у промоторов ATAC.
-* **Остаток GC-защиты у дистальных реален и нелинеен.** Кривая круто идёт вверх при GC > 0,5, то есть за пределами фонового диапазона
-  (фон 0,36–0,42 по IQR). Это CpG-богатые дистальные элементы, вероятно, промотороподобные (неаннотированные TSS, CGI). Они ведут себя
-  ближе к промоторам.
-* **Вилка для дистально-специфической потери**: от −0,42…−0,53 (если GC целиком считать «не классом») до −0,65…−0,85 (если убрать только
-  измеренный bias библиотек). Сопоставление по GC, вероятно, пересоответствует: высокий GC — часть того, что делает промотор промотором.
-  Во всех вариантах разрыв отрицательный, а CI узкие.
-* **Число −0,77 из A1** (разные окна, без сопоставления) лежит внутри этой вилки. Для текста предлагаю: «при равной силе в mock дистальные элементы теряют
-  на 0,9–1,0 log2 больше промоторов; около половины разрыва связано с GC-составом, из него 0,15–0,4 log2 — GC-bias библиотек».
-* **HK-промоторы не отличаются от прочих** при равной силе и GC (−0,02…+0,06). Отдельной «домашней» защиты на уровне хроматина нет.
+The library GC bias exists and is visible, +0.20 to +0.30 log2 per +0.1 GC in background, so infected libraries are
+enriched for GC fragments. It explains 30 to 55 % of the GC slope inside distal elements and almost all of the slope of ATAC
+promoters. The GC protection that is left in distal elements is real and nonlinear, the curve goes up steeply at GC above
+0.5, outside the background range of 0.36 to 0.42 by IQR. These are CpG rich distal elements, probably promoter like ones
+with unannotated TSSs or CGIs, and they behave closer to promoters.
 
-### 4.6. A2d: CTCF ChIP как контроль ассея
+So the distal specific loss is somewhere between −0.42 to −0.53, if GC is counted fully as not class, and −0.65 to −0.85,
+if only the measured library bias is removed. Matching on GC probably over matches, since high GC is part of what makes a
+promoter a promoter. In all variants the gap is negative with narrow CIs, and the −0.77 of A1 sits inside this range. For
+the text we suggest saying that at equal mock strength distal elements lose 0.9 to 1.0 log2 more than promoters, about half
+of the gap is tied to GC content, and of that 0.15 to 0.4 log2 is library GC bias. Housekeeping promoters do not differ from
+other promoters at equal strength and GC, −0.02 to +0.06, so there is no separate housekeeping protection on chromatin.
 
-Вопрос: падение удержания с силой (A2) — свойство активного хроматина или любой ChIP из инфицированных клеток
-(сшивка, обработка ультразвуком, гибель клеток, падение FRiP)? Связывание CTCF от коактиваторов почти не зависит.
-Input-контролей в серии нет (GSE254741: 30 образцов, только ChIP, ATAC, HiChIP, RNA), поэтому CTCF — единственный доступный контроль.
+### 4.6. A2d, CTCF ChIP as an assay control
 
-Данные: bigWig CTCF по репликам GSM8056991–94 скачаны на DANA (задача 458208, md5 в `$W/qc/ctcf_bigwig_md5.txt`), скопированы
-в `_data_local/bw/`. 57 885 пиков CTCF UI (conservative overlap), окна ± 250 п. н. от вершины. Методика, модели и нуль те же, что в A2
-(скрипт `scripts/56_ctcf_assay_control.py` импортирует функции из `52_a2_occupancy_curve.py`).
+Is the fall of retention with strength in A2 a property of active chromatin, or of any ChIP from infected cells through
+crosslinking, sonication, cell death or FRiP drop? CTCF binding hardly depends on coactivators, and since the series has no
+input controls, GSE254741 has 30 samples with only ChIP, ATAC, HiChIP and RNA, CTCF is the only control we have. We used
+the per replicate CTCF bigWigs GSM8056991–94 and 57 885 UI CTCF peaks from the conservative overlap, with windows of ± 250
+bp around the summit. Method, models and null are the same as A2, and `scripts/56_ctcf_assay_control.py` imports the
+functions of `52_a2_occupancy_curve.py`.
 
 | | H3K27ac | ATAC | **CTCF** |
 |---|---|---|---|
-| общий сдвиг log2 HCMV/UI (медиана) | −0,91 (дистальные) | −0,55 (дистальные) | −0,24 (все пики) |
-| размах удержания, дециль силы 1 → 10 | +0,54 (падение) | +0,58 (падение) | **−0,17 (не монотонно, слабый подъём у сильнейших)** |
-| то же на нуле | +0,34 | +0,05 | +0,06 |
-| M1 (свободный f) − M0, ΔCVLL по 4 парам | +6 929…+6 999 | +1 112…+2 497 | +1…+264, **на нуле +139…+206** |
-| f в M1 | 5,4–5,5 | 2,2–3,6 | не идентифицирован (0,0–2,4, CI до 15) |
-| надёжность log силы между репликами UI | 0,93 | 0,98 | 0,98 |
+| overall shift, median log2 HCMV/UI | −0.91 for distal | −0.55 for distal | −0.24 for all peaks |
+| retention range, strength decile 1 to 10 | +0.54, a drop | +0.58, a drop | **−0.17, not monotonic, a weak rise for the strongest** |
+| the same on the null | +0.34 | +0.05 | +0.06 |
+| M1 free f minus M0, ΔCVLL over 4 pairs | +6 929 to +6 999 | +1 112 to +2 497 | +1 to +264, **on the null +139 to +206** |
+| f in M1 | 5.4–5.5 | 2.2–3.6 | not identified, 0.0 to 2.4 with CI up to 15 |
+| reliability of log strength between UI replicates | 0.93 | 0.98 | 0.98 |
 
 ![A2d](results/fig_a2d_ctcf_control.png)
 
-*Figure A2d. Mean log2 retention by decile of mock signal (split replicate, centred; grey band: range over 4 replicate pairings) for distal
-H3K27ac and ATAC elements and for CTCF peaks from the same infected cultures; green: null simulation (uniform retention + calibrated count noise).
-For CTCF the free saturating f is not identified.*
+CTCF has no fall of retention with strength, the curve is within noise without a monotonic trend. So A2 is a property of
+active chromatin, H3K27ac and accessibility, and not a general property of ChIP in infected cells, and general cell level
+technical reasons are out.
 
-**Вывод.** У CTCF нет падения удержания с силой: кривая в пределах шума, без монотонного тренда. Значит, A2 — свойство активного хроматина
-(H3K27ac и доступности), а не общее свойство ChIP в инфицированных клетках. Общеклеточные технические причины (сшивка, обработка ультразвуком,
-гибель клеток, глубина) отпадают.
+We also counted viral reads in CTCF with `scripts/55_ctcf_control.sbatch`, first 20 million spots of each run, bowtie2
+`--local` on hg19 plus TB40/E at q30. In UI CTCF they are 0.05 % and 0.06 % with 16.8 and 16.4 million nuclear host reads
+of 20 million. In HCMV CTCF, two runs per replicate, they are **73 % and 69 %**, with 9.8 and 11.2 million host reads of
+40 million. For comparison HCMV H3K27ac had 37–38 % and ATAC 60–61 %. So in CTCF libraries viral chromatin takes **more**
+reads than in H3K27ac and ATAC, and still CTCF shows no flattening. The idea that viral chromatin in the library causes loss
+of enrichment and strong peaks lose more does not work as a general ChIP mechanism. We can not strictly exclude titration
+of the H3K27ac antibody specifically, since antibodies differ in capacity, but the simplest technical explanation of A2 is
+no longer supported. As a consequence for A3, the GABPA motif CCGGAAG and the YY1 motif AA.ATGGCG are GC rich, so promoter
+GC and CpG must be covariates there.
 
-**Доля вирусных ридов в CTCF** (задача 458208, 05.12 05:51–07:09; первые 20 млн спотов каждого рана, bowtie2 --local на hg19 + TB40/E, q30;
-`$W/qc/viral_fraction_ctcf.tsv`, строки HCMV rep2 в файле продублированы, схлопнуто по SRR):
+## 5. A3, GABPA and YY1 promoters at equal enhancer dependence
 
-| библиотека | вирусные риды | хозяйские ядерные риды |
-|---|---|---|
-| CTCF UI rep1 / rep2 | 0,05 % / 0,06 % | 16,8 / 16,4 млн из 20 млн |
-| CTCF HCMV rep1 / rep2 (по 2 рана) | **73 % / 69 %** | 9,8 / 11,2 млн из 40 млн |
-| для сравнения: H3K27ac HCMV / ATAC HCMV (шаг 8) | 37–38 % / 60–61 % | |
+Script `scripts/57_a3_gabpa_yy1.py`, 15 seconds. Motifs are the same k-mers as in step 11 in a window of −250 to +50 from
+the TSS on hg19.2bit, found in 1 376 of 6 995 genes, 20 %, GABPA in 15 % and YY1 in 6 %. Enhancer dependence is log(E/P),
+with E the total HiChIP contact and P = √(H3K27ac·ATAC of the promoter) + 0.05, and deciles of log(E/P) are monotonic in
+E/(P + E) for any scale. Base covariates are as in step 11. After A2c we added GC controls, GC and CpG o/e of the motif
+window, promoter GC at ± 1 kb, CGI and **GC of the mature mRNA** from the exons of the longest NM_ transcript, because the
+library GC bias of RNA acts on fragments. CIs are HC3.
 
-**Вывод о титровании.** В CTCF-библиотеках вирусный хроматин забирает **больше** ридов, чем в H3K27ac и ATAC: антитело к CTCF заметно
-расходуется на вирусный геном (специфически или через огромное количество вирусной ДНК). При этом сплющивания ландшафта у CTCF нет.
-Значит, «вирусный хроматин в библиотеке → потеря обогащения → сильные пики теряют больше» как общий механизм ChIP не работает.
-Падение удержания с силой в H3K27ac и ATAC — свойство активного хроматина. Строго исключить титрование именно антитела к H3K27ac
-этим нельзя (у разных антител разная ёмкость), но самое простое техническое объяснение A2 больше не поддерживается.
+Genes with a motif are a bit less enhancer dependent, log(E/P) 4.67 against 5.09, and richer in CpG in the motif window,
+0.84 against 0.71, while promoter GC, CGI and mRNA GC hardly differ.
 
-**Следствие для A3.** Мотивы GABPA (CCGGAAG) и YY1 (AA.ATGGCG) GC-богатые. В A3 GC и CpG промотора обязательны как ковариаты:
-иначе «защита GABPA/YY1» может оказаться частью общей GC-зависимости, включая GC-bias библиотек RNA.
-
-## 5а. A3 — промоторы GABPA/YY1 при равной энхансерной зависимости
-
-Скрипт `scripts/57_a3_gabpa_yy1.py` (компьютер Вадима, 15 с). Мотивы — те же k-меры, что в шаге 11 (окно −250…+50 от TSS, hg19.2bit):
-1 376 из 6 995 генов (20 %; GABPA 15 %, YY1 6 %). Энхансерная зависимость — log(E/P), E = суммарный контакт HiChIP, P = √(H3K27ac·ATAC промотора) + 0,05;
-децили log(E/P) монотонны по E/(P + E) при любой шкале. Базовые ковариаты — как в шаге 11. **Контроли GC** (по итогам A2c): GC и CpG o/e окна мотива,
-GC промотора ± 1 кб, CGI, **GC зрелой мРНК** (экзоны самого длинного NM_-транскрипта; GC-bias библиотек RNA действует на фрагменты).
-95 % CI — HC3.
-
-Гены с мотивом немного менее энхансерно-зависимы (log(E/P) 4,67 против 5,09) и богаче CpG в окне мотива (0,84 против 0,71);
-по GC промотора, CGI и GC мРНК почти не отличаются.
-
-| исход | остаточная защита при равной E/(P+E): база | + контроли GC | мотив × размер окна (log(1+n)): база | + контроли GC |
+| Outcome | residual protection at equal E/(P+E), base | with GC controls | motif × window size log(1+n), base | with GC controls |
 |---|---|---|---|---|
-| HS68 | +0,21 [+0,16; +0,26] | **+0,15 [+0,10; +0,21]** | +0,19 [+0,10; +0,27] | **+0,19 [+0,11; +0,27]** |
-| NHDF total 72 ч | +0,18 [+0,13; +0,23] | +0,16 [+0,11; +0,21] | +0,12 [+0,04; +0,20] | +0,12 [+0,04; +0,20] |
-| NHDF total 96 ч | +0,18 [+0,13; +0,23] | +0,16 [+0,10; +0,21] | +0,10 [+0,02; +0,18] | +0,09 [+0,01; +0,17] |
-| NHDF TT 72 ч | +0,19 [+0,15; +0,24] | +0,15 [+0,10; +0,19] | +0,17 [+0,10; +0,25] | +0,16 [+0,09; +0,24] |
-| NHDF TT 96 ч | +0,17 [+0,12; +0,22] | +0,16 [+0,11; +0,21] | +0,12 [+0,04; +0,20] | +0,11 [+0,03; +0,19] |
+| HS68 | +0.21 [+0.16; +0.26] | **+0.15 [+0.10; +0.21]** | +0.19 [+0.10; +0.27] | **+0.19 [+0.11; +0.27]** |
+| NHDF total 72 h | +0.18 [+0.13; +0.23] | +0.16 [+0.11; +0.21] | +0.12 [+0.04; +0.20] | +0.12 [+0.04; +0.20] |
+| NHDF total 96 h | +0.18 [+0.13; +0.23] | +0.16 [+0.10; +0.21] | +0.10 [+0.02; +0.18] | +0.09 [+0.01; +0.17] |
+| NHDF TT 72 h | +0.19 [+0.15; +0.24] | +0.15 [+0.10; +0.19] | +0.17 [+0.10; +0.25] | +0.16 [+0.09; +0.24] |
+| NHDF TT 96 h | +0.17 [+0.12; +0.22] | +0.16 [+0.11; +0.21] | +0.12 [+0.04; +0.20] | +0.11 [+0.03; +0.19] |
 
-С размером по суммарному контакту взаимодействие слабее, но того же знака: +0,04…+0,09 после контролей GC (CI исключает 0 в 4 из 5 наборов,
-кроме NHDF total 96 ч). Внутри терцилей GC окна мотива взаимодействие везде положительное, сильнее всего в верхнем терциле
-(HS68 +0,30 [+0,16; +0,45]); в нижнем терциле CI включает 0 во всех наборах (мало генов с мотивом при низком GC).
+With size measured as total contact the interaction is weaker but has the same sign, +0.04 to +0.09 after GC controls, and
+the CI excludes 0 in 4 of 5 sets, all except NHDF total 96 h. Inside terciles of motif window GC the interaction is
+positive everywhere and strongest in the top tercile, HS68 +0.30 [+0.16; +0.45], while in the bottom tercile the CI includes
+0 in all sets because few genes with a motif have low GC.
 
 ![A3](results/fig_a3_gabpa_yy1.png)
 
-*Figure A3. Left: HS68, difference in ΔRNA between genes with and without GABPA/YY1 core-promoter motifs within deciles of enhancer
-dependence log(E/P), residualised on base covariates (grey) or base + GC controls (orange); 95% CI. Middle: residual protection
-(motif main effect with decile fixed effects). Right: modification of the landscape penalty (motif × log(1 + n elements in ±100 kb)).
-Five outcomes; 95% HC3 CI.*
+The rule was that if the CI of residual protection includes 0 we drop the point. It does not. At equal enhancer dependence
+and with all GC controls, genes with GABPA or YY1 promoters fall by 0.15 to 0.16 log2 less, the same in HS68 and in all four
+NHDF sets, and the weaker input size penalty stays as well. So GABPA and YY1 stay a **separate fact**, they are not just a
+retelling of more enhancer dependence means a stronger drop, and they do not come down to GC. This is protection on the RNA
+level, on chromatin housekeeping promoters do not differ from others at equal strength and GC, and promoters with the motif
+were not checked on chromatin directly. Motifs are consensus k-mers and not PWMs, and 20 % of genes with a motif is too few
+to look for nonlinearity. For the competition hypothesis this fact is neutral, because built in activators that make a
+promoter insensitive to enhancers, as in Bergman 2022, predict protection under **any** mechanism that lowers enhancer
+output and not only under pool competition.
 
-**Вердикт A3.** Критерий ТЗ (CI остаточной защиты включает 0 → вычеркнуть) **не срабатывает**: при равной энхансерной зависимости и всех контролях
-GC гены с GABPA/YY1-промоторами падают на 0,15–0,16 log2 меньше, одинаково в HS68 и во всех четырёх наборах NHDF; ослабление штрафа за размер входа
-тоже сохраняется. Пункт о GABPA/YY1 остаётся **отдельным фактом**, а не пересказом «чем больше энхансерная зависимость, тем сильнее падение»,
-и не сводится к GC.
+## 6. How this connects to steps 17 to 24
 
-Оговорки:
-* Это защита на уровне RNA. На уровне хроматина HK-промоторы при равной силе и GC не отличаются от прочих (§ 4.5); прямо промоторы с мотивом
-  на хроматине не проверялись.
-* Мотивы — консенсусные k-меры, не PWM; доля генов с мотивом (20 %) мала для поиска нелинейностей.
-* Для гипотезы конкуренции факт нейтрален: «встроенные активаторы делают промотор нечувствительным к энхансерам» (Bergman 2022) предсказывает
-  защиту при **любом** механизме, снижающем выход энхансеров, не только при конкуренции за пул.
+A3 agrees with step 21, which used JASPAR PWMs at −900 to +300 and binding from ChIP-Atlas. There promoter protection also
+holds with GC controls, its size times promoter GC interaction is −0.004 [−0.046; +0.037]. Step 21 adds that the signal is
+carried by GABPA, an ETS factor, and NRF1, while YY1 works only by binding, +0.22, and not by motif. Our joined k-mer flag
+for GABPA or YY1 mostly reflects GABPA, and NRF1 was not tested here.
 
-## 5а′. A4 — план
+A2d agrees with step 22, where CTCF protects genes with +0.153 in HS68. CTCF peaks are not flattened by strength during
+infection and lose little, −0.24, and in step 22 CTCF elements keep H3K27ac, ATAC and contact. Both results are about the
+stability of CTCF bound chromatin.
 
-**A4 (single-cell, общий v₅₀).** Без изменений. Данные шага 15 (GSE165291), на кластере `$R/step15_single_cell` (695 МБ).
+The A4 plan was a single cell fit with a common v₅₀. Its main question, whether the genome works as a sink or whether it is
+about viral proteins, was closed by step 18. At equal viral load the penalty is already full in IE dominated cells before
+viral DNA replication and does not grow with load, and PRO-seq in step 24 B2 sees the penalty on Pol II release already at 4
+hours. So the idea that the viral genome is a sink for a shared pool is not supported, and the global fit would add little.
 
-## 5в. Связь с шагами 17–24 (Ирина, коммит 1a295e5, 09.12.2026)
+Competition for a pool on the element level from A2 also does not fit step 19F, where elements near the viral genome
+**keep** H3K27ac. A local sink would predict the opposite, more loss near the sink. Together with A2, where strong elements
+are not protected and f < 1 is no better than a flat model, the version of a limited shared pool shared out by strength is
+supported neither by shape, nor by space, nor by time. That is why in the synthesis we describe both protections, promoter
+and CTCF, more carefully as independence from enhancer input rather than independence from coactivator supply.
 
-* **Правки по итогам шага 16 внесены Ириной:** подпись k в `reports/2026-11-17_interim_report/make_figures.py`, оговорки в `step11_nonlinear/results_hyp_batch1_ru.md`
-  и `step08_normalisation/README.md`, строки 9 и 14 `PROJECT_SUMMARY.md` (§ 3.3, строки 1–5 таблицы закрыты). Не исправлены только
-  локальные `docs/summary_2026-12-04/SUMMARY.md` и `CONTEXT_HANDOFF_2026-12-04.md`. Строка 14 `PROJECT_SUMMARY.md` пока не упоминает A2d и A3.
-* **A3 ↔ шаг 21 (JASPAR PWM, −900…+300; связывание по ChIP-Atlas).** Согласуются: защита промотора сохраняется при контролях GC
-  (у неё взаимодействие «размер × GC промотора» −0,004 [−0,046; +0,037]; здесь — остаточная защита +0,15 и взаимодействие +0,19 после
-  GC окна, CpG, GC промотора, CGI и GC мРНК). Уточнение шага 21: сигнал несут **GABPA (ETS) и NRF1**; **YY1 работает только по связыванию**
-  (+0,22), не по мотиву. Наш объединённый k-мерный флаг GABPA|YY1 (GABPA 15 % генов, YY1 6 %) по сути отражает GABPA; NRF1 здесь не проверялся.
-* **A2d ↔ шаг 22 (CTCF защищает гены, +0,153 HS68).** Согласуются: пики CTCF при инфекции не сплющиваются по силе и теряют мало (−0,24),
-  а у Ирины CTCF-элементы держат H3K27ac, ATAC и контакт. Оба результата — про устойчивость CTCF-связанного хроматина.
-* **A4 (общий v₅₀) ↔ шаги 15, 18, 24 B2.** Главный вопрос A4 звучал так: геном работает как сток или дело в вирусных белках. Его закрыл шаг 18:
-  при равной вирусной нагрузке штраф уже полный в IE-доминантных клетках, до репликации вирусной ДНК, и дальше с нагрузкой не растёт;
-  PRO-seq (шаг 24 B2) видит штраф на выпуске Pol II уже к 4 ч. Гипотеза «вирусный геном — сток для общего пула» этим не поддерживается.
-  Глобальный фит с общим v₅₀ остаётся только как формализация насыщения (шаг 15); по существу он мало что добавит.
-* **Конкуренция за пул на уровне элементов (A2) ↔ шаг 19F.** Элементы рядом с вирусным геномом **сохраняют** H3K27ac. Локальный сток
-  предсказывал бы обратное: рядом со стоком потери больше. Вместе с A2 (сильные не защищены, f < 1 не лучше плоской модели) версия
-  «ограниченный общий пул, распределяемый по силе» не поддерживается ни по форме, ни по пространству, ни по времени.
-* **Формулировки синтеза.** В `docs/SYNTHESIS_2026-12-05.md` и `reports/2026-12-05_final_report/REPORT_ru.md` обе защиты (промотор и CTCF) описаны как
-  «независимость от подвоза коактиваторов». A2 и A3 поддерживают более осторожное «независимость от энхансерного входа»: защита промотора
-  ожидается при любом механизме, снижающем выход энхансеров, а версия ограниченного пула коактиваторов на элементах не прошла.
+## 7. Predictions that these data can not test
 
-## 5. Предсказания, которые на этих данных непроверяемы
+Conservation of acetylation mass, as in what enhancers lost went to the virus or to promoters, can not be tested because BPM
+normalises host signal to its own sum, so mass is conserved by construction, and the viral share of H3K27ac reads, 37 %, is
+a read fraction and not acetylation mass per cell. That needs spike-in like ChIP-Rx or SNAP-CUTANA. For the same reason any
+absolute drop of H3K27ac or ATAC, including the statement that promoters are intact, can not be tested, promoters do not
+fall only means their share of host signal does not change. The absolute value of f in A2 is not identifiable either, only
+the shape over strength and differences of f between classes. Separating genome as sink from viral proteins with 48 h HS68
+ChIP and ATAC is impossible since both give the same differential, and step 18 did it with single cell data instead. An
+independent confirmation of k through H3K27ac is not possible because k depends on the specification more than on the data
+and the asymptote is almost not observed. And the nature of falling retention with strength, reagent titration against
+biological flattening, is partly solved by the CTCF control and by the distal gap at equal strength, but only input,
+spike-in or FRiP from BAM files would close it.
 
-1. **Сохранение массы ацетилирования** («сколько потеряли энхансеры, столько ушло на вирус/промоторы»). BPM нормирует хозяйский сигнал на его же сумму:
-   масса сохраняется по построению. Вирусная доля H3K27ac (37 %) — доля ридов, а не масса ацетилирования на клетку. Нужен spike-in (ChIP-Rx / SNAP-CUTANA).
-2. **Абсолютное падение H3K27ac или ATAC где бы то ни было**, в том числе «промоторы целы». «Промоторы не падают» значит только «их доля в хозяйском
-   сигнале не меняется». Глобальное равномерное падение невидимо.
-3. **Абсолютная величина f (падение свободного пула) в A2.** Идентифицируются только форма зависимости от исходной силы и различия f между классами.
-4. **Разделение «геном как сток» и «вирусные белки» по ChIP/ATAC 48 ч HS68.** Оба механизма дают одинаковый дифференциал. Разделитель — данные с фоскарнетом
-   или ганцикловиром (поиск публичных наборов — параллельная задача) или A4 (копии генома против вирусных UMI).
-5. **Независимое подтверждение k через H3K27ac.** k определяется спецификацией сильнее, чем данными (§ 3.2), а асимптота почти не наблюдается.
-6. **Природа падения удержания с силой (A2): титрование антитела к H3K27ac / Tn5 вирусным геномом против биологического сплющивания ландшафта.** Частично решено контролем CTCF (§ 4.6): при 70 % вирусных ридов у CTCF сплющивания нет. Обе версии дают
-   одну и ту же форму в BPM. Нужны input/spike-in или FRiP по BAM. Частичный ответ уже есть: дистальная потеря при равной силе сохраняется (§ 4.5),
-   то есть она не следствие силы; непроверенной остаётся только класс-специфичная техника.
+## 8. How to reproduce
 
-## 5б. Доступ к DANA и окружение (05.12.2026)
-
-* Цепочка: облачная сессия → VM на ПК Вадима (десктоп-приложение Claude) → `ssh dana` → кластер. У каждой сессии VM свой ключ
-  `claude-vm-dana`; в `authorized_keys` на кластере всегда одна строка `claude-vm-dana` (ключ заменяется, а не добавляется).
-* **Адрес — `ciai.mbzuai.ac.ae`** (login-узел `ciai-login-1`). `cscc.mbzuai.ac.ae` резолвится, но порт 22 закрыт; в `connect-dana.sh` исправлено.
-* **Корень проекта переехал**: `R=/nfs-stor/vadim.gvozdev/molecularka_reproduction_20260922`; `/l/users/...` больше недоступен.
-  Последствия: `scripts/lustre_env.sh` на кластере ещё указывает на `/l/users` (не трогал; в sbatch шага 16 переменные выставлены явно);
-  в окружении `envs/align` зашит старый путь к CA-сертификатам → в sbatch выставлены `CURL_CA_BUNDLE`/`SSL_CERT_FILE` на `$R/envs/align/ssl/cacert.pem`.
-  В `SETUP.md` и README шагов 1–8 пути `/l/users/...` устарели.
-* Репозиторий на кластере (`$R/repo`) на коммите шага 7, с локальными изменениями — `git pull` не делался. Рабочая папка шага 16 на кластере:
-  `$R/step16_coactivator_competition/{scripts,logs,qc}`; скрипты передаются через `scp` со сверкой md5.
-* SLURM (по sbatch шагов 8 и 13 и `cluster_rules_review.md`): `cscc-cpu-p`, `cscc-cpu-qos`; на login-узле только лёгкие команды.
-  Окружения: `envs/analysis` (numpy, pandas, scipy, statsmodels, pyBigWig, matplotlib), `envs/ml` (+ sklearn), `envs/align`
-  (bowtie2 2.5.5, samtools 1.24, sra-tools). Гибридный индекс hg19 + TB40/E: `$R/ref/hg19_TB40`.
-
-| задача | что | ресурсы | статус |
-|---|---|---|---|
-| 458206 | 55_ctcf_control, первая попытка | 16 CPU / 32 ГБ / 8 ч | упала сразу: устаревший путь CA в `envs/align` |
-| 458208 | 55_ctcf_control: bigWig CTCF + доля вирусных ридов в 6 ранах CTCF | 16 CPU / 32 ГБ / 8 ч | DONE 07:09 (1 ч 18 мин) |
-
-## 6. Воспроизведение
+From the repository root with the project environment:
 
 ```bash
-# из корня репозитория, окружение с numpy/pandas/scipy/pyBigWig/matplotlib (WSL conda base или bridge VM)
-python3 step16_coactivator_competition/scripts/50_a1_element_differential.py 1000
-python3 step16_coactivator_competition/scripts/51_a1_k_identifiability.py step16_coactivator_competition/results 400 4
-python3 step16_coactivator_competition/scripts/52_a2_occupancy_curve.py features      # нужен twobitreader
-python3 step16_coactivator_competition/scripts/52_a2_occupancy_curve.py fit H3K27ac 8
-python3 step16_coactivator_competition/scripts/52_a2_occupancy_curve.py fit ATAC 8
-python3 step16_coactivator_competition/scripts/52_a2_occupancy_curve.py figure
-python3 step16_coactivator_competition/scripts/53_a2b_matched_strength.py 1000
-python3 step16_coactivator_competition/scripts/53_a2b_matched_strength.py 2000
-python3 step16_coactivator_competition/scripts/53_a2b_matched_strength.py figure
-python3 step16_coactivator_competition/scripts/54_a2c_gc_bias.py            # после 53 ... 1000
-# DANA: sbatch $R/step16_coactivator_competition/scripts/55_ctcf_control.sbatch; затем scp bigWig CTCF и пиков в _data_local/bw/
-python3 step16_coactivator_competition/scripts/56_ctcf_assay_control.py 8
-python3 step16_coactivator_competition/scripts/57_a3_gabpa_yy1.py
+python step16_coactivator_competition/scripts/50_a1_element_differential.py 1000
+python step16_coactivator_competition/scripts/51_a1_k_identifiability.py step16_coactivator_competition/results 400 4
+python step16_coactivator_competition/scripts/52_a2_occupancy_curve.py features
+python step16_coactivator_competition/scripts/52_a2_occupancy_curve.py fit H3K27ac 8
+python step16_coactivator_competition/scripts/52_a2_occupancy_curve.py fit ATAC 8
+python step16_coactivator_competition/scripts/52_a2_occupancy_curve.py figure
+python step16_coactivator_competition/scripts/53_a2b_matched_strength.py 1000
+python step16_coactivator_competition/scripts/53_a2b_matched_strength.py 2000
+python step16_coactivator_competition/scripts/53_a2b_matched_strength.py figure
+python step16_coactivator_competition/scripts/54_a2c_gc_bias.py
+sbatch step16_coactivator_competition/scripts/55_ctcf_control.sbatch   # on a cluster, only for the viral read fraction
+python step16_coactivator_competition/scripts/56_ctcf_assay_control.py 8
+python step16_coactivator_competition/scripts/57_a3_gabpa_yy1.py
 ```
 
-## Файлы
+The per replicate CTCF bigWigs are in the data manifest so `make data` gets them, and the CTCF peak file
+`GSE254736_CTCF_ChIP_HS68_UI.conservative_overlap.hg19.narrowPeak.gz` comes with `make data-paper`. Script 56 looks for it in
+`_data_local/bw/`, so copy or link it there.
 
-| файл | что |
+## Files
+
+| File | What |
 |---|---|
-| `results/a1_region_signal_per_rep.tsv.gz` | 63 356 регионов × 8 библиотек, BPM на п. н. |
-| `results/a1_distal_per_rep.tsv.gz` | 44 012 активных дистальных элементов × 8 библиотек (вход A2) |
-| `results/a1_pairings.tsv`, `a1_summary.tsv`, `report_a1_element_differential.txt` | § 3.1 |
-| `results/a1_composition_expectation.tsv` | φ и контрфактический сдвиг log2(1 − φ) |
-| `results/a1_k_fits.tsv`, `a1_k_profile.tsv`, `report_a1_k_identifiability.txt` | § 3.2 |
-| `results/fig_a1_element_differential.png`, `fig_a1_k_profile.png` | рисунки |
-| `results/a2_element_features.tsv.gz` | GC, CpG o/e, ширина, соседи, класс элемента (шаг 10) |
-| `results/a2_{H3K27ac,ATAC}_models.tsv`, `_sensitivity.tsv`, `_null.tsv`, `_binned.tsv`, `report_a2_*.txt` | § 4 |
-| `results/fig_a2_occupancy_curve.png` | рисунок A2 |
-| `results/a2b_w{1000,2000}_signal.tsv.gz`, `_matched.tsv`, `_curves.tsv`, `report_a2b_w*.txt` | § 4.5, сопоставление по силе |
-| `results/a2c_background_windows.tsv.gz`, `a2c_gc_bias.tsv`, `a2c_gc_curves.tsv`, `report_a2c_gc_bias.txt` | § 4.5, GC-bias |
-| `results/fig_a2b_matched_strength.png`, `fig_a2c_gc_bias.png` | рисунки A2b, A2c |
-| `results/a2d_ctcf_peaks.tsv.gz`, `a2d_ctcf_models.tsv`, `a2d_ctcf_null.tsv`, `a2d_ctcf_binned.tsv`, `report_a2d_ctcf.txt`, `fig_a2d_ctcf_control.png` | § 4.6 |
-| `scripts/55_ctcf_control.sbatch` | DANA: bigWig CTCF + доля вирусных ридов CTCF |
-| `results/a3_gabpa_yy1.tsv`, `a3_within_decile.tsv`, `report_a3_gabpa_yy1.txt`, `fig_a3_gabpa_yy1.png` | § 5а, A3 |
+| `results/a1_region_signal_per_rep.tsv.gz` | 63 356 regions times 8 libraries, BPM per bp |
+| `results/a1_distal_per_rep.tsv.gz` | 44 012 active distal elements times 8 libraries, the input of A2 |
+| `results/a1_pairings.tsv`, `a1_summary.tsv`, `report_a1_element_differential.txt` | section 3.1 |
+| `results/a1_composition_expectation.tsv` | φ and the counterfactual shift log2(1 − φ) |
+| `results/a1_k_fits.tsv`, `a1_k_profile.tsv`, `report_a1_k_identifiability.txt` | section 3.2 |
+| `results/a2_element_features.tsv.gz` | GC, CpG o/e, width, neighbours and element class from step 10 |
+| `results/a2_{H3K27ac,ATAC}_models.tsv`, `_sensitivity.tsv`, `_null.tsv`, `_binned.tsv`, `report_a2_*.txt` | section 4 |
+| `results/a2b_w{1000,2000}_*`, `report_a2b_w*.txt` | section 4.5, strength matching |
+| `results/a2c_*`, `report_a2c_gc_bias.txt` | section 4.5, GC bias |
+| `results/a2d_ctcf_*`, `report_a2d_ctcf.txt` | section 4.6 |
+| `results/a3_gabpa_yy1.tsv`, `a3_within_decile.tsv`, `report_a3_gabpa_yy1.txt` | section 5 |
+| `results/fig_*.png` | all figures |

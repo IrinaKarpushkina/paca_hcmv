@@ -1,49 +1,53 @@
-# Шаг 15. Single-cell HFF: предсказания, записанные до анализа
+# Step 15. Single cell HFF: predictions written before the analysis
 
-Записано 25.11.2026, 23:47 (Дубай), **до загрузки и просмотра одноклеточных данных**. Фиксирующий коммит — первый
-коммит этого файла в git; всё, что сделано после, сравнивается с этим текстом.
+Written on 25 November 2026 at 23:47 Dubai time, **before the single cell data was downloaded or looked at**. The fixing
+commit is the first commit of this file in git, `6861cd9`, and everything done later is compared with that text. The
+original was in Russian, this is a translation for the public version and the original text stays in the git history.
 
-## Данные
+## Data
 
-GEO GSM5029518 (серия GSE165291; Hein & Weissman, Nat Biotechnol 2021): первичные фибробласты крайней плоти человека (HFF),
-HCMV Merlin, 10x 3′ v2, временной ряд без пертурбаций, две множественности заражения. Вирусная нагрузка клетки =
-доля UMI вирусных генов. Признаки ландшафта — из HS68 (шаги 1–13), зафиксированы заранее в
-`inputs/predefined_gene_sets.tsv` (md5 `73094b5f80c1aa46ff2a25920d57a14d`): 6 995 генов, квартили суммарного
-дистального контакта HiChIP (`size_quartile`, Q4 = самый большой вход), группы H1 (manyAlt 259 / TEAD1-only 872).
+GEO GSM5029518 from series GSE165291, Hein and Weissman, Nat Biotechnol 2021. Primary human foreskin fibroblasts, HFF,
+with HCMV Merlin, 10x 3′ v2, a time series without perturbations and two multiplicities of infection. The viral load of
+a cell is the fraction of UMI from viral genes. Landscape features come from HS68, steps 1 to 13, and were fixed in
+advance in `inputs/predefined_gene_sets.tsv` with md5 `73094b5f80c1aa46ff2a25920d57a14d`. It has 6 995 genes, the
+quartiles of total distal HiChIP contact `size_quartile` where Q4 is the largest input, and the H1 groups, manyAlt 259
+and TEAD1-only 872.
 
-## Основной анализ (зафиксирован)
+## Main analysis, fixed
 
-1. Клетки: стандартный QC (число генов и UMI; доля митохондриальных — с порогом, выбранным по распределению до
-   анализа ответа генов). Нормировка — только на UMI хозяина (вирусные UMI исключены из размера библиотеки).
-2. Вирусная нагрузка: доля вирусных UMI; клетки делятся на бины нагрузки (квантили среди заражённых культур) плюс
-   отдельно mock и «свидетели» (клетки заражённых культур с нагрузкой на уровне mock).
-3. Псевдобалк: для каждого бина и гена log2(CPM_bin / CPM_mock) по сумме UMI, только гены с достаточной экспрессией в mock.
-4. В каждом бине модель 2 (OLS, HC3): ответ ~ ln(1+n) + доля TEAD1 + потеря TEAD1 (HS68) + промотор/экспрессия/длина/класс.
-   Главная величина — β_size(нагрузка) — коэффициент ln(1+n); дополнительно разность медиан Q4 − Q1.
+Cells get standard QC on the number of genes and UMI and on mitochondrial fraction, with the threshold chosen from the
+distribution before looking at gene response. Normalisation is only on host UMI, viral UMI are left out of library
+size. Cells are split into bins of viral load by quantiles among infected cultures, plus mock and bystanders separately,
+where bystanders are cells of infected cultures with load at the mock level. For each bin and gene we take the
+pseudobulk log2 of bin CPM over mock CPM from summed UMI, only for genes expressed well enough in mock. In every bin we
+fit model 2 with OLS and HC3, response ~ ln(1+n) + TEAD1 share + TEAD1 loss from HS68 + promoter, expression, length and
+class. The main quantity is β_size as a function of load, the coefficient of ln(1+n), and we also report the median
+difference Q4 − Q1.
 
-## Предсказания
+## Predictions
 
-| # | Предсказание | Подтверждено, если | Опровергнуто, если |
+| # | Prediction | Confirmed if | Rejected if |
 |---|---|---|---|
-| P1 | Штраф за размер входа растёт с вирусной нагрузкой | β_size монотонно убывает по бинам нагрузки (Spearman β с рангом бина < 0) и в верхнем бине < 0 с 95 % ДИ ниже 0 | в верхнем бине β_size ≥ 0 или нет убывания |
-| P2 | Свидетели и mock штрафа не несут | β_size у свидетелей не отличается от 0 (ДИ включает 0) | у свидетелей штраф того же размера, что у заражённых (тогда это эффект культуры, а не вируса в клетке) |
-| P3 | Форма пороговая | в верхнем бине нагрузки ответ по децилям контакта почти плоский до 6–7-го дециля и падает в 9–10-м | падение линейное по всем децилям или сосредоточено в нижних |
-| P4 | Гены верхнего квартиля входа (Q4) падают сильнее Q1, и разница растёт с нагрузкой | медиана Q4 − Q1 < 0 в верхних бинах и по модулю больше, чем в нижних | разница ≈ 0 или растёт в обратную сторону |
-| P5 | Состав и TEAD1 штраф не модулируют | доля TEAD1 при размере: ДИ включает 0 в каждом бине | доля TEAD1 значима и одного знака в большинстве бинов |
-| P6 | Контраст H1 (manyAlt − TEAD1-only) отрицателен при высокой нагрузке | знак отрицательный в верхнем бине (значимость не требуется: группы малы) | положительный в верхнем бине |
+| P1 | the input size penalty grows with viral load | β_size decreases monotonically over load bins, Spearman of β with bin rank < 0, and in the top bin it is < 0 with the 95 % CI below 0 | in the top bin β_size ≥ 0 or there is no decrease |
+| P2 | bystanders and mock carry no penalty | β_size of bystanders is not different from 0, the CI includes 0 | bystanders have a penalty of the same size as infected cells, then it is an effect of the culture and not of virus in the cell |
+| P3 | the shape has a threshold | in the top load bin the response over contact deciles is almost flat up to decile 6–7 and falls at 9–10 | the drop is linear over all deciles or sits in the lower ones |
+| P4 | genes of the top input quartile Q4 fall more than Q1 and the gap grows with load | median Q4 − Q1 < 0 in the top bins and larger in absolute value than in the lower ones | the gap is about 0 or grows the other way |
+| P5 | composition and TEAD1 do not modulate the penalty | TEAD1 share at fixed size has a CI including 0 in every bin | TEAD1 share is significant with one sign in most bins |
+| P6 | the H1 contrast manyAlt − TEAD1-only is negative at high load | the sign is negative in the top bin, significance not needed because the groups are small | positive in the top bin |
 
-P1 и P2 — главные. P6 — слабейшее (ожидаемо по шагам 13–14), его исход не меняет общий вывод.
+P1 and P2 are the main ones. P6 is the weakest, as expected from steps 13 and 14, and its outcome does not change the
+overall conclusion.
 
-## Что не будет считаться подтверждением задним числом
+## What will not count as a confirmation after the fact
 
-Выбор бинов, порогов QC и набора ковариат фиксируется до вычисления β_size. Любые изменения после первого просмотра
-результатов (другие бины, другие ковариаты, исключение клеток) записываются в README шага 15 как отклонения от
-плана и показываются рядом с основным анализом, а не вместо него.
+The choice of bins, QC thresholds and covariates is fixed before β_size is computed. Any change after the first look at
+results, other bins, other covariates or dropping cells, is written in the step 15 README as a deviation from the plan
+and shown next to the main analysis and not instead of it.
 
-## Оговорки, известные заранее
+## Caveats known in advance
 
-* Признаки ландшафта измерены в HS68, а не в HFF: переносится ассоциация, а не измеренный хроматин.
-* Другой штамм (Merlin против TB40/E), другая модель клеток и 3′-библиотеки.
-* Вирусная нагрузка — одновременно и стадия инфекции, и композиционный фактор (доля вирусных UMI уменьшает число
-  UMI хозяина); поэтому нормировка только на UMI хозяина и проверка чувствительности к глубине обязательны.
-* Тысячи клеток не равны тысячам независимых повторов: единица выводов — бин нагрузки внутри одного эксперимента.
+Landscape features were measured in HS68 and not in HFF, so what transfers is an association and not measured
+chromatin. The strain is different, Merlin against TB40/E, the cell model is different and the libraries are 3′. Viral
+load is at the same time the stage of infection and a compositional factor, since viral UMI reduce the number of host
+UMI, so normalising only on host UMI and checking sensitivity to depth are a must. Thousands of cells are not thousands
+of independent replicates, the unit of inference is a load bin inside one experiment.

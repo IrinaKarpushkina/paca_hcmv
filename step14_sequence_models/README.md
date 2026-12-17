@@ -1,172 +1,182 @@
-# Шаг 14. Модели последовательности на сырых треках генома (25.11.2026)
+# Step 14. Sequence models on raw genome tracks
 
-**Вопрос.** Модели шага 13 видят ландшафт как неупорядоченный набор элементов. (1) Добавляет ли что-то **порядок**
-вдоль генома? (2) Выучит ли модель штраф за размер ландшафта, если ей не давать ни наших элементов, ни петель-связей,
-ни их числа — только сырые треки?
+Done on 25 November 2026.
 
-Скрипты: `scripts/50_build_tracks.py` (треки), `51_seq_models.py` (модели, атрибуция, in silico), `52_figures.py`.
-DANA, `cscc-cpu-p`, 8 CPU, окружение `envs/ml` (+ pyBigWig): джобы 434013 (треки), 434014–434017 (модели).
-Сравнение с шагом 13 и рисунок — локально (`results/delta_r2_seq.tsv`, `results/added_prediction_vs_size.tsv`).
+## Question
 
-## Схема
+The step 13 models see the landscape as an unordered set of elements. We wanted to know two things. Does the **order**
+along the genome add anything? And will a model learn the landscape size penalty if it gets none of our elements, no
+loop links and no counts, only raw tracks?
 
-* **Вход на ген:** окно ±500 кб от TSS, 500 окон по 2 кб, развёрнуто по направлению транскрипции (индекс растёт вниз
-  по течению). 11 каналов: ATAC, H3K27ac, TEAD1, CTCF (mock и HCMV; пулированные bigWig GEO, log1p среднего);
-  контакт TSS-бина 10 кб с каждым окном по петлям FitHiChIP (q < 0,01; mock и HCMV); число других TSS GENCODE v19.
-  Никаких наших пиков, порогов, связей элемент–ген и числа элементов.
-* **Модели:** CNN + двунаправленная LSTM; CNN + трансформер (2 слоя, обученные позиционные эмбеддинги); обе с
-  attention-пулингом и тем же вектором признаков гена, что в шаге 13 (16 признаков).
-* **Контроль порядка:** те же модели на треках с фиксированной случайной перестановкой 500 окон в каждом гене
-  (содержимое то же, порядка нет).
-* **Валидация:** те же 5 блоков из целых хромосом, что в шаге 13; 2 сида; отклик HS68 `dRNA`.
-* **Для моделей с настоящим порядком на отложенных генах:** атрибуция gradient × input по позиции; in silico удаление
-  k собственных «активных окон» гена (ATAC и H3K27ac в mock оба в верхних 10 % окон, > 4 кб от TSS; медиана 29 на ген)
-  и вставка k копий его же активных окон в пустые окна дальше 20 кб от TSS.
+Scripts are `scripts/50_build_tracks.py` for the tracks, `51_seq_models.py` for the models, attribution and in silico
+edits, and `52_figures.py`. They ran on the cluster on 8 CPU in the ML environment with pyBigWig added. The comparison
+with step 13 and the figure were done locally, `results/delta_r2_seq.tsv` and `results/added_prediction_vs_size.tsv`.
 
-## Результаты
+## Setup
 
-### 1. Точность и порядок
+The input per gene is a window of ±500 kb around the TSS cut into 500 bins of 2 kb and flipped along the direction of
+transcription, so the index grows downstream. There are 11 channels, ATAC, H3K27ac, TEAD1 and CTCF in mock and HCMV
+from the pooled GEO bigWigs as log1p of the mean, the contact of the 10 kb TSS bin with each window from FitHiChIP loops
+with q < 0.01 in mock and HCMV, and the number of other GENCODE v19 TSSs. There are none of our peaks, thresholds,
+element to gene links or element counts.
 
-| модель | R² вне выборки |
+We built a CNN with a bidirectional LSTM and a CNN with a transformer of 2 layers with learned position embeddings. Both
+use attention pooling and the same gene vector of 16 features as step 13. As a control for order, the same models were
+trained on tracks where the 500 bins are shuffled by a fixed random permutation in every gene, so the content is the
+same and there is no order. Validation uses the same 5 whole chromosome blocks as step 13 with 2 seeds, and the outcome
+is HS68 `dRNA`. For models with real order we also computed gradient times input attribution by position on held out
+genes, and did in silico edits. We deleted k own active windows of the gene, where ATAC and H3K27ac in mock are both in
+the top 10 % of windows and more than 4 kb from the TSS, with a median of 29 per gene. And we inserted k copies of its
+own active windows into empty windows further than 20 kb from the TSS.
+
+## Results
+
+### Accuracy and order
+
+| Model | Out of sample R² |
 |---|---|
-| только вектор гена (шаг 13) | 0,322 |
-| нейросеть на наборе элементов (шаг 13) | 0,370 |
-| CNN + BiLSTM, настоящий порядок / перемешанный | 0,364 / 0,364 |
-| CNN + трансформер, настоящий порядок / перемешанный | **0,387** / 0,347 |
+| gene vector only, step 13 | 0.322 |
+| network on element sets, step 13 | 0.370 |
+| CNN + BiLSTM, real order and shuffled | 0.364 and 0.364 |
+| CNN + transformer, real order and shuffled | **0.387** and 0.347 |
 
-* Треки добавляют к вектору гена +0,042 [+0,028; +0,056] (BiLSTM) и +0,065 [+0,046; +0,084] (трансформер).
-* **Порядок:** для BiLSTM ничего (−0,0003 [−0,007; +0,006]); для трансформера +0,041 [+0,025; +0,056].
-  Атрибуция показывает, откуда выигрыш: у трансформера 31 % |атрибуции| приходится на ±20 кб от TSS (у BiLSTM 7,5 %),
-  то есть он находит окрестность промотора. Перемешивание уничтожает именно «что рядом с TSS», а не взаимное
-  расположение дальних элементов. Сторона: у BiLSTM upstream ≈ downstream (0,63 против 0,64), у трансформера
-  downstream больше (1,68 против 1,00) — вероятно, тело гена рядом с TSS.
-* Трансформер с порядком против нейросети на элементах шага 13: +0,017 [−0,001; +0,033], н. з.
+Tracks add +0.042 [+0.028; +0.056] to the gene vector for the BiLSTM and +0.065 [+0.046; +0.084] for the transformer.
+Order gives nothing for the BiLSTM, −0.0003 [−0.007; +0.006], and +0.041 [+0.025; +0.056] for the transformer. The
+attribution shows where the gain comes from. The transformer puts 31 % of |attribution| within ±20 kb of the TSS and the
+BiLSTM only 7.5 %, so the transformer finds the promoter neighbourhood. Shuffling destroys exactly what is near the TSS
+and not the relative placement of far elements. By side, the BiLSTM has upstream about equal to downstream, 0.63 and
+0.64, and the transformer has more downstream, 1.68 against 1.00, probably the gene body near the TSS. The transformer
+with order against the step 13 element network is +0.017 [−0.001; +0.033], not significant.
 
-### 2. Модели по сырым трекам сами находят, что большие ландшафты падают сильнее
+### Models on raw tracks find by themselves that big landscapes fall more
 
-Добавка к предсказанию сверх вектора гена (медиана) по числу HiChIP-элементов гена, которое моделям не показывали:
+This is the median gain of prediction over the gene vector by the number of HiChIP elements of the gene, a number the
+models never saw.
 
-| элементов | 1 | 2–3 | 4–5 | 6–8 | 9–12 | 13–20 | 21+ |
+| Elements | 1 | 2–3 | 4–5 | 6–8 | 9–12 | 13–20 | 21+ |
 |---|---|---|---|---|---|---|---|
-| CNN + BiLSTM | +0,04 | +0,05 | +0,05 | +0,03 | +0,01 | −0,07 | −0,16 |
-| CNN + трансформер | +0,06 | +0,07 | +0,07 | +0,05 | +0,01 | −0,06 | −0,15 |
-| нейросеть на элементах (шаг 13) | +0,07 | +0,07 | +0,07 | +0,03 | −0,03 | −0,12 | −0,39 |
+| CNN + BiLSTM | +0.04 | +0.05 | +0.05 | +0.03 | +0.01 | −0.07 | −0.16 |
+| CNN + transformer | +0.06 | +0.07 | +0.07 | +0.05 | +0.01 | −0.06 | −0.15 |
+| element network, step 13 | +0.07 | +0.07 | +0.07 | +0.03 | −0.03 | −0.12 | −0.39 |
 
-Та же выпуклая форма (плоско до 6–8 элементов, затем спад), но слабее, чем у модели, которой даны сами элементы
-(Spearman добавки с суммарным контактом −0,06 / −0,11 против −0,26). С перемешанным порядком связь слабее
-(−0,02 / −0,01): после перемешивания модель хуже отличает окна, связанные с промотором.
+It is the same convex shape, flat up to 6–8 elements and then going down, but weaker than for the model that gets the
+elements themselves. The Spearman of the gain with total contact is −0.06 and −0.11 against −0.26. With shuffled order
+the link is weaker, −0.02 and −0.01, because after shuffling the model can tell worse which windows are connected to the
+promoter.
 
-### 3. In silico правки треков штраф не воспроизводят
+### In silico edits of the tracks do not reproduce the penalty
 
-На отложенных генах (n = 6 830 с ≥ 4 активными окнами), изменение предсказания:
+On held out genes, n = 6 830 with at least 4 active windows, the change of prediction is:
 
-| правка | CNN + BiLSTM | CNN + трансформер |
+| Edit | CNN + BiLSTM | CNN + transformer |
 |---|---|---|
-| удалить 1 / 2 / 4 своих активных окна | +0,002 / +0,004 / +0,006 | 0,000 / +0,001 / +0,002 (н. з.) |
-| вставить 1 / 2 / 4 / 8 копий своих активных окон | +0,003 / +0,006 / +0,010 / +0,016 | +0,004 / +0,006 / +0,012 / +0,023 |
+| delete 1, 2 or 4 own active windows | +0.002, +0.004, +0.006 | 0.000, +0.001, +0.002, n.s. |
+| insert 1, 2, 4 or 8 copies of own active windows | +0.003, +0.006, +0.010, +0.016 | +0.004, +0.006, +0.012, +0.023 |
 
-Удаление у BiLSTM слабо повышает предсказание (в сторону «вход — обязательство»), но **вставка тоже повышает**,
-то есть «больше активных участков вокруг гена → предсказание выше», против штрафа. Эффекты малы (≤ 0,02 log2).
-Вероятные причины: (1) «активные окна» сырых треков (медиана 29 на ген) — не то же, что входы, связанные с промотором
-петлёй (медиана 4); вставка копирует окно в произвольное место, где ни контакт, ни контекст не согласованы;
-(2) правки выводят вход за пределы распределения обучающих данных. Этот тест не подтверждает правило, но и не
-опровергает его: в шаге 13 аналогичный контрфактический тест на связанных элементах дал ожидаемый знак (−0,15 при k = 8).
+Deleting slightly raises the BiLSTM prediction, which is the direction of input being a liability, but **inserting also
+raises it**, so more active spots around a gene means a higher prediction, against the penalty. The effects are small,
+at most 0.02 log2. Probably the active windows of raw tracks, a median of 29 per gene, are not the same as inputs linked
+to the promoter by a loop, a median of 4, and an insertion copies a window to a random place where contact and context
+do not fit. Also the edits push the input out of the training distribution. So this test neither confirms nor rejects
+the rule, and in step 13 the similar counterfactual test on linked elements gave the expected sign, −0.15 at k = 8.
 
-### 4. Контраст H1 на предсказаниях
+### The H1 contrast on predictions
 
-−0,07 (BiLSTM) и −0,08 (трансформер) при наблюдаемом −0,246 — на уровне вектора гена; как и нейросеть шага 13,
-модели по трекам групповой разрыв H1 не воспроизводят.
+It is −0.07 for the BiLSTM and −0.08 for the transformer against the observed −0.246, the same level as the gene
+vector. Like the step 13 network, the track models do not reproduce the H1 group gap.
 
-## Вывод
+## Conclusion
 
-* Порядок вдоль генома почти ничего не добавляет: LSTM с порядком и без одинакова; выигрыш трансформера сводится
-  к тому, что он находит окрестность TSS. Взаимное расположение дальних элементов информации не несёт — это
-  согласуется с шагами 12–13 (сторона и дальность не важны).
-* Модели, которые видят только сырые треки, без наших элементов и связей, сами находят ту же выпуклую зависимость:
-  гены с большим дистальным ландшафтом падают сильнее. Эффект слабее, чем при явном знании связанных входов.
-* Прямой in silico тест «вставить вход» на сырых треках штраф не воспроизводит; штраф виден, когда модель знает,
-  какие участки действительно связаны с промотором (шаг 13), а не просто открыты рядом.
+Order along the genome adds almost nothing. The LSTM is the same with and without order, and the transformer gain comes
+down to finding the TSS neighbourhood. The relative placement of far elements carries no information, which fits with
+steps 12 and 13 where side and distance did not matter. Models that see only raw tracks, without our elements and links,
+find the same convex dependence by themselves, genes with a big distal landscape fall more, just weaker than with
+explicit knowledge of linked inputs. The direct in silico insertion test on raw tracks does not reproduce the penalty.
+The penalty is visible when the model knows which spots are really linked to the promoter like in step 13, and not just
+open nearby.
 
-## Ограничения
+## Limitations
 
-* Одна архитектура на класс, без подбора гиперпараметров; 2 сида; около 7 тыс. генов — мало для моделей последовательности.
-* Контакт — из вызванных петель FitHiChIP, а не из полной карты .hic (на DANA её нет); 10 кб разрешение.
-* Контроль «перемешанный порядок» разрушает и расстояние до TSS, поэтому не отделяет порядок дальних элементов от
-  близости к промотору.
-* Отклик — сжатые LFC HS68; NHDF не моделировался.
+One architecture per class without hyperparameter tuning, 2 seeds and about 7 thousand genes, which is few for sequence
+models. Contact comes from called FitHiChIP loops and not from the full `.hic` map, which we did not have on the cluster,
+at 10 kb resolution. The shuffled control also destroys distance to the TSS, so it can not separate the order of far
+elements from closeness to the promoter. The outcome is shrunken HS68 LFC and NHDF was not modelled.
 
-## Файлы (`results/`)
+## Files in `results/`
 
-| файл | содержимое |
+| File | Content |
 |---|---|
-| `report_<модель>_<порядок>.txt`, `s14_*.out` | логи |
-| `oof_*.tsv.gz` | предсказания вне выборки |
-| `delta_r2_seq.tsv`, `added_prediction_vs_size.tsv` | сравнения (локально) |
-| `attribution_*_true.tsv` | атрибуция по позиции |
-| `insilico_{deletion,insertion}_*_true.tsv.gz` | in silico правки |
-| `fig_step14_sequence_models.png` | рисунок |
+| `report_<model>_<order>.txt`, `s14_*.out` | logs |
+| `oof_*.tsv.gz` | out of sample predictions |
+| `delta_r2_seq.tsv`, `added_prediction_vs_size.tsv` | comparisons |
+| `attribution_*_true.tsv` | attribution by position |
+| `insilico_{deletion,insertion}_*_true.tsv.gz` | in silico edits |
+| `fig_step14_sequence_models.png` | figure |
 
-Треки (`tracks.npz`, 40 МБ) лежат на DANA в `step14_sequence_models/results/`.
+The tracks file `tracks.npz` is 40 MB and is not in git, `50_build_tracks.py` makes it again.
 
----
+# Step 14b. Checking known weak spots of the architectures
 
-# Шаг 14b. Проверка на известные уязвимости архитектур (25.11.2026)
+Scripts are `scripts/53_robustness.py` with 34 configurations in `robustness_configs.tsv`, run on the cluster with 3 seeds
+each, and `scripts/54_robustness_summary.py`. Results are in `results/robustness/`, summary tables
+`results/robustness_*.tsv`, the log `results/report_robustness.txt` and the figure `results/fig_step14b_robustness.png`.
+ΔR² in the real data part uses a paired bootstrap over genes, which is more optimistic than over chromosomes.
 
-Скрипты: `scripts/53_robustness.py` (34 конфигурации, `robustness_configs.tsv`; DANA, массив 434965 и упакованные джобы
-434971–434978, по 3 сида), `scripts/54_robustness_summary.py` (локально). Результаты: `results/robustness/`,
-сводные таблицы `results/robustness_*.tsv`, лог `results/report_robustness.txt`, рисунок `results/fig_step14b_robustness.png`.
-ΔR² в п. 2 — с парным бутстрапом по генам (оптимистичнее хромосомного).
+We worried about a few things. A model may by design not use order or position, because convolutions with pooling and a
+mean can lose it. To test this we made synthetic outcomes with a planted effect that explains 10 % of variance. In ORDER
+the effect is an active spot 20 to 100 kb upstream of the TSS without a strong CTCF between it and the TSS, true for 26 %
+of genes. In POSITION it is the number of active spots 50 to 150 kb downstream of the TSS. In COUNT it is the number of
+active spots with contact. Gradients may also fade or get diluted on long windows, so we tried windows of ±50, ±100, ±200
+and ±500 kb. Full shuffling mixes the order of far elements with closeness to the TSS, so we also shuffled only outside
+±20 and ±50 kb. Pooling may lose exact position, so we tried shuffling plus a channel of the original distance. And in
+silico edits may push the input out of the data, so we checked insertion and deletion on the synthetic data where the
+sign is known.
 
-| уязвимость | тест |
-|---|---|
-| модель не использует порядок или положение по устройству (свёртки + пулинг + среднее) | синтетика с заложенным эффектом: ПОРЯДОК (активный участок в 20–100 кб выше TSS без сильного CTCF между ним и TSS; 26 % генов), ПОЛОЖЕНИЕ (число активных участков в 50–150 кб ниже TSS), КОЛИЧЕСТВО (число активных участков с контактом); эффект объясняет 10 % дисперсии |
-| затухание градиента / разбавление на длинных окнах | окна ±50, ±100, ±200, ±500 кб |
-| полное перемешивание смешивает порядок дальних элементов с близостью к TSS | перемешивание только за пределами ±20 и ±50 кб |
-| пулинг теряет точное положение | перемешивание + канал исходного расстояния |
-| in silico правки уводят вход за пределы данных | вставка/удаление на синтетике с известным знаком |
+## Results
 
-## Результаты
+### Positive controls, the reachable R² is 0.10
 
-**1. Положительные контроли (достижимый R² = 0,10).**
-
-| заложенный эффект | BiLSTM: true / shuffled / +канал | Трансформер: true / shuffled / +канал |
+| Planted effect | BiLSTM: true, shuffled, with channel | Transformer: true, shuffled, with channel |
 |---|---|---|
-| нужно только количество | 0,095 / 0,091 / 0,093 | 0,096 / 0,095 / 0,092 |
-| нужно положение (50–150 кб) | **0,034** / 0,030 / 0,032 | **0,087** / 0,030 / 0,030 |
-| нужен порядок (CTCF между) | **0,002** / 0,001 / 0,001 | **0,002** / 0,001 / 0,003 |
+| only count needed | 0.095, 0.091, 0.093 | 0.096, 0.095, 0.092 |
+| position needed, 50–150 kb | **0.034**, 0.030, 0.032 | **0.087**, 0.030, 0.030 |
+| order needed, CTCF between | **0.002**, 0.001, 0.001 | **0.002**, 0.001, 0.003 |
 
-* Количество находят все варианты — как и должно быть.
-* **Положение находит только трансформер с настоящим порядком.** BiLSTM положение не использует даже там, где оно
-  заведомо важно; канал расстояния не помогает ни одной модели (тест «перемешивание + канал» неинформативен).
-* **Эффект порядка (соседство, CTCF между) не находит ни одна архитектура** при этом размере данных.
+All variants find the count, as they should. Only the transformer with real order finds the position. The BiLSTM does
+not use position even where it is surely important, and the distance channel helps no model, so the shuffle plus channel
+test tells nothing. The order effect with a CTCF in between is found by no architecture at this data size.
 
-**2. Реальный ΔRNA, ±500 кб: R² и ΔR² против настоящего порядка.**
+### Real ΔRNA at ±500 kb, R² and ΔR² against real order
 
-| вариант | BiLSTM | Трансформер |
+| Variant | BiLSTM | Transformer |
 |---|---|---|
-| настоящий порядок | 0,367 | 0,406 |
-| всё перемешано | +0,001 [−0,006; +0,008] | −0,052 [−0,065; −0,038] |
-| перемешано вне ±20 кб | +0,012 [+0,003; +0,021] | −0,020 [−0,032; −0,008] |
-| перемешано вне ±50 кб | +0,024 [+0,015; +0,033] | −0,007 [−0,018; +0,003] |
-| перемешано + канал расстояния | 0,000 [−0,008; +0,009] | −0,044 [−0,059; −0,030] |
+| real order | 0.367 | 0.406 |
+| all shuffled | +0.001 [−0.006; +0.008] | −0.052 [−0.065; −0.038] |
+| shuffled outside ±20 kb | +0.012 [+0.003; +0.021] | −0.020 [−0.032; −0.008] |
+| shuffled outside ±50 kb | +0.024 [+0.015; +0.033] | −0.007 [−0.018; +0.003] |
+| shuffled with distance channel | 0.000 [−0.008; +0.009] | −0.044 [−0.059; −0.030] |
 
-**3. Окно.** BiLSTM: ±50 0,393 → ±100 **0,406** → ±200 0,398 → ±500 0,367 (разбавление: длинное окно ухудшает).
-Трансформер: 0,381 → 0,392 → 0,403 → **0,406** (длинное окно не мешает).
+### Window size
 
-**4. Проверка in silico теста.** На синтетике со счётным эффектом (заложен знак «+»: больше связанных активных
-участков → выше y) вставка k копий своих связанных участков повышает предсказание (k = 8: +0,110 и +0,107; у 99,9 %
-генов), удаление понижает (k = 2: −0,091 у обеих) — **метод работает**. На реальном ΔRNA у тех же моделей и вставка,
-и удаление слегка повышают предсказание (вставка k = 8: +0,007 / +0,022; удаление k = 2: +0,010 / +0,008), то есть
-согласованного правила «число связанных входов» по сырым трекам модели не выучили.
+The BiLSTM goes 0.393 at ±50, **0.406** at ±100, 0.398 at ±200 and 0.367 at ±500 kb, so a long window dilutes it. The
+transformer goes 0.381, 0.392, 0.403 and **0.406**, a long window does not hurt it.
 
-## Вывод 14b
+### Checking the in silico test
 
-* **Подозрение подтвердилось для LSTM:** её результат «порядок не важен» ничего не значит. Она не использует даже заведомо
-  заложенное положение и разбавляется длинным окном (лучший R² на ±100 кб). Дальше на LSTM не опираемся.
-* **Трансформер проходит проверку на положение и не разбавляется.** На реальных данных его выигрыш от порядка почти
-  весь в пределах ±50 кб от TSS: перемешивание дальше 50 кб стоит −0,007 (н. з.). Значит, **положение дальних
-  (> 50 кб) участков информации о ΔRNA не несёт** — на уровне, который эта модель способна увидеть.
-* **О соседстве и взаимном расположении (тип «CTCF между энхансером и промотором») эти данные ничего сказать не могут:**
-  ни одна архитектура не нашла такой эффект даже заложенным. Отсутствие эффекта порядка не доказано, а не опровергнуто.
-* In silico тест корректен, и на реальных данных модели по сырым трекам штраф за число входов не воспроизводят.
-  Штраф держится на моделях, которым явно дано, какие участки связаны с промотором (шаги 7, 10, 13).
+On synthetic data with a count effect where the sign is planted as plus, more linked active spots means higher y,
+inserting k copies of own linked spots raises the prediction, +0.110 and +0.107 at k = 8 for 99.9 % of genes, and
+deleting lowers it, −0.091 for both at k = 2. So the method works. On real ΔRNA both insertion and deletion slightly raise
+the prediction of the same models, insertion at k = 8 gives +0.007 and +0.022 and deletion at k = 2 gives +0.010 and
++0.008, so the models did not learn a consistent rule about the number of linked inputs from raw tracks.
+
+## Conclusion of 14b
+
+The worry was right for the LSTM, its result that order does not matter means nothing. It does not use even a planted
+position and gets diluted by a long window with its best R² at ±100 kb, so we do not rely on the LSTM further. The
+transformer passes the position check and is not diluted. On real data its gain from order is almost all within ±50 kb
+of the TSS, shuffling beyond 50 kb costs −0.007, not significant. So the position of far spots beyond 50 kb carries no
+information about ΔRNA, at least at a level this model can see. About neighbourhood and relative placement, like a CTCF
+between enhancer and promoter, these data can not say anything, because no architecture found such an effect even when
+it was planted. So the absence of an order effect is not proven, it is just not seen. The in silico test is correct, and
+on real data models on raw tracks do not reproduce the penalty for the number of inputs. The penalty holds in models
+that are told explicitly which spots are linked to the promoter, steps 7, 10 and 13.

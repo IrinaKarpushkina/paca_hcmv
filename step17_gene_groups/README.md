@@ -1,161 +1,165 @@
-# Шаг 17. Кто падает сильнее ожидаемого, а кто держится: группы генов и их функции (05.12.2026)
+# Step 17. Who falls more than expected and who holds: gene groups and their functions
 
-**Вопрос.** Штраф за размер дистального входа — средний эффект (около 5 % дисперсии ответа). Какие функциональные
-программы клетки падают **сильнее**, чем предсказывает модель, а какие гены **ускользают** — при том же числе энхансеров?
+Done on 5 December 2026.
 
-Считалось на кластере DANA (`ciai-login-2`, узел входа), окружение `/nfs-stor/irina.karpushkina/sw/conda/envs/hcmv`
-(Python 3.12, numpy 2.5.5, pandas 3.1.2, statsmodels 0.15.0, gseapy 1.3.2). Скрипты: `scripts/70_groups.py`,
-`71_enrich.py`, `72_matched.py`. Вход — `step13_flexible_models/inputs/genes.tsv.gz` (6 426 генов с ≥ 1 дистальным элементом).
+## Question
 
-## Схема
+The penalty for the size of distal input is an average effect, about 5 % of the response variance. Which functional
+programs of the cell fall **more** than the model predicts, and which genes **escape** with the same number of
+enhancers?
 
-1. **Модель 2 шага 7** (OLS, HC3): `ответ ~ ln(1+n) + ΔTEAD1_dist + ΔTEAD1_prom + log2TPM_UI + CpG o/e промотора +
-   log длины + ATAC_prom + H3K27ac_prom + класс гена`. Фитится отдельно на 5 откликов: HS68 `dRNA` и несжатые MLE LFC
-   NHDF (total и TT-seq, 72/96 ч).
-2. **Остаток** = наблюдаемое − предсказанное. Остатки пяти наборов z-нормируются и усредняются → `res_consensus`
-   (попарные Spearman остатков 0,48–0,87).
-3. **Группы.** Гены делятся на квартили суммарного дистального контакта (`l_sum_cc`: Q1 — маленький вход, Q4 — большой),
-   и **внутри каждого квартиля** остаток делится на терцили: `vulnerable` (падает сильнее ожидаемого), `as_expected`, `resistant`.
-   Так сравниваются гены с одинаковым размером ландшафта.
-4. **Обогащение** (Enrichr: GO BP 2023, Reactome 2022, Hallmark 2020), фон — те же 6 424 гена анализа.
-5. **Контроль на экспрессию** (`72_matched.py`): терцили остатка строятся внутри ячеек «квартиль входа × дециль log2TPM»,
-   так что `resistant` и `vulnerable` уравнены по исходной экспрессии (медианы 1,22 против 1,23 и 1,45 против 1,48; p = 0,97 и 0,83).
+It was computed on the cluster in the `hcmv` environment from `environment.yml`, Python 3.12, numpy 2.5.5, pandas 3.1.2,
+statsmodels 0.15.0 and gseapy 1.3.2. Scripts are `scripts/70_groups.py`, `71_enrich.py` and `72_matched.py`, and the input
+is `step13_flexible_models/inputs/genes.tsv.gz` with 6 426 genes that have at least one distal element.
 
-Воспроизведение модели на сервере совпало с шагом 7 до третьего знака: β ln(1+n) = **−0,225 [−0,268; −0,183]** (HS68),
-−0,198 (TT 72 ч), −0,165 (TT 96 ч), −0,145 (total 72 ч), −0,129 (total 96 ч).
+## Setup
 
-## Результаты
+We fit model 2 of step 7 with OLS and HC3, `response ~ ln(1+n) + ΔTEAD1_dist + ΔTEAD1_prom + log2TPM_UI + promoter CpG o/e +
+log length + ATAC_prom + H3K27ac_prom + gene class`, separately on 5 outcomes, HS68 `dRNA` and the unshrunk MLE LFC of NHDF
+total and TT-seq at 72 and 96 h. The residual is observed minus predicted, the residuals of the five sets are z scored and
+averaged into `res_consensus`, and the pairwise Spearman of residuals is 0.48 to 0.87.
 
-### 1. Большой ландшафт: падает фибробластная программа
+Genes are split into quartiles of total distal contact `l_sum_cc`, Q1 a small input and Q4 a big one, and **inside each
+quartile** the residual is split into terciles, `vulnerable` that falls more than expected, `as_expected` and `resistant`.
+This way we compare genes with the same landscape size. Enrichment is done with Enrichr on GO BP 2023, Reactome 2022 and
+Hallmark 2020, with the same 6 424 genes as background. As an expression control in `72_matched.py` the residual terciles
+are built inside cells of input quartile times log2TPM decile, so `resistant` and `vulnerable` are matched on baseline
+expression, medians 1.22 against 1.23 and 1.45 against 1.48 with p = 0.97 and 0.83.
 
-`Q4_vulnerable` (большой вход, падение сильнее предсказанного) — **270 терминов с FDR < 0,10**, и после уравнивания
-по экспрессии список тот же:
+The model on the server matched step 7 to the third digit, β ln(1+n) = **−0.225 [−0.268; −0.183]** in HS68, −0.198 in TT 72 h,
+−0.165 in TT 96 h, −0.145 in total 72 h and −0.129 in total 96 h.
 
-| термин | FDR | OR |
+## Results
+
+### Big landscape: the fibroblast program falls
+
+`Q4_vulnerable`, a big input and a drop stronger than predicted, has **270 terms at FDR < 0.10**, and after expression
+matching the list is the same.
+
+| Term | FDR | OR |
 |---|---|---|
-| Hallmark UV Response Dn | 1,9·10⁻¹² | 6,1 |
-| Hallmark Epithelial Mesenchymal Transition | 2,2·10⁻¹¹ | 4,4 |
-| Negative Regulation Of Cell Differentiation | 1,3·10⁻⁶ | 5,3 |
-| Regulation Of Endothelial Cell Proliferation | 2,0·10⁻⁶ | 10,6 |
-| Regulation Of Cell Migration | 4,7·10⁻⁶ | 3,2 |
-| Regulation Of Angiogenesis | 1,6·10⁻⁵ | 4,9 |
-| Cellular Response To TGF-β Stimulus | 4,3·10⁻⁵ | 5,8 |
-| Extracellular Matrix Organization (Reactome) | 3,1·10⁻⁵ | 3,5 |
+| Hallmark UV Response Dn | 1.9·10⁻¹² | 6.1 |
+| Hallmark Epithelial Mesenchymal Transition | 2.2·10⁻¹¹ | 4.4 |
+| Negative Regulation Of Cell Differentiation | 1.3·10⁻⁶ | 5.3 |
+| Regulation Of Endothelial Cell Proliferation | 2.0·10⁻⁶ | 10.6 |
+| Regulation Of Cell Migration | 4.7·10⁻⁶ | 3.2 |
+| Regulation Of Angiogenesis | 1.6·10⁻⁵ | 4.9 |
+| Cellular Response To TGF-β Stimulus | 4.3·10⁻⁵ | 5.8 |
+| Extracellular Matrix Organization, Reactome | 3.1·10⁻⁵ | 3.5 |
 
-То есть сверхожидаемое падение сосредоточено в **программе идентичности фибробласта**: ECM, миграция, ангиогенез,
-ответ на TGF-β, EMT. Это дополняет шаг 11: принадлежность к программе не объясняет сам штраф (Hallmark как фиксированные
-эффекты почти не меняют β), но **остаток** от модели программой объясняется — вирус сильнее всего бьёт по тем генам
-с большим ландшафтом, которые определяют тип клетки.
+So the drop beyond expectation sits in the **identity program of the fibroblast**, ECM, migration, angiogenesis, response
+to TGF-β and EMT. This adds to step 11. Belonging to a program does not explain the penalty itself, Hallmark sets as fixed
+effects hardly change β, but the **residual** of the model is explained by the program, so the virus hits hardest those
+big landscape genes that define the cell type.
 
-### 2. Кто держится при большом ландшафте: гены с индуцируемым промотором
+### Who holds with a big landscape: genes with an inducible promoter
 
-`Q4_resistant` — единственная устойчивая категория **TNF-α Signaling via NF-κB** (FDR 0,0013, OR 3,0; после уравнивания
-по экспрессии 0,0013, плюс GPCR и NTRK-сигналинг на границе). Такие гены включаются факторами, которые садятся
-на промотор (NF-κB), а не набором дистальных энхансеров. Это первое прямое указание на **способ ускользнуть**:
-не зависеть от дистального входа, даже если он большой.
+The only stable category of `Q4_resistant` is **TNF-α Signaling via NF-κB**, FDR 0.0013 and OR 3.0, also 0.0013 after
+expression matching, with GPCR and NTRK signalling at the border. Such genes are switched on by factors that sit on the
+promoter like NF-κB, and not by a set of distal enhancers. This is the first direct hint of a way to escape, do not depend on
+the distal input even if it is big.
 
-### 3. Малый ландшафт: держатся гены трансляции и митохондрий
+### Small landscape: translation and mitochondrial genes hold
 
-`Q1_resistant` — трансляция, процессинг рРНК, биогенез рибосом, митохондриальная трансляция (FDR 0,001–0,05).
-После уравнивания по экспрессии остаются **митохондриальная экспрессия генов, OxPhos и митохондриальная трансляция**
-(FDR 0,0012–0,065), а термины цитоплазматической трансляции уходят: часть их обогащения объяснялась высокой экспрессией.
-Это домашние гены с CpG-промоторами и одним-двумя энхансерами.
+`Q1_resistant` has translation, rRNA processing, ribosome biogenesis and mitochondrial translation at FDR 0.001 to 0.05.
+After expression matching what stays is mitochondrial gene expression, OxPhos and mitochondrial translation at FDR 0.0012 to
+0.065, while cytoplasmic translation terms go away, part of their enrichment was just high expression. These are
+housekeeping genes with CpG promoters and one or two enhancers.
 
-### 4. Малый ландшафт: падают интерферон-зависимые гены
+### Small landscape: interferon dependent genes fall
 
-`Q1_vulnerable` — **Interferon Alpha Response** (FDR 0,0038, OR 4,0; после уравнивания 0,0038) и регуляция
-клеточной гибели. Эти гены падают сильнее, чем предсказывает модель, **не имея большого дистального входа**.
-Правдоподобное объяснение: HCMV напрямую подавляет сигналинг интерферона (IE1 и pp65 блокируют STAT/IRF3), то есть
-это падение идёт **не через энхансеры**, а через путь передачи сигнала. Для нас это полезный контрольный пример:
-остаток модели ловит механизмы, не связанные с ландшафтом.
+`Q1_vulnerable` has **Interferon Alpha Response**, FDR 0.0038 and OR 4.0, the same after matching, and regulation of cell
+death. These genes fall more than the model predicts **without having a big distal input**. A plausible reason is that HCMV
+directly blocks interferon signalling, IE1 and pp65 block STAT and IRF3, so this drop goes **not through enhancers** but
+through signal transduction. For us it is a useful control case, the model residual catches mechanisms that have nothing to
+do with the landscape.
 
-### 5. Чем ещё различаются группы (`results/group_features.tsv`)
+### What else differs between groups
 
-* В Q4 у `vulnerable` **больше** суммарный контакт (5,87 против 6,15 log, p = 1,3·10⁻¹²) и больше элементов в окне
-  (6 против 8, p = 4·10⁻⁷), хотя число связанных элементов в модели учтено. То есть внутри квартиля размер входа
-  продолжает различать исход — в согласии с основным выводом проекта.
-* `vulnerable` в Q4 имеют более GC-богатые промоторы (0,561 против 0,582, p = 9·10⁻⁴) и чуть выше долю TEAD1 во входе.
-* Потеря TEAD1 между группами различается слабо (Q4: −1,62 против −1,71, p = 0,002; Q1: −1,25 против −1,07).
+From `results/group_features.tsv`. In Q4 `vulnerable` genes have **more** total contact, 5.87 against 6.15 in log with
+p = 1.3·10⁻¹², and more elements in the window, 6 against 8 with p = 4·10⁻⁷, although the number of linked elements is in
+the model. So inside a quartile input size keeps separating the outcome, in line with the main conclusion. `vulnerable`
+genes in Q4 also have more GC rich promoters, 0.561 against 0.582 with p = 9·10⁻⁴, and a slightly higher TEAD1 share of
+input. TEAD1 loss differs only weakly between groups, −1.62 against −1.71 with p = 0.002 in Q4 and −1.25 against −1.07 in Q1.
 
-## 6. Две оси на генах самой статьи (`scripts/73_two_axes.py`)
+## Two axes on the genes of the paper itself
 
-Фит модели 2 разложен по вкладам, центрированным на «средний ген»: `c_TEAD` (потеря TEAD1, дистально и на промоторе),
-`c_size` (размер входа ln(1+n)), `c_other` (остальные ковариаты) и остаток.
+Script `scripts/73_two_axes.py` splits the fit of model 2 into contributions centred on an average gene, `c_TEAD` for TEAD1
+loss distal and on the promoter, `c_size` for input size ln(1+n), `c_other` for the other covariates, and the residual.
 
-**Почему механизм статьи почти не различает гены.** Потеря TEAD1 в HS68 практически всеобщая: у 75 % генов
-ΔTEAD1_dist < −1 log2 (IQR от −1,87 до −1,01). Поэтому в межгенной модели она объясняет общий сдвиг вниз, но почти
-не объясняет **различия** между генами: SD вклада `c_TEAD` = 0,052 log2 против 0,150 у `c_size`. Это не противоречие
-со статьёй, а разделение ролей: TEAD1 задаёт общий ответ, размер входа — кто пострадает сильнее.
+Why does the paper's mechanism hardly separate genes? TEAD1 loss in HS68 is practically universal, 75 % of genes have
+ΔTEAD1_dist < −1 log2 with IQR from −1.87 to −1.01. So in a between gene model it explains the general shift down but
+almost none of the **differences** between genes, the SD of `c_TEAD` is 0.052 log2 against 0.150 for `c_size`. This is not a
+contradiction with the paper but a split of roles, TEAD1 sets the general response and input size decides who suffers more.
 
-| ген | ΔRNA | элементов | c_TEAD | c_size | c_other | остаток |
+| Gene | ΔRNA | elements | c_TEAD | c_size | c_other | residual |
 |---|---|---|---|---|---|---|
-| THBS1 | −5,81 | 29 | −0,07 | −0,41 | −0,45 | −3,81 |
-| WNT5A | −3,98 | 30 | −0,04 | −0,41 | −0,98 | −1,47 |
-| TEAD1 | −1,86 | 19 | +0,03 | −0,32 | +0,01 | −1,33 |
-| WWTR1 (TAZ) | −1,19 | 19 | −0,05 | −0,32 | −0,88 | +0,31 |
-| YAP1 | −0,75 | 7 | −0,06 | −0,11 | +0,02 | −0,35 |
-| LATS1 | −0,24 | 3 | 0,00 | +0,05 | +0,26 | −0,29 |
+| THBS1 | −5.81 | 29 | −0.07 | −0.41 | −0.45 | −3.81 |
+| WNT5A | −3.98 | 30 | −0.04 | −0.41 | −0.98 | −1.47 |
+| TEAD1 | −1.86 | 19 | +0.03 | −0.32 | +0.01 | −1.33 |
+| WWTR1, TAZ | −1.19 | 19 | −0.05 | −0.32 | −0.88 | +0.31 |
+| YAP1 | −0.75 | 7 | −0.06 | −0.11 | +0.02 | −0.35 |
+| LATS1 | −0.24 | 3 | 0.00 | +0.05 | +0.26 | −0.29 |
 
-У ключевых генов статьи большой остаток: межгенная модель с R² ≈ 0,18 не объясняет их падение целиком, и это
-надо говорить прямо. Что видно надёжно: все они — гены с большим ландшафтом (медиана 14 элементов против 4 по выборке).
+The key genes of the paper have big residuals, a between gene model with R² ≈ 0.18 does not explain their drop fully, and
+this has to be said directly. What is seen reliably is that all of them are big landscape genes, median 14 elements against
+4 in the whole sample.
 
-## 7. Что интегрирует наш результат с результатом статьи
+## How our result fits together with the paper
 
-**Внутри набора Hippo из статьи (supp13) именно размер ландшафта предсказывает, какой ген отреагировал.**
+**Inside the Hippo set of the paper, supp13, it is landscape size that predicts which gene responded.**
 
-| подгруппа supp13 | n | медиана элементов | медиана контакта | доля в Q4 | средний ΔRNA |
+| supp13 subgroup | n | median elements | median contact | share in Q4 | mean ΔRNA |
 |---|---|---|---|---|---|
-| классифицированы как DEG | 21 | 8 | 6,16 | 62 % | −2,15 |
-| «Insignificant» | 51 | 5 | 5,09 | 35 % | −0,22 |
-| все гены выборки | 6 426 | 4 | — | 25 % | −0,29 |
+| classified as DEG | 21 | 8 | 6.16 | 62 % | −2.15 |
+| Insignificant | 51 | 5 | 5.09 | 35 % | −0.22 |
+| all genes of the sample | 6 426 | 4 | | 25 % | −0.29 |
 
-Логистическая регрессия «DEG против Insignificant» внутри набора Hippo: β суммарного контакта **+0,74 [+0,23; +1,25]**
-(p = 0,004); с поправкой на экспрессию и log baseMean (то есть на статистическую мощность) **+0,66 [+0,15; +1,17]**
-(p = 0,012); с добавлением ΔTEAD1_dist +0,67 (p = 0,015). Набор маленький (n = 72), но знак и величина устойчивы.
+In a logistic regression of DEG against Insignificant inside the Hippo set the β of total contact is **+0.74 [+0.23; +1.25]**
+with p = 0.004, with adjustment for expression and log baseMean, that is for statistical power, **+0.66 [+0.15; +1.17]** with
+p = 0.012, and with ΔTEAD1_dist added +0.67 with p = 0.015. The set is small, n = 72, but sign and size are stable. Over the
+whole transcriptome it is the same, the chance to be strongly down with ΔRNA < −1 grows with input size, β = **+0.509 [+0.451;
++0.567]** per unit of log contact with p = 2·10⁻⁶⁶ after adjusting for expression, baseMean and TEAD1 loss. Among strongly
+down genes 43 % are from the top input quartile, and among strongly up genes 11 %.
 
-По всему транскриптому то же: шанс попасть в «сильно вниз» (ΔRNA < −1) растёт с размером входа,
-β = **+0,509 [+0,451; +0,567]** на единицу log контакта (p = 2·10⁻⁶⁶, с поправкой на экспрессию, baseMean и потерю TEAD1).
-Среди генов «сильно вниз» 43 % из верхнего квартиля входа, среди «сильно вверх» — 11 %.
+For the report we would put it like this. The paper showed which factor is switched off, TEAD1, and which pathway is hit,
+Hippo and YAP. We show **who exactly inside this pathway falls**, the genes with many distal enhancers. TEAD1 loss is almost
+the same for all genes and so it does not explain the spread of the response, the size of distal input does.
 
-**Формулировка для отчёта.** Статья показала, какой фактор выключается (TEAD1) и какой путь задет (Hippo/YAP).
-Мы показываем, **кто именно внутри этого пути падает**: гены с большим числом дистальных энхансеров. Потеря TEAD1
-почти одинакова у всех генов и поэтому не объясняет разброс ответа; размер дистального входа объясняет.
+## Conclusion
 
-## Вывод
+The average penalty per enhancer splits into meaningful biological parts. Big landscape genes that define fibroblast
+identity, ECM, migration, angiogenesis and TGF-β with EMT, fall the most, because they are the ones that hang on many
+enhancers and pay for it. Among big landscape genes the ones whose promoter is switched on by a signalling pathway like
+NF-κB escape. Translation and mitochondrial genes with a small input are stable. Interferon dependent genes fall for another
+reason not tied to the landscape. And inside the Hippo set of the paper the genes that responded are exactly the big
+landscape ones, so our result does not compete with the paper but explains the spread inside it.
 
-Средний «штраф за число энхансеров» распадается на осмысленные биологические части:
-* гены с большим дистальным ландшафтом, определяющие идентичность фибробласта (ECM, миграция, ангиогенез, TGF-β/EMT),
-  падают сильнее всего — именно они держатся на многих энхансерах и платят за это;
-* среди генов с большим ландшафтом ускользают те, чей промотор включается сигнальным путём (NF-κB);
-* гены трансляции и митохондрий с малым входом устойчивы;
-* интерферон-зависимые гены падают по другой причине, не связанной с ландшафтом;
-* внутри Hippo-набора самой статьи отреагировали именно гены с большим ландшафтом, то есть наш результат
-  не конкурирует с её выводом, а объясняет разброс внутри него.
+## Limitations
 
-## Ограничения
+`resistant` and `vulnerable` are model residuals, so this is relative and not absolute resistance. The tercile cuts are
+arbitrary and the result was checked only by expression matching. Enrichr enrichment depends on the library versions, GO BP
+2023, Reactome 2022 and Hallmark 2020. Hallmark terms overlap each other, so 270 significant terms are not 270 independent
+findings. Causality is not shown, this is a description of which programs go together with the extra drop.
 
-* `resistant`/`vulnerable` — это **остаток модели**, то есть относительная, а не абсолютная устойчивость.
-* Деления по терцилям произвольны; результат проверен только уравниванием по экспрессии.
-* Обогащение по Enrichr зависит от версии библиотек (GO BP 2023, Reactome 2022, Hallmark 2020).
-* Hallmark-термины пересекаются между собой, поэтому 270 значимых терминов — не 270 независимых находок.
-* Причинность не установлена: это описание того, какие программы совпадают со сверхожидаемым падением.
+## Files in `results/`
 
-## Файлы (`results/`)
-
-| файл | что |
+| File | What |
 |---|---|
-| `groups.tsv.gz`, `groups_matched.tsv.gz` | гены с остатками, квартилями входа и группами |
-| `group_features.tsv` | сравнение признаков `resistant` против `vulnerable` в Q1 и Q4 |
-| `enrich_<Q>_<группа>.tsv` | полное обогащение (GO BP, Reactome, Hallmark) |
-| `enrich_m_<Q>_<группа>.tsv` | то же после уравнивания по экспрессии |
-| `two_axes_genes.tsv`, `two_axes_sets.tsv` | разложение на вклады по генам и по наборам |
-| `report_groups.txt`, `report_enrich.txt`, `report_matched.txt`, `report_two_axes.txt` | логи |
+| `groups.tsv.gz`, `groups_matched.tsv.gz` | genes with residuals, input quartiles and groups |
+| `group_features.tsv` | features of `resistant` against `vulnerable` in Q1 and Q4 |
+| `enrich_<Q>_<group>.tsv` | full enrichment on GO BP, Reactome and Hallmark |
+| `enrich_m_<Q>_<group>.tsv` | the same after expression matching |
+| `two_axes_genes.tsv`, `two_axes_sets.tsv` | split into contributions per gene and per set |
+| `report_groups.txt`, `report_enrich.txt`, `report_matched.txt`, `report_two_axes.txt` | logs |
 
-## Запуск
+## How to run
+
+From the repository root in the `hcmv` environment. Script 71 needs internet because it calls Enrichr.
 
 ```bash
-P=python   # окружение hcmv из environment.yml, запускать из корня репозитория
-$P step17_gene_groups/scripts/70_groups.py
-$P step17_gene_groups/scripts/71_enrich.py     # нужен интернет (Enrichr)
-$P step17_gene_groups/scripts/72_matched.py
+python step17_gene_groups/scripts/70_groups.py
+python step17_gene_groups/scripts/71_enrich.py
+python step17_gene_groups/scripts/72_matched.py
+python step17_gene_groups/scripts/73_two_axes.py
 ```

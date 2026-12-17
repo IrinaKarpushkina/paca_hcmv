@@ -1,215 +1,225 @@
-# Шаг 13. Не артефакт ли линейности? Гибкие модели против линейной (24.11.2026)
+# Step 13. Is it an artefact of linearity? Flexible models against the linear one
 
-**Вопрос.** Модель 2 нашла штраф за размер дистального ландшафта (log(1+n) β = −0,225), но объясняет мало (R² ≈ 0,19).
-Находят ли тот же эффект модели, которым не навязана линейная форма: градиентный бустинг (LightGBM) и нейросеть на
-наборе элементов, которой вообще не дают готового признака «число элементов»?
+Done on 24 and 25 November 2026.
 
-Скрипты: `scripts/40_build_inputs.py` (VM моста; таблицы `inputs/`), `41_gbm.py`, `42_set_model.py` (DANA, `cscc-cpu-p`,
-8 CPU; джобы 432054 и 432055; окружение `envs/ml`: Python 3.12, LightGBM 4.7.0, scikit-learn 1.9.1, SHAP 0.54.1,
-torch 2.15.0 CPU), `43_figures.py`. Общие функции — `scripts/common.py`.
+## Question
 
-## Схема
+Model 2 found the penalty for the size of the distal landscape, β = −0.225 for log(1+n), but it explains little, R² is
+about 0.19. Do models that are not forced into a linear form find the same effect? We tried gradient boosting with
+LightGBM and a neural network on the set of elements, which is never given a ready feature like number of elements.
 
-* **Гены:** 6 995 генов с ≥ 1 дистальным элементом, связанным петлёй HiChIP.
-* **Отклики:** HS68 `dRNA` (сжатые LFC supp11) и **несжатые** MLE LFC NHDF (total/TT-seq, 72/96 ч) при признаках из HS68.
-* **Валидация:** 5 блоков из **целых хромосом** (без утечки через общие энхансеры и соседство); R² вне выборки;
-  разницы ΔR² — с парным бутстрапом по генам (500).
-* **Признаки элементов учитывают цепь:** смещение от TSS по направлению транскрипции (upstream/downstream).
-* **Наборы признаков** (одинаковые для OLS и GBM):
+Scripts are `scripts/40_build_inputs.py` that builds the tables in `inputs/`, `41_gbm.py` and `42_set_model.py` that ran
+on the cluster with 8 CPU, and `43_figures.py`. Shared functions are in `scripts/common.py`. The ML environment had
+Python 3.12, LightGBM 4.7.0, scikit-learn 1.9.1, SHAP 0.54.1 and torch 2.15.0 on CPU.
 
-| набор | что входит |
+## Setup
+
+We use 6 995 genes with at least one distal element linked by a HiChIP loop. The outcomes are HS68 `dRNA`, which are
+the shrunken LFC of supp11, and the **unshrunk** MLE LFC of NHDF total and TT-seq at 72 and 96 h, with features from
+HS68. Validation is on 5 blocks made of **whole chromosomes** so nothing leaks through shared enhancers or
+neighbourhood, R² is out of sample, and differences ΔR² come with a paired bootstrap over genes, 500 times. Element
+features know the strand, so the offset from the TSS is upstream or downstream along transcription.
+
+The feature sets are the same for OLS and GBM.
+
+| Set | What is inside |
 |---|---|
-| S0 | ген и промотор (экспрессия, CpG, длина, ATAC/H3K27ac/TEAD1 промотора, класс), потеря TEAD1, изменения промотора |
-| size-free | S0 + описание ландшафта **без размера**: средние и доли (активность, расстояние, доля TEAD1, мотивы, GC, общие элементы) и средние изменения элементов |
-| size | S0 + размер: число элементов и контакт по интервалам 0–10, 10–50, 50–200, 200–1000, > 1000 кб × upstream/downstream |
-| full | всё вместе (+ суммарная активность, число TEAD1-элементов по интервалам) |
-| full без стороны | full, upstream и downstream сложены |
-| full без TEAD1 | full без потери TEAD1, TEAD1-счётов и долей TEAD1 (TEAD1 промотора в изменениях промотора остаётся) |
+| S0 | gene and promoter, so expression, CpG, length, promoter ATAC, H3K27ac and TEAD1, class, TEAD1 loss and promoter changes |
+| size-free | S0 plus a description of the landscape without its size, means and shares of activity, distance, TEAD1 share, motifs, GC, shared elements, and mean element changes |
+| size | S0 plus size, number of elements and contact in distance bins of 0–10, 10–50, 50–200, 200–1000 and over 1000 kb times upstream and downstream |
+| full | everything together plus total activity and number of TEAD1 elements per bin |
+| full without side | full with upstream and downstream added together |
+| full without TEAD1 | full without TEAD1 loss, TEAD1 counts and TEAD1 shares, the promoter TEAD1 inside promoter changes stays |
 
-* **Нейросеть на наборе элементов** (deep sets с вниманием): каждый ген = набор его элементов (19 признаков на элемент)
-  + вектор гена (16). Варианты пулинга: `mean` (взвешенное вниманием среднее — видит, **какие** входы, но **не сколько**),
-  `sum` (видит и сколько), `mean+sum`, `sum_noTEAD1` (без всей информации о TEAD1). 3 сида на блок, ранняя остановка.
+The neural network is a deep sets model with attention. Each gene is the set of its elements with 19 features per
+element plus a gene vector of 16. We tried pooling by `mean`, an attention weighted mean that sees **which** inputs
+there are but **not how many**, by `sum` that sees how many too, by `mean+sum`, and `sum_noTEAD1` without any TEAD1
+information. Three seeds per block with early stopping.
 
-## Результаты
+## Results
 
-### 1. Гибкие модели предсказывают лучше, но выигрыш от размера ландшафта сохраняется
+### Flexible models predict better, and the gain from landscape size stays
 
-R² вне выборки, HS68: OLS 0,251 → 0,299 (S0 → full), GBM 0,314 → 0,362; нейросеть 0,322 (только ген) → 0,363–0,378.
-Абсолютные R² выше, чем в шаге 11, потому что в S0 входят изменения промотора при инфекции.
+Out of sample R² in HS68 goes from 0.251 to 0.299 for OLS from S0 to full, from 0.314 to 0.362 for GBM, and the
+network gives 0.322 with the gene alone and 0.363 to 0.378 with elements. These R² are higher than in step 11 because
+S0 has the promoter changes during infection in it.
 
-**Уникальный вклад размера сверх описания ландшафта без размера** (full − size-free), ΔR² [95 % ДИ]:
+The unique contribution of size on top of the size-free description, full minus size-free, ΔR² with 95 % CI:
 
-| отклик | OLS | GBM |
+| Outcome | OLS | GBM |
 |---|---|---|
-| HS68 48 ч | +0,021 [+0,013; +0,031] | +0,012 [+0,004; +0,019] |
-| NHDF total 72 ч | +0,013 [+0,006; +0,021] | +0,007 [0,000; +0,014] |
-| NHDF total 96 ч | +0,012 [+0,005; +0,019] | +0,005 [−0,002; +0,012] |
-| NHDF TT-seq 72 ч | +0,021 [+0,013; +0,030] | +0,016 [+0,008; +0,023] |
-| NHDF TT-seq 96 ч | +0,017 [+0,009; +0,025] | +0,010 [+0,003; +0,017] |
+| HS68 48 h | +0.021 [+0.013; +0.031] | +0.012 [+0.004; +0.019] |
+| NHDF total 72 h | +0.013 [+0.006; +0.021] | +0.007 [0.000; +0.014] |
+| NHDF total 96 h | +0.012 [+0.005; +0.019] | +0.005 [−0.002; +0.012] |
+| NHDF TT-seq 72 h | +0.021 [+0.013; +0.030] | +0.016 [+0.008; +0.023] |
+| NHDF TT-seq 96 h | +0.017 [+0.009; +0.025] | +0.010 [+0.003; +0.017] |
 
-Нейросеть: доступ к числу входов (`sum` против `mean`) даёт +0,0105 [+0,002; +0,019] в HS68, `mean+sum` против `mean`
-+0,008 [+0,003; +0,014]; в TT-seq 72 ч +0,005 [0,000; +0,010] (`sum` против `mean` −0,003, н. з.).
+For the network, access to the number of inputs, `sum` against `mean`, gives +0.0105 [+0.002; +0.019] in HS68 and
+`mean+sum` against `mean` +0.008 [+0.003; +0.014]. In TT-seq 72 h it is +0.005 [0.000; +0.010], and `sum` against `mean`
+there is −0.003, not significant.
 
-### 2. Бустинг сам выучивает ту же выпуклую форму штрафа
+### Boosting learns the same convex shape of the penalty by itself
 
-SHAP признаков размера (GBM, HS68) — вторая по важности группа после признаков гена (средний |SHAP| 0,176; описание
-без размера 0,116; изменения элементов 0,100; потеря TEAD1 0,026; число TEAD1-элементов 0,006). Медиана SHAP размера
-по числу элементов: 1 → +0,18; 4–5 → +0,08; 6–8 → −0,01; 9–12 → −0,19; 13–20 → −0,42; 21+ → −0,76. Монотонно и
-выпукло, как наблюдаемая ΔRNA и GAM шага 11; линейная форма модели при этом не навязывалась. При том же размере
-суммарная активность ландшафта защищает (SHAP активности растёт с числом элементов: +0,10 при 21+).
+In SHAP of the GBM on HS68 the size features are the second most important group after the gene features, mean |SHAP|
+0.176, against 0.116 for the size-free description, 0.100 for element changes, 0.026 for TEAD1 loss and 0.006 for the
+number of TEAD1 elements. The median SHAP of size by number of elements is +0.18 for 1 element, +0.08 for 4–5, −0.01
+for 6–8, −0.19 for 9–12, −0.42 for 13–20 and −0.76 for 21 and more. It is monotonic and convex like the observed ΔRNA
+and the GAM of step 11, and nobody forced a linear form on it. At the same size the total activity of the landscape
+protects, the SHAP of activity grows with element number to +0.10 at 21 and more.
 
-### 3. Нейросеть: «больше своих же входов → ниже предсказание»
+### The network says more of its own inputs means a lower prediction
 
-Контрфактический тест на отложенных генах с ≥ 8 элементами (n = 1 481): оставляем k случайных **собственных** элементов
-гена (состав тот же, меняется только число). Предсказание относительно k = 1: k = 2 −0,037, k = 4 −0,081,
-k = 8 −0,147 (медианы −0,02 / −0,05 / −0,11); ниже, чем при k = 1, у 62 / 76 / 83 % генов.
+We did a counterfactual test on held out genes with at least 8 elements, n = 1 481. We keep k random **own** elements of
+the gene, so the composition is the same and only the number changes. Relative to k = 1 the prediction is −0.037 at
+k = 2, −0.081 at k = 4 and −0.147 at k = 8, with medians −0.02, −0.05 and −0.11, and it is below k = 1 for 62, 76 and
+83 % of genes. Removing **one** element raises the prediction, so an element is a liability and not a reserve. For a
+TEAD1 element it is +0.013 and for a non TEAD1 one +0.004, the difference +0.009 [+0.006; +0.013] means TEAD1 elements
+weigh a bit more but the effect is small.
 
-Удаление **одного** элемента повышает предсказание (элемент — обязательство, а не резерв): TEAD1-элемент +0,013,
-не-TEAD1 +0,004; разница +0,009 [+0,006; +0,013] — TEAD1-элементы весят чуть больше, но эффект мал.
+### What carries no information
 
-### 4. Что не несёт информации
+The side of the element relative to the gene gives ΔR² from −0.004 to +0.001 for all outcomes and models. All TEAD1
+information beyond promoter changes can be removed without loss, GBM changes by −0.004 to −0.001 and the network
+without TEAD1 is even slightly better, −0.0075 [−0.015; 0.000].
 
-* **Сторона относительно гена** (upstream/downstream): ΔR² от −0,004 до +0,001 во всех откликах и моделях.
-* **Вся информация о TEAD1 сверх изменений промотора:** удаление не ухудшает предсказание (GBM −0,004…−0,001;
-  нейросеть: без TEAD1 даже чуть лучше, −0,0075 [−0,015; 0,000]).
+### The H1 contrast on model predictions
 
-### 5. Контраст H1 на предсказаниях моделей (наблюдаемое −0,246 [−0,387; −0,105])
+The observed difference manyAlt minus TEAD1-only is −0.246 [−0.387; −0.105].
 
-| модель и признаки | разница manyAlt − TEAD1-only в предсказаниях |
+| Model and features | manyAlt minus TEAD1-only in predictions |
 |---|---|
-| без ландшафта (OLS / GBM) | −0,10 / −0,10 |
-| ландшафт без размера (OLS / GBM) | −0,07 / −0,07 |
-| **только размер** (OLS / GBM) | **−0,20 / −0,16** |
-| full (OLS / GBM) | −0,17 / −0,10 |
-| нейросеть, все варианты | −0,04 … −0,10 |
+| no landscape, OLS and GBM | −0.10 and −0.10 |
+| landscape without size, OLS and GBM | −0.07 and −0.07 |
+| **only size**, OLS and GBM | **−0.20 and −0.16** |
+| full, OLS and GBM | −0.17 and −0.10 |
+| network, all variants | −0.04 to −0.10 |
 
-Часть разрыва (≈ −0,10) предсказуема уже по признакам гена и промотора. Добавочную часть воспроизводят модели с
-признаками размера; описание ландшафта без размера её не даёт. Нейросеть разрыв H1 не воспроизводит: группы H1
-различаются в зоне 1–5 элементов, где штраф почти плоский (п. 2), а основной сигнал сети — в хвосте.
+About −0.10 of the gap can be predicted already from gene and promoter features. The extra part is reproduced by
+models with size features and not by the size-free description. The network does not reproduce the H1 gap, because
+the H1 groups differ in the range of 1 to 5 elements where the penalty is almost flat, and the network signal is mostly
+in the tail.
 
-### 6. Перенос HS68 → NHDF
+### Transfer from HS68 to NHDF
 
-Предсказания, обученные на HS68 (другие хромосомы), коррелируют с NHDF; ландшафт улучшает перенос
-(GBM, Spearman: TT 72 ч 0,341 → 0,385; TT 96 ч 0,308 → 0,348; total 72 ч 0,404 → 0,430; total 96 ч 0,385 → 0,407).
+Predictions trained on HS68 on other chromosomes correlate with NHDF, and the landscape makes the transfer better. For
+GBM the Spearman goes from 0.341 to 0.385 for TT 72 h, 0.308 to 0.348 for TT 96 h, 0.404 to 0.430 for total 72 h and
+0.385 to 0.407 for total 96 h.
 
-## Вывод
+## Conclusion
 
-Эффект размера ландшафта — не артефакт линейной формы. Бустинг и нейросеть, которым форма не задана, независимо
-(1) получают устойчивый уникальный выигрыш от размера вне выборки, в HS68 и в несжатых LFC NHDF, (2) восстанавливают
-ту же выпуклую зависимость, (3) снижают предсказание при добавлении собственных входов гена. Сторона энхансера и
-информация о TEAD1 сверх промотора не нужны ни одной модели. Слабее всего стоит групповой контраст H1: его добавочную
-часть воспроизводят только модели с явными признаками размера, а нейросеть — нет; это согласуется с тем, что штраф
-сосредоточен в генах с большим числом входов.
+The landscape size effect is not an artefact of the linear form. Boosting and the network, which have no form given,
+both get a stable unique out of sample gain from size in HS68 and in the unshrunk NHDF LFC, both recover the same
+convex dependence, and the network lowers its prediction when own inputs of a gene are added. The enhancer side and
+TEAD1 information beyond the promoter are not needed by any model. The weakest part is the H1 group contrast, its extra
+part comes back only in models with explicit size features and not in the network, which fits with the penalty being
+concentrated in genes with many inputs.
 
-## Ограничения
+## Limitations
 
-* Одна настройка гиперпараметров на модель, без подбора; ансамбль из 3 сидов.
-* HS68 `dRNA` — сжатые LFC; несжатые MLE есть только для NHDF (там признаки из HS68, а не измеренные в NHDF).
-* Набор «без размера» косвенно знает о малых n (доли 0/1 у генов с одним элементом), поэтому вклад размера оценён консервативно.
-* Наблюдательные данные: модели показывают устойчивость ассоциации, но не причинность.
-* Сравнить с бенчмарком шага 11 (Ира) на одинаковых признаках и разбиении — пока не сделано.
+There was one hyperparameter setting per model without tuning and an ensemble of 3 seeds. HS68 `dRNA` are shrunken LFC
+and unshrunk MLE exist only for NHDF, where features are from HS68 and not measured in NHDF. The size-free set
+indirectly knows about small n, because shares are 0 or 1 for genes with one element, so the size contribution is
+estimated conservatively. The data is observational, so models show that the association is robust but not that it is
+causal.
 
-## Файлы (`results/`)
+## Files in `results/`
 
-| файл | содержимое |
+| File | Content |
 |---|---|
-| `report_gbm.txt`, `report_set_model.txt` | полные логи |
-| `r2_oof.tsv`, `delta_r2.tsv` | R² вне выборки, ΔR² с ДИ |
-| `h1_contrast_on_predictions.tsv`, `set_model_h1.tsv` | контраст H1 на предсказаниях |
-| `shap_group_sums_per_gene.tsv.gz`, `shap_by_n_elements.tsv` | SHAP по группам признаков |
-| `transfer_hs68_to_nhdf.tsv` | перенос |
-| `set_model_r2.tsv`, `set_model_oof_predictions.tsv.gz` | нейросеть |
-| `counterfactual_dose_within_gene.tsv.gz`, `counterfactual_identity.tsv.gz` | контрфактические тесты |
-| `fig_step13_flexible_models.png` | рисунок |
+| `report_gbm.txt`, `report_set_model.txt` | full logs |
+| `r2_oof.tsv`, `delta_r2.tsv` | out of sample R² and ΔR² with CI |
+| `h1_contrast_on_predictions.tsv`, `set_model_h1.tsv` | H1 contrast on predictions |
+| `shap_group_sums_per_gene.tsv.gz`, `shap_by_n_elements.tsv` | SHAP by feature group |
+| `transfer_hs68_to_nhdf.tsv` | transfer |
+| `set_model_r2.tsv`, `set_model_oof_predictions.tsv.gz` | network |
+| `counterfactual_dose_within_gene.tsv.gz`, `counterfactual_identity.tsv.gz` | counterfactual tests |
+| `fig_step13_flexible_models.png` | figure |
 
----
+## Version 2, the comparison with step 11
 
-## v2: сравнение с шагом 11 (25.11.2026)
+Scripts `scripts/41b_gbm_v2.py` and `scripts/42b_set_model_v2.py`, files `results/*_v2*`. We changed a few things so the
+setup matches Ira's step 11. There is no `lbm`, the log baseMean of DESeq2. In the first version it gave about +0.07 R²,
+OLS full went from 0.299 to 0.228 without it, because HS68 ΔRNA are shrunken LFC and the amount of shrinkage depends on
+read count, so the model partly predicted shrinkage and not biology. We used 6 chromosome blocks with `GroupKFold(6)` by
+chromosome like `step11_nonlinear/scripts/c_models.py`, bootstrap over chromosomes instead of genes because genes on one
+chromosome are not independent, and added the step 11 test that drops only counts and contact,
+`S_full_minus_counts`, next to the test that drops everything that depends on size. The header of point 1 in
+`report_gbm_v2.txt` still says 5 folds, in fact there were 6.
 
-Скрипты `scripts/41b_gbm_v2.py`, `scripts/42b_set_model_v2.py` (DANA, джобы 435719, 435720); файлы `results/*_v2*`.
-Отличия от первой версии, чтобы постановка совпадала с шагом 11 Иры:
-* **без `lbm`** (log baseMean DESeq2). В первой версии он давал около +0,07 R² (OLS full 0,299 → 0,228 без него), потому что
-  HS68 ΔRNA — сжатые LFC, а сила сжатия зависит от числа ридов: модель отчасти предсказывала сжатие, а не биологию;
-* **6 хромосомных блоков** (`GroupKFold(6)` по хромосоме, как в `step11_nonlinear/scripts/c_models.py`);
-* **бутстрап по хромосомам** вместо бутстрапа по генам (гены одной хромосомы не независимы);
-* добавлен тест шага 11 «выбросить только счёты и контакт» (`S_full_minus_counts`) рядом с тестом «выбросить всё,
-  что зависит от размера» (full против size-free).
-(В логе `report_gbm_v2.txt` в заголовке п. 1 осталось «5 folds» — фактически 6.)
-
-| | шаг 11 (Ира) | шаг 13 v2 |
+| | step 11, Ira | step 13 v2 |
 |---|---|---|
-| R² HS68: OLS / GBM | 0,241 / 0,276 (HistGB), 0,293 (LightGBM) | 0,227 / 0,283 |
-| весь дистальный ландшафт, GBM (ΔR²) | +0,04…+0,065 | +0,054 |
-| только счёты и контакт, HS68: OLS / GBM | +0,012 / +0,001 (н. з.) | +0,006 [0,000; +0,012] / +0,003 [−0,003; +0,009] (н. з.) |
-| только счёты и контакт, NHDF TT-seq 72 ч: OLS / GBM | — | +0,013 [+0,008; +0,019] / **+0,011 [+0,007; +0,015]** |
-| всё, что зависит от размера, HS68: OLS / GBM | — | +0,020 [+0,011; +0,028] / +0,007 [−0,001; +0,016] (н. з.) |
-| всё, что зависит от размера, NHDF TT-seq 72 ч: GBM | — | +0,010 [+0,005; +0,016] |
-| информация о TEAD1 | ≈ 0 | ≈ 0 (−0,002…−0,001) |
-| перенос в NHDF TT-seq 72 ч (Spearman, GBM) | 0,41 | 0,405 |
+| R² HS68, OLS and GBM | 0.241 and 0.276 with HistGB, 0.293 with LightGBM | 0.227 and 0.283 |
+| whole distal landscape, GBM ΔR² | +0.04 to +0.065 | +0.054 |
+| only counts and contact, HS68, OLS and GBM | +0.012 and +0.001, n.s. | +0.006 [0.000; +0.012] and +0.003 [−0.003; +0.009], n.s. |
+| only counts and contact, NHDF TT-seq 72 h, OLS and GBM | | +0.013 [+0.008; +0.019] and **+0.011 [+0.007; +0.015]** |
+| everything that depends on size, HS68, OLS and GBM | | +0.020 [+0.011; +0.028] and +0.007 [−0.001; +0.016], n.s. |
+| everything that depends on size, NHDF TT-seq 72 h, GBM | | +0.010 [+0.005; +0.016] |
+| TEAD1 information | about 0 | about 0, −0.002 to −0.001 |
+| transfer to NHDF TT-seq 72 h, Spearman, GBM | 0.41 | 0.405 |
 
-**Нейросеть на наборе элементов (v2):** R² HS68 0,239 (только ген) → 0,282–0,286 с элементами (+0,041…+0,043).
-Доступ к числу входов: в HS68 не добавляет (`mean+sum` − `mean` +0,004 [−0,002; +0,009]), в NHDF TT-seq 72 ч добавляет
-+0,007 [+0,003; +0,009]. TEAD1 не нужен (±0,001). Контрфактическая доза внутри гена не изменилась: k = 8 своих
-элементов против k = 1 даёт −0,147 (медиана −0,116, у 84 % генов ниже). Удаление одного элемента повышает предсказание
-(TEAD1 +0,014, не-TEAD1 +0,005). Контраст H1 на предсказаниях −0,04…−0,09, как и в первой версии.
+The v2 network gets R² 0.239 in HS68 with the gene alone and 0.282 to 0.286 with elements, +0.041 to +0.043. Access to
+the number of inputs adds nothing in HS68, `mean+sum` minus `mean` is +0.004 [−0.002; +0.009], but adds +0.007 [+0.003;
++0.009] in NHDF TT-seq 72 h. TEAD1 is not needed, ±0.001. The counterfactual dose inside a gene did not change, k = 8 own
+elements against k = 1 gives −0.147 with median −0.116 and 84 % of genes lower. Removing one element raises the
+prediction, TEAD1 +0.014 and non TEAD1 +0.005, and the H1 contrast on predictions is −0.04 to −0.09 as before. In GBM v2
+SHAP size is again the second group, 0.172 after gene features with 0.297, and the median size SHAP goes from +0.18 at
+1 element to −0.79 at 21 and more, the same shape.
 
-SHAP (GBM v2): размер — вторая по важности группа (0,172 после признаков гена 0,297); медиана SHAP размера от +0,18
-(1 элемент) до −0,79 (21+), форма та же.
+So in the step 11 setup our results agree with Ira's. The whole landscape carries about 0.05 R² in any model,
+composition and TEAD1 are not needed, and the unique contribution of just counts and contact in HS68 is not significant
+for flexible models, because they rebuild size from similar features. What is new is that on the unshrunk NHDF TT-seq
+72 h LFC the unique size contribution is significant both for boosting, +0.010 to +0.011, and for the network, +0.007.
+And the network, without a ready size feature, learns the counterfactual dose where more own inputs means a lower
+prediction.
 
-**Вывод v2.** В постановке шага 11 результаты совпадают с выводами Иры: ландшафт целиком несёт ~0,05 R² в любой
-модели; состав и TEAD1 не нужны; уникальный вклад именно счётов и контакта в HS68 у гибких моделей не значим —
-они восстанавливают размер из похожих признаков. Новое: на несжатых LFC NHDF TT-seq 72 ч уникальный вклад размера
-значим и у бустинга (+0,010…+0,011), и у нейросети (+0,007). Нейросеть без готового признака размера выучивает
-контрфактическую дозу «больше своих входов → ниже предсказание».
+## 13c and 13d. Interactions in SHAP, PCA of features and a consensus response over 5 sets
 
----
+Scripts `scripts/44_interactions.py` and `scripts/45_pca_consensus.py`. Files are `results/report_interactions.txt`,
+`shap_interaction_pairs.tsv`, `report_pca_consensus.txt`, `pca_landscape_loadings.tsv`, `model2_on_consensus.tsv` and
+`consensus_response_pc1.tsv.gz`.
 
-## 13c–13d. Взаимодействия (SHAP), PCA признаков, согласованный ответ по 5 наборам (25.11.2026)
+### 13c. Splitting boosting into main effects and interactions
 
-Скрипты: `scripts/44_interactions.py` (DANA, джоб 435870), `scripts/45_pca_consensus.py` (локально). Файлы:
-`results/report_interactions.txt`, `shap_interaction_pairs.tsv`, `report_pca_consensus.txt`, `pca_landscape_loadings.tsv`,
-`model2_on_consensus.tsv`, `consensus_response_pc1.tsv.gz`.
+This is like a functional ANOVA. A compact LightGBM with 25 interpretable features and no baseMean has out of sample R²
+0.282 over 6 chromosome blocks, the same as the full set, and we computed SHAP interaction values on all 6 995 genes.
 
-### 13c. Разложение бустинга на главные эффекты и взаимодействия (аналог функциональной ANOVA)
+Total contact with distal elements `l_cc_tot`, that is the input size, is the second strongest feature with mean |SHAP|
+0.167, almost equal to baseline expression with 0.170. TEAD1 features are the weakest, distal TEAD1 loss 0.018, number
+of non TEAD1 elements 0.009 and TEAD1 share of input 0.005. Interactions make about half of the total |SHAP|, 51 %, but
+they are spread over 300 pairs and none is strong. The strongest are size times element activity change, 0.030 and
+number 1 of 300, and size times element GC, 0.022, the same as in step 7 where the per element penalty is bigger when
+elements lose more activity and are more AT rich. For size times landscape strength, at weak mean element activity size
+penalises more with slope −0.012, and at strong activity the penalty softens, +0.007. This matches step 11, the number of
+inputs hurts and their strength helps.
 
-Компактный LightGBM (25 интерпретируемых признаков, без baseMean): R² вне выборки 0,282 (6 хромосомных блоков) —
-как у полного набора. SHAP interaction values на всех 6 995 генах.
-
-* **Главные эффекты.** Суммарный контакт с дистальными элементами (`l_cc_tot`, размер входа) — второй по силе признак
-  (средний |SHAP| 0,167), почти наравне с исходной экспрессией (0,170). Признаки TEAD1 — самые слабые: потеря TEAD1
-  дистально 0,018, число не-TEAD1 элементов 0,009, доля TEAD1 во входе 0,005.
-* **Взаимодействия** дают около половины суммарного |SHAP| (51 %), но размазаны по 300 парам, и ни одна не сильна.
-  Самые сильные: размер × изменение активности элементов (0,030, № 1 из 300) и размер × GC элементов (0,022) —
-  то же, что в шаге 7 (штраф на элемент больше, где элементы теряют больше активности и где они AT-богаче).
-* **Размер × сила ландшафта:** при слабой средней активности элементов размер штрафует сильнее (наклон −0,012),
-  при сильной — штраф смягчается (+0,007). Совпадает с шагом 11: «количество входов вредит, их сила помогает».
-* **Взаимодействие из H1 (потеря TEAD1 × вход без TEAD1, β₇ модели 1)** в бустинге практически отсутствует:
-  0,001, № 267 из 300; наклон зависимости от потери TEAD1 по терцилям входа без TEAD1 +0,017 / +0,013 / +0,025
-  (в модели 1 — 0,145 → 0,28). Как и GAM шага 11 (ΔAIC −15, псевдо-R² +0,003), гибкая модель не подтверждает β₇
-  как заметный эффект. Устойчив главный эффект размера, а не взаимодействие с TEAD1.
+The H1 interaction, TEAD1 loss times input without TEAD1 which is β₇ of model 1, is practically absent in boosting, 0.001
+and number 267 of 300. The slope on TEAD1 loss by terciles of input without TEAD1 is +0.017, +0.013 and +0.025, while in
+model 1 it went from 0.145 to 0.28. Like the GAM of step 11 with ΔAIC −15 and pseudo R² +0.003, the flexible model does
+not confirm β₇ as a visible effect. What is robust is the main effect of size and not the interaction with TEAD1.
 
 ### 13d. PCA
 
-**Признаки ландшафта** (20 описателей). Число элементов, суммарный контакт и суммарная активность — один блок
-(Spearman 0,85–0,90) и вместе нагружают PC1–PC3; поэтому гибкие модели свободно заменяют один на другой.
-Ни одна компонента не доминирует (PC1 25 %, PC2 19 %); корреляция компонент с ΔRNA умеренная (PC1 −0,19).
+Over 20 landscape descriptors, the number of elements, total contact and total activity form one block, Spearman 0.85 to
+0.90, and load together on PC1 to PC3, which is why flexible models can swap one for another. No component dominates,
+PC1 has 25 % and PC2 19 %, and the correlation of components with ΔRNA is moderate, −0.19 for PC1.
 
-**Согласованный ответ гена по 5 наборам** (HS68 48 ч; NHDF total и TT-seq 72/96 ч, несжатые LFC; 6 603 гена):
-PC1 объясняет **83 %** дисперсии ответа, нагрузки всех наборов почти равны (0,42–0,47). Модель 2 на PC1 (в единицах SD):
+For the consensus response of a gene over 5 sets, HS68 48 h and NHDF total and TT-seq at 72 and 96 h with unshrunk LFC
+on 6 603 genes, PC1 explains **83 %** of the response variance and all sets load almost equally, 0.42 to 0.47. Model 2 on
+PC1 in SD units gives:
 
-| отклик | log(1+n), SD [95 % ДИ] | доля TEAD1, SD |
+| Outcome | log(1+n), SD with 95 % CI | TEAD1 share, SD |
 |---|---|---|
-| **согласованный ответ (PC1)** | **−0,169 [−0,208; −0,129]** | −0,007 [−0,083; +0,069] |
-| HS68 48 ч | −0,201 [−0,240; −0,161] | +0,032 |
-| NHDF total 72 / 96 ч | −0,134 / −0,114 | −0,021 / +0,021 |
-| NHDF TT-seq 72 / 96 ч | −0,180 / −0,146 | −0,024 / −0,038 |
+| **consensus response, PC1** | **−0.169 [−0.208; −0.129]** | −0.007 [−0.083; +0.069] |
+| HS68 48 h | −0.201 [−0.240; −0.161] | +0.032 |
+| NHDF total 72 and 96 h | −0.134 and −0.114 | −0.021 and +0.021 |
+| NHDF TT-seq 72 and 96 h | −0.180 and −0.146 | −0.024 and −0.038 |
 
-Медиана PC1 по децилям суммарного контакта: +0,38, +0,28, +0,29, +0,27, +0,23, +0,22, +0,13, +0,02, −0,13, **−0,69** SD —
-та же пороговая форма на согласованном ответе пяти наборов.
+The median of PC1 over deciles of total contact is +0.38, +0.28, +0.29, +0.27, +0.23, +0.22, +0.13, +0.02, −0.13 and
+**−0.69** SD, the same threshold shape on the consensus of five sets.
 
-### Вывод 13c–13d
+### Conclusion of 13c and 13d
 
-Штраф за размер дистального входа — главный эффект, а не взаимодействие, и он держится на ответе, согласованном
-между двумя линиями клеток, двумя временами и двумя фракциями РНК. Взаимодействие с потерей TEAD1 (β₇, исходная
-формулировка H1) гибкие модели не подтверждают как заметное: в отчёте его стоит подавать как результат линейной
-модели, а не как устойчивый эффект.
+The penalty for the size of distal input is a main effect and not an interaction, and it holds on a response that is
+shared between two cell lines, two time points and two RNA fractions. The interaction with TEAD1 loss, β₇ of the first
+H1 formulation, is not confirmed as visible by the flexible models, so in the report it should be presented as a result
+of the linear model and not as a robust effect.
