@@ -1,91 +1,107 @@
-# Шаг 5. Программа энхансеров TWIST/E-box: проверка и визуализация (H1.8, V1)
+# Step 5. The TWIST and E-box enhancer program, checks and pictures, H1.8 V1
 
-Вадим Гвоздев, 18 октября 2026. Продолжение шага 4; скрипт 25. **Расчёты выполнены локально**, на рабочей копии репозитория. BigWig HS68 из GEO GSE254741, hg19.2bit и refGene лежат в `_data_local/` и в git не входят.
+Vadim Gvozdev, 18 October 2026. Continues step 4 with script 25. This was computed locally on a copy of the repo.
+HS68 bigWigs from GEO GSE254741, hg19.2bit and refGene sit in `_data_local/` and are not in git.
 
-## Что проверялось
+## What we tested
 
-Шаг 4 показал: элементы без TEAD1, которые теряют активность вдали от TEAD, обогащены мотивами TWIST/E-box (bHLH). Сами TWIST1/2, TCF4, PRRX1 и CEBPD при инфекции падают. Чтобы считать это механизмом, сформулированы четыре опровергаемых предсказания.
+Step 4 showed that elements without TEAD1 that lose activity far from TEAD are enriched for TWIST and E-box bHLH
+motifs, and that TWIST1, TWIST2, TCF4, PRRX1 and CEBPD themselves drop during infection. To call this a mechanism we
+wrote four predictions that could fail.
 
-| # | Предсказание | Тест | Итог |
+| # | Prediction | Test | Outcome |
 |---|---|---|---|
-| T1 | Элементы действительно связаны TWIST/E-белками | публичные ChIP-seq (ChIP-Atlas) | **не сделано** (следующий шаг) |
-| T2 | Эффект E-box не зависит от TEAD | модель на уровне элементов: мотивы + потеря TEAD1 рядом и в узле + GC/CpG + исходные сигналы | **подтверждено** |
-| T3 | Программа отражается в экспрессии генов | доля входа гена от E-box-элементов без TEAD1 → ΔRNA при равной потере TEAD1 | **опровергнуто** (знак обратный) |
-| T4a | TWIST — не мишень TEAD (иначе это каскад) | потеря TEAD1 в локусах самих факторов | **опровергнуто: это каскад** |
+| T1 | elements are really bound by TWIST and E proteins | public ChIP-seq in ChIP-Atlas | **not done** here, later found that no such data exist |
+| T2 | the E-box effect does not depend on TEAD | element level model with motifs, TEAD1 loss nearby and in the hub, GC and CpG, baseline signals | **confirmed** |
+| T3 | the program shows up in gene expression | share of gene input from E-box elements without TEAD1 against ΔRNA at equal TEAD1 loss | **rejected**, the sign is opposite |
+| T4a | TWIST is not a TEAD target, otherwise it is a cascade | TEAD1 loss at the loci of the factors themselves | **rejected, it is a cascade** |
 
-## Результаты
+## Results
 
-**Мотивы** (центр ±150 п. н., пороги HOMER). TEAD-мотив встречается у 30 % TEAD1-элементов против 9 % у остальных — сканирование работает. TWIST E-box: 3 %; TCF4 E-box: 31–33 %; AP-1: 38–46 %.
+Motifs were scanned at the element centre ±150 bp with HOMER thresholds. The TEAD motif is found in 30 % of TEAD1
+elements against 9 % of others, so the scan works. TWIST E-box is in 3 %, TCF4 E-box in 31 to 33 % and AP-1 in 38 to
+46 %.
 
-**T2 — независимость от TEAD** (`T2_motif_models.tsv`, `fig_T2_motif_effects.png`). Эффект на `dAct`, log2FC, с учётом GC/CpG, исходной открытости и ацетилирования и CTCF:
+For T2, files `T2_motif_models.tsv` and `fig_T2_motif_effects.png`, the effect on `dAct` in log2FC is adjusted for
+GC and CpG, baseline openness, acetylation and CTCF:
 
-| мотив | без TEAD1 | + потеря TEAD1 рядом и в узле | вдали от TEAD | внутри TEAD1-элементов (+ их потеря TEAD1) |
+| Motif | without TEAD1 | plus TEAD1 loss nearby and in hub | far from TEAD | inside TEAD1 elements, plus their TEAD1 loss |
 |---|---|---|---|---|
-| TWIST E-box | −0,16 | −0,16 | −0,17 | −0,12 |
-| TCF4 E-box | −0,10 | −0,10 | −0,10 | −0,07 |
-| C/EBP | −0,16 | −0,16 | −0,16 | −0,09 |
-| AP-1 | **+0,22** | +0,22 | +0,20 | +0,17 |
+| TWIST E-box | −0.16 | −0.16 | −0.17 | −0.12 |
+| TCF4 E-box | −0.10 | −0.10 | −0.10 | −0.07 |
+| C/EBP | −0.16 | −0.16 | −0.16 | −0.09 |
+| AP-1 | **+0.22** | +0.22 | +0.20 | +0.17 |
 
-Все значения p < 1e-8. Эффекты не меняются при учёте потери TEAD1 и есть даже внутри TEAD1-элементов. **Программа E-box/C/EBP действует аддитивно к потере TEAD, AP-1 защищает.**
+All p are below 1e-8. The effects do not move when TEAD1 loss is added and they are there even inside TEAD1
+elements. So the E-box and C/EBP program acts on top of the TEAD loss, and AP-1 protects.
 
-**Средние профили** (`fig_profiles_Ebox_AP1_TEAD1.png`; группы заданы по мотиву, а не по исходу; сырые BigWig). Сравнивались элементы без TEAD1 вдали от TEAD: 174 с TWIST E-box против 174 GC-выровненных с AP-1.
+For the mean profiles in `fig_profiles_Ebox_AP1_TEAD1.png` the groups are defined by motif and not by outcome, and we
+used raw bigWigs. We compared elements without TEAD1 far from TEAD, 174 with TWIST E-box against 174 GC matched with
+AP-1.
 
-| группа | ATAC, log2(HCMV/mock) | H3K27ac, log2(HCMV/mock) |
+| Group | ATAC, log2 HCMV/mock | H3K27ac, log2 HCMV/mock |
 |---|---|---|
-| TWIST E-box | −0,43 | −0,41 |
-| AP-1 | +0,05 | −0,48 |
-| TEAD1-элементы с сильной потерей TEAD1 (контроль) | −0,85 | −1,08 |
+| TWIST E-box | −0.43 | −0.41 |
+| AP-1 | +0.05 | −0.48 |
+| TEAD1 elements with strong TEAD1 loss, control | −0.85 | −1.08 |
 
-Группы различает **доступность**: с E-box-элементов уходит связанный фактор, AP-1-элементы остаются открытыми. H3K27ac падает глобально.
+What separates the groups is accessibility. The bound factor leaves E-box elements while AP-1 elements stay open, and
+H3K27ac drops everywhere.
 
-**T3 — экспрессия генов** (`T3_gene_models.tsv`). Чем больше у гена входа от E-box-элементов без TEAD1, тем **слабее**, а не сильнее падает его РНК в HS68: β = +0,58 [0,11; 1,05], с поправкой на класс +0,51. В NHDF эффект незначим (+0,27…+0,39). AP-1-вход в HS68 ни на что не влияет, в NHDF TT-seq связан с более сильным падением (−0,22). **Падение E-box-энхансеров не объясняет падение экспрессии их генов.** Гипотеза о TWIST-программе как отдельной причине снижения экспрессии опровергнута; программа видна на уровне хроматина, но не на уровне выхода генов.
+For T3, `T3_gene_models.tsv`, the more input a gene gets from E-box elements without TEAD1, the **weaker** and not
+stronger its RNA falls in HS68, β = +0.58 [0.11; 1.05], and +0.51 with class adjustment. In NHDF the effect is not
+significant, +0.27 to +0.39. AP-1 input does nothing in HS68 and goes with a stronger drop in NHDF TT-seq, −0.22. So
+the drop of E-box enhancers does not explain the drop of their genes. The idea of a TWIST program as a separate cause
+of expression loss is rejected, the program is seen in chromatin but not in gene output.
 
-**T4a — каскад** (`T4a_tf_loci_TEAD1.tsv`, `fig_track_TWIST2.png`).
+For T4a, `T4a_tf_loci_TEAD1.tsv` and `fig_track_TWIST2.png`:
 
-| ген | ΔRNA HS68 | доля дистального входа от TEAD1 | min ΔTEAD1 связанных элементов |
+| Gene | ΔRNA HS68 | share of distal input from TEAD1 | min ΔTEAD1 of linked elements |
 |---|---|---|---|
-| TWIST1 | −0,65 | 0,83 | −2,58 |
-| TWIST2 | −2,76 | 0,66 | −2,70 |
-| PRRX1 | −2,18 | 0,84 | −2,42 |
-| TCF4 | −2,41 | 0,82 | −2,97 |
-| TCF12 | −1,69 | 0,93 | −2,79 |
-| CTGF (классическая мишень, для сравнения) | −2,66 | 0,90 | −2,05 |
-| CYR61 (классическая мишень, для сравнения) | −3,41 | 0,94 | −2,68 |
+| TWIST1 | −0.65 | 0.83 | −2.58 |
+| TWIST2 | −2.76 | 0.66 | −2.70 |
+| PRRX1 | −2.18 | 0.84 | −2.42 |
+| TCF4 | −2.41 | 0.82 | −2.97 |
+| TCF12 | −1.69 | 0.93 | −2.79 |
+| CTGF, classic target for comparison | −2.66 | 0.90 | −2.05 |
+| CYR61, classic target for comparison | −3.41 | 0.94 | −2.68 |
 
-Гены самой программы регулируются через TEAD1 так же сильно, как классические мишени YAP/TEAD, и теряют TEAD1 при инфекции. На треке TWIST2 пики TEAD1 в локусе исчезают, и РНК TWIST2 почти пропадает. **Вывод: «второй удар», скорее всего, не независимый, а вторая волна того же пути: TEAD1 → TWIST/PRRX1/TCF4 → E-box-энхансеры.**
+The genes of the program itself are regulated through TEAD1 as strongly as classic YAP and TEAD targets and they lose
+TEAD1 during infection. On the TWIST2 track the TEAD1 peaks in the locus disappear and TWIST2 RNA almost vanishes. So
+the second hit is most likely not independent but a second wave of the same pathway, TEAD1 to TWIST, PRRX1 and TCF4
+and then to E-box enhancers.
 
-## Общий вывод по H1.8
+## Overall conclusion for H1.8
 
-Элементы без TEAD1 при инфекции теряют активность по двум путям, и оба ведут к потере TEAD1:
-1. **Напрямую:** локальное распространение потери TEAD1 на соседей и узел (шаг 4).
-2. **Опосредованно:** TEAD1 поддерживает экспрессию мезенхимных факторов TWIST1/2, PRRX1 и TCF4, их уровень падает, и E-box-энхансеры теряют доступность.
+Elements without TEAD1 lose activity during infection in two ways, and both go back to TEAD1 loss. Directly, the loss
+spreads locally to neighbours and the hub as in step 4. And indirectly, TEAD1 keeps up the expression of the
+mesenchymal factors TWIST1, TWIST2, PRRX1 and TCF4, their level drops and the E-box enhancers lose accessibility.
+AP-1 enhancers stay stable. So the alternative landscape is not an independent reserve but a second tier of the same
+TEAD dependent network, which explains why it does not make up for the TEAD1 loss.
 
-AP-1-энхансеры устойчивы.
+Still, the drop of E-box enhancers does **not** turn into a stronger drop of their genes in T3. So the stronger drop of
+the H1 genes with small TEAD1 input and a big alternative landscape is not explained by this program and stays open.
+These genes also have only a small TWIST input share, 0.026.
 
-Альтернативный ландшафт, таким образом, не независимый резерв, а **второй ярус той же TEAD-зависимой сети**. Это объясняет, почему он не компенсирует потерю TEAD1 (H1).
+## Limitations
 
-При этом падение E-box-энхансеров **не переводится** в более сильное падение экспрессии их генов (T3). Поэтому усиленное падение генов из H1 (малый TEAD1-вход + большой альтернативный ландшафт) этой программой не объясняется и остаётся открытым вопросом. У таких генов доля TWIST-входа к тому же мала: 0,026.
+A motif is not binding and T1 with public TWIST1 or TCF4 ChIP-seq was not done. The cascade is inferred from
+correlation, TEAD1 loss at the TWIST loci and the drop of their RNA, and not from a perturbation. The order of events
+in time was not checked here. Element changes are the authors DiffBind LFC, the GC dependence is in the covariates but
+some may be left. The single locus example of E-box against AP-1 in `fig_track_Ebox_vs_AP1.png` is weak because such
+elements are not bright one by one, so for this comparison we rely on the mean profile.
 
-## Ограничения
-
-- Мотив ≠ связывание: T1 (публичные ChIP-seq TWIST1/TCF4) не сделан.
-- Каскад выведен из корреляции (потеря TEAD1 у локусов TWIST и падение их РНК), а не из возмущения.
-- Порядок событий во времени не проверен (scRNA HFF, GSE165291).
-- Изменения элементов взяты из авторских DiffBind LFC; GC-зависимость учтена ковариатами, но могла остаться.
-- Отдельный пример локуса E-box против AP-1 (`fig_track_Ebox_vs_AP1.png`) слабый: такие элементы неяркие по отдельности. Для этого сравнения используется средний профиль.
-
-## Запуск
+## How to run
 
 ```bash
-python3 step05_ebox_program/scripts/25_ebox_program.py motifs     # затем models, genes, profiles, tracks
+python step05_ebox_program/scripts/25_ebox_program.py motifs     # then models, genes, profiles, tracks
 ```
 
-Окружение: Python 3.10, pandas, statsmodels, pyBigWig, twobitreader, matplotlib; HOMER v5.1. Какое именно conda-окружение WSL использовалось, не записано — см. `docs/environments/README.md`.
+It needs pandas, statsmodels, pyBigWig, twobitreader and matplotlib from the project environment and HOMER v5.1. Data
+in `_data_local/bw/` are 12 ATAC, H3K27ac and TEAD1 bigWigs and 8 RNA bigWigs of HS68 from GSE254741, plus `hg19.2bit`
+and `refGene.txt.gz` from UCSC. `make data` downloads all of them.
 
-Данные в `_data_local/bw/`:
-- 12 BigWig ATAC/H3K27ac/TEAD1 и 8 BigWig RNA HS68 из GSE254741;
-- `hg19.2bit` и `refGene.txt.gz` (UCSC).
+## Files in `results/`
 
-## Файлы `results/`
-
-`report.txt`, `T2_motif_models.tsv`, `T3_gene_models.tsv`, `T4a_tf_loci_TEAD1.tsv`, `profiles_summary.tsv`, `gene_motif_shares.tsv.gz`, рисунки `fig_*.png`.
+`report.txt`, `T2_motif_models.tsv`, `T3_gene_models.tsv`, `T4a_tf_loci_TEAD1.tsv`, `profiles_summary.tsv`,
+`gene_motif_shares.tsv.gz` and the figures `fig_*.png`.

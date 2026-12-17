@@ -1,19 +1,18 @@
-# Шаг 6. Что не объясняет обратный знак
+# Step 6. What does not explain the opposite sign
 
-После шага 3 было ясно, что гены с маленькой долей TEAD1 и большим ландшафтом без TEAD1 падают сильнее
-генов, которые держатся только на TEAD1 (примерно на 0,27 log2 при равной потере TEAD1). Шаги 4 и 5
-показали, что дело не в том, что их энхансеры без TEAD1 сами падают сильнее. Здесь мы перебрали
-остальные очевидные объяснения.
+After step 3 it was clear that genes with a small TEAD1 share and a big landscape without TEAD1 fall stronger
+than genes that rely only on TEAD1, about 0.27 log2 at equal TEAD1 loss. Steps 4 and 5 showed that the reason is
+not that their non TEAD1 enhancers fall more themselves. Here we went through the other obvious explanations.
 
-Проверялись четыре версии. Может быть, любой большой хаб уязвим и TEAD1 тут ни при чём. Может быть, разница
-сидит на промоторе. Может быть, дело в архитектуре гена (длина, CpG промотора, число экзонов), ведь вирус
-подавляет хозяйские транскрипты неравномерно. И наконец, может быть, гены теряют петли HiChIP. Промотор,
-архитектура и петли эффект не объяснили, а штраф за большой ландшафт оказался одинаковым с TEAD1 и без
-него. Это и привело к модели шага 7.
+We tested four ideas. Maybe any big hub is vulnerable and TEAD1 has nothing to do with it. Maybe the difference
+sits on the promoter. Maybe it is gene architecture like length, promoter CpG or number of exons, because the
+virus shuts off host transcripts not evenly. And maybe the genes lose their HiChIP loops. Promoter, architecture
+and loops did not explain the effect, and the penalty for a big landscape was the same with TEAD1 and without it.
+This is what lead us to the model of step 7.
 
-## Как запустить
+## How to run
 
-Скрипт идёт в три этапа, каждый можно запустить отдельно:
+The script has three stages and each can be run separately:
 
 ```bash
 python step06_h1_explain/scripts/26_h1_explain.py features
@@ -21,5 +20,6 @@ python step06_h1_explain/scripts/26_h1_explain.py loops
 python step06_h1_explain/scripts/26_h1_explain.py models
 ```
 
-Нужны bigWig и `hg19.2bit` из `_data_local/bw/` и таблица петель `supp5.xlsx` из `_data_local/elife/`.
-Все числа пишутся в `results/report.txt`, итоговая таблица эффектов в `results/H1_effect_after_adjustment.tsv`.
+It needs the bigWigs and `hg19.2bit` from `_data_local/bw/` and the loop table `supp5.xlsx` from
+`_data_local/elife/`. All numbers are written to `results/report.txt`, and the final table of effects goes to
+`results/H1_effect_after_adjustment.tsv`.

@@ -1,78 +1,81 @@
-# Откуда берутся данные
+# Where the data comes from
 
-Все данные в проекте публичные, ничего своего мы не секвенировали. Сами файлы в git не лежат, потому что вместе
-они весят около 41 ГБ. Зато для каждого файла записано, откуда он скачан, сколько весит и какая у него
-контрольная сумма SHA-256, так что после скачивания можно убедиться, что у вас ровно те же байты, на которых
-считали мы.
+All data in this project is public, we did not sequence anything ourselves. The files are not in git because
+together they weight around 41 GB. Instead for every file we wrote down where it was downloaded from, how big it
+is and its SHA-256 checksum. A checksum is just a fingerprint of the file content, so after downloading you can
+make sure you have exactly the same bytes we used.
 
-Скачать всё можно одной командой из корня репозитория:
+Everything can be downloaded with one command from the repository root:
 
 ```bash
-make data          # то же самое, что две команды ниже
+make data
 ```
 
-Данные лежат в двух папках, и так сложилось исторически. Первые шаги делались на копии рабочей папки,
-в которой Вадим воспроизводил статью, а начиная с четвёртого шага мы перешли на общую папку `_data_local/`.
-Переписывать старые скрипты под новую раскладку мы не стали, чтобы не рисковать уже полученными результатами.
+The data lives in two folders, and this is for historical reasons. The first steps were done on a copy of the
+working folder where Vadim reproduced the paper, and from step 4 on we switched to a common folder `_data_local/`.
+We did not rewrite the old scripts for the new layout, so we dont risk the results we already have.
 
-## Папка `step00_paper_reproduction/data/` (шаг 0 и шаги 1–3, около 7,6 ГБ)
+## Folder `step00_paper_reproduction/data/`, used by step 0 and steps 1 to 3, around 7.6 GB
 
-Здесь лежат файлы, которые положили в GEO авторы статьи Sayeed et al. (eLife 2024), их таблицы из
-дополнительных материалов и аннотация GENCODE v19. Список с суммами был составлен ещё при воспроизведении
-статьи и хранится в `step00_paper_reproduction/metadata/`. Качают его два скрипта, оба проверяют каждый файл:
+Here go the files that the authors of Sayeed et al. put to GEO, their supplementary tables from eLife and the
+GENCODE v19 annotation. The list with checksums was made already during the paper reproduction and it is kept in
+`step00_paper_reproduction/metadata/`. Two scripts download it and both of them check every file:
 
 ```bash
-python step00_paper_reproduction/scripts/download_geo_portable.py   # 66 файлов GEO, 7,5 ГБ
-python step00_paper_reproduction/scripts/download_non_geo.py        # таблицы eLife и GENCODE v19, 170 МБ
+python step00_paper_reproduction/scripts/download_geo_portable.py
+python step00_paper_reproduction/scripts/download_non_geo.py
 ```
 
-Чёрный список регионов ENCODE (hg19-blacklist.v2) и наборы генов Enrichr шаги 1 и 2 докачивают сами при первом
-запуске. Счётчики HTSeq для NHDF (GSE284780 и GSE284781, архивы `_RAW.tar`) так же сам скачивает шаг 3.
+The first one gets 66 GEO files, about 7.5 GB, and the second one the eLife tables and GENCODE v19, about 170 MB.
+The ENCODE blacklist hg19-blacklist.v2 and the Enrichr gene sets are downloaded by steps 1 and 2 themselves on the
+first run. Same for the HTSeq counts of NHDF from GSE284780 and GSE284781, step 3 gets the `_RAW.tar` archives on
+its own.
 
-## Папка `_data_local/` (шаги 4–24, около 34 ГБ)
+## Folder `_data_local/`, used by steps 4 to 24, around 34 GB
 
-Эту папку мы целиком перекачали из первоисточников 5 декабря 2026 года на сервере MBZUAI и на ней прогнали
-все шаги с 4 по 24. Полный список из 229 файлов с адресами и суммами лежит в `config/data_manifest.tsv`.
-Скачивает его модуль `hcmv.data`, который умеет продолжать оборванную загрузку и не качает файл второй раз,
-если он уже на месте:
+We downloaded this whole folder again from the original sources on 5 December 2026 on the MBZUAI server and ran
+all steps from 4 to 24 on it. The full list of 229 files with addresses and checksums is in
+`config/data_manifest.tsv`. The module `hcmv.data` downloads it, it can continue a broken download and it does
+not download a file twice if it is already there:
 
 ```bash
-python -m hcmv.data download                   # всё
+python -m hcmv.data download
 python -m hcmv.data download --only geo/GSE113394
-python -m hcmv.data verify                     # только перепроверить суммы
-python -m hcmv.data list                       # посмотреть, что и сколько весит
+python -m hcmv.data verify
+python -m hcmv.data list
 ```
 
-Папку можно держать где угодно, например на большом диске. Для этого задайте переменную окружения
-`HCMV_DATA=/путь/к/папке`, скрипты найдут её сами.
+The second line downloads only one dataset, `verify` only checks the checksums again and `list` shows what is
+there and how big. You can keep the folder anywhere, for example on a big disk. Just set the environment
+variable `HCMV_DATA=/path/to/folder` and the scripts will find it.
 
-## Что это за наборы
+## What are these datasets
 
-| Набор | Что внутри | Геном | Объём | Где используется |
+| Dataset | What is inside | Genome | Size | Used in steps |
 |---|---|---|---|---|
-| [GSE254741](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254741) (подсерии GSE254734 ATAC, GSE254735 RNA, GSE254736 ChIP, GSE254737 HiChIP) | HS68, 48 ч, mock и HCMV TB40/E: bigWig по репликам для ATAC, H3K27ac, TEAD1 и RNA, квантификации salmon, пулированные `.hic` HiChIP по H3K27ac | hg19 | 6,6 ГБ | шаги 0–9, 16, 21, 24 |
-| eLife [101578](https://elifesciences.org/articles/101578), дополнительные таблицы | DiffBind по TEAD1 и H3K27ac (supp8), DESeq2 по RNA (supp11, сжатые LFC), ATAC (supp2), петли HiChIP (supp5), KEGG (supp13) | hg19 | 0,2 ГБ | почти все шаги |
-| [GSE284780](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284780), [GSE284781](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284781) | NHDF, 72 и 96 ч, siControl: TT-seq и общая РНК, счётчики HTSeq и нормированное покрытие | hg38 | 0,8 ГБ | шаги 3, 12, 19 |
-| [GSE284783](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284783) | Hi-C NHDF, mock и HCMV 72/96 ч, с вирусным контигом | hg38 | 22,9 ГБ | шаги 12, 19, 24 |
-| [GSE165291](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165291) | одноклеточная РНК HFF во времени после заражения | таблица по генам | 0,2 ГБ (1 ГБ в распакованном виде) | шаги 15, 18, 20, 23 |
-| [GSE113394](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE113394) | PRO-seq HFF, без вируса, TB40/E 4 ч и Towne 96 ч | hg38 | 0,6 ГБ | шаг 24 (B2) |
-| [GSE193026](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193026), [GSE185618](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE185618) | ChIP вирусного белка IE2 и Pol II, а также UL87 в заражённых HFF | hg38 | 5,1 ГБ | шаг 24 (B3) |
-| [ChIP-Atlas](https://chip-atlas.org/) | пики с порогом Q < 1e-5 для 15 факторов в фибробластах и для GABPA, NRF1, YY1 в любых клетках, плюс общий список экспериментов | hg19 | 0,6 ГБ | шаги 21, 22 |
-| [JASPAR](https://jaspar.elixir.no/) | восемь матриц мотивов (TEAD, GABPA, NRF1, YY1, CTCF и другие) | | 5 КБ | шаг 21 |
-| [MSigDB Hallmark](https://data.broadinstitute.org/gsea-msigdb/msigdb/release/7.0/) v7.0 | 50 программ Hallmark | | 50 КБ | шаги 11, 20, 23 |
-| UCSC hg19 | последовательность генома `hg19.2bit`, `refGene`, атрибуты GENCODE v19, время репликации IMR90 (Repli-chip) и цепочка liftOver hg38→hg19 | hg19 | 0,9 ГБ | шаги 4–6, 8, 9, 11, 16, 21, 24 |
-| Ensembl 110 | аннотация генов GRCh38 для перевода координат генов в hg38 | hg38 | 54 МБ | шаг 12, дальше через его таблицы |
-| [HRT Atlas](https://housekeeping.unicamp.br/) | список генов домашнего хозяйства человека | | 0,1 МБ | шаги 8, 16 |
+| [GSE254741](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254741), subseries GSE254734 ATAC, GSE254735 RNA, GSE254736 ChIP, GSE254737 HiChIP | HS68 fibroblasts 48 h, mock and HCMV TB40/E. bigWig per replicate for ATAC, H3K27ac, TEAD1 and RNA, salmon quantifications, pooled H3K27ac HiChIP `.hic` | hg19 | 6.6 GB | 0 to 9, 16, 21, 24 |
+| eLife [101578](https://elifesciences.org/articles/101578) supplementary tables | DiffBind for TEAD1 and H3K27ac in supp8, DESeq2 for RNA in supp11 with shrunken LFC, ATAC in supp2, HiChIP loops in supp5, KEGG in supp13 | hg19 | 0.2 GB | almost all |
+| [GSE284780](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284780), [GSE284781](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284781) | NHDF 72 and 96 h, siControl, TT-seq and total RNA, HTSeq counts and normalised coverage | hg38 | 0.8 GB | 3, 12, 19 |
+| [GSE284783](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284783) | NHDF Hi-C, mock and HCMV 72 and 96 h, with a viral contig | hg38 | 22.9 GB | 12, 19, 24 |
+| [GSE165291](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165291) | single cell RNA of HFF over time after infection | gene table | 0.2 GB, 1 GB unpacked | 15, 18, 20, 23 |
+| [GSE113394](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE113394) | PRO-seq of HFF, uninfected, TB40/E 4 h and Towne 96 h | hg38 | 0.6 GB | 24 |
+| [GSE193026](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193026), [GSE185618](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE185618) | ChIP of the viral protein IE2 and of Pol II, and UL87, in infected HFF | hg38 | 5.1 GB | 24 |
+| [ChIP-Atlas](https://chip-atlas.org/) | peaks with threshold Q < 1e-5 for 15 factors in fibroblasts and for GABPA, NRF1, YY1 in any cells, plus the experiment list | hg19 | 0.6 GB | 21, 22 |
+| [JASPAR](https://jaspar.elixir.no/) | eight motif matrices for TEAD, GABPA, NRF1, YY1, CTCF and some more | | 5 KB | 21 |
+| [MSigDB Hallmark](https://data.broadinstitute.org/gsea-msigdb/msigdb/release/7.0/) v7.0 | 50 Hallmark programs | | 50 KB | 11, 20, 23 |
+| UCSC hg19 | genome sequence `hg19.2bit`, `refGene`, GENCODE v19 attributes, IMR90 Repli-chip replication timing and the liftOver chain hg38 to hg19 | hg19 | 0.9 GB | 4 to 6, 8, 9, 11, 16, 21, 24 |
+| Ensembl 110 | GRCh38 gene annotation to move gene coordinates to hg38 | hg38 | 54 MB | 12, later via its tables |
+| [HRT Atlas](https://housekeeping.unicamp.br/) | list of human housekeeping genes | | 0.1 MB | 8, 16 |
 
-Серия GSE284782 из того же суперсета Rosencrance & Walsh в нашем анализе не использовалась.
+The series GSE284782 from the same Rosencrance and Walsh superseries was not used in our analysis.
 
-## Что может разойтись с нашими суммами
+## What can differ from our checksums
 
-Почти все файлы в GEO, eLife, Ensembl и JASPAR неизменны, и суммы с ними совпадут. Но несколько источников
-обновляются сами по себе. Это `refGene.txt.gz` в UCSC, общий список экспериментов ChIP-Atlas и, реже, сами
-файлы пиков ChIP-Atlas. Если `verify` пожалуется именно на них, это ожидаемо и на выводы почти наверняка не
-влияет, но точное повторение чисел тогда не гарантировано. Для списка HRT Atlas у нас нет суммы, потому что на
-сервере этого файла не оказалось, а локальная копия скачивалась раньше и без записи.
+Most files in GEO, eLife, Ensembl and JASPAR never change and the checksums will match. But some sources update
+by themselves, this is `refGene.txt.gz` at UCSC, the ChIP-Atlas experiment list and sometimes the ChIP-Atlas peak
+files. If `verify` complains exactly about them, it is expected and most likely does not change the conclusions,
+but then we can not promise you get the same numbers to the last digit. For the HRT Atlas list we have no
+checksum, because this file was not on the server and the local copy was downloaded earlier without a record.
 
-Одна деталь про одноклеточные данные. Архив GSE165291 после скачивания распаковывается в папку `processed/`
-рядом с ним, и шаг 15 читает уже распакованную матрицу.
+One more thing about the single cell data. The GSE165291 archive is unpacked after download into a `processed/`
+folder next to it, and step 15 reads the unpacked matrix.

@@ -1,121 +1,173 @@
-# Шаг 2. Проверка буферизации потери TEAD1 дистальными элементами без TEAD1
+# Step 2. Do elements without TEAD1 buffer the TEAD1 loss
 
-Дата: 27 сентября 2026. Скрипты: `scripts/15_buffering_model.py`, `scripts/16_model_figures.py`, `scripts/15_model.sbatch`. Реализованы ровно рекомендации раздела 5 README общего репозитория; входы — таблицы шага 1 и авторские дифференциальные таблицы.
+Done on 27 September 2026. Scripts are `scripts/15_buffering_model.py`, `scripts/16_model_figures.py` and the Slurm
+job `scripts/15_model.sbatch`. Inputs are the tables of step 1 and the differential tables from the paper.
 
-## Данные и переменные
+## Data and variables
 
-| Переменная | Как посчитана | Источник |
+| Variable | How it is computed | Source |
 |---|---|---|
-| ΔRNA | log2FC HCMV vs UI, DESeq2 с `betaPrior=TRUE` (уже сжатый), все гены с LFC, не только DEG | `supp11`: DEG + Insignificant + Low Count (26 161 ген) |
-| ΔTEAD1_dist | взвешенное (ABC-вес связи) среднее LFC TEAD1 по связанным активным дистальным элементам с пиком TEAD1 в UI | DiffBind TEAD1, `supp8` (79 275 пиков); LFC есть у 25 349 из 25 350 TEAD1-элементов |
-| A_TEAD1, A_nonTEAD1 | сумма ABC-весов (активность × сила петли) связанных элементов с TEAD1 и без; в модели log(1 + A) | шаг 1 |
-| I(есть элемент без TEAD1) | 1, если A_nonTEAD1 > 0 | шаг 1 |
-| ΔA_nonTEAD1 | взвешенное среднее изменения активности элементов без TEAD1: ½(ΔATAC + ΔH3K27ac) | DiffBind ATAC `supp2` (лист HFF = HS68), DiffBind H3K27ac `supp8`; нет перекрытия — 0 (0,1 % элементов) |
-| ΔTEAD1_prom, TEAD1 на промоторе | определение Ирины: TSS гена ± 1 кб ∩ пики TEAD1 `supp8`, среднее LFC; без пика — 0 и индикатор 0 | пересчитано для всех генов |
-| Промотор UI: ATAC, H3K27ac | log(1 + средний сигнал BigWig) на TSS ± 1 кб | GEO |
-| log2 TPM UI | исходная экспрессия | шаг 1 |
+| ΔRNA | log2FC HCMV vs UI from DESeq2 with `betaPrior=TRUE`, so already shrunken, for all genes with an LFC and not only DEGs | `supp11`, sheets DEG, Insignificant and Low Count, 26 161 genes |
+| ΔTEAD1_dist | mean TEAD1 LFC over linked active distal elements with a UI TEAD1 peak, weighted by the ABC weight of the link | DiffBind TEAD1 in `supp8`, 79 275 peaks; 25 349 of 25 350 TEAD1 elements have an LFC |
+| A_TEAD1, A_nonTEAD1 | sum of ABC weights, activity times loop strength, of linked elements with and without TEAD1; the model uses log(1 + A) | step 1 |
+| I(has element without TEAD1) | 1 if A_nonTEAD1 > 0 | step 1 |
+| ΔA_nonTEAD1 | weighted mean activity change of elements without TEAD1, ½(ΔATAC + ΔH3K27ac) | DiffBind ATAC in `supp2` where the HFF sheet is HS68, DiffBind H3K27ac in `supp8`; no overlap gives 0, this is 0.1 % of elements |
+| ΔTEAD1_prom, TEAD1 on promoter | Ira's definition, gene TSS ± 1 kb ∩ TEAD1 peaks of `supp8`, mean LFC; no peak gives 0 and indicator 0 | recomputed for all genes |
+| UI promoter ATAC and H3K27ac | log(1 + mean bigWig signal) at TSS ± 1 kb | GEO |
+| log2 TPM UI | baseline expression | step 1 |
 
-Модель: OLS, ошибки HC3, непрерывные предикторы центрированы:
+The model is OLS with HC3 errors and centred continuous predictors:
 
 ΔRNA ~ ΔTEAD1_prom + TEAD1_prom + ΔTEAD1_dist + log(1+A_TEAD1) + log(1+A_nonTEAD1) + I(A_nonTEAD1>0) + **ΔTEAD1_dist × log(1+A_nonTEAD1)** + ΔA_nonTEAD1 + log2 TPM_UI + ATAC_prom + H3K27ac_prom
 
-- **Основная модель:** все экспрессируемые гены с ≥ 1 связанным по HiChIP TEAD1-элементом — 6 264 гена, из них 1 665 только с TEAD1-элементами. Гены без связей в модель не входят.
-- **Проверки устойчивости:** та же модель на генах со смешанным ландшафтом (4 599; индикатор постоянен и исключён); связи по окну ±100 кб вместо HiChIP (6 851).
-- **Контроль:** 731 ген только с дистальными элементами без TEAD1 — сравнение ΔRNA, описательно.
-- Сверка промоторного пересчёта с таблицей Ирины: 494 общих гена, совпадение полное (r = 1,00); остальные 186 из её 680 не входят в модель (TPM UI < 0,5 или нет связей HiChIP).
+The main model uses all expressed genes with at least one TEAD1 element linked by HiChIP, this is 6 264 genes and
+1 665 of them have only TEAD1 elements. Genes without links are not in the model. As robustness checks we ran the
+same model on genes with a mixed landscape, 4 599 genes where the indicator is constant and dropped, and with
+links from a ±100 kb window instead of HiChIP, 6 851 genes. As a control we described ΔRNA of 731 genes that have
+only distal elements without TEAD1. Our promoter recomputation agrees with Ira's table completely on the 494
+shared genes, r = 1.00, and the other 186 of her 680 genes are not in the model because TPM UI < 0.5 or they have
+no HiChIP links.
 
-## Результаты
+## Results
 
-| Член | β (HC3) | p | Смысл |
+| Term | β with HC3 | p | Meaning |
 |---|---|---|---|
-| ΔTEAD1_prom | +0,20 | 1 × 10⁻⁷ | потеря TEAD1 на промоторе → падение РНК |
-| ΔTEAD1_dist | +0,14 | 6 × 10⁻⁹ | потеря TEAD1 на дистальных элементах → падение РНК, независимо от промотора |
-| log(1+A_TEAD1) | −0,14 | 1 × 10⁻²⁶ | чем больше TEAD1-вход, тем сильнее падение |
-| log(1+A_nonTEAD1) | −0,05 | 0,001 | чем больше вход без TEAD1, тем сильнее падение |
-| I(есть элемент без TEAD1) | +0,11 | 0,03 | само наличие альтернативы — чуть меньшее падение |
-| **ΔTEAD1_dist × log(1+A_nonTEAD1)** | **+0,043** | **0,004** | **зависимость от потери TEAD1 сильнее при большем входе без TEAD1** |
-| ΔA_nonTEAD1 | +0,13 | 2 × 10⁻⁸ | элементы без TEAD1 теряют активность вместе с падением РНК |
-| log2 TPM UI | −0,16 | 2 × 10⁻⁵⁹ | высокоэкспрессируемые гены падают сильнее |
-| ATAC промотора | +0,58 | 3 × 10⁻²¹ | открытый промотор — меньшее падение |
+| ΔTEAD1_prom | +0.20 | 1 × 10⁻⁷ | TEAD1 loss on the promoter goes with RNA drop |
+| ΔTEAD1_dist | +0.14 | 6 × 10⁻⁹ | TEAD1 loss on distal elements goes with RNA drop, independent of the promoter |
+| log(1+A_TEAD1) | −0.14 | 1 × 10⁻²⁶ | the bigger the TEAD1 input, the stronger the drop |
+| log(1+A_nonTEAD1) | −0.05 | 0.001 | the bigger the input without TEAD1, the stronger the drop |
+| I(has element without TEAD1) | +0.11 | 0.03 | just having an alternative gives a slightly smaller drop |
+| **ΔTEAD1_dist × log(1+A_nonTEAD1)** | **+0.043** | **0.004** | **dependence on TEAD1 loss is stronger with more input without TEAD1** |
+| ΔA_nonTEAD1 | +0.13 | 2 × 10⁻⁸ | elements without TEAD1 lose activity together with the RNA drop |
+| log2 TPM UI | −0.16 | 2 × 10⁻⁵⁹ | highly expressed genes fall more |
+| promoter ATAC | +0.58 | 3 × 10⁻²¹ | an open promoter means a smaller drop |
 
-R² = 0,15; максимальный VIF 3,6. Потеря TEAD1 почти всеобщая: медиана ΔTEAD1_dist −1,57, у 95 % генов < −0,59.
+R² = 0.15 and the max VIF is 3.6. TEAD1 loss is almost everywhere, median ΔTEAD1_dist is −1.57 and 95 % of genes
+are below −0.59.
 
-| Модель | N | β взаимодействия | p |
+| Model | N | Interaction β | p |
 |---|---|---|---|
-| основная, HiChIP | 6 264 | +0,043 | 0,004 |
-| только смешанные, HiChIP | 4 599 | +0,065 | 0,012 |
-| окно ±100 кб | 6 851 | +0,10 | 0,60 |
+| main, HiChIP | 6 264 | +0.043 | 0.004 |
+| mixed only, HiChIP | 4 599 | +0.065 | 0.012 |
+| ±100 kb window | 6 851 | +0.10 | 0.60 |
 
-Контроль: у генов без дистального TEAD1 медиана ΔRNA +0,03, у генов с TEAD1-элементами −0,14 (Манн–Уитни p = 5 × 10⁻⁷).
+In the control group genes without distal TEAD1 have median ΔRNA +0.03, and genes with TEAD1 elements −0.14,
+Mann–Whitney p = 5 × 10⁻⁷.
 
-![Модель шага 2](results/step2_buffering_model.jpg)
+![Step 2 model](results/step2_buffering_model.jpg)
 
-## Аналитические выводы
+## What it means
 
-1. **Буферизация в проверяемой форме не подтверждается — знак обратный.** Буферизация означала бы отрицательный член взаимодействия: при большем входе без TEAD1 зависимость ΔRNA от потери TEAD1 слабее. Получен положительный (+0,043, p = 0,004): наклон ΔRNA по ΔTEAD1_dist растёт с 0,05 у генов без альтернатив до 0,25 у генов с большим входом без TEAD1 (90-й перцентиль). Гены, встроенные в крупный активный ландшафт, к дистальной потере TEAD1 **более** чувствительны (панель B). В смешанной подвыборке результат тот же (+0,065, p = 0,012).
-2. **Элементы без TEAD1 не стабильны, а просаживаются вместе с геном.** ΔA_nonTEAD1 значим (+0,13): где эти элементы теряют открытость и ацетилирование, РНК падает сильнее. Взаимодействие сохраняется при учёте этого члена, но картина согласуется скорее с моделью общего регуляторного хаба, который при инфекции деградирует целиком, чем с независимыми альтернативными энхансерами.
-3. **Слабый след защиты есть только в самом факте наличия альтернативы:** I(есть элемент без TEAD1) = +0,11 (p = 0,03) при среднем уровне потери. Количество входа без TEAD1 не защищает (β = −0,05).
-4. **Дистальная потеря TEAD1 вносит вклад независимо от промоторной** (оба члена значимы, VIF низкие). Контрольная группа без дистального TEAD1 в среднем не меняется, гены с TEAD1-элементами снижаются.
-5. **Результат по взаимодействию зависит от способа связывания элементов с генами:** при окне ±100 кб член не значим (p = 0,60, широкий доверительный интервал). Вывод опирается на связи HiChIP; окно, пропускающее ~73 % связей длиннее 100 кб, его не воспроизводит.
+Buffering in the form we can test does not hold, the sign is opposite. Buffering would mean a negative interaction,
+so that with more input without TEAD1 the RNA would depend less on TEAD1 loss. We got a positive one, +0.043 with
+p = 0.004. The slope of ΔRNA on ΔTEAD1_dist grows from 0.05 for genes without alternatives to 0.25 for genes with a
+big input without TEAD1 at the 90th percentile. Genes that sit in a big active landscape are **more** sensitive to
+distal TEAD1 loss, panel B. The mixed subset gives the same, +0.065 with p = 0.012.
 
-## Ограничения
+Elements without TEAD1 are not stable, they go down together with the gene. ΔA_nonTEAD1 is significant, +0.13,
+so where these elements lose openness and acetylation the RNA falls more. The interaction stays when this term is
+in the model, but the picture fits better with one big regulatory hub that degrades as a whole during infection
+than with independent alternative enhancers. A weak trace of protection is only in the fact of having an
+alternative at all, the indicator is +0.11 with p = 0.03 at average loss, while the amount of input without TEAD1
+does not protect, β = −0.05.
 
-- Данные наблюдательные: речь о связях, а не о причинности. R² = 0,15 — большая часть изменения экспрессии объясняется другими факторами (прямое вирусное воздействие, промоторные механизмы, интерфероновый ответ).
-- Размеры эффектов умеренные: разница наклонов между крайними группами — около 0,2 log2FC на единицу LFC TEAD1.
-- LFC TEAD1, ATAC и H3K27ac взяты из авторских DiffBind; реплик ChIP в GEO нет, пересчёт невозможен.
-- Разрешение HiChIP 10 кб и смещение H3K27ac HiChIP к ацетилированным участкам — как в шаге 1.
+Distal TEAD1 loss contributes independently from the promoter, both terms are significant and the VIFs are low.
+The control group without distal TEAD1 on average does not change, while genes with TEAD1 elements go down.
 
-## Файлы
+The interaction result depends on how elements are linked to genes. With the ±100 kb window it is not significant,
+p = 0.60 with a wide interval. The conclusion relies on HiChIP links, and a window that misses about 73 % of links
+longer than 100 kb does not reproduce it.
 
-| Файл | Содержание |
+## Limitations
+
+The data is observational, so we talk about associations and not causality. R² = 0.15 means most of the expression
+change is explained by other things like direct viral action, promoter mechanisms or the interferon response.
+Effects are moderate, the difference of slopes between the extreme groups is about 0.2 log2FC per unit of TEAD1
+LFC. LFCs for TEAD1, ATAC and H3K27ac come from the authors DiffBind, there are no ChIP replicates in GEO so we
+can not recompute them. HiChIP resolution and its bias to acetylated regions are the same as in step 1.
+
+## Files
+
+| File | Content |
 |---|---|
-| `model_genes_HiChIP.tsv.gz` | все переменные модели по генам (ключ `gene_id`), включая промоторные |
-| `element_changes.tsv.gz` | LFC TEAD1, ATAC, H3K27ac и изменение активности по активным дистальным элементам |
-| `model_main_HiChIP.tsv`, `model_mixed_only_HiChIP.tsv`, `model_window100kb.tsv` | коэффициенты, HC3-ошибки, p, 95 % ДИ |
-| `step2_stats.json` | N, R², VIF, ключевые коэффициенты, контроль |
-| `step2_buffering_model.jpg` | A — коэффициенты основной модели; B — ΔRNA по потере TEAD1 в группах по входу без TEAD1 (нет / нижняя / верхняя треть), среднее по бинам ± 95 % ДИ и линейная аппроксимация; C — член взаимодействия в трёх моделях; D — контрольная группа |
+| `model_genes_HiChIP.tsv.gz` | all model variables per gene with key `gene_id`, promoter ones included |
+| `element_changes.tsv.gz` | LFC of TEAD1, ATAC, H3K27ac and activity change for active distal elements |
+| `model_main_HiChIP.tsv`, `model_mixed_only_HiChIP.tsv`, `model_window100kb.tsv` | coefficients, HC3 errors, p and 95 % CI |
+| `step2_stats.json` | N, R², VIF, key coefficients and the control |
+| `step2_buffering_model.jpg` | A is the coefficients of the main model; B is ΔRNA by TEAD1 loss in groups by input without TEAD1, none, lower or upper third, bin means with 95 % CI and a linear fit; C is the interaction in three models; D is the control group |
 
-## Дополнение: стратифицированное сравнение и стандартные графики взаимодействия
+## Addition: stratified comparison and standard interaction plots
 
-Скрипт `scripts/17_stratified_and_effects.py` (короткий шаг Slurm). Рисунки `step2b_stratified.jpg`, `step2b_interaction_standard.jpg`; таблица ячеек `stratified_cells.tsv`; числа — `step2b_stats.json`.
+Script `scripts/17_stratified_and_effects.py`, figures `step2b_stratified.jpg` and
+`step2b_interaction_standard.jpg`, cell table `stratified_cells.tsv` and numbers in `step2b_stats.json`.
 
-- **Стратификация** (не зависит от формы модели): гены разбиты на квартили дистальной потери TEAD1 × терцили TEAD1-входа (12 ячеек); внутри ячеек сравниваются гены только с TEAD1-элементами, с малым и с большим входом без TEAD1 (порог — медиана ненулевого входа). Объединённая разница (обратно-дисперсионные веса): «много альтернатив − только TEAD1» = **−0,14 log2FC [−0,21; −0,06]**; «мало − только TEAD1» = −0,05 [−0,11; +0,02]. Разрыв есть в малом и большом терцилях TEAD1-входа, в среднем — нет; систематического роста разрыва с силой потери внутри страт не видно (в стратах это больше сдвиг уровня, чем разный наклон).
-- **Simple slopes** (предсказания основной модели, остальные факторы на среднем): при сильной потере TEAD1 (−2,5) гены с большим альтернативным входом −0,57 против −0,35 у генов только с TEAD1; при слабой потере линии сходятся.
-- **Джонсон–Нейман:** наклон ΔRNA по потере TEAD1 значимо > 0 при log(1 + A_nonTEAD1) ≥ 0,17, то есть практически при любом ненулевом входе без TEAD1; у генов только с TEAD1-элементами (вход 0) наклон 0,05, доверительный интервал включает ноль — величина дистальной потери TEAD1 их изменение экспрессии не предсказывает. Наклон 0,14 при медиане «мало», 0,21 при медиане «много».
-- **ECDF** (половина генов с наиболее сильной потерей TEAD1): распределение ΔRNA у генов с большим входом без TEAD1 сдвинуто влево относительно генов только с TEAD1 (KS p = 1 × 10⁻¹⁷); гены с малым входом от последних почти не отличаются.
+The stratification does not depend on the model form. Genes are split into quartiles of distal TEAD1 loss times
+terciles of TEAD1 input, 12 cells, and inside each cell we compare genes with only TEAD1 elements, with small and
+with big input without TEAD1, where the threshold is the median of nonzero input. The pooled inverse variance
+difference many alternatives minus TEAD1 only is **−0.14 log2FC [−0.21; −0.06]**, and few minus TEAD1 only is −0.05
+[−0.11; +0.02]. The gap is there in the small and large terciles of TEAD1 input but not in the medium one, and we
+dont see the gap growing with the strength of loss inside strata, so in strata it is more a shift of level than a
+different slope.
 
-Вывод не меняется: при одинаковой потере TEAD1 и одинаковой TEAD1-части гены с большим ландшафтом без TEAD1 теряют экспрессию сильнее, а не слабее. Стратифицированная проверка подтверждает сдвиг уровня независимо от модели; усиление наклона видно в модельных графиках, но внутри страт выражено слабо.
+The simple slopes from the main model with other factors at their mean say that at strong TEAD1 loss of −2.5 genes
+with a big alternative input fall to −0.57 against −0.35 for TEAD1 only genes, and at weak loss the lines meet. By
+Johnson–Neyman the slope of ΔRNA on TEAD1 loss is significantly above zero for log(1 + A_nonTEAD1) ≥ 0.17, that is
+practically at any nonzero input without TEAD1. For genes with only TEAD1 elements the slope is 0.05 and its interval
+includes zero, so the size of distal TEAD1 loss does not predict their expression change. The slope is 0.14 at the
+median of few and 0.21 at the median of many. In the half of genes with the strongest TEAD1 loss the ECDF of ΔRNA
+for genes with big input without TEAD1 is shifted left compared to TEAD1 only genes, KS p = 1 × 10⁻¹⁷, while genes
+with small input are almost the same as TEAD1 only.
 
-### Неоднородность по терцилям TEAD1-входа (`scripts/18_tercile_heterogeneity.py`, лог `logs/tercile_heterogeneity.log`)
+So the conclusion does not change. At the same TEAD1 loss and the same TEAD1 part, genes with a big landscape
+without TEAD1 lose more expression, not less. The stratified check confirms the level shift independent of the
+model, the steeper slope is seen in the model plots but is weak inside strata.
 
-Разница «много альтернатив − только TEAD1» по 12 ячейкам неоднородна (Q Кохрана = 27,1 при df = 11, 5 %-порог 19,7); между терцилями — Q = 18,9 при df = 2. То есть картина в среднем терциле не шум, эффект действительно различается по терцилям.
+### Heterogeneity across terciles of TEAD1 input
 
-| Терциль TEAD1-входа | Сырая разница (95 % ДИ) | С поправкой* | С поправкой + ΔA_nonTEAD1 |
+Script `scripts/18_tercile_heterogeneity.py`. The difference many alternatives minus TEAD1 only is not homogeneous
+over the 12 cells, Cochran Q = 27.1 with df = 11 where the 5 % threshold is 19.7, and between terciles Q = 18.9 with
+df = 2. So the picture in the medium tercile is not noise, the effect really differs by tercile.
+
+| Tercile of TEAD1 input | Raw difference, 95 % CI | Adjusted* | Adjusted + ΔA_nonTEAD1 |
 |---|---|---|---|
-| small | −0,29 ± 0,14 | −0,29 ± 0,13 | −0,26 ± 0,13 |
-| medium | +0,04 ± 0,11 | +0,02 ± 0,11 | +0,07 ± 0,12 |
-| large | −0,31 ± 0,15 | −0,10 ± 0,16 | +0,02 ± 0,17 |
+| small | −0.29 ± 0.14 | −0.29 ± 0.13 | −0.26 ± 0.13 |
+| medium | +0.04 ± 0.11 | +0.02 ± 0.11 | +0.07 ± 0.12 |
+| large | −0.31 ± 0.15 | −0.10 ± 0.16 | +0.02 ± 0.17 |
 
-\* OLS внутри терциля: группа альтернатив + ΔTEAD1_dist + log(1+A_TEAD1) + log2 TPM + ΔTEAD1_prom + TEAD1 на промоторе + ATAC промотора.
+\* OLS inside the tercile with the alternatives group, ΔTEAD1_dist, log(1+A_TEAD1), log2 TPM, ΔTEAD1_prom, TEAD1 on
+promoter and promoter ATAC.
 
-- **small:** эффект устойчив к поправкам и к учёту падения активности альтернативных элементов — у генов с малым TEAD1-входом большой ландшафт без TEAD1 сам по себе связан с более сильным снижением экспрессии.
-- **large:** сырой эффект объясняется составом (у группы «много» больше TEAD1-вход внутри терциля и выше экспрессия) и совместным падением активности альтернативных элементов; после поправок не значим.
-- **medium:** эффекта нет ни сырого, ни после поправок; по медианам ковариат группы почти не различаются, доступными переменными отсутствие эффекта не объясняется.
-- Анализ по терцилям выполнен постфактум; это описание неоднородности, а не самостоятельный результат.
+In the small tercile the effect survives the adjustments and also the activity drop of alternative elements, so
+for genes with a small TEAD1 input a big landscape without TEAD1 by itself goes with a stronger expression drop. In
+the large tercile the raw effect is explained by composition, the many group has more TEAD1 input inside the
+tercile and higher expression, and by the joint drop of alternative elements, after adjustment it is not
+significant. In the medium tercile there is no effect raw or adjusted, the covariate medians are almost the same
+between groups, and we can not explain the absence with the variables we have. The tercile analysis was done post
+hoc, so it describes heterogeneity and is not a separate result.
 
-### Класс генов как объяснение? (`scripts/19_gene_class.py`, `step2d_stats.json`, `step2d_gene_class.jpg`)
+### Is it just a class of genes
 
-Проверено, не является ли большой ландшафт без TEAD1 просто маркером класса генов. Тест Фишера по GO BP 2023, KEGG 2021 и MSigDB Hallmark (библиотеки Enrichr), сравнение «много альтернатив» против «только TEAD1».
+Script `scripts/19_gene_class.py`, with `step2d_stats.json` and `step2d_gene_class.jpg`. We checked if a big
+landscape without TEAD1 is simply a marker of some class of genes, with Fisher tests on GO BP 2023, KEGG 2021 and
+MSigDB Hallmark from Enrichr, comparing many alternatives against TEAD1 only.
 
-- **Малый терциль TEAD1-входа** (где эффект устойчив; 259 против 872 генов): ни одного термина с FDR < 0,05. Эффект здесь не связан с выявляемым функциональным классом.
-- **Все гены** (2 299 против 1 665): гены с большим альтернативным ландшафтом обогащены программами идентичности фибробластов и воспаления — EMT (OR 3,9), TNFα/NF-κB, гипоксия, фокальная адгезия, организация актина. Гены пяти верхних терминов (298 в модели) при инфекции падают очень сильно: медиана ΔRNA −1,16 против −0,11.
-- **Поправка на класс** (индикатор генов пяти верхних терминов):
-  - малый терциль, «много − только TEAD1»: −0,29 → −0,26 (с классом) → −0,23 (с классом и ΔA_nonTEAD1), p = 0,001 — сохраняется;
-  - основная модель: член класса сильный (β = −0,77, p = 1 × 10⁻¹⁸, R² 0,15 → 0,17), но взаимодействие ΔTEAD1_dist × log(1+A_nonTEAD1) остаётся (+0,039, p = 0,008); индикатор наличия альтернатив теряет значимость (p = 0,08).
+In the small tercile of TEAD1 input, where the effect is robust, 259 vs 872 genes, there is not a single term with
+FDR < 0.05, so here the effect is not tied to any visible functional class. Over all genes, 2 299 vs 1 665, genes
+with a big alternative landscape are enriched in fibroblast identity and inflammation programs like EMT with OR
+3.9, TNFα/NF-κB, hypoxia, focal adhesion and actin organisation. Genes of the top five terms, 298 in the model, fall
+very strongly during infection, median ΔRNA −1.16 against −0.11.
 
-**Вывод:** класс генов (EMT/адгезия/воспаление) — самостоятельный сильный фактор падения экспрессии и частично совпадает с большим ландшафтом, но эффект ландшафта без TEAD1 им не объясняется.
+When we add a class indicator for genes of the top five terms, in the small tercile the difference many minus TEAD1
+only goes from −0.29 to −0.26 with class and to −0.23 with class and ΔA_nonTEAD1, p = 0.001, so it stays. In the main
+model the class term is strong, β = −0.77 with p = 1 × 10⁻¹⁸ and R² going from 0.15 to 0.17, but the interaction
+ΔTEAD1_dist × log(1+A_nonTEAD1) stays at +0.039 with p = 0.008, and only the indicator of having alternatives loses
+significance, p = 0.08.
 
-**Характеристика для проверки в независимых данных** (`gene_groups_for_H2.tsv.gz`, ключ `gene_id`, столбец `group_H2`):
-- `smallTEAD1_manyAlt` (259) против `TEAD1_only` (1 665): в HS68 первые падают сильнее на ~0,26–0,29 log2FC при равной потере TEAD1, независимо от функционального класса;
-- столбец `cls`: гены программ EMT/адгезии/воспаления с большим ландшафтом — ожидается сильное падение;
-- для каждого гена также сохранены ΔTEAD1_dist, A_TEAD1, A_nonTEAD1 из HS68 для проверки взаимодействия на экспрессионных данных.
+So the gene class of EMT, adhesion and inflammation is a strong separate factor of expression drop and partly
+overlaps with a big landscape, but it does not explain the effect of the landscape without TEAD1.
+
+For the check on independent data we saved `gene_groups_for_H2.tsv.gz` with key `gene_id` and column `group_H2`. The
+group `smallTEAD1_manyAlt`, 259 genes, against `TEAD1_only`, 1 665 genes, falls in HS68 by about 0.26 to 0.29 log2FC
+more at equal TEAD1 loss, independent of functional class. The column `cls` marks genes of EMT, adhesion and
+inflammation programs with a big landscape where we expect a strong drop. For each gene we also kept ΔTEAD1_dist,
+A_TEAD1 and A_nonTEAD1 from HS68 so the interaction can be tested on expression data.

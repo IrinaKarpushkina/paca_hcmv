@@ -1,115 +1,140 @@
-# Шаг 4. Почему падают элементы без TEAD1 (H1.8)
+# Step 4. Why elements without TEAD1 go down, H1.8
 
-Вадим Гвоздев, 18 октября 2026. Продолжение шагов 1–3; скрипты 23–24. Данные HS68 48 ч, уровень элементов.
+Vadim Gvozdev, 18 October 2026. Continues steps 1 to 3, scripts 23 and 24. Data is HS68 at 48 h on the element level.
 
-## Вопрос
+## Question
 
-В H1.2 выяснилось, что активные дистальные элементы без пика TEAD1 при инфекции не остаются стабильными, а теряют активность вместе с РНК гена. Если они не резерв, а сами мишень инфекции, это намекает на второй путь воздействия вируса. Проверялись три версии (`CONTEXT_HANDOFF.md`, раздел 6):
+In H1.2 it turned out that active distal elements without a TEAD1 peak do not stay stable during infection, they
+lose activity together with the RNA of the gene. If they are not a reserve but a target of infection themselves,
+this hints at a second way the virus acts. We tested three versions.
 
-| Версия | Суть | Предсказание |
+| Version | Idea | Prediction |
 |---|---|---|
-| V1 «второй удар» | инфекция независимо выключает другой фактор | в падающих элементах обогащён не-TEAD мотив; падение не зависит от потери TEAD1 рядом |
-| V2 «скрытый TEAD / распад узла» | «нет пика» ≠ «нет TEAD»: подпороговый TEAD1, распад узла | чем больше подпорогового TEAD1 и чем сильнее потеря TEAD1 в узле и по соседству, тем сильнее падение |
-| V3 «эхо» | H3K27ac следует за падением транскрипции | изменение элемента следует за РНК гена одинаково, есть TEAD1 в узле или нет |
+| V1 second hit | infection independently switches off another factor | falling elements are enriched for a non TEAD motif, and the drop does not depend on TEAD1 loss nearby |
+| V2 hidden TEAD or hub decay | no peak does not mean no TEAD, there may be subthreshold TEAD1 or the whole hub decays | the more subthreshold TEAD1 and the stronger TEAD1 loss in the hub and around, the stronger the drop |
+| V3 echo | H3K27ac just follows the drop of transcription | element change follows the gene RNA the same way whether there is TEAD1 in the hub or not |
 
-## Данные и подход
+## Data and approach
 
-- **Элементы:** 44 012 активных дистальных элементов шага 1, из них 18 662 без пика TEAD1. Изменения — авторские LFC DiffBind (ATAC — supp2, лист HFF; H3K27ac и TEAD1 — supp8). Активность: `dAct = ½(dATAC + dK27)`.
-- **Связи и РНК:** связи элемент–ген по петлям HiChIP, ΔRNA и потеря TEAD1 в гене (`dT_dist`) — из шага 2.
-- **Исходные сигналы** TEAD1, CTCF, ATAC и H3K27ac в незаражённых клетках — из шага 1.
-- **Последовательности** hg19 (UCSC 2bit). Для элементов посчитаны GC и CpG o/e.
-- **Мотивы:** HOMER `findMotifs.pl` (известные мотивы). Окна — центр элемента ±150 п. н., падающие элементы — нижний квартиль `dAct`, стабильные — верхний. Наборы выровнены по GC (бины 0,02), элементы с пиком CTCF исключены.
+We take the 44 012 active distal elements of step 1, 18 662 of them without a TEAD1 peak. Changes are the authors
+DiffBind LFC, ATAC from supp2 sheet HFF, H3K27ac and TEAD1 from supp8, and activity change is
+`dAct = ½(dATAC + dK27)`. Element to gene links by HiChIP loops, ΔRNA and the TEAD1 loss of the gene `dT_dist` come
+from step 2, and baseline TEAD1, CTCF, ATAC and H3K27ac signals in uninfected cells from step 1. Sequences are hg19
+from the UCSC 2bit, and for every element we computed GC and CpG o/e. Motifs are known HOMER motifs from
+`findMotifs.pl` in windows of ±150 bp around the element centre. Falling elements are the lowest quartile of `dAct`
+and stable ones the top quartile, the sets are matched by GC in 0.02 bins and elements with a CTCF peak are left out.
 
-## Результаты
+## Results
 
-### Общая картина
-- **H3K27ac падает почти везде** (медиана −1,1 по всем элементам). Поэтому все выводы — относительные.
-- **У элементов без TEAD1** падает H3K27ac (−0,77), а ATAC почти не меняется (−0,04).
-- **У элементов с TEAD1** падает и то и другое: ATAC −0,61, H3K27ac −1,29.
+### General picture
 
-### Главный ковариат — GC-состав
-- **Связь с GC сильнее всех остальных признаков.** Изменение элемента связано с его GC-составом сильнее всего прочего (Spearman 0,60): AT-богатые элементы падают, GC/CpG-богатые устойчивы.
-- **Зависимость есть во всех трёх методах.** Она видна в ATAC, H3K27ac и TEAD1 ChIP, у TEAD1-элементов тоже (0,29–0,38).
-- **Биология или техника — не различить.** Это может быть биологией (гаснут AT-богатые энхансеры, CpG-богатые элементы держатся) или техническим GC-сдвигом между библиотеками инфицированных и контрольных образцов. По авторским LFC без сырых ридов эти варианты не различить.
-- **Поэтому все тесты ниже повторены** с поправкой на GC и CpG или на GC-выровненных наборах.
+H3K27ac drops almost everywhere, the median over all elements is −1.1, so all conclusions are relative. Elements
+without TEAD1 lose H3K27ac, −0.77, while ATAC barely changes, −0.04. Elements with TEAD1 lose both, ATAC −0.61 and
+H3K27ac −1.29.
 
-### V2: скрытый TEAD1 — не подтверждена; распад узла и соседство — частично подтверждены
-- **Подпороговый TEAD1.** Без поправки чем выше сигнал TEAD1 у элемента «без пика», тем сильнее падение: от +0,09 до −0,91 по децилям, β = −0,31. Контроль CTCF имеет обратный знак. Но сигнал TEAD1 выше в AT-богатых элементах (ρ = −0,41 с GC). С поправкой на GC и CpG β = −0,003 (p = 0,64); внутри GC-квинтилей остаётся слабая связь, ρ от −0,10 до −0,25. **Итог: эффект в основном объясняется составом последовательности.**
-- **Соседство** (с поправкой на GC). Наклон падения элемента по потере TEAD1 у ближайшего TEAD1-элемента: 0,22 в пределах 5 кб, 0,09 в 5–20 кб, 0,03–0,04 дальше 20 кб. **Локальное распространение потери TEAD1 на соседей сохраняется.**
-- **Узел HiChIP** (с поправкой на GC). Потеря TEAD1 в узле предсказывает падение связанного элемента без TEAD1: β = 0,13 [0,10; 0,15], p = 2e-20.
+### The main covariate is GC content
 
-### V3 «эхо транскрипции» — не подтверждена
-- С поправкой на GC и узел связь элемента с РНК собственного гена почти нулевая: 0,016.
-- В узлах без TEAD1 (427 элементов) наклона нет: −0,03 [−0,10; +0,04].
+The change of an element is tied to its GC content more than to anything else, Spearman 0.60. AT rich elements fall
+and GC and CpG rich ones are stable. This shows up in all three assays, ATAC, H3K27ac and TEAD1 ChIP, and also for
+TEAD1 elements, 0.29 to 0.38. It can be biology, AT rich enhancers go off while CpG rich elements hold, or it can be
+a technical GC shift between infected and control libraries. With only the authors LFC and no raw reads we can not
+tell these apart. That is why every test below was repeated with a GC and CpG correction or on GC matched sets.
 
-### V1 «второй удар» — поддержана
-Самый жёсткий набор: элементы без скрытого TEAD1 (ниже медианы сигнала) и вдали от потерь TEAD1 (> 20 кб или слабая потеря рядом). GC выровнен, 340 падающих против 340 стабильных.
+### V2, hidden TEAD1 is not supported, but hub decay and neighbourhood are partly supported
 
-| мотив | падающие | стабильные | q |
+Without correction, the higher the TEAD1 signal of a no peak element, the stronger the drop, from +0.09 to −0.91 over
+deciles with β = −0.31, and the CTCF control has the opposite sign. But TEAD1 signal is higher in AT rich elements,
+ρ = −0.41 with GC. After correcting for GC and CpG β = −0.003 with p = 0.64, and inside GC quintiles only a weak
+link stays, ρ from −0.10 to −0.25. So this effect is mostly explained by sequence composition.
+
+The neighbourhood effect survives the GC correction. The slope of element drop on the TEAD1 loss of the nearest TEAD1
+element is 0.22 within 5 kb, 0.09 at 5 to 20 kb and 0.03 to 0.04 further than 20 kb. So TEAD1 loss does spread
+locally to neighbours. The HiChIP hub also matters after GC correction, TEAD1 loss in the hub predicts the drop of a
+linked element without TEAD1 with β = 0.13 [0.10; 0.15] and p = 2e-20.
+
+### V3, the transcription echo is not supported
+
+After correcting for GC and the hub, the link of an element to the RNA of its own gene is almost zero, 0.016. In
+hubs without TEAD1, 427 elements, there is no slope at all, −0.03 [−0.10; +0.04].
+
+### V1, the second hit is supported
+
+The strictest set has elements without hidden TEAD1, below the median signal, and far from TEAD1 losses, more than
+20 kb away or with only weak loss nearby. GC is matched, 340 falling against 340 stable.
+
+| Motif | Falling | Stable | q |
 |---|---|---|---|
-| TWIST (E-box, bHLH) | 8,2 % | 0,7 % | 3e-4 |
-| TCF4 (E-box) | 46,5 % | 31,8 % | 0,01 |
-| C/EBP | 16,5 % | 8,6 % | 0,09 |
-| TEAD | 11,8 % | 7,4 % | 0,69 (н. з.) |
-| AP-1 (FRA1) | 25,3 % | 47,3 % | 3e-4, в **стабильных** |
+| TWIST, E-box bHLH | 8.2 % | 0.7 % | 3e-4 |
+| TCF4, E-box | 46.5 % | 31.8 % | 0.01 |
+| C/EBP | 16.5 % | 8.6 % | 0.09 |
+| TEAD | 11.8 % | 7.4 % | 0.69, n.s. |
+| AP-1, FRA1 | 25.3 % | 47.3 % | 3e-4, in the **stable** set |
 
-По всем элементам без TEAD1 (1 603 против 1 603, GC выровнен) — та же картина: E-box/bHLH и C/EBP в падающих (q < 1e-10). TEAD-мотив обогащён умеренно (16,5 % против 11,1 %, q = 3e-4), что согласуется с локальной частью V2.
+Over all elements without TEAD1, 1 603 against 1 603 with GC matched, the picture is the same, E-box bHLH and C/EBP in
+the falling set with q < 1e-10. The TEAD motif is moderately enriched, 16.5 % against 11.1 % with q = 3e-4, which fits
+the local part of V2.
 
-**Экспрессия соответствующих факторов падает при инфекции в обеих моделях, в том числе в новосинтезированной РНК (TT-seq):**
+The expression of the matching factors drops during infection in both models, also in newly made RNA in TT-seq:
 
-| фактор | HS68 48 ч | NHDF total 96 ч | NHDF TT 96 ч |
+| Factor | HS68 48 h | NHDF total 96 h | NHDF TT 96 h |
 |---|---|---|---|
-| TWIST2 | −2,8 | −2,6 | −2,6 |
-| TWIST1 | −0,7 | −1,5 | −2,0 |
-| TCF4 | −2,4 | −1,3 | −0,8 |
-| PRRX1 | −2,2 | −2,2 | −1,8 |
-| CEBPD | −2,2 | −3,5 | −2,6 |
-| ATF3 (AP-1) | +3,0 | +2,0 | 0,0 |
+| TWIST2 | −2.8 | −2.6 | −2.6 |
+| TWIST1 | −0.7 | −1.5 | −2.0 |
+| TCF4 | −2.4 | −1.3 | −0.8 |
+| PRRX1 | −2.2 | −2.2 | −1.8 |
+| CEBPD | −2.2 | −3.5 | −2.6 |
+| ATF3, AP-1 | +3.0 | +2.0 | 0.0 |
 
-Остальные факторы AP-1 (FOS, FOSL1, JUNB) в NHDF скорее падают. Поэтому устойчивость AP-1-элементов не объясняется простой индукцией AP-1.
+Other AP-1 factors like FOS, FOSL1 and JUNB rather go down in NHDF, so the stability of AP-1 elements is not
+explained by simple AP-1 induction.
 
-### Отдельное наблюдение
-- **У генов с эффектом H1** (`smallTEAD1_manyAlt`) элементы без TEAD1 падают **меньше**, чем у остальных генов с TEAD1: −0,22 против −0,48; ATAC даже +0,19.
-- **Значит, более сильное падение РНК этих генов не объясняется деградацией их альтернативных элементов.** Это согласуется с шагом 2: поправка на ΔA_nonTEAD1 почти не меняла эффект.
-- **Это отдельный открытый вопрос.**
+### A separate observation
 
-## Вывод
+For genes with the H1 effect, `smallTEAD1_manyAlt`, the elements without TEAD1 fall **less** than for other TEAD1
+genes, −0.22 against −0.48, and ATAC even goes up by +0.19. So the stronger RNA drop of these genes is not explained
+by decay of their alternative elements. This agrees with step 2, where correcting for ΔA_nonTEAD1 almost did not
+change the effect, and it stays an open question here.
 
-Падение элементов без TEAD1 складывается как минимум из двух компонент:
-1. **Локальное распространение потери TEAD1** на соседние элементы и элементы того же HiChIP-узла (тот же механизм, шире пиков).
-2. **TEAD-независимая потеря программы энхансеров с мотивами TWIST/E-box (bHLH)**, частично C/EBP. Сами TWIST1/2, TCF4, PRRX1 и CEBPD при инфекции падают в обеих моделях. Это кандидат на «второй удар»: выключение мезенхимной (EMT) программы фибробластов, согласующееся с сильным падением набора EMT в fgsea.
+## Conclusion
 
-Энхансеры с AP-1 при этом устойчивы.
+The drop of elements without TEAD1 is made of at least two parts. One is local spreading of TEAD1 loss to neighbour
+elements and to elements of the same HiChIP hub, the same mechanism just wider than the peaks. The other is a TEAD
+independent loss of an enhancer program with TWIST and E-box bHLH motifs and partly C/EBP. TWIST1, TWIST2, TCF4, PRRX1
+and CEBPD themselves fall during infection in both models. This is a candidate for the second hit, switching off the
+mesenchymal EMT program of fibroblasts, which fits the strong drop of the EMT set in fgsea. Enhancers with AP-1 stay
+stable. The transcription echo is not supported, and the hidden subthreshold TEAD1 is mostly explained by GC content.
 
-Версия «эха транскрипции» не подтверждается. Версия «скрытого подпорогового TEAD1» в основном объясняется GC-составом.
+## Limitations
 
-## Ограничения
+LFCs come from the authors DiffBind and there are no ChIP replicates in GEO, so the GC dependence may be partly
+technical. A motif is not binding. bHLH E-box motifs look alike across families, so TWIST here means the E-box class
+and not proven TWIST, and the strict set has only 340 plus 340 elements. TEAD independence is not proven either,
+TWIST and PRRX1 in fibroblasts may depend on YAP and TAZ themselves. This needs a check by TWIST1 binding in public
+fibroblast ChIP-seq, and later we found that such data does not exist in ChIP-Atlas. The open question about the H1
+genes needs its own analysis.
 
-- LFC взяты из авторских DiffBind, реплик ChIP в GEO нет. GC-зависимость может быть частично технической.
-- Мотив ≠ связывание. Мотивы bHLH (E-box) похожи между семействами, так что «TWIST» — это класс E-box, а не доказанный TWIST. В жёстком наборе всего 340 + 340 элементов.
-- Независимость от TEAD не доказана: TWIST и PRRX1 в фибробластах сами могут зависеть от YAP/TAZ. Нужна проверка, например связыванием TWIST1 по публичным ChIP-seq в фибробластах.
-- Для открытого вопроса про гены с эффектом H1 нужен отдельный анализ.
-
-## Запуск
+## How to run
 
 ```bash
-REPO=/path/to/paca_studying_hcmv python3 scripts/23_nontead1_elements.py
-REPO=... HOMER_BIN=<homer>/bin GENOME_2BIT=hg19.2bit SUPP11=elife-101578-supp11-v1.xlsx python3 scripts/24_gc_and_motifs.py
+python step04_nontead1_elements/scripts/23_nontead1_elements.py
+HOMER_BIN=<homer>/bin GENOME_2BIT=_data_local/bw/hg19.2bit SUPP11=step00_paper_reproduction/data/elife-101578-supp11.xlsx \
+  python step04_nontead1_elements/scripts/24_gc_and_motifs.py
 ```
 
-Скрипт 24 использует выход шага 23 и таблицы DESeq2 шага 3. Окружение: Python + statsmodels (WSL, conda); **HOMER v5.1** (ручная установка `configureHomer.pl` в `/mnt/d/acomys/evol`), twoBitToFa. Версии — `docs/environments/`.
+Script 24 uses the output of script 23 and the DESeq2 tables of step 3. It needs HOMER v5.1 installed with
+`configureHomer.pl` and `twoBitToFa` in PATH. Software versions we used are in `docs/environments/`.
 
-## Файлы `results/`
+## Files in `results/`
 
-| Файл | Что |
+| File | What |
 |---|---|
-| `report.txt`, `report_step24.txt` | полные логи шагов 23 и 24 |
-| `A_element_categories.tsv` | изменения элементов по контексту |
-| `BC_element_models.tsv`, `V3_echo_slopes.tsv`, `V2_*.tsv` | модели шага 23 (без поправки на GC) |
-| `gc_adjusted_tests.tsv` | все тесты V2/V3 с поправкой на GC и CpG |
-| `homer_known_all.tsv`, `homer_key_motifs.tsv` | HOMER, три сравнения |
-| `motif_sets/*.bed` | GC-выровненные наборы для мотивов |
-| `tf_expression.tsv` | экспрессия факторов в HS68 и NHDF |
-| `elements_annotated.tsv.gz`, `nonTEAD1_elements_GC.tsv.gz` | таблицы элементов |
-| `fig_step24_motifs_TFs.png` | главный рисунок: мотивы и экспрессия факторов |
-| `fig_step23_hidden_TEAD.png` | левая панель без поправки на GC (эффект в основном объясняется GC); правая — соседство |
+| `report.txt`, `report_step24.txt` | full logs of scripts 23 and 24 |
+| `A_element_categories.tsv` | element changes by context |
+| `BC_element_models.tsv`, `V3_echo_slopes.tsv`, `V2_*.tsv` | models of script 23 without GC correction |
+| `gc_adjusted_tests.tsv` | all V2 and V3 tests with GC and CpG correction |
+| `homer_known_all.tsv`, `homer_key_motifs.tsv` | HOMER, three comparisons |
+| `motif_sets/*.bed` | GC matched sets for motifs |
+| `tf_expression.tsv` | factor expression in HS68 and NHDF |
+| `elements_annotated.tsv.gz`, `nonTEAD1_elements_GC.tsv.gz` | element tables |
+| `fig_step24_motifs_TFs.png` | main figure with motifs and factor expression |
+| `fig_step23_hidden_TEAD.png` | left panel is without GC correction, where the effect is mostly GC, right panel is the neighbourhood |

@@ -1,24 +1,22 @@
-# Шаг 0б. Первая регрессия на буферирование
+# Step 0b. The first regression on buffering
 
-С этого всё началось. Мы взяли гены, которые заметно изменили экспрессию после
-заражения, нашли у них промоторы с пиком TEAD1 (5 818 промоторов) и по петлям HiChIP посчитали, сколько у
-каждого гена дальних энхансеров с TEAD1 и без него. Потом простой линейной моделью проверили, защищают ли
-энхансеры без TEAD1 ген от падения.
+This is where everything started. We took the genes that changed expression a lot after infection, found the
+promoters with a TEAD1 peak, there were 5 818 of them, and by HiChIP loops counted how many distal enhancers
+with and without TEAD1 each gene has. Then a simple linear model checked if the enhancers without TEAD1 protect
+the gene from going down.
 
-На 539 генах с падением TEAD1 ответ был отрицательный. Энхансеры без TEAD1 ничего не защищали (β = +0,011,
-p = 0,75), а сильнее всего с падением РНК была связана потеря TEAD1 на промоторе и суммарная потеря на
-энхансерах. Ключевые мишени пути Hippo из статьи (RASSF2, FRMD6, SERPINE1, TGFBR2) вели себя так же, как у
-авторов.
+On 539 genes with TEAD1 loss the answer was no. Enhancers without TEAD1 did not protect anything, β = +0.011 with
+p = 0.75, and the RNA drop was explained mostly by TEAD1 loss on the promoter and the total loss on enhancers. The
+key Hippo targets from the paper like RASSF2, FRMD6, SERPINE1 and TGFBR2 behaved the same way as in the paper.
 
-Эта модель была грубой. Энхансеры брались по всем петлям без проверки активности, а гены только из числа
-изменившихся, поэтому Вадим переделал разметку (шаг 1) и саму модель (шаг 2). Подробный разбор того, что
-здесь было не так и как это исправлено, лежит в `docs/history/README_lab_notes.md`, раздел 5.2. Скрипты мы
-оставили как документ, итоговые таблицы лежат в `step00_paper_reproduction/tables/`.
+This model was rough. Enhancers were taken from all loops without checking that they are active, and genes only
+from the changed ones, so Vadim redid the annotation in step 1 and the model in step 2. We kept the scripts as a
+record, the final tables are in `step00_paper_reproduction/tables/`.
 
-## Скрипты
+## Scripts
 
-Подготовка списков (`get_expressed.py`, `get_tss.py`, `get_tead1_genes.py`, `get_loops.py`) пишет
-небольшие файлы в `step00_first_regression/data/`. Сама модель считается в `run_regression.py` и
-`run_regression_model2.py`, рисунок делает `plot_buffering_and_outliers.py`. Скрипты `inspect_*.py`
-просто смотрят на таблицы статьи. Для `run_regression.py` нужен `bedtools` в PATH, а
-`install_tools.sbatch` ставит его вместе с HOMER на кластере.
+The preparation scripts `get_expressed.py`, `get_tss.py`, `get_tead1_genes.py` and `get_loops.py` write small
+files to `step00_first_regression/data/`. The model itself is in `run_regression.py` and
+`run_regression_model2.py`, and `plot_buffering_and_outliers.py` makes the figure. The `inspect_*.py` scripts just
+look at the paper tables. `run_regression.py` needs `bedtools` in PATH, and `install_tools.sbatch` installed it
+together with HOMER on the cluster.

@@ -1,107 +1,108 @@
-# Шаг 3. Независимые данные NHDF: QC, DE, согласие с HS68 и перенос групп H1/H2
+# Step 3. Independent NHDF data: QC, DE, agreement with HS68 and transfer of the H1 groups
 
-Вадим Гвоздев, 18 октября 2026. Продолжение `step01_distal_landscape/` и `step02_buffering_model/`. Скрипты пронумерованы 20–22, после скриптов 13–19 шагов 1–2.
+Vadim Gvozdev, 18 October 2026. This continues steps 1 and 2, the scripts are numbered 20 to 22 after scripts 13 to
+19 of those steps.
 
-## Зачем
+## Why
 
-Во второй половине вопроса Q4 спрашивается, какие изменения экспрессии воспроизводятся в независимых данных. Пункт плана Q6 — limma-voom «фракция РНК × инфекция» в NHDF в сравнении с регуляторными группами из HS68.
+The second half of our question asks which expression changes reproduce in independent data, and the plan also had
+a limma-voom model of RNA fraction times infection in NHDF compared with the regulatory groups from HS68. So we
+check three things. Does the infection response repeat in another fibroblast model? Does the H1 effect transfer to
+NHDF, meaning that genes with a small TEAD1 input and a big landscape without TEAD1 fall more at equal TEAD1 loss?
+And is the effect visible already in newly made RNA?
 
-Проверяем три вещи:
-1. Повторяется ли ответ на инфекцию в другой модели фибробластов.
-2. Переносится ли эффект H1 на NHDF: гены с малым TEAD1-входом и большим ландшафтом без TEAD1 падают сильнее при равной потере TEAD1.
-3. Виден ли этот эффект уже в новосинтезированной РНК.
+## Data
 
-## Данные
-
-| Набор | Что | Источник |
+| Set | What | Source |
 |---|---|---|
-| NHDF TT-seq | 12 библиотек siControl: 96 ч — mock/infected × A/B × Rep1/2; 72 ч — mock/infected × A/B | GSE284780 (Rosencrance & Walsh, Nat Commun 2025) |
-| NHDF total RNA | 12 парных библиотек из тех же образцов | GSE284781 |
-| HS68 48 ч, DE | eLife 101578, Supplementary file 11 (DESeq2, `betaPrior = TRUE`, `lfcThreshold = 1`) | Sayeed et al., eLife 2024 |
-| KEGG Hippo | Supplementary file 13, лист `hippo_pathway_genes` | там же |
-| Группы H1/H2 | `step2_model/gene_groups_for_H2.tsv.gz` (зафиксированы 3 октября, до просмотра NHDF) | шаг 2 |
+| NHDF TT-seq | 12 siControl libraries, at 96 h mock and infected times A/B times Rep1/2, at 72 h mock and infected times A/B | GSE284780, Rosencrance and Walsh, Nat Commun 2025 |
+| NHDF total RNA | 12 paired libraries from the same samples | GSE284781 |
+| HS68 48 h DE | eLife 101578 supplementary file 11, DESeq2 with `betaPrior = TRUE` and `lfcThreshold = 1` | Sayeed et al., eLife 2024 |
+| KEGG Hippo | supplementary file 13, sheet `hippo_pathway_genes` | same |
+| H1 groups | `step02_buffering_model/results/gene_groups_for_H2.tsv.gz`, fixed on 3 October before we looked at NHDF | step 2 |
 
-Номера GSM и структура A/B × Rep — в `results/step20_nhdf_qc/sample_sheet.tsv` и в `docs/HCMV-external-data-audit.md`.
+GSM numbers and the A/B times Rep structure are in `results/step20_nhdf_qc/sample_sheet.tsv`.
 
-## Скрипты
+## Scripts and how to run
 
-| Скрипт | Что делает | Окружение |
-|---|---|---|
-| `20_nhdf_count_qc.py` | Скачивает 24 файла HTSeq из GEO (если их нет), собирает матрицы, QC библиотек, долю HCMV, PCA | `envs/analysis` (Python) |
-| `21_nhdf_de.R` | DESeq2 + apeglm по фракции и времени, согласие с HS68, fgsea, limma-voom (фракция × инфекция) | `envs/r_de.yml` (R 4.4, DESeq2 1.46, limma 3.62, fgsea 1.32) |
-| `22_h2_transfer_nhdf.py` | Перенос групп H1/H2 на NHDF: OLS с HC3, совместный бутстрап по генам, положительный контроль | `envs/analysis` + statsmodels |
+`20_nhdf_count_qc.py` downloads the 24 HTSeq files from GEO if they are missing, builds the matrices and does
+library QC, HCMV fraction and PCA. `21_nhdf_de.R` runs DESeq2 with apeglm per fraction and time, the agreement with
+HS68, fgsea and limma-voom for fraction times infection. It needs its own R environment from `envs/r_de.yml` with
+R 4.4, DESeq2 1.46, limma 3.62 and fgsea 1.32. `22_h2_transfer_nhdf.py` transfers the H1 groups to NHDF with OLS
+and HC3 errors, a joint bootstrap over genes and a positive control.
 
-Запуск на DANA (Lustre, `$PROJ = /l/users/vadim.gvozdev/molecularka_reproduction_20260922`):
+Run them in this order from the repository root, on a cluster with `sbatch` on the `.sbatch` files or directly
+with python and Rscript. The R job creates the R environment on the first run. The eLife tables supp11 and supp13
+are read from `step00_paper_reproduction/data/geo/`, and if supp11 is missing step 20 downloads it.
 
-1. Положить скрипты в `$PROJ/scripts/`, а `r_de.yml` — в `$PROJ/envs/`.
-2. Положить `elife-101578-supp11-v1.xlsx` и `elife-101578-supp13-v1.xlsx` в `$PROJ/data/geo/` (скачиваются с cdn.elifesciences.org).
-3. По очереди: `sbatch 20_nhdf_count_qc.sbatch`, затем `21_nhdf_de.sbatch`, затем `22_h2_transfer_nhdf.sbatch`.
+## Key decisions
 
-Если с вычислительных узлов нет интернета, файлы `GSM*_gene_counts.txt.gz` кладутся в `$PROJ/data/geo/nhdf/`.
+We use only host genes. 170 HCMV genes like `gene-RL1` or `gene-US7` are removed before normalisation, because in
+infected libraries they take 31 to 64 % of reads and without removing them all cell genes would shift down. The
+studies are not merged, DESeq2 is run separately per fraction and time, with `~ rep + sicontrol + cond` at 96 h and
+`~ sicontrol + cond` at 72 h. The DEG criterion is the same as in HS68, `lfcThreshold = 1` and padj < 0.01.
 
-## Ключевые решения
+For fgsea ranking there is a catch. In supp11 the `stat` column of HS68 was computed with the threshold and is 0
+when |LFC| < 1, so HS68 is ranked by LFC/lfcSE and NHDF by the Wald statistic. In limma-voom the biosample is a
+fixed block, TMM is done inside each fraction, we use `voomWithQualityWeights` and robust eBayes, and a model with
+`duplicateCorrelation` is the robustness check. In step 22 the contrast is the same as in H1.3 and H1.9, the small
+tercile of TEAD1 input with `alt = high` against `alt = none`, and the model is `y ~ manyAlt + dT_dist + dT_prom +
+cls`. Main estimates are on the common set of genes measured in all NHDF outputs.
 
-- **Только гены хозяина.** 170 генов HCMV (`gene-RL1`, `gene-US7`…) исключены до нормировки. У заражённых библиотек на них приходится 31–64 % ридов, без исключения все гены клетки сдвинулись бы вниз.
-- **Исследования не объединяются.** DESeq2 считается отдельно по фракции и времени: 96 ч `~ rep + sicontrol + cond`, 72 ч `~ sicontrol + cond`.
-- **Критерий DEG — как в HS68:** `lfcThreshold = 1`, padj < 0,01.
-- **Ранжирование для fgsea.** У HS68 столбец `stat` в supp11 посчитан с порогом и равен 0 при |LFC| < 1. Поэтому HS68 ранжируется по LFC/lfcSE, NHDF — по статистике Вальда.
-- **limma-voom (фракция × инфекция):** biosample — фиксированный блок; TMM внутри каждой фракции; `voomWithQualityWeights`; robust eBayes. Проверка устойчивости — модель с `duplicateCorrelation`.
-- **Шаг 22:** контраст как в H1.3/H1.9 — малый терциль TEAD1-входа, `alt = high` против `alt = none`. Модель `y ~ manyAlt + dT_dist + dT_prom + cls`. Основные оценки — на общем наборе генов, измеренных во всех выходах NHDF.
+## Results
 
-## Результаты
+### QC, step 20
 
-### QC (шаг 20)
-- 24 из 24 файлов, по 61 703 гена.
-- Доля ридов HCMV: заражённые 0,31–0,64, mock ≤ 0,003 — разметка подтверждена.
-- PCA (VST): PC1 — инфекция (75 %).
-- Total RNA 96 ч Rep1 мелкие (1–2 млн ридов хозяина). В total время 72/96 ч частично смешано с партией.
-- В `report.txt` шага 20 — наивный парный LFC (только QC). Формальные оценки — в шаге 21.
+All 24 files came with 61 703 genes each. The HCMV read fraction is 0.31 to 0.64 in infected libraries and at most
+0.003 in mock, so the labels are right. In PCA on VST the first component is infection with 75 %. Total RNA 96 h
+Rep1 libraries are shallow, 1 to 2 million host reads, and in total RNA the time 72 or 96 h is partly mixed with
+batch. The `report.txt` of step 20 has a naive paired LFC that is only for QC, the formal estimates are in step 21.
 
-### Согласие с HS68 (шаг 21)
+### Agreement with HS68, step 21
 
-| NHDF | ρ (LFC) | знак у DEG HS68 | противоположных DEG |
+| NHDF | ρ of LFC | same sign for HS68 DEGs | opposite DEGs |
 |---|---|---|---|
-| total 72 ч | 0,77 | 97,7 % | 3 |
-| total 96 ч | 0,70 | 95,1 % | 2 |
-| TT 72 ч | 0,57 | 92,1 % | 3 |
-| TT 96 ч | 0,54 | 90,3 % | 7 |
+| total 72 h | 0.77 | 97.7 % | 3 |
+| total 96 h | 0.70 | 95.1 % | 2 |
+| TT 72 h | 0.57 | 92.1 % | 3 |
+| TT 96 h | 0.54 | 90.3 % | 7 |
 
-- **fgsea:** корреляция NES с HS68 0,77–0,90. Сигнатура YAP (Cordenonsi) снижена во всех пяти наборах (NES ≈ −2,4), KEGG Hippo — тоже (≈ −1,6). EMT и TNFα/NF-κB падают, E2F растёт.
-- **Мишени TEAD:** TEAD1, CTGF, CYR61, AXL падают и в TT, то есть уже на уровне синтеза.
-- **limma, 96 ч:** у 3 871 гена ответы TT и total различаются (adjP < 0,05). Модель с duplicateCorrelation даёт ρ = 0,93, разность LFC DESeq2 — ρ = 0,96.
-- **limma, 72 ч:** 2 остаточные степени свободы, результат только разведочный.
+In fgsea the NES correlation with HS68 is 0.77 to 0.90. The Cordenonsi YAP signature goes down in all five sets with
+NES ≈ −2.4, KEGG Hippo too with about −1.6. EMT and TNFα/NF-κB fall and E2F goes up. TEAD targets TEAD1, CTGF, CYR61
+and AXL fall also in TT, so already at the level of synthesis. At 96 h limma finds 3 871 genes where TT and total
+respond differently, adjP < 0.05, and the duplicateCorrelation model agrees with ρ = 0.93, the difference of DESeq2
+LFCs with ρ = 0.96. At 72 h there are only 2 residual degrees of freedom, so that result is just exploratory.
 
-### Перенос групп H1/H2 (шаг 22)
+### Transfer of the H1 groups, step 22
 
-Малый терциль: 245 генов `smallTEAD1_manyAlt` против 817 генов только с TEAD1, коэффициент M2 [95 % бутстреп-ДИ]:
+In the small tercile there are 245 `smallTEAD1_manyAlt` genes against 817 genes with only TEAD1. The M2 coefficient
+with 95 % bootstrap CI is:
 
-| исход | эффект |
+| Outcome | Effect |
 |---|---|
-| HS68 48 ч | −0,27 [−0,41; −0,14] |
-| NHDF total 72 ч | −0,16 [−0,30; −0,03] |
-| NHDF total 96 ч | −0,24 [−0,39; −0,09] |
-| NHDF TT 72 ч | −0,16 [−0,29; −0,04] |
-| NHDF TT 96 ч | −0,11 [−0,25; +0,02] |
-| TT − total, 96 ч | +0,11 [+0,02; +0,19] |
+| HS68 48 h | −0.27 [−0.41; −0.14] |
+| NHDF total 72 h | −0.16 [−0.30; −0.03] |
+| NHDF total 96 h | −0.24 [−0.39; −0.09] |
+| NHDF TT 72 h | −0.16 [−0.29; −0.04] |
+| NHDF TT 96 h | −0.11 [−0.25; +0.02] |
+| TT minus total, 96 h | +0.11 [+0.02; +0.19] |
 
-- **Проверка модели на HS68:** −0,29 (M1) и −0,25 (M2) — совпадает с H1.3 и H1.9.
-- **Эффект переносится.** В total он растёт от 72 к 96 ч: −0,08 [−0,14; −0,01].
-- **В 72 ч TT = total.** Различие есть уже в РНК, помеченной за 1 ч.
-- **К 96 ч total расходится дальше TT** — добавляется компонента накопления.
-- **Положительный контроль:** класс EMT, адгезии и NF-κB падает примерно на −1 log2 во всех наборах.
+On HS68 the model gives −0.29 for M1 and −0.25 for M2, the same as H1.3 and H1.9, so the model is fine. The effect
+transfers. In total RNA it grows from 72 to 96 h by −0.08 [−0.14; −0.01]. At 72 h TT equals total, so the difference
+is there already in RNA labelled for one hour, and by 96 h total goes further than TT, which adds an accumulation
+component. The positive control class of EMT, adhesion and NF-κB falls by about −1 log2 in all sets.
 
-## Ограничения
+## Limitations
 
-- Признаки хроматина взяты из HS68: TEAD1 и хроматин в NHDF не измерены. Переносится ассоциация, а не механизм.
-- D = LFC_TT − LFC_total — разность относительных ответов фракций. Это не стабильность РНК и не абсолютная скорость синтеза.
-- В 72 ч всего 2 пары библиотек на условие.
-- Около 90 генов, которые в 72 ч включаются «с нуля», apeglm сжимает к нулю. На корреляции это не влияет: ρ по несжатому LFC та же.
+Chromatin features come from HS68, TEAD1 and chromatin were not measured in NHDF, so what transfers is an association
+and not the mechanism. D = LFC_TT − LFC_total is a difference of relative responses of the fractions, it is not RNA
+stability and not an absolute synthesis rate. At 72 h there are only 2 library pairs per condition. About 90 genes
+that switch on from zero at 72 h are shrunk to zero by apeglm, this does not affect the correlations because ρ on the
+unshrunk LFC is the same.
 
-## Файлы
+## Files
 
-- `results/step20_nhdf_qc/` — матрицы count (вместе с генами HCMV), QC библиотек, PCA, рисунки.
-- `results/step21_nhdf_de/`:
-  - таблицы DESeq2 и limma;
-  - `consistency_vs_HS68.tsv`, `fgsea_*.tsv`, `tead_targets_snapshot.tsv`;
-  - рисунки, `sessionInfo.txt`.
-- `results/step22_h2_nhdf/` — оценки, бутстреп, медианы по стратам, положительный контроль, `fig_h2_transfer.png`.
+`results/step20_nhdf_qc/` has the count matrices with HCMV genes included, library QC, PCA and figures.
+`results/step21_nhdf_de/` has the DESeq2 and limma tables, `consistency_vs_HS68.tsv`, the `fgsea_*.tsv` files,
+`tead_targets_snapshot.tsv`, figures and `sessionInfo.txt`. `results/step22_h2_nhdf/` has the estimates, the bootstrap,
+medians per stratum, the positive control and `fig_h2_transfer.png`.

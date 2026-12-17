@@ -1,19 +1,20 @@
-# Шаг 12. Hi-C NHDF и расстояние до энхансеров
+# Step 12. NHDF Hi-C and the distance to enhancers
 
-Здесь мы впервые посмотрели на настоящий Hi-C из заражённых фибробластов (Rosencrance & Walsh 2025,
-GSE284783) и спросили две вещи. Объясняет ли штраф за большой ландшафт то, как далеко от гена лежат его
-энхансеры и в каком компартменте он сидит? И меняется ли после заражения сама укладка хроматина?
+Here we looked for the first time at real Hi-C from infected fibroblasts, from Rosencrance and Walsh 2025,
+GSE284783, and asked two things. Does the penalty for a big landscape come from how far the enhancers are from
+the gene and in which compartment the gene sits? And does the folding of chromatin itself change after infection?
 
-Результаты и все оговорки описаны в двух заметках. В `results_hic_ru.md` разобраны компартменты, кривые
-P(s) и признаки генов по Hi-C, в `results_distance_ru.md` роль расстояния. План и обзор литературы, с
-которых шаг начинался, лежат в `plan_hic_polymer.md` и `literature_and_hypotheses.md`.
+Results and all the caveats are written in two notes. `results_hic_ru.md` is about compartments, P(s) curves and
+Hi-C features of genes, and `results_distance_ru.md` is about the role of distance. The plan and the literature
+review we started from are in `plan_hic_polymer.md` and `literature_and_hypotheses.md`.
 
-## Как запустить
+## How to run
 
-Шесть файлов `.hic` (22 ГБ) скачиваются вместе с остальными данными через `make data`. Признаки по каждому
-файлу считает `hic_features.py`, а `scripts/run_hic_all.sh` прогоняет его по всем шести. Остальные скрипты
-работают уже с готовыми таблицами в `results/`. Гены в hg38 по аннотации Ensembl 110 переносит
-`hg38_genes.py`, признаки генов, связей и компартментов строят `gene_level_hic.py`, `links_hic.py`,
-`compartments_saddle.py`, `ps_compare.py`, `readthrough.py`, `gene_dH.py` и `recompute_e1.py`, а гипотезу
-о расстоянии проверяют `h_distance.py` и `h_distance2.py`. Эти скрипты аргументов не принимают и
-запускаются из корня репозитория. Порядок у них нестрогий, но `hg38_genes.py` нужно запустить первым. Скрипт `fetch_hic.sh` остался от первой загрузки и больше не нужен.
+The six `.hic` files, 22 GB, are downloaded together with the rest of the data by `make data`. Features for
+each file are computed by `hic_features.py`, and `scripts/run_hic_all.sh` runs it over all six. The other scripts
+work on the ready tables in `results/`. Genes are moved to hg38 by the Ensembl 110 annotation in
+`hg38_genes.py`, features of genes, links and compartments are built by `gene_level_hic.py`, `links_hic.py`,
+`compartments_saddle.py`, `ps_compare.py`, `readthrough.py`, `gene_dH.py` and `recompute_e1.py`, and the distance
+hypothesis is checked in `h_distance.py` and `h_distance2.py`. These scripts take no arguments and are started
+from the repository root. The order is not strict, but `hg38_genes.py` has to go first. The script
+`fetch_hic.sh` is left from the first download and is not needed anymore.

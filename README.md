@@ -1,116 +1,114 @@
-# Дистальные энхансеры и уязвимость генов при заражении HCMV
+# Distal enhancers and gene vulnerability after HCMV infection
 
-Проект курса CBIO7102 (MBZUAI, осень 2026). Авторы: Ирина Карпушкина и Вадим Гвоздев.
+This is our project for the CBIO7102 course at MBZUAI, fall 2026. Authors are Irina Karpushkina and Vadim Gvozdev.
 
-## О чём это
+## What is it about
 
-Цитомегаловирус человека (HCMV) после заражения фибробластов выбивает фактор транскрипции TEAD1 с его мест
-на хроматине, и гены, которые от TEAD1 зависят, падают. Это показали Sayeed et al. (eLife 2024). Мы начали с
-простого вопроса. Если у двух генов TEAD1 ушёл одинаково, но у одного вокруг есть ещё много активных
-энхансеров без TEAD1, а у другого нет, то упадёт ли первый слабее? Мы ожидали, что лишние энхансеры
-сработают как подушка безопасности.
+When human cytomegalovirus infects fibroblasts it kicks the transcription factor TEAD1 out of its places on
+chromatin, and the genes that depend on TEAD1 go down. This was shown by Sayeed et al. in eLife 2024. We started
+from a simple question. Imagine two genes that lost the same amount of TEAD1, but one of them has a lot of other
+active enhancers around it without TEAD1 and the other one has not. Will the first gene fall less? We expected
+that the extra enhancers work like a safety cushion.
 
-Оказалось наоборот. Гены с большим дистальным ландшафтом падают сильнее, и неважно, сидит на этих энхансерах
-TEAD1 или нет. После заражения слабеет отдача от всех дальних элементов сразу, поэтому чем больше энхансеров
-держат ген, тем больше он теряет. Потеря TEAD1, о которой пишут авторы статьи, тоже воспроизводится, но это
-лишь одна из двух осей. Дальше мы проверили этот эффект на независимых данных (NHDF, одноклеточная РНК,
-PRO-seq, Hi-C с вирусным геномом) и выяснили, что он появляется очень рано, до репликации вирусной ДНК,
-что от него защищают определённые промоторы и что рядом с вирусным геномом он почти исчезает.
+It turned out the other way round. Genes with a big distal landscape fall stronger, and it does not matter if
+TEAD1 sits on these enhancers or not. After infection the output of all distal elements gets weaker at once, so
+the more enhancers a gene relies on, the more it loses. The TEAD1 loss from the paper is reproduced too, but it
+is only one of two axes. Later we checked this effect on independent data like NHDF cells, single cell RNA,
+PRO-seq and Hi-C with the viral genome, and found that it appears very early, before the viral DNA replication,
+that some promoters protect a gene from it, and that close to the viral genome it almost disappears.
 
-Короткая сводка всех результатов с числами лежит в [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md), связный рассказ
-в [docs/SYNTHESIS_2026-12-05.md](docs/SYNTHESIS_2026-12-05.md), а итоговый отчёт с рисунками в
-[reports/2026-12-05_final_report/REPORT_ru.md](reports/2026-12-05_final_report/REPORT_ru.md).
+A short summary of all results with numbers is in [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md), and the whole story
+is told in [docs/SYNTHESIS.md](docs/SYNTHESIS.md). The final report with figures that we handed in is in
+`reports/2026-12-05_final_report`, it is written in Russian.
 
-## Быстрый старт
+## Quick start
 
-Нужны Linux или WSL, conda и около 45 ГБ места на диске. Часть шагов (Hi-C, одноклеточные данные) удобнее
-считать на кластере со Slurm, но большинство спокойно идёт на ноутбуке с 16 ГБ памяти.
+You need Linux or WSL, conda and around 45 GB of free disk. Some steps like Hi-C or single cell are easier to
+run on a cluster with Slurm, but most of them run fine on a laptop with 16 GB of memory.
 
 ```bash
 git clone https://github.com/IrinaKarpushkina/paca_studying_hcmv.git
 cd paca_studying_hcmv
 
-conda env create -f environment.yml     # один раз
+conda env create -f environment.yml
 conda activate hcmv
-pip install -e .                        # подключает маленький общий пакет src/hcmv
+pip install -e .
 
-make data                               # скачивает все публичные данные и сверяет контрольные суммы
+make data
 ```
 
-Подробно про данные, их источники и размеры написано в [DATA.md](DATA.md). Если место ограничено, можно
-скачивать по частям, например `python -m hcmv.data download --only geo/GSE113394`.
+The last command downloads all public data and checks the checksums, it takes a while. Where every file comes
+from and how big it is, is written in [DATA.md](DATA.md). If you dont have much space you can download only a
+part, for example `python -m hcmv.data download --only geo/GSE113394`.
 
-Все скрипты запускаются из корня репозитория. Например, так пересчитывается шаг 17:
+All scripts are started from the root of the repository. For example this is how step 17 is recomputed:
 
 ```bash
 python step17_gene_groups/scripts/70_groups.py
 ```
 
-Какие скрипты есть в шаге, в каком порядке их запускать и какие аргументы им нужны, написано в README
-внутри папки шага. Промежуточные таблицы каждого шага лежат в его папке `results/`. Мы оставили их в
-репозитории, потому что следующие шаги читают их как входные данные, и так любой шаг можно перезапустить,
-не пересчитывая всё с самого начала.
+Which scripts a step has, in which order to run them and what arguments they need is written in the README
+inside the step folder. Intermediate tables of every step are in its `results/` folder. We kept them in git on
+purpose, because later steps read them as input, so you can rerun any single step without recomputing
+everything from the very beginning.
 
-## Как устроен репозиторий
+## How the repository is organised
 
-```
-README.md, DATA.md, PROJECT_SUMMARY.md
-environment.yml        окружение conda, в котором всё считалось
-requirements-lock.txt  точные версии пакетов на момент последнего прогона
-Makefile               установка, скачивание и проверка данных
-config/                список файлов данных с адресами и контрольными суммами
-src/hcmv/              общий код: где лежат данные и как их скачать
-step00_.. step24_..    анализ по шагам, у каждого свой README, scripts/ и results/
-reports/               отчёты и презентации, собранные по ходу работы
-docs/                  планы, сводка и рабочие заметки, в docs/history старые записи
-```
+In the root there are this README, DATA.md and PROJECT_SUMMARY.md, the conda environment in `environment.yml`
+and the exact package versions of our last run in `requirements-lock.txt`. The Makefile has shortcuts for
+installing, downloading and checking the data. The folder `config/` keeps the list of data files with their
+addresses and checksums, and `src/hcmv` is a small shared package that knows where the data lives and how to get
+it. The analysis itself is in the folders `step00_...` to `step24_...`, each one has its own README, a `scripts/`
+folder and a `results/` folder. Reports and slides that we made during the semester are in `reports/`, and
+`docs/` has the synthesis and notes about the software versions.
 
-Нумерация шагов совпадает с тем, как мы на них ссылаемся в отчётах. Статью воспроизводил Вадим, он же
-делал шаги 1–10 и 13–16. Первую регрессию и шаги 11, 12 и 17–24 делала Ира.
+The step numbers are the same as we use in the reports. Vadim reproduced the paper and did steps 1 to 10 and 13
+to 16. Ira did the first regression and steps 11, 12 and 17 to 24.
 
-| Шаг | Что мы выясняли |
+| Step | What we wanted to find out |
 |---|---|
-| [00 paper reproduction](step00_paper_reproduction/) | воспроизведение вычислительных панелей статьи Sayeed et al. |
-| [00 first regression](step00_first_regression/) | первая, ещё грубая регрессия на буферирование, с которой всё началось |
-| [01 distal landscape](step01_distal_landscape/) | разметка активных дистальных элементов и их связей с генами по HiChIP |
-| [02 buffering model](step02_buffering_model/) | проверка гипотезы буферирования; она не подтвердилась, знак обратный |
-| [03 nhdf external](step03_nhdf_external/) | переносится ли эффект на другие фибробласты (NHDF, TT-seq и общая РНК) |
-| [04 nontead1 elements](step04_nontead1_elements/) | почему падают элементы, на которых TEAD1 не было |
-| [05 ebox program](step05_ebox_program/) | проверка программы TWIST и E-box |
-| [06 h1 explain](step06_h1_explain/) | что не объясняет обратный знак: промотор, архитектура гена, петли |
-| [07 h1 mechanism](step07_h1_mechanism/) | главная модель: важен размер дистального входа, а не его состав |
-| [08 normalisation](step08_normalisation/) | не создаёт ли эффект нормировка сигнала и доля вирусных ридов |
-| [09 contact vs mark](step09_contact_vs_mark/) | контакт с энхансером как вторая, независимая ось |
-| [10 alternatives](step10_alternatives/) | альтернативные объяснения и устойчивость результата |
-| [11 nonlinear](step11_nonlinear/) | нелинейные модели и оценка насыщения |
-| [12 hic polymer](step12_hic_polymer/) | Hi-C NHDF: расстояния, компартменты, полимерные модели |
-| [13 flexible models](step13_flexible_models/) | гибкие модели (GBM, deep sets) не находят другого эффекта |
-| [14 sequence models](step14_sequence_models/) | модели на последовательности и порядке элементов |
-| [15 single cell](step15_single_cell/) | предзарегистрированная проверка на одноклеточных данных |
-| [16 coactivator competition](step16_coactivator_competition/) | конкуренция за коактиваторы и защита промоторами |
-| [17 gene groups](step17_gene_groups/) | устойчивые и уязвимые гены при равном ландшафте |
-| [18 infection stage](step18_infection_stage/) | на какой стадии инфекции включается штраф |
-| [19 viral contacts](step19_viral_contacts/) | где вирусный геном касается хромосом и что там происходит |
-| [20 bystanders](step20_bystanders/) | клетки без вируса и роль интерферона |
-| [21 promoter motifs](step21_promoter_motifs/) | какие промоторы защищают ген (GABPA, NRF1, YY1) |
-| [22 other factors](step22_other_factors/) | есть ли «второй TEAD1» среди других факторов |
-| [23 cell states](step23_cell_states/) | программы Hallmark по состояниям клеток |
-| [24 mechanism tests](step24_mechanism_tests/) | финальные проверки механизма: PRO-seq, IE2, повторы, нулевые модели |
+| [00 paper reproduction](step00_paper_reproduction/) | reproduce the computational panels of the Sayeed et al. paper |
+| [00 first regression](step00_first_regression/) | the first rough regression on buffering, where everything started |
+| [01 distal landscape](step01_distal_landscape/) | find active distal elements and link them to genes by HiChIP |
+| [02 buffering model](step02_buffering_model/) | test the buffering hypothesis, it failed and the sign is opposite |
+| [03 nhdf external](step03_nhdf_external/) | does the effect hold in other fibroblasts, NHDF TT-seq and total RNA |
+| [04 nontead1 elements](step04_nontead1_elements/) | why elements without TEAD1 go down too |
+| [05 ebox program](step05_ebox_program/) | check the TWIST and E-box program |
+| [06 h1 explain](step06_h1_explain/) | what does not explain the opposite sign: promoter, gene architecture, loops |
+| [07 h1 mechanism](step07_h1_mechanism/) | main model, the size of the distal input matters and not its composition |
+| [08 normalisation](step08_normalisation/) | is the effect made by signal normalisation or by viral reads |
+| [09 contact vs mark](step09_contact_vs_mark/) | contact with the enhancer as a second independent axis |
+| [10 alternatives](step10_alternatives/) | other explanations and robustness |
+| [11 nonlinear](step11_nonlinear/) | nonlinear models and saturation |
+| [12 hic polymer](step12_hic_polymer/) | NHDF Hi-C, distances, compartments, polymer models |
+| [13 flexible models](step13_flexible_models/) | flexible models like GBM and deep sets find nothing new |
+| [14 sequence models](step14_sequence_models/) | models on sequence and on the order of elements |
+| [15 single cell](step15_single_cell/) | preregistered check on single cell data |
+| [16 coactivator competition](step16_coactivator_competition/) | competition for coactivators and protection by promoters |
+| [17 gene groups](step17_gene_groups/) | resistant and vulnerable genes at the same landscape size |
+| [18 infection stage](step18_infection_stage/) | at which stage of infection the penalty switches on |
+| [19 viral contacts](step19_viral_contacts/) | where the viral genome touches host chromosomes and what happens there |
+| [20 bystanders](step20_bystanders/) | cells without virus and the role of interferon |
+| [21 promoter motifs](step21_promoter_motifs/) | which promoters protect a gene, GABPA, NRF1 and YY1 |
+| [22 other factors](step22_other_factors/) | is there a second TEAD1 among other factors |
+| [23 cell states](step23_cell_states/) | Hallmark programs across cell states |
+| [24 mechanism tests](step24_mechanism_tests/) | last checks of the mechanism with PRO-seq, IE2, replicates and null models |
 
-## Общий код
+## Shared code
 
-Почти каждый скрипт самодостаточен, его можно читать сверху вниз без прыжков по файлам. В пакет `src/hcmv`
-вынесено только то, что действительно общее. Модуль `hcmv.paths` знает, где корень репозитория, где данные
-и где результаты каждого шага, а `hcmv.data` скачивает и проверяет данные по списку из `config/`. Папку
-с данными можно перенести куда угодно через переменную `HCMV_DATA`.
+Almost every script is self contained, so you can read it from top to bottom without jumping between files. Only
+what is really shared went to `src/hcmv`. The module `hcmv.paths` knows where the repository root is, where the
+data is and where the results of each step are, and `hcmv.data` downloads and checks the data by the list in
+`config/`. You can move the data folder anywhere you like and point to it with the variable `HCMV_DATA`.
 
-## Что стоит знать заранее
+## Good to know before you start
 
-Скрипты первых шагов писались на разных машинах и под разную раскладку папок. Мы привели пути к общему виду,
-но шаги 0–3 и часть шага 8 с тех пор целиком не перезапускались, поэтому их результаты в `results/` стоит
-считать эталоном, а сами скрипты документом о том, как результат был получен. Шаги с 4 по 24 считались
-на данных из `_data_local/`, которые описаны в DATA.md. Шаги 17–22 и 24 и сверка главной модели шага 7
-делались в декабре 2026 года на сервере MBZUAI ровно на тех файлах, чьи суммы записаны в `config/`.
+The scripts of the first steps were written on different machines with different folder layouts. We changed the
+paths to one common scheme, but steps 0 to 3 and a part of step 8 were not rerun completely after that, so please
+treat their `results/` as the reference and the scripts as a record of how the result was made. Steps 4 to 24
+were computed on the data from `_data_local/` that is described in DATA.md, and steps 17 to 22, step 24 and the
+check of the main model of step 7 were done in December 2026 on exactly the files whose checksums are in
+`config/`.
 
-Шаги, которые требуют много памяти или выравнивания ридов (8, 13–16, 24), снабжены файлами `.sbatch`
-для Slurm. Их нужно отправлять из корня репозитория, предварительно создав папку `logs/`.
+Steps that need a lot of memory or read alignment, this is 8, 13 to 16 and 24, come with `.sbatch` files for
+Slurm. Submit them from the repository root after creating a `logs/` folder.
