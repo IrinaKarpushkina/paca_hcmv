@@ -51,7 +51,8 @@ their content. `git checkout -- .` returns everything to the committed state.
 Single tasks are `pixi run fig1` ... `fig5`, `table1`, `check` and `core`, and `pixi task list` shows all of
 them. `pixi run journal` rebuilds the step 0 lab journal
 ([notebook](step00_paper_reproduction/lab_journal.ipynb), [gallery](step00_paper_reproduction/index.html)) and
-re-checks the checksums of the files delivered with it. On a Slurm cluster run them through the scheduler, for example `srun -p <cpu partition> -c 2 pixi run reproduce`.
+re-checks the checksums of the files delivered with it. On a Slurm cluster run them through the scheduler, for
+example `srun -p <cpu partition> -c 2 pixi run reproduce`.
 
 ### Going further back, to the raw public data
 
@@ -137,9 +138,11 @@ and the exact package versions of our last run in `requirements-lock.txt`. The M
 installing, downloading and checking the data. The folder `config/` keeps the list of data files with their
 addresses and checksums, and `src/hcmv` is a small shared package that knows where the data lives and how to get
 it. The analysis itself is in the folders `step00_...` to `step24_...`, each one has its own README, a `scripts/`
-folder and a `results/` folder. The scripts of report figures 4a,b and 4c,d are in
-`reports/final_figures/`, and `docs/` has the synthesis, the audit of external data and notes about the software
-versions. Earlier interim reports, slides and working plans were removed from the tree and stay in the git history.
+folder and a `results/` folder; the scripts of the report figures live in the step they belong to, so figures
+4a,b and 4c,d come from `step21_promoter_motifs/scripts/112_fig_promoter.py` and
+`step22_other_factors/scripts/122_fig_factors.py`. `docs/` has the synthesis, the audit of external data and
+notes about the software versions. Earlier interim reports, slides and working plans were removed from the
+tree and stay in the git history.
 
 The step numbers are the same as we use in the reports. Vadim reproduced the paper and did steps 1 to 10 and 13
 to 16. Ira did the first regression and steps 11, 12 and 17 to 24.
