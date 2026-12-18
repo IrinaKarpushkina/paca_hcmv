@@ -155,7 +155,7 @@ Wnt/β-catenin **+0,39**; при 42 генах и без поправок я б�
 | `programs_by_state.tsv` | 45 программ × 6 состояний + медианный размер ландшафта программы |
 | `identity_vs_penalty.tsv` | программа идентичности против штрафа по 15 группам |
 | `report_programs.txt` | полный лог |
-| `../reports/2026-12-05_final_report/figures/fig9_programs_by_state.png` | рисунок 9 (панели A и B) |
+| `fig9_programs_by_state.png` | рисунок 9 (панели A и B) |
 
 ## Запуск
 
@@ -166,5 +166,5 @@ $P step23_cell_states/scripts/130_programs.py \
    step18_infection_stage/results/penalty_by_stage.tsv step23_cell_states/results
 $P step23_cell_states/scripts/131_fig.py \
    step23_cell_states/results/programs_by_state.tsv \
-   step23_cell_states/results/identity_vs_penalty.tsv reports/2026-12-05_final_report/figures
+   step23_cell_states/results/identity_vs_penalty.tsv step23_cell_states/results
 ```

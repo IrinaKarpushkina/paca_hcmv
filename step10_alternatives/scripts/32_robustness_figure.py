@@ -57,6 +57,6 @@ h = [Line2D([], [], color=col['ref'], marker='o', label='reference'),
 fig.legend(handles=h, loc='lower center', ncol=4, frameon=False, fontsize=9)
 fig.suptitle('The landscape effect survives every alternative explanation we tested', fontsize=12, y=0.99)
 fig.subplots_adjust(left=0.24, right=0.98, bottom=0.17, top=0.86)
-for p in [OUT / 'fig_backup_robustness.png', R / 'reports/midterm_presentation' / 'figures' / 'B1_robustness.png']:
+for p in [OUT / 'fig_backup_robustness.png']:
     fig.savefig(p, dpi=200)
 print('written')

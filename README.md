@@ -110,8 +110,9 @@ and the exact package versions of our last run in `requirements-lock.txt`. The M
 installing, downloading and checking the data. The folder `config/` keeps the list of data files with their
 addresses and checksums, and `src/hcmv` is a small shared package that knows where the data lives and how to get
 it. The analysis itself is in the folders `step00_...` to `step24_...`, each one has its own README, a `scripts/`
-folder and a `results/` folder. Reports and slides that we made during the semester are in `reports/`, and
-`docs/` has the synthesis and notes about the software versions.
+folder and a `results/` folder. The scripts of report figures 4a,b and 4c,d are in
+`reports/final_figures/`, and `docs/` has the synthesis, the audit of external data and notes about the software
+versions. Earlier interim reports, slides and working plans were removed from the tree and stay in the git history.
 
 The step numbers are the same as we use in the reports. Vadim reproduced the paper and did steps 1 to 10 and 13
 to 16. Ira did the first regression and steps 11, 12 and 17 to 24.

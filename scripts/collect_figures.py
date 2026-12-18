@@ -13,8 +13,8 @@ FIGURES = {
     "fig1_landscape_size.png": "step07_h1_mechanism/results/fig_step27_landscape_liability.png",
     "fig2_single_cells.png": "step15_single_cell/results/fig_step15_single_cell.png",
     "fig3_where_penalty_acts.png": "step24_mechanism_tests/results/fig10_mechanism.png",
-    "fig4ab_promoter_escape.png": "reports/2026-12-05_final_report/figures/fig6_promoter_decides.png",
-    "fig4cd_landscape_factors.png": "reports/2026-12-05_final_report/figures/fig7_landscape_composition.png",
+    "fig4ab_promoter_escape.png": "reports/final_figures/figures/fig6_promoter_decides.png",
+    "fig4cd_landscape_factors.png": "reports/final_figures/figures/fig7_landscape_composition.png",
     "fig5_viral_contacts.png": "step19_viral_contacts/results/fig_viral_contacts.png",
 }
 

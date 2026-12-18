@@ -1,8 +1,7 @@
 # What we found, the whole story
 
 This is the synthesis of the project as of December 2026, after all steps from 1 to 24. Numbers and caveats for
-every point are in the README of the step. An older Russian version of this text from 5 December is
-`SYNTHESIS_2026-12-05.md`, but some things there were later corrected by step 24, so please read this one.
+every point are in the README of the step.
 
 ## The question and the short answer
 

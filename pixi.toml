@@ -75,8 +75,8 @@ full = { features = ["full"], solve-group = "main" }
 fig1 = { cmd = "python step07_h1_mechanism/scripts/27_h1_mechanism.py final", description = "Fig. 1: landscape size predicts the drop (HS68 + NHDF)" }
 fig2 = { cmd = "python scripts/62_figure.py", cwd = "step15_single_cell", description = "Fig. 2: penalty in single HFF cells by viral load" }
 fig3 = { cmd = "python step24_mechanism_tests/scripts/210_fig.py step19_viral_contacts/results step24_mechanism_tests/results step24_mechanism_tests/results/fig10_mechanism.png", description = "Fig. 3: where the penalty acts (Hi-C vs PRO-seq, pause vs body, TT-seq)" }
-fig4ab = { cmd = "python reports/2026-12-05_final_report/scripts/fig6_promoter.py step21_promoter_motifs/results reports/2026-12-05_final_report/figures", description = "Fig. 4a,b: promoter factors GABPA/NRF1/YY1" }
-fig4cd = { cmd = "python reports/2026-12-05_final_report/scripts/fig7_factors.py step22_other_factors/results reports/2026-12-05_final_report/figures", description = "Fig. 4c,d: factors on the landscape, CTCF and YAP1" }
+fig4ab = { cmd = "python reports/final_figures/scripts/fig6_promoter.py step21_promoter_motifs/results reports/final_figures/figures", description = "Fig. 4a,b: promoter factors GABPA/NRF1/YY1" }
+fig4cd = { cmd = "python reports/final_figures/scripts/fig7_factors.py step22_other_factors/results reports/final_figures/figures", description = "Fig. 4c,d: factors on the landscape, CTCF and YAP1" }
 fig5 = { cmd = "python step19_viral_contacts/scripts/94_fig.py mock72_r1 step19_viral_contacts/results", description = "Fig. 5: contacts of the viral genome with host chromatin" }
 figures = { cmd = "python scripts/collect_figures.py", depends-on = ["fig1", "fig2", "fig3", "fig4ab", "fig4cd", "fig5"], description = "All report figures, copied to outputs/figures/" }
 
