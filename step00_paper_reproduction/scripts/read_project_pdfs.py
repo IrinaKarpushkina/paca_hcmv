@@ -1,3 +1,5 @@
+"""Render the cluster rule PDFs to JPEG pages so they can be read visually, and save the plain
+text of the CBIO7102 syllabus to results/metadata/syllabus.txt."""
 from pathlib import Path
 import pypdfium2 as pdfium
 from pypdf import PdfReader

@@ -1,3 +1,6 @@
+"""List the genes that carry a TEAD1 motif in their promoter (HOMER annotation of
+promoters_with_tead1.txt) and write, for each of them, the candidate distal windows used by this
+early step: 2 to 100 kb upstream and downstream of the TSS."""
 import pandas as pd
 from pathlib import Path
 from hcmv.paths import REPO

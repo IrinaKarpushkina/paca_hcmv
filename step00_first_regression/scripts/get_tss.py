@@ -1,3 +1,5 @@
+"""Write one TSS per expressed gene to BED, reading the gene records of the GENCODE v19
+annotation and keeping the genes listed in expressed_genes_tpm1.txt."""
 import gzip
 from pathlib import Path
 from hcmv.paths import PAPER_DATA

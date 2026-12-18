@@ -1,3 +1,9 @@
+"""Does the loss of HiChIP contact carry the size and the distance effects?
+
+Regresses the response of every gene on the number of its distal elements split by distance
+(near / mid / far), on the contact-weighted distance, and then on the gene-level contact change
+of step 9, for HS68 and for the four NHDF outcomes. Writes results/report_distance2.txt.
+"""
 import numpy as np, pandas as pd, statsmodels.api as sm
 OUT='step12_hic_polymer/results/'; LOG=open(OUT+'report_distance2.txt','w')
 def log(*a):

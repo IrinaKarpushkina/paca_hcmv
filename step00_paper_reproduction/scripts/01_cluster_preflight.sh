@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 set -eu
+# Everything worth knowing before the first job is submitted: who we are, the Lustre quota, the
+# partitions and the QoS this account may use, the jobs already queued, and which interpreters and
+# download tools exist on the node.
 hostname
 id
 printf '\nLUSTRE QUOTA\n'
