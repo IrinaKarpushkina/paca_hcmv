@@ -24,6 +24,11 @@ jobs:
       - name: Every script still compiles
         run: pixi run compile-check
 
+      # Rebuilds the step 0 lab journal from its registry and re-checks the SHA-256 sums of the
+      # 79 files delivered with it, so a broken link or a missing log fails the build.
+      - name: Lab journal rebuilds and validates
+        run: pixi run journal
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
