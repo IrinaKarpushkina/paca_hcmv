@@ -1,56 +1,56 @@
-# Методы, совпадения и ограничения
+# Methods, agreements and limitations
 
-Исходная статья: [Sayeed, Parameswaran et al., eLife, версия 3](https://elifesciences.org/articles/101578), DOI [10.7554/eLife.101578.3](https://doi.org/10.7554/eLife.101578.3). Данные: [GSE254741](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254741), подсерии GSE254734–GSE254737. Авторские дополнительные таблицы получены с сайта eLife. Аннотация транскриптов: [GENCODE v19](https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_19/gencode.v19.annotation.gtf.gz).
+Original paper: [Sayeed, Parameswaran et al., eLife, version 3](https://elifesciences.org/articles/101578), DOI [10.7554/eLife.101578.3](https://doi.org/10.7554/eLife.101578.3). Data: [GSE254741](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254741), subseries GSE254734–GSE254737. The authors' supplementary tables were obtained from the eLife website. Transcript annotation: [GENCODE v19](https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_19/gencode.v19.annotation.gtf.gz).
 
-## Что именно воспроизведено
+## What exactly was reproduced
 
-Это воспроизведение основных **вычислительных панелей из обработанных данных**, а не независимый повтор всей статистической обработки. Генные TPM и матрицы сигналов пересчитаны. Для дифференциальной экспрессии, дифференциальных пиков, мотивов, обогащения путей и GWAS использованы опубликованные авторами результаты DESeq2, DiffBind, HOMER, Enrichr и RELI. Их p-значения заново не оценивались. Новая установка R, DESeq2 и DiffBind для этих операций не нужна и не выполнялась. Авторский программный код построения рисунков в изученных материалах не найден; здесь используются собственные открытые скрипты.
+This is a reproduction of the main **computational panels from the processed data**, not an independent repeat of the whole statistical analysis. Gene TPMs and signal matrices were recomputed. For differential expression, differential peaks, motifs, pathway enrichment and GWAS enrichment we used the DESeq2, DiffBind, HOMER, Enrichr and RELI results published by the authors. Their p-values were not re-estimated. A new installation of R, DESeq2 and DiffBind is not needed for any of this and was not made. We found no figure-drawing code from the authors in the material we examined; the scripts used here are our own and are openly available.
 
-Сырые FASTQ/SRA, BAM и списки allValidPairs не скачивались. Работа с NHDF, TT-seq и одноклеточными данными не начиналась.
+Raw FASTQ/SRA, BAM files and `allValidPairs` lists were not downloaded. Work on NHDF, TT-seq and single-cell data had not started at this stage.
 
-| Панель | Источник и действие | Точность воспроизведения |
+| Panel | Source and action | Fidelity of the reproduction |
 |---|---|---|
-| 2A/B | Подсчёт строк трёх категорий ATAC-seq в GEO | Все шесть чисел совпали; размеры кругов выбраны пропорционально категориям |
-| 2C/D | Восемь BigWig отдельных повторов; все 226831 участка HS68 и 187472 участка ARPE-19 | Сигнал пересчитан, окно ±1 кб, шаг 20 п.н.; порядок строк и оформление могут отличаться |
-| 3A/B | 7704 модели мотивов из дополнительного файла 2 | Авторские значения статистик; цвета семейств назначены по явно заданным правилам в скрипте |
-| 3C/D | Проценты последовательностей с мотивами из того же файла | Представительные мотивы в статье не названы. Использовано явное правило выбора; эти столбцы не являются точной численной копией рисунка |
-| 4A | Десять объединённых BigWig: ATAC, HiChIP, TEAD1, CTCF, H3K27ac | Все участки HS68, окно ±5 кб, шаг 100 п.н.; одинаковый порядок строк между модальностями |
-| 4B | Объединённые BigWig, готовые петли FitHiChIP, GENCODE v19 | Заново построены треки тех же локусов; геномные окна, модели транскриптов, сглаживание и вид дуг явно заданы |
-| 5A | Готовая таблица DESeq2 из GEO, отбор человеческих ENSG | 1155 повышенных и 1197 пониженных генов совпали |
-| 5B | Авторские результаты Enrichr, KEGG_2021_Human | Показаны все пути со скорректированным P < 0,05 отдельно для повышенных/пониженных генов. В оригинальном рисунке показан более узкий список |
-| 5C | 41 ген с исходного рисунка; TPM из Salmon | Направления изменений восстановлены; использована нормировка строк линейных TPM в Z-оценки. Точная исходная матрица рисунка не опубликована |
-| 5D | Четыре quant.sf, точное сопоставление транскриптов GENCODE v19, сумма TPM по гену | Независимый повтор расчёта TPM. Среднее, выборочное стандартное отклонение и оба повтора показаны явно |
-| 6E | Дополнительный файл 14, RELI | Значения обогащения восстановлены; разночтение значимости с подписью статьи сохранено, а не исправлено подбором данных |
-| Дополнительный контроль | PCA/корреляции RNA и опубликованные показатели ATAC | PCA по 2000 наиболее вариабельным генам после log2(TPM+1); это отдельный контроль, не копия DESeq2 VST |
+| 2A/B | Counting the rows of the three ATAC-seq categories in GEO | All six numbers matched; circle sizes were chosen proportional to the categories |
+| 2C/D | Eight BigWig files of the individual replicates; all 226831 HS68 regions and 187472 ARPE-19 regions | Signal recomputed, ±1 kb window, 20 bp step; row order and styling may differ |
+| 3A/B | 7704 motif models from supplementary file 2 | The authors' statistics; family colours assigned by rules stated explicitly in the script |
+| 3C/D | Percentages of sequences with motifs, from the same file | The paper does not name the representative motifs. An explicit selection rule was used, so these bars are not an exact numerical copy of the figure |
+| 4A | Ten pooled BigWig files: ATAC, HiChIP, TEAD1, CTCF, H3K27ac | All HS68 regions, ±5 kb window, 100 bp step; identical row order across modalities |
+| 4B | Pooled BigWig files, ready-made FitHiChIP loops, GENCODE v19 | Tracks for the same loci redrawn; genomic windows, transcript models, smoothing and arc appearance are all set explicitly |
+| 5A | Ready-made DESeq2 table from GEO, human ENSG entries selected | 1155 up-regulated and 1197 down-regulated genes matched |
+| 5B | The authors' Enrichr results, KEGG_2021_Human | All pathways with adjusted P < 0.05 are shown, separately for up- and down-regulated genes. The original figure shows a narrower list |
+| 5C | The 41 genes of the original figure; TPM from Salmon | Directions of change recovered; rows of linear TPM were converted to Z-scores. The exact source matrix of the figure has not been published |
+| 5D | Four quant.sf files, exact matching to GENCODE v19 transcripts, TPM summed per gene | An independent repeat of the TPM calculation. The mean, the sample standard deviation and both replicates are shown explicitly |
+| 6E | Supplementary file 14, RELI | Enrichment values recovered; the disagreement with the significance stated in the paper's caption is kept rather than removed by selecting data |
+| Additional quality control | RNA PCA and correlations, plus the published ATAC metrics | PCA on the 2000 most variable genes after log2(TPM+1); this is a separate control, not a copy of the DESeq2 VST |
 
-Рисунок 1 и панель 6D — концептуальные схемы, а не вычислительные результаты; заново не рисовались. Панели 5E и 6A–C — вестерн-блоты и гель. Их нельзя воспроизвести из GEO; скачанные оригинальные рисунки хранятся только в `metadata/reference_figures` для сопоставления и **не считаются результатами репликации**. Альтернативный сплайсинг AltAnalyze/Sashimi без матриц стыков или выравниваний не пересчитывался.
+Figure 1 and panel 6D are conceptual schematics rather than computational results and were not redrawn. Panels 5E and 6A–C are western blots and a gel. They cannot be reproduced from GEO; the downloaded original figures are kept only in `metadata/reference_figures` for comparison and are **not counted as replication results**. AltAnalyze/Sashimi alternative splicing was not recomputed, because that needs junction matrices or alignments.
 
-## Существенные детали методики авторов
+## Key details of the authors' methods
 
-- Основные эксперименты HS68: 48 часов после заражения TB40/E, MOI 5; ATAC-seq ARPE-19: MOI 10. RNA/ATAC/ChIP имеют по два биологических повтора; HiChIP — по три.
-- Сборка генома hg19. Для RNA-seq добавлена последовательность HCMV TB40-BAC4, EF999921.1.
-- Предшествующая обработка RNA у авторов: nf-core/rnaseq 3.8.1, STAR 2.7.10a, Salmon 1.5.2, DESeq2 1.30.1. Здесь исходной точкой являются готовые quant.sf и таблица DESeq2.
-- В дополнительном файле 11 указаны `DESeq(betaPrior=TRUE)` и `results(alpha=0.01, lfcThreshold=1, altHypothesis="greaterAbs")`. Это проверка эффекта относительно двухкратного изменения, а не обычная проверка нулевого эффекта с последующей фильтрацией.
-- Пики у авторов: консервативное пересечение повторов ENCODE, MACS2, DiffBind 3.6.5 / R 4.2.1, FDR < 0,01 и изменение не менее двух раз. Пересчёт DiffBind по нормированному BigWig не эквивалентен работе с матрицей прочтений; здесь используется авторский результат.
-- Мотивы: модифицированный HOMER и CisBP 2.0. Пути: Enrichr; для сопоставимости сохранены результаты KEGG 2021, а не современная обновлённая база.
-- Метаданные GEO описывают нормировку BigWig через deepTools `bamCoverage --normalizeUsing BPM --binSize 10`. Повторная нормировка уже нормированных сигналов не применялась.
-- Координаты таблиц DiffBind имеют включённые границы и начинаются с единицы: проверено `width = end - start + 1`. Перед извлечением BigWig центр переводится в координаты с нуля.
-- Все участки участвуют в расчётах. Для отображения сотен тысяч строк на изображении усредняются соседние отсортированные строки; случайного отбора участков нет. Отсутствующий сигнал BigWig принимается за ноль, это явно задано в коде.
+- Main HS68 experiments: 48 hours after infection with TB40/E, MOI 5; ARPE-19 ATAC-seq: MOI 10. RNA/ATAC/ChIP have two biological replicates each; HiChIP has three.
+- Genome assembly hg19. For RNA-seq the HCMV TB40-BAC4 sequence, EF999921.1, was added.
+- The authors' upstream RNA processing: nf-core/rnaseq 3.8.1, STAR 2.7.10a, Salmon 1.5.2, DESeq2 1.30.1. Here the starting point is the ready-made quant.sf files and the DESeq2 table.
+- Supplementary file 11 states `DESeq(betaPrior=TRUE)` and `results(alpha=0.01, lfcThreshold=1, altHypothesis="greaterAbs")`. This tests the effect against a two-fold change, rather than testing the null of no effect and then filtering.
+- The authors' peaks: conservative ENCODE intersection of replicates, MACS2, DiffBind 3.6.5 / R 4.2.1, FDR < 0.01 and at least a two-fold change. Rerunning DiffBind on normalized BigWig files is not equivalent to working from the read count matrix, so the authors' result is used here.
+- Motifs: a modified HOMER and CisBP 2.0. Pathways: Enrichr; KEGG 2021 was kept for comparability instead of a current, updated database.
+- The GEO metadata describe BigWig normalization with deepTools `bamCoverage --normalizeUsing BPM --binSize 10`. Already normalized signals were not normalized again.
+- The coordinates in the DiffBind tables are inclusive and 1-based: verified with `width = end - start + 1`. The centre is converted to 0-based coordinates before the BigWig signal is extracted.
+- Every region enters the calculations. To display hundreds of thousands of rows in an image, neighbouring sorted rows are averaged; regions are never randomly subsampled. Missing BigWig signal is treated as zero, which is stated explicitly in the code.
 
-## Выявленные расхождения
+## Discrepancies found
 
-1. **Hippo: 42 вместо 41.** Дополнительный файл 13 содержит 22 пониженных и 20 повышенных значимых генов. В исходном рисунке показан 41 ген: отсутствует CTGF. Панель 5C сохраняет состав исходного рисунка, а дополнительный значимый ген записан в `tables/Hippo_paper_discrepancy.tsv`. Его нельзя молча исключать из дальнейшего анализа.
-2. **GWAS: не все группы подтверждают заявленную значимость.** В таблице для optic cup area скорректированные P равны 0,023 (Eastern Asian), 0,94 (European), 0,0021 (Southern Asian). Европейская группа незначима и при пороге 0,05. Для lobe attachment P: 0,0069, 0,012 и 0,036. На нашем графике фиолетовым отмечены значения ≥0,01; это порог из описания отбора фенотипов в таблице. Он не воспроизводит раскраску оригинальной подписи.
-3. **Мотивы 3C/D.** Для TEAD выбран мотив с наибольшей значимостью в закрывшихся участках, для CTCF — в неизменившихся; точные идентификаторы и проценты находятся в `tables/figure3_selected_motifs.tsv`. Выбор авторского представителя неизвестен, поэтому совпадение этих столбцов до последней цифры не заявляется.
-4. **Пути 5B.** Обработанная авторская таблица содержит значимые пути, отсутствующие на рисунке, например Calcium signaling и MAPK signaling. Они сохранены в нашей полной визуализации, а не удалены ради внешнего совпадения.
-5. **Нулевые P.** В опубликованной таблице RNA есть значения P=0 из-за численного округления/потери точности. На графике они показаны на уровне −log10(P)=320 с соответствующей пометкой; новые p-значения не выдумывались.
-6. **TPM и изменение DESeq2 — разные величины.** Снижение среднего TPM TEAD1 не обязано равняться опубликованному изменению DESeq2: различаются нормировки. Обе величины сохранены отдельно.
-7. **Численные характеристики TEAD1.** В таблице GEO: log2FC = −1,857398, снижение в 3,623536 раза, скорректированное P = 1,932665 × 10⁻²⁵. Текст статьи сообщает снижение в 3,7 раза и P = 1,9 × 10⁻²⁹. Направление эффекта совпадает, но эти числа не идентичны; приоритет в воспроизведении отдан опубликованной таблице. Значения сохранены в `metadata/final_audit.json`.
+1. **Hippo: 42 instead of 41.** Supplementary file 13 contains 22 down-regulated and 20 up-regulated significant genes. The original figure shows 41 genes: CTGF is missing. Panel 5C keeps the composition of the original figure, and the extra significant gene is recorded in `tables/Hippo_paper_discrepancy.tsv`. It must not be silently dropped from the later analysis.
+2. **GWAS: not every group supports the significance that is claimed.** In the table, the adjusted P values for optic cup area are 0.023 (Eastern Asian), 0.94 (European) and 0.0021 (Southern Asian). The European group is not significant even at a threshold of 0.05. For lobe attachment the P values are 0.0069, 0.012 and 0.036. In our plot, values ≥0.01 are marked in purple; that is the threshold given in the description of how phenotypes were selected in the table. It does not reproduce the colouring of the original caption.
+3. **Motifs 3C/D.** For TEAD we selected the most significant motif in the closed regions, and for CTCF the most significant motif in the unchanged regions; the exact identifiers and percentages are in `tables/figure3_selected_motifs.tsv`. We do not know which representative the authors chose, so we do not claim that these bars match to the last digit.
+4. **Pathways 5B.** The processed table from the authors contains significant pathways that are absent from the figure, for example Calcium signaling and MAPK signaling. We kept them in our full visualization rather than deleting them for the sake of a closer visual match.
+5. **Zero P values.** The published RNA table contains P=0 values caused by numerical rounding or loss of precision. In the plot they are drawn at −log10(P)=320 and labelled accordingly; no new p-values were invented.
+6. **TPM and the DESeq2 fold change are different quantities.** The drop in the mean TEAD1 TPM need not equal the published DESeq2 fold change, because the normalizations differ. Both quantities are reported separately.
+7. **The numbers reported for TEAD1.** The GEO table gives log2FC = −1.857398, a 3.623536-fold decrease, and adjusted P = 1.932665 × 10⁻²⁵. The text of the paper reports a 3.7-fold decrease and P = 1.9 × 10⁻²⁹. The direction of the effect agrees, but these numbers are not identical; in this reproduction the published table takes precedence. The values are recorded in `metadata/final_audit.json`.
 
-## Источники и целостность
+## Provenance and integrity
 
-`metadata/download_manifest_verified.json` и `metadata/extra_manifest.json` содержат URL, размеры и SHA-256 скачанных файлов. Это контроль целостности собственных копий, а не сравнение с независимой контрольной суммой авторов. `metadata/python-packages.txt` фиксирует установленные версии. `metadata/outputs_sha256.txt` содержит контрольные суммы результатов на кластере.
+`metadata/download_manifest_verified.json` and `metadata/extra_manifest.json` hold the URL, size and SHA-256 of every downloaded file. This checks the integrity of our own copies; it is not a comparison against an independent checksum from the authors. `metadata/python-packages.txt` records the installed versions. `metadata/outputs_sha256.txt` holds the checksums of the results produced on the cluster.
 
-Два дополнительных файла eLife (5 и 7) не загрузились из-за тайм-аутов. Для основных вычислительных панелей их отсутствие компенсируется готовыми петлями, пиками и сигналами GEO; прочие таблицы успешно получены. Ни одна отсутствующая таблица не заменялась синтетическими значениями.
+Two of the eLife supplementary files (5 and 7) failed to download because of timeouts. For the main computational panels their absence is covered by the ready-made loops, peaks and signals in GEO; all other tables were obtained successfully. No missing table was ever replaced with synthetic values.
 
-Все JPEG просмотрены после построения; наложение подписей шкал и обрезанный край локуса RASSF2 исправлены. Численные результаты и ограничения важнее пиксельного сходства с рисунками.
+Every JPEG was inspected after it was drawn; overlapping scale labels and a clipped edge of the RASSF2 locus were fixed. The numerical results and the limitations matter more than pixel-level similarity to the published figures.

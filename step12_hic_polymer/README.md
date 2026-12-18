@@ -4,8 +4,8 @@ Here we looked for the first time at real Hi-C from infected fibroblasts, from R
 GSE284783, and asked two things. Does the penalty for a big landscape come from how far the enhancers are from
 the gene and in which compartment the gene sits? And does the folding of chromatin itself change after infection?
 
-Results and all the caveats are written in two notes. `results_hic_ru.md` is about compartments, P(s) curves and
-Hi-C features of genes, and `results_distance_ru.md` is about the role of distance. The plan and the literature
+Results and all the caveats are written in two notes. `results_hic.md` is about compartments, P(s) curves and
+Hi-C features of genes, and `results_distance.md` is about the role of distance. The plan and the literature
 review we started from are in `plan_hic_polymer.md` and `literature_and_hypotheses.md`.
 
 ## How to run

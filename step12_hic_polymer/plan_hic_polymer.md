@@ -1,65 +1,70 @@
-# Hi-C Rosencrance & Walsh 2025 и полимерное моделирование: что есть и что предлагаю
+# Hi-C from Rosencrance & Walsh 2025 and polymer modelling: what exists and what I propose
 
-*4 ноября 2026. Только чтение статьи и поиск accession. Ничего не скачивалось и не запускалось.*
+*4 November 2026. Only reading the paper and looking up the accession. Nothing was downloaded and nothing was run.*
 
-Источник: Rosencrance et al., *Nat Commun* 2025, "Microtubule mechanotransduction refines cytomegalovirus interactions with and remodeling of host chromatin", [doi:10.1038/s41467-025-62921-5](https://doi.org/10.1038/s41467-025-62921-5) (полный текст взят через PubMed Central, PMC12350610).
+Source: Rosencrance et al., *Nat Commun* 2025, "Microtubule mechanotransduction refines cytomegalovirus interactions with and remodeling of host chromatin", [doi:10.1038/s41467-025-62921-5](https://doi.org/10.1038/s41467-025-62921-5) (full text taken from PubMed Central, PMC12350610).
 
-## 1. Данные Hi-C: что проверено
+## 1. The Hi-C data: what has been checked
 
-| Параметр | Значение | Откуда |
+| Parameter | Value | Source |
 |---|---|---|
-| Accession | **GSE284783** (Hi-C), BioProject PRJNA1200657. Соседние серии: GSE284780/81 (RNA, TT-seq; их мы уже используем), GSE284782 (CUT&RUN) | OmicsDI ([GSE284783](https://www.omicsdi.org/dataset/geo/GSE284783), [PRJNA1200657](https://www.omicsdi.org/dataset/project/PRJNA1200657)) |
-| Клетки | NHDF (первичные фибробласты крайней плоти новорождённого, Lonza CC-2509), те же, что в нашем NHDF TT-seq | Methods |
-| Вирус | TB40/E (UL99-mCherry), MOI 5, как в HS68 | Methods |
-| Протокол | Arima Hi-C+, обычный (не обогащённый) Hi-C | Methods |
-| Время, серия 1 | инфекция 72, 96, 120 ч, по 2 биологические реплики; mock по 2 реплики на 72 и 120 ч (всего 4 mock) | Results |
-| Время, серия 2 | siControl / siSUN1 / siATAT1, инфекция и mock, 72 ч (2 образца на условие) и 96 ч (вторая пара реплик). Это та же схема, что у нашего NHDF TT-seq | Results, Methods |
-| Сборка | **hg38** + геном TB40/E (конкатенированный референс). HS68 у нас в hg19, нужен liftOver | Methods |
-| Обработка | nf-core/hic (HiC-Pro), матрицы нескольких разрешений, .hic через hicpro2juicer. Компартменты dcHiC на 100 кб, TAD (insulation, diffDomain) на 10 кб, транс-контакты вирус–хозяин на 250 кб | Methods |
-| Глубина | В тексте не указана. Авторы объединяли реплики «для глубины», значит одна реплика, скорее всего, неглубокая, и петли на 5 кб вряд ли надёжны | косвенно |
+| Accession | **GSE284783** (Hi-C), BioProject PRJNA1200657. Neighbouring series: GSE284780/81 (RNA, TT-seq; we already use these), GSE284782 (CUT&RUN) | OmicsDI ([GSE284783](https://www.omicsdi.org/dataset/geo/GSE284783), [PRJNA1200657](https://www.omicsdi.org/dataset/project/PRJNA1200657)) |
+| Cells | NHDF (primary neonatal foreskin fibroblasts, Lonza CC-2509), the same ones as in our NHDF TT-seq | Methods |
+| Virus | TB40/E (UL99-mCherry), MOI 5, as in HS68 | Methods |
+| Protocol | Arima Hi-C+, ordinary (not enriched) Hi-C | Methods |
+| Time points, series 1 | infection at 72, 96 and 120 h, 2 biological replicates each; mock in 2 replicates at 72 and 120 h (4 mock in total) | Results |
+| Time points, series 2 | siControl / siSUN1 / siATAT1, infected and mock, at 72 h (2 samples per condition) and 96 h (a second pair of replicates). This is the same design as our NHDF TT-seq | Results, Methods |
+| Assembly | **hg38** plus the TB40/E genome (concatenated reference). Our HS68 is in hg19 and needs liftOver | Methods |
+| Processing | nf-core/hic (HiC-Pro), matrices at several resolutions, .hic via hicpro2juicer. Compartments with dcHiC at 100 kb, TADs (insulation, diffDomain) at 10 kb, virus–host trans contacts at 250 kb | Methods |
+| Depth | Not stated in the text. The authors pooled replicates "for depth", which means a single replicate is probably shallow and loops at 5 kb are unlikely to be reliable | indirect |
 
-**Не проверено:** какие обработанные файлы лежат на GEO (.hic, .cool, bigWig вирусных контактов) и их размер. GEO и ENA закрыты из моего окружения (403 и reCAPTCHA). Это можно посмотреть в браузере за минуту или через твою машину.
+**Not checked:** which processed files are on GEO (.hic, .cool, bigWig of viral contacts) and how large they are. GEO and ENA are blocked from my environment (403 and reCAPTCHA). This takes a minute to check in a browser, or from your machine.
 
-### Что авторы уже нашли (важно для нас)
-* После инфекции меньше межхромосомных контактов и контактов между плечами, больше контактов внутри плеч.
-* Компартменты ослабевают: A–B контактов больше, A–A и B–B меньше. Флипов A↔B мало, в основном меняется сила.
-* Изоляция TAD падает, сильнее в A-компартментах. 1799 TAD значимо перестроены, больше всего в A1/A2.
-* Закрывающиеся пики TEAD1 и CTCF (наши данные HS68!) обогащены в A-компартментах. Подавляемые гены сидят в A2 с перестроенными TAD.
-* Вирусные геномы контактируют с хозяином в основном в A, особенно A2/A3. Top-10% бинов по 100 кб названы VER (virus-enriched regions).
-* Связь транскрипции с флипами компартментов слабая, с силой компартментов умеренная.
+### What the authors have already found (the parts that matter for us)
 
-## 2. Как это соотносится с нашими результатами
+* After infection there are fewer interchromosomal contacts and fewer contacts between arms, and more contacts within arms.
+* Compartments weaken: more A–B contacts, fewer A–A and B–B. There are few A↔B flips; what mainly changes is the strength.
+* TAD insulation drops, more so in A compartments. 1799 TADs are significantly rearranged, most of them in A1/A2.
+* Closing TEAD1 and CTCF peaks (our HS68 data!) are enriched in A compartments. Repressed genes sit in A2 with rearranged TADs.
+* Viral genomes contact the host mainly in A, especially A2/A3. The top 10% of 100 kb bins are called VER (virus-enriched regions).
+* Transcription is weakly related to compartment flips and moderately related to compartment strength.
 
-Наш результат: инфекция снижает выход дистальных энхансеров глобально и мультипликативно; гены с большим дистальным входом (много частных энхансеров, большой суммарный HiChIP-контакт) падают сильнее, штраф выпуклый; состав по TEAD1 не важен.
+## 2. How this relates to our results
 
-Их картина (ослабление A-компартментов и изоляции TAD внутри активного хроматина) даёт физический кандидат на эту глобальную ось. Если связность энхансер–промотор падает за счёт архитектуры, то сильнее всего пострадают гены, которые зависят от многих дальних контактов. Но связь не доказана: мы не знаем, где наши «большие» гены в их картах и меняется ли у них именно контактная вероятность.
+Our result: infection lowers the output of distal enhancers globally and multiplicatively; genes with a large distal input (many private enhancers, a large summed HiChIP contact) fall more, and the penalty is convex; the TEAD1 composition does not matter.
 
-## 3. Вопрос, на который может ответить моделирование
+Their picture (weaker A compartments and weaker TAD insulation inside active chromatin) offers a physical candidate for this global axis. If enhancer–promoter connectivity drops because of architecture, the genes that depend on many long-range contacts should suffer most. But the connection is not proven: we do not know where our "big" genes sit on their maps, nor whether it is contact probability that changes for those genes.
 
-**Может ли одно глобальное физическое изменение (меньше процессивность или плотность когезина, слабее притяжение A–A, вытеснение хроматина вирусными компартментами) воспроизвести и изменения Hi-C после инфекции, и наш выпуклый штраф для генов с большим дистальным входом?**
+## 3. The question modelling could answer
 
-Если да, то «альтернативный ландшафт = обязательство» получает механистическую основу: зависимость от множества дальних контактов делает ген уязвимым к глобальному снижению связности. Если ни один такой параметр не даёт выпуклого штрафа, значит, ось не архитектурная, а биохимическая (ресурс коактиваторов, Pol II), и это тоже результат.
+**Can a single global physical change (lower cohesin processivity or density, weaker A–A attraction, host chromatin displaced by viral compartments) reproduce both the Hi-C changes after infection and our convex penalty for genes with a large distal input?**
 
-## 4. Предлагаемый план по шагам
+If it can, then "alternative landscape = liability" gains a mechanistic basis: depending on many long-range contacts makes a gene vulnerable to a global drop in connectivity. If no such parameter produces a convex penalty, then the axis is not architectural but biochemical (the pool of coactivators, Pol II), and that is a result in itself.
 
-**Шаг 0. Прямой тест без симуляций (тест 4 из `biological_interpretation.md`).** Дёшево, нужны только обработанные матрицы на 100 кб и 10 кб (не fastq).
-1. Для каждого гена из нашей модели (liftOver hg19 → hg38): компартмент и его ΔE1, Δизоляция вокруг TSS, попадание в VER или вирусный транс-контакт.
-2. Проверить: растёт ли штраф с вирусным контактом и с ослаблением компартмента после поправки на размер дистального входа? Объясняют ли эти признаки часть «эффекта размера входа»?
-3. Добавить эти признаки в бенчмарк шага 11. Это первая настоящая «новая фича», которой нам не хватало.
+## 4. Proposed plan, step by step
 
-**Шаг 1. Полимерная модель: loop extrusion + блок-сополимер (A/B), polychrom/OpenMM.** На 3–5 регионах по 5–10 Мб с генами большого и малого входа (например, FRMD6, RASSF2 и контроли).
-* Подогнать к mock Hi-C NHDF (CTCF-барьеры берём из CTCF ChIP HS68 или CUT&RUN, A/B из E1).
-* Варьировать по одному параметру: процессивность или плотность когезина, сила A–A, «липкое» вирусное тело, связывающее A-хроматин. Выбрать то, что лучше воспроизводит infected Hi-C (P(s), insulation, saddle).
-* Считать из ансамбля вероятности контакта энхансер–промотор и проверить, даёт ли лучший параметр больший и выпуклый спад для генов с большим входом.
+**Step 0. A direct test without simulations (test 4 from `biological_interpretation.md`).** Cheap, and it needs only the processed matrices at 100 kb and 10 kb, not the fastq files.
 
-**Почему не другие модели:** HiP-HoP требует ATAC/H3K27ac в той же клетке (у нас HS68, а Hi-C NHDF), MiChroM и PRISMR на весь геном слишком тяжелы для курса и мало добавляют к вопросу. Петли на уровне 5 кб из этого Hi-C, скорее всего, не разрешены, поэтому моделируем на 10–25 кб.
+1. For every gene in our model (liftOver hg19 → hg38): the compartment and its ΔE1, Δinsulation around the TSS, and whether the gene falls in a VER or has viral trans contact.
+2. Test whether the penalty grows with viral contact and with compartment weakening after adjusting for the size of the distal input. Do these features explain part of the "input size effect"?
+3. Add these features to the step 11 benchmark. This is the first genuinely new feature we have been missing.
 
-## 5. Ограничения, о которых надо сказать честно
-* Разные клетки (HS68 и NHDF) и разное время (48 ч и 72–96 ч). Наш перенос HS68 → NHDF уже работает (ρ ≈ 0.4), это частично снимает вопрос.
+**Step 1. Polymer model: loop extrusion plus a block copolymer (A/B), polychrom/OpenMM.** On 3 to 5 regions of 5 to 10 Mb containing genes with large and small input (for example FRMD6, RASSF2 and controls).
+
+* Fit to the mock NHDF Hi-C (CTCF barriers from CTCF ChIP in HS68 or from CUT&RUN, A/B from E1).
+* Vary one parameter at a time: cohesin processivity or density, the strength of A–A, a "sticky" viral body that binds A chromatin. Keep whichever best reproduces the infected Hi-C (P(s), insulation, saddle).
+* Compute enhancer–promoter contact probabilities from the ensemble and check whether the best parameter gives a larger and convex drop for genes with a large input.
+
+**Why not other models:** HiP-HoP needs ATAC/H3K27ac in the same cells (ours are HS68 while the Hi-C is NHDF), and MiChroM and PRISMR on the whole genome are too heavy for a course project and add little to the question. Loops at the 5 kb level are probably not resolved in this Hi-C, so we model at 10–25 kb.
+
+## 5. Limitations we should state honestly
+
+* Different cells (HS68 and NHDF) and different times (48 h and 72–96 h). Our HS68 → NHDF transfer already works (ρ ≈ 0.4), which partly settles the question.
 * hg19 ↔ hg38 liftOver.
-* Hi-C даёт среднее по популяции. Вирусные контакты хозяина составляют около 15% вирусных ридов, их может быть мало на ген.
-* Глубина неизвестна до просмотра GEO.
+* Hi-C gives a population average. Host contacts account for about 15% of the viral reads, so there may be few of them per gene.
+* Depth is unknown until we look at GEO.
 
-## 6. Что нужно от Иры
-1. Согласие на порядок: сначала шаг 0, потом шаг 1.
-2. Список обработанных файлов на [GEO GSE284783](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284783) с размерами (или разрешение посмотреть с твоей машины). Тяжёлое ничего не качаю без твоего «да».
+## 6. What I need from Ira
+
+1. Agreement on the order: step 0 first, then step 1.
+2. A list of the processed files in [GEO GSE284783](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284783) with their sizes (or permission to look from your machine). I will not download anything heavy without your go-ahead.

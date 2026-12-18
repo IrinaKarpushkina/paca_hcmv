@@ -8,21 +8,21 @@
 #SBATCH --output=logs/28_viral_load_%j.out
 #SBATCH --error=logs/28_viral_load_%j.err
 #
-# Шаг 8, этап 1 — вариант 3 («артефакт нормировки»).
+# Step 8, stage 1 — option 3 ("normalisation artefact").
 #
-# Важно: bigWig в GEO (GSE254741) выровнены ТОЛЬКО на hg19 и нормированы BPM
-# (deepTools bamCoverage --normalizeUsing BPM). Вирусные риды в hg19 почти не
-# выравниваются и в знаменатель BPM не входят, поэтому полноразмерный пересчёт
-# «hostnorm» не нужен: host-нормировка = BPM / (доля хозяйских ридов среди
-# выровненных на hg19), т. е. константа на библиотеку. Достаточно точно оценить
-# доли ридов — для этого хватает подвыборки.
+# Important: the bigWig files in GEO (GSE254741) are aligned to hg19 ONLY and are
+# BPM-normalised (deepTools bamCoverage --normalizeUsing BPM). Viral reads hardly
+# align to hg19 at all and do not enter the BPM denominator, so a full-scale
+# "hostnorm" recomputation is not needed: host normalisation = BPM / (the fraction
+# of host reads among those aligned to hg19), i.e. a per-library constant. It is
+# enough to estimate the read fractions accurately — a subsample suffices for that.
 #
-# Что делает:
-#   1. гибридный индекс hg19 + HCMV TB40/E-BAC4 (EF999921.1), bowtie2;
-#   2. первые NSPOT спотов каждого рана из SRA (fastq-dump -X);
-#   3. bowtie2 → подсчёт: невыровненные, вирус, chrM, ядерный хозяин (любой MAPQ и q30);
-#   4. таблица qc/viral_fraction.tsv.
-# Запуск (из repo/):  mkdir -p logs && sbatch step08_normalisation/scripts/28_viral_load.sbatch
+# What it does:
+#   1. hybrid index hg19 + HCMV TB40/E-BAC4 (EF999921.1), bowtie2;
+#   2. the first NSPOT spots of each run from SRA (fastq-dump -X);
+#   3. bowtie2 → counting: unaligned, viral, chrM, nuclear host (any MAPQ and q30);
+#   4. the table qc/viral_fraction.tsv.
+# Run (from repo/):  mkdir -p logs && sbatch step08_normalisation/scripts/28_viral_load.sbatch
 set -euo pipefail
 set -o noclobber
 
@@ -36,7 +36,7 @@ NT=${SLURM_CPUS_PER_TASK:-16}
 mkdir -p "$WORK"/{fastq,qc,logs} "$REF"
 L=$WORK/logs
 
-# ---------------------------------------------------------------- 0. окружение
+# ---------------------------------------------------------------- 0. environment
 MM=$ROOT/envs/bin/micromamba
 ENV=$ROOT/envs/align
 export MAMBA_ROOT_PREFIX=$ROOT/envs/mamba_root
@@ -57,7 +57,7 @@ fi
 export PATH="$ENV/bin:$PATH"
 bowtie2 --version | head -1; samtools --version | head -1; fastq-dump --version | tail -2
 
-# ---------------------------------------------------------------- 1. референс
+# ---------------------------------------------------------------- 1. reference
 HG19="$REF/hg19.fa"
 TB40="$REF/TB40E.fa"           # HCMV TB40/E-BAC4, GenBank EF999921.1
 IDX="$REF/hg19_TB40"
@@ -76,9 +76,9 @@ if [ ! -s "${IDX}.1.bt2" ] && [ ! -s "${IDX}.1.bt2l" ]; then
     date; bowtie2-build --threads "$NT" "$REF/hg19_TB40.fa" "$IDX" >| "$L/bowtie2_build.log" 2>&1; date
 fi
 
-# ---------------------------------------------------------------- 2. библиотеки
-# GSM -> SRR сверено по NCBI SRA runinfo 19.10.2026. ATAC — paired 2x151, H3K27ac — single.
-# У GSM8056990 два рана: считаются отдельно, суммируются на этапе 2.
+# ---------------------------------------------------------------- 2. libraries
+# GSM -> SRR checked against the NCBI SRA runinfo on 19.10.2026. ATAC — paired 2x151, H3K27ac — single.
+# GSM8056990 has two runs: they are counted separately and summed at stage 2.
 cat >| "$WORK"/qc/runs.tsv <<'TSV'
 ATAC_UI_rep1	GSM8056975	SRR27811457	PE
 ATAC_UI_rep2	GSM8056976	SRR27811456	PE
@@ -103,7 +103,7 @@ while read -r NAME GSM SRR LAY; do
     else
         IN=(-U "$WORK/fastq/${SRR}.fastq")
     fi
-    # --local: ATAC 2x151 с обрезкой адаптеров по месту; -F 2304 — без вторичных/доп.
+    # --local: ATAC 2x151 with soft-clipping of the adapters in place; -F 2304 — no secondary/supplementary.
     CNT=$(bowtie2 -p "$NT" --local -x "$IDX" "${IN[@]}" 2>| "$L/${SRR}_bt2.log" \
         | samtools view -F 2304 - \
         | awk -v V="$VCHR" -F'\t' '

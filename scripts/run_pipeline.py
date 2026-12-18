@@ -22,7 +22,7 @@ import subprocess
 import sys
 import time
 
-from hcmv.paths import DATA, REPO
+from hcmv.paths import DATA, PAPER_DATA, REPO
 
 CONFIG = REPO / "config" / "pipeline.tsv"
 LOGS = REPO / "logs" / "pipeline"
@@ -72,7 +72,7 @@ def main() -> int:
     LOGS.mkdir(parents=True, exist_ok=True)
     failed, skipped, ran = [], [], []
     for s in todo:
-        cmd = s["command"].replace("{DATA}", str(DATA))
+        cmd = s["command"].replace("{DATA}", str(DATA)).replace("{PAPER_DATA}", str(PAPER_DATA))
         miss = missing_data(s)
         if miss:
             print(f"SKIP  {s['stage']:22s} missing {' '.join(miss)} -> pixi run download -- --only {miss[0]}")

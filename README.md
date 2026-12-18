@@ -49,7 +49,9 @@ a few PNG files and gzipped tables as modified. That only means they were rewrit
 their content. `git checkout -- .` returns everything to the committed state.
 
 Single tasks are `pixi run fig1` ... `fig5`, `table1`, `check` and `core`, and `pixi task list` shows all of
-them. On a Slurm cluster run them through the scheduler, for example `srun -p <cpu partition> -c 2 pixi run reproduce`.
+them. `pixi run journal` rebuilds the step 0 lab journal
+([notebook](step00_paper_reproduction/lab_journal.ipynb), [gallery](step00_paper_reproduction/index.html)) and
+re-checks the checksums of the files delivered with it. On a Slurm cluster run them through the scheduler, for example `srun -p <cpu partition> -c 2 pixi run reproduce`.
 
 ### Going further back, to the raw public data
 
@@ -70,6 +72,31 @@ or single-cell matrices need the `full` environment (Linux only), for example
 `pixi run -e full python step19_viral_contacts/scripts/90_viral.py ...`. A few small tables that our own scripts
 derived early in the project are shipped in [data_snapshot/](data_snapshot/) and `pixi run restore-cache` puts
 them in place.
+
+### Rebuild everything from nothing
+
+If you would rather trust nothing that is committed here, throw it away and build it again:
+
+```bash
+pixi run clean-all        # delete the downloaded data and every table, figure and log the steps wrote
+pixi run download         # fetch the raw data again by accession, checking SHA-256
+pixi run pipeline-list    # the stages that will run, and whether their data is present
+pixi run pipeline         # run them in order, logging to logs/pipeline/
+pixi run check            # compare the result with the numbers printed in the report
+```
+
+`pixi run rebuild` does all of that in one command. Expect hours rather than minutes, and about 45 GB of disk.
+Nothing is lost by cleaning: the data are public and the deleted files are in git, so `git checkout -- .`
+brings the committed versions back.
+
+The stages are listed in [config/pipeline.tsv](config/pipeline.tsv), one line per command, with the data it
+needs and the environment it runs in. They cover steps 15 and 18 to 24, which is the chain that produces
+figures 2 to 5 and most of Table 1 from the raw public data. **Steps 0 to 14 and 16 are not in the pipeline**,
+because they need tools outside the pixi environments or a cluster-sized machine: HOMER for the motif work of
+steps 4 and 5, R with DESeq2 for the NHDF differential expression of step 3, bowtie2 and the SRA toolkit for the
+viral read fraction of step 8, and 64 GB of memory for the single-cell load and the models of steps 13 and 14.
+Each of those steps documents its own commands in its README, and the ones that were run under Slurm keep their
+`.sbatch` files. Their outputs are committed, so the pipeline above can start from them.
 
 ### Hardware
 

@@ -4,15 +4,15 @@ from scipy import stats
 
 df = pd.read_csv('step00_paper_reproduction/tables/TEAD1_regulatory_landscape_and_regression.tsv', sep='\t')
 
-# Отбираем гены с падением TEAD1 (LFC < -0.3)
+# Select the genes with a loss of TEAD1 (LFC < -0.3)
 subset_all = df[df['tead_lfc'] < -0.3].copy()
 
-# СТРАТИФИКАЦИЯ: оставляем ТОЛЬКО гены, у которых реально есть альтернативные энхансеры
+# STRATIFICATION: keep ONLY the genes that actually have alternative enhancers
 subset_hybrid = subset_all[subset_all['n_non_tead_enh'] > 0].copy()
 
-print(f"Всего генов с падением TEAD1: {len(subset_all)}")
-print(f"Из них имеют альтернативные энхансеры (БЕЗ TEAD1): {len(subset_hybrid)}")
-print(f"Исключено генов, завязанных только на TEAD1: {len(subset_all) - len(subset_hybrid)}\n")
+print(f"Total genes with a loss of TEAD1: {len(subset_all)}")
+print(f"Of these, genes with alternative enhancers (WITHOUT TEAD1): {len(subset_hybrid)}")
+print(f"Genes excluded because they depend on TEAD1 alone: {len(subset_all) - len(subset_hybrid)}\n")
 
 def fit_ols(data, x_cols, model_name):
     y = data['log2FoldChange'].values
@@ -33,7 +33,7 @@ def fit_ols(data, x_cols, model_name):
     p_vals = 2 * (1 - stats.t.cdf(np.abs(t_stats), df=dof))
     
     res_df = pd.DataFrame({
-        'Фактор': ['Intercept'] + x_cols,
+        'Factor': ['Intercept'] + x_cols,
         'Beta': beta,
         'Std Error': se_beta,
         't-stat': t_stats,
@@ -43,8 +43,8 @@ def fit_ols(data, x_cols, model_name):
     print(res_df.to_string(index=False))
     print()
 
-# Модель 2: Тестируем честный эффект альтернативных энхансеров среди генов, где они реально присутствуют
-fit_ols(subset_hybrid, ['tead_lfc', 'n_non_tead_enh'], "МОДЕЛЬ 2: Только гены с альтернативными энхансерами")
+# Model 2: test the unbiased effect of the alternative enhancers among the genes where they are actually present
+fit_ols(subset_hybrid, ['tead_lfc', 'n_non_tead_enh'], "MODEL 2: Only genes with alternative enhancers")
 
-# Модель 3: Добавляем учет суммарной потери TEAD1 внутри гибридной группы
-fit_ols(subset_hybrid, ['tead_lfc', 'n_non_tead_enh', 'sum_enh_tead_lfc'], "МОДЕЛЬ 3: Полная модель для гибридных генов")
+# Model 3: add the total loss of TEAD1 within the hybrid group
+fit_ols(subset_hybrid, ['tead_lfc', 'n_non_tead_enh', 'sum_enh_tead_lfc'], "MODEL 3: Full model for the hybrid genes")

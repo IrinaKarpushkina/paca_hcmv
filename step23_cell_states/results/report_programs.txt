@@ -4,45 +4,45 @@ Hallmark sets: 50
 
 1. programs on the load axis (median log2 response; all genes at load 5: +0.196)
    the ten that fall most at load 5:
-                                      n_genes  median_elements  свидетели  нагрузка 1  нагрузка 3  нагрузка 5
-   program                                                                                                   
-   EPITHELIAL_MESENCHYMAL_TRANSITION      134              7.0     -0.045       0.044      -0.522      -1.159
-   UV_RESPONSE_DN                          82              8.0     -0.123      -0.138      -0.504      -0.451
-   KRAS_SIGNALING_UP                       46              7.0      0.117       0.155      -0.040      -0.374
-   ANGIOGENESIS                            16              8.0      0.008       0.264      -0.142      -0.362
-   COAGULATION                             45              6.0      0.152       0.402      -0.027      -0.340
-   APICAL_JUNCTION                         77              5.0     -0.226      -0.224      -0.254      -0.322
-   G2M_CHECKPOINT                         119              4.0     -0.331      -0.527      -0.283      -0.271
-   E2F_TARGETS                            122              4.0     -0.316      -0.540      -0.151      -0.239
-   INFLAMMATORY_RESPONSE                   51              6.0      0.057       0.201       0.032      -0.216
-   IL2_STAT5_SIGNALING                     71              5.0      0.035       0.078      -0.124      -0.160
+                                      n_genes  median_elements  bystanders  load 1  load 3  load 5
+   program                                                                                        
+   EPITHELIAL_MESENCHYMAL_TRANSITION      134              7.0      -0.045   0.044  -0.522  -1.159
+   UV_RESPONSE_DN                          82              8.0      -0.123  -0.138  -0.504  -0.451
+   KRAS_SIGNALING_UP                       46              7.0       0.117   0.155  -0.040  -0.374
+   ANGIOGENESIS                            16              8.0       0.008   0.264  -0.142  -0.362
+   COAGULATION                             45              6.0       0.152   0.402  -0.027  -0.340
+   APICAL_JUNCTION                         77              5.0      -0.226  -0.224  -0.254  -0.322
+   G2M_CHECKPOINT                         119              4.0      -0.331  -0.527  -0.283  -0.271
+   E2F_TARGETS                            122              4.0      -0.316  -0.540  -0.151  -0.239
+   INFLAMMATORY_RESPONSE                   51              6.0       0.057   0.201   0.032  -0.216
+   IL2_STAT5_SIGNALING                     71              5.0       0.035   0.078  -0.124  -0.160
    the five that fall least / rise:
-                              n_genes  median_elements  свидетели  нагрузка 1  нагрузка 3  нагрузка 5
-   program                                                                                           
-   MYC_TARGETS_V2                  27              3.0     -0.057      -0.087       0.370       0.477
-   OXIDATIVE_PHOSPHORYLATION      118              3.0      0.099       0.129       0.422       0.483
-   CHOLESTEROL_HOMEOSTASIS         30              5.0      0.059       0.015       0.144       0.489
-   UV_RESPONSE_UP                  64              4.0      0.006       0.098       0.334       0.492
-   INTERFERON_ALPHA_RESPONSE       32              2.0      2.008       2.091       0.883       0.505
+                              n_genes  median_elements  bystanders  load 1  load 3  load 5
+   program                                                                                
+   MYC_TARGETS_V2                  27              3.0      -0.057  -0.087   0.370   0.477
+   OXIDATIVE_PHOSPHORYLATION      118              3.0       0.099   0.129   0.422   0.483
+   CHOLESTEROL_HOMEOSTASIS         30              5.0       0.059   0.015   0.144   0.489
+   UV_RESPONSE_UP                  64              4.0       0.006   0.098   0.334   0.492
+   INTERFERON_ALPHA_RESPONSE       32              2.0       2.008   2.091   0.883   0.505
 
 2. do the programs that fall have bigger landscapes?
    Spearman(median elements, response at load 5) = -0.521 over 45 programs
    five programs with the largest landscapes:
-                                      n_genes  median_elements  нагрузка 5
-   program                                                                
-   ANGIOGENESIS                            16              8.0       -0.36
-   UV_RESPONSE_DN                          82              8.0       -0.45
-   EPITHELIAL_MESENCHYMAL_TRANSITION      134              7.0       -1.16
-   KRAS_SIGNALING_UP                       46              7.0       -0.37
-   TNFA_SIGNALING_VIA_NFKB                 82              7.0       -0.07
+                                      n_genes  median_elements  load 5
+   program                                                            
+   ANGIOGENESIS                            16              8.0   -0.36
+   UV_RESPONSE_DN                          82              8.0   -0.45
+   EPITHELIAL_MESENCHYMAL_TRANSITION      134              7.0   -1.16
+   KRAS_SIGNALING_UP                       46              7.0   -0.37
+   TNFA_SIGNALING_VIA_NFKB                 82              7.0   -0.07
    five with the smallest:
-                              n_genes  median_elements  нагрузка 5
-   program                                                        
-   INTERFERON_ALPHA_RESPONSE       32              2.0        0.51
-   IL6_JAK_STAT3_SIGNALING         27              3.0        0.16
-   PI3K_AKT_MTOR_SIGNALING         59              3.0        0.19
-   DNA_REPAIR                      86              3.0        0.15
-   MYC_TARGETS_V2                  27              3.0        0.48
+                              n_genes  median_elements  load 5
+   program                                                    
+   INTERFERON_ALPHA_RESPONSE       32              2.0    0.51
+   IL6_JAK_STAT3_SIGNALING         27              3.0    0.16
+   PI3K_AKT_MTOR_SIGNALING         59              3.0    0.19
+   DNA_REPAIR                      86              3.0    0.15
+   MYC_TARGETS_V2                  27              3.0    0.48
 
 3. fibroblast-identity program (UV_RESPONSE_DN + EPITHELIAL_MESENCHYMAL_TRANSITION + TGF_BETA_SIGNALING + ANGIOGENESIS): 240 genes of 5166
    penalty table columns: ['group', 'cells', 'n_genes', 'beta_size', 'lo', 'hi', 'p', 'vf_median', 'late_frac', 'stage', 'median_response']

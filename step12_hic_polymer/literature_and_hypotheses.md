@@ -1,55 +1,58 @@
-# Перестройки хроматина при вирусной инфекции: литература и гипотезы для нас
+# Chromatin remodelling in viral infection: literature and hypotheses for our case
 
-*4 ноября 2026. Источники найдены через PubMed. Ничего не запускалось.*
+*4 November 2026. Sources found through PubMed. Nothing was run.*
 
-## 0. Что такое «штраф за большой дистальный вход»
+## 0. What "the penalty for a large distal input" means
 
-При одинаковой потере TEAD1 гены, у которых больше дистальных энхансеров (или больше суммарный контакт HiChIP с ними в mock), падают по РНК сильнее. Число энхансеров и суммарный контакт линейно не разделяются, поэтому мы говорим «размер дистального входа», а не «число энхансеров». Зависимость выпуклая: штраф резко растёт только у генов с самым большим числом частных (не общих с другими генами) энхансеров.
+At an equal loss of TEAD1, genes with more distal enhancers (or with a larger summed HiChIP contact to them in mock) lose more RNA. The number of enhancers and the summed contact cannot be separated linearly, which is why we speak of the size of the distal input rather than the number of enhancers. The dependence is convex: the penalty rises sharply only for the genes with the largest number of private enhancers, that is, enhancers not shared with other genes.
 
-## 1. Что мы реально знаем и чего не знаем
+## 1. What we actually know and what we do not
 
-**Наблюдение:** гены нашей группы падают, и падение растёт с размером дистального входа. Состав по TEAD1 значения не имеет.
+**Observation:** the genes in our group fall, and the fall grows with the size of the distal input. The TEAD1 composition makes no difference.
 
-**Возможные объяснения бывают двух классов:**
-* **Архитектурное.** Контакты энхансер–промотор теряются (слабее loop extrusion, слабее A-компартменты). Тогда гены, которые зависят от многих дальних контактов, теряют больше.
-* **Биохимическое.** Контакты сохраняются, но каждый энхансер «выдаёт» меньше: не хватает коактиваторов, Pol II, BRD4/Mediator (их забирает вирус или они уходят на вирусные гены).
+**The possible explanations come in two classes:**
 
-Полимерная модель проверяет только первый класс. **Гипотезы «вирус снимает когезин» у нас пока нет, и в HCMV её никто прямо не проверял.** Rosencrance & Walsh когезин не измеряли. Идея про когезин пришла по аналогии с другими вирусами (раздел 2).
+* **Architectural.** Enhancer–promoter contacts are lost (weaker loop extrusion, weaker A compartments). Genes that depend on many long-range contacts then lose more.
+* **Biochemical.** The contacts survive, but each enhancer delivers less: there are not enough coactivators, Pol II, BRD4/Mediator (the virus takes them, or they go to viral genes).
 
-### Что можно обоснованно взять из Rosencrance & Walsh 2025 ([DOI](https://doi.org/10.1038/s41467-025-62921-5))
-1. Ослабление компартментов: A–A и B–B контактов меньше, A–B больше. Флипов мало, меняется сила.
-2. Падение изоляции TAD, сильнее в A. 1799 значимо перестроенных TAD, больше всего в A1/A2.
-3. Подавленные гены и закрывающиеся пики TEAD1/CTCF (наши HS68) находятся в A2 с перестроенными TAD.
-4. Транскрипционный read-in и read-through (ARTDeco): инфекция нарушает терминацию.
-5. Вирусные геномы контактируют с хозяином в A2/A3 (VER).
-6. Изменение экспрессии слабо связано с флипами и умеренно с силой компартментов.
+The polymer model tests only the first class. **We do not yet have a hypothesis that the virus strips cohesin, and nobody has tested it directly in HCMV.** Rosencrance & Walsh did not measure cohesin. The cohesin idea comes by analogy with other viruses (section 2).
 
-Чего в статье нет: когезина, Pol II и контактов на уровне отдельных энхансеров.
+### What can reasonably be taken from Rosencrance & Walsh 2025 ([DOI](https://doi.org/10.1038/s41467-025-62921-5))
 
-## 2. Что известно по другим вирусам
+1. Compartments weaken: fewer A–A and B–B contacts, more A–B. Few flips; it is the strength that changes.
+2. TAD insulation drops, more so in A. 1799 significantly rearranged TADs, most of them in A1/A2.
+3. Repressed genes and closing TEAD1/CTCF peaks (our HS68 data) sit in A2 with rearranged TADs.
+4. Transcriptional read-in and read-through (ARTDeco): infection disrupts termination.
+5. Viral genomes contact the host in A2/A3 (VER).
+6. Changes in expression are weakly related to flips and moderately related to compartment strength.
 
-| Вирус | Что нашли | Механизм | Как относится к нам |
+What the paper does not have: cohesin, Pol II, and contacts at the level of individual enhancers.
+
+## 2. What is known for other viruses
+
+| Virus | What was found | Mechanism | How it relates to us |
 |---|---|---|---|
-| Грипп A (Heinz et al. 2018, *Cell*, [DOI](https://doi.org/10.1016/j.cell.2018.07.047)) | Белок NS1 блокирует терминацию, read-through идёт на сотни кб | Элонгирующая Pol II сдвигает когезин с сайтов CTCF, локус деконденсируется. Это прямо показано | В HCMV тоже есть read-in/read-through (Rosencrance). Можно проверить на нашем NHDF TT-seq |
-| SARS-CoV-2 (Wang et al. 2023, *Nat Microbiol*, [DOI](https://doi.org/10.1038/s41564-023-01344-8)) | Ослабление A, смешение A–B, меньше контактов внутри TAD, меньше H3K27ac | Когезин уходит из внутренних областей TAD, то есть нарушен loop extrusion (ChIP когезина) | Сигнатура почти как у HCMV. Это самая близкая аналогия |
-| SARS-CoV-2, полимерная модель (Chiariello et al. 2024, *Nat Commun*, [DOI](https://doi.org/10.1038/s41467-024-48370-6); Fontana et al. 2025, *J Chem Phys*, [DOI](https://doi.org/10.1063/5.0243454)) | Hi-C после инфекции воспроизводится, если ослабить притяжение A–A и снизить активность loop extrusion | Контакты ген–энхансер становятся более изменчивыми между клетками («потеря структурной специфичности») | **Готовый шаблон для нашего шага 1.** Те же два параметра, тот же тип данных |
-| HSV-1 (González-Almela et al. 2025, *Nat Commun*, [DOI](https://doi.org/10.1038/s41467-025-60534-6)) | Хроматин хозяина сильно конденсируется, TAD и петли перестраиваются, A/B сохраняются | Вирус забирает Pol II и TOP1. Когезин связан с вирусными геномами | Механизм через перехват ресурса. Ближе к нашей «модели конкуренции за коактиваторы» |
-| EBV в карциноме носоглотки (2025, *Nat Commun*, [DOI](https://doi.org/10.1038/s41467-025-61597-1)) | Контакты вирус–хозяин перестраивают петли и компартменты | «Enhancer infestation» в местах контакта | Локальный эффект вблизи вирусных геномов, похоже на VER у HCMV |
+| Influenza A (Heinz et al. 2018, *Cell*, [DOI](https://doi.org/10.1016/j.cell.2018.07.047)) | The NS1 protein blocks termination, and read-through runs for hundreds of kb | Elongating Pol II pushes cohesin off CTCF sites and the locus decondenses. This is shown directly | HCMV also has read-in/read-through (Rosencrance). We can test it on our NHDF TT-seq |
+| SARS-CoV-2 (Wang et al. 2023, *Nat Microbiol*, [DOI](https://doi.org/10.1038/s41564-023-01344-8)) | A weakens, A and B mix, fewer contacts inside TADs, less H3K27ac | Cohesin leaves the interiors of TADs, so loop extrusion is disrupted (cohesin ChIP) | Almost the same signature as HCMV. This is the closest analogy |
+| SARS-CoV-2, polymer model (Chiariello et al. 2024, *Nat Commun*, [DOI](https://doi.org/10.1038/s41467-024-48370-6); Fontana et al. 2025, *J Chem Phys*, [DOI](https://doi.org/10.1063/5.0243454)) | Hi-C after infection is reproduced by weakening A–A attraction and lowering loop extrusion activity | Gene–enhancer contacts become more variable between cells ("loss of structural specificity") | **A ready template for our step 1.** The same two parameters and the same type of data |
+| HSV-1 (González-Almela et al. 2025, *Nat Commun*, [DOI](https://doi.org/10.1038/s41467-025-60534-6)) | Host chromatin condenses strongly, TADs and loops are rearranged, A/B are preserved | The virus takes Pol II and TOP1. Cohesin is bound to viral genomes | A mechanism of resource hijacking. Closer to our model of competition for coactivators |
+| EBV in nasopharyngeal carcinoma (2025, *Nat Commun*, [DOI](https://doi.org/10.1038/s41467-025-61597-1)) | Virus–host contacts rearrange loops and compartments | "Enhancer infestation" at the contact sites | A local effect near viral genomes, much like VER in HCMV |
 
-**Вывод:** у РНК- и ДНК-вирусов повторяется одна картина: A ослабевает, контакты внутри TAD теряются, когезин или Pol II перераспределяются. Механизмов три: read-through сдвигает когезин, вирус перехватывает Pol II/TOP1/когезин, вирусные геномы контактируют с хозяином локально. Для HCMV есть только Hi-C-описание без механизма.
+**Conclusion:** the same picture repeats across RNA and DNA viruses: A weakens, contacts inside TADs are lost, and cohesin or Pol II is redistributed. Three mechanisms are on offer: read-through displaces cohesin, the virus hijacks Pol II/TOP1/cohesin, and viral genomes contact the host locally. For HCMV there is only a Hi-C description with no mechanism.
 
-## 3. Гипотезы и как проверить каждую
+## 3. The hypotheses and how to test each one
 
-| # | Гипотеза | Что предсказывает для нашего штрафа | Проверка | Данные |
+| # | Hypothesis | What it predicts for our penalty | Test | Data |
 |---|---|---|---|---|
-| A | **Ослабление loop extrusion** (как SARS-CoV-2) | Потеря контакта растёт с расстоянием энхансер–промотор. Штраф зависит от **дальности** энхансеров, а не только от их числа | (1) Есть ли в HS68 эффект расстояния до энхансера сверх их числа? (2) Сдвиг P(s) на 50 кб – 1 Мб и потеря контактов внутри TAD в Hi-C NHDF. (3) Полимерная модель: снижаем extrusion, смотрим контакты E–P | (1) есть; (2), (3) GSE284783 |
-| B | **Read-through сдвигает когезин** (как грипп) | Сильнее падают гены, рядом с которыми или внутри которых идёт read-through; падение контакта сосредоточено там | Найти read-through в NHDF TT-seq (ARTDeco или окна за 3'-концом) и проверить связь со штрафом и с Δизоляцией | TT-seq есть, Hi-C GSE284783 |
-| C | **Ослабление A–A** (компартменты) | Сильнее падают гены в A2 с самым большим падением E1; большой вход совпадает с сильными A-доменами | ΔE1 и подкомпартмент на ген против штрафа с поправкой на размер входа | GSE284783 (100 кб) |
-| D | **Перехват ресурса вирусом** (Pol II, коактиваторы; как HSV-1) | Глобальное падение, не зависящее от расстояния. Штраф выпуклый из-за насыщения. Возможно сильнее рядом с вирусными геномами | Контакт с вирусом (VER) против штрафа. Независимость штрафа от расстояния (против гипотезы A). Модель конкуренции за ресурс | GSE284783 (вирусный трек); модель без Hi-C |
+| A | **Weaker loop extrusion** (as in SARS-CoV-2) | The loss of contact grows with enhancer–promoter distance. The penalty depends on **how far away** the enhancers are, not only on how many there are | (1) Is there an effect of distance to the enhancer in HS68 over and above their number? (2) A shift of P(s) between 50 kb and 1 Mb and loss of contacts inside TADs in NHDF Hi-C. (3) Polymer model: lower extrusion and look at E–P contacts | (1) available; (2), (3) GSE284783 |
+| B | **Read-through displaces cohesin** (as in influenza) | Genes with read-through next to them or running through them fall more, and the loss of contact is concentrated there | Find read-through in NHDF TT-seq (ARTDeco or windows past the 3' end) and test its relation to the penalty and to Δinsulation | TT-seq available, Hi-C GSE284783 |
+| C | **Weaker A–A** (compartments) | Genes in A2 with the largest drop in E1 fall more; a large input coincides with strong A domains | ΔE1 and subcompartment per gene against the penalty, adjusted for input size | GSE284783 (100 kb) |
+| D | **The virus hijacks the resource** (Pol II, coactivators; as in HSV-1) | A global drop that does not depend on distance. The penalty is convex because of saturation. Possibly stronger next to viral genomes | Contact with the virus (VER) against the penalty. Independence of the penalty from distance (against hypothesis A). A model of competition for a resource | GSE284783 (viral track); a model without Hi-C |
 
-A и D различаются одним тестом, который можно сделать на имеющихся данных: **зависит ли штраф от расстояния до энхансеров при одинаковом их числе.** Если да, это довод за архитектурное объяснение и полимерную модель. Если нет, архитектура вторична, и полимерная модель даст в основном иллюстрацию.
+A and D are separated by a single test that can be done on the data we already have: **does the penalty depend on the distance to the enhancers at an equal number of them?** If it does, that argues for the architectural explanation and for the polymer model. If it does not, architecture is secondary and the polymer model will mostly serve as an illustration.
 
-## 4. Предлагаемый порядок
-1. Тест на расстояние (A против D) на имеющихся данных HS68. Это дёшево, нужно только твоё «да».
-2. Признаки из Hi-C NHDF (C, D, часть A) и read-through из TT-seq (B) как новые признаки в бенчмарке шага 11. Нужны только обработанные матрицы GSE284783.
-3. Полимерная модель по шаблону Chiariello 2024 (A–A и extrusion как две ручки) на 3–5 регионах, если шаги 1–2 указывают на архитектуру.
+## 4. Proposed order
+
+1. The distance test (A against D) on the HS68 data we already have. It is cheap and only needs your go-ahead.
+2. Features from NHDF Hi-C (C, D, part of A) and read-through from TT-seq (B) as new features in the step 11 benchmark. Only the processed GSE284783 matrices are needed.
+3. A polymer model following the Chiariello 2024 template (A–A and extrusion as the two knobs) on 3 to 5 regions, if steps 1 and 2 point to architecture.

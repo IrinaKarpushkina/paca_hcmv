@@ -92,6 +92,7 @@ download-paper = { cmd = "python step00_paper_reproduction/scripts/download_geo_
 verify = { cmd = "python -m hcmv.data verify", description = "Re-check downloaded files against the SHA-256 sums" }
 restore-cache = { cmd = "python scripts/restore_cache.py", description = "Put the small derived caches shipped in data_snapshot/ into the data folder" }
 
+journal = { cmd = "python step00_paper_reproduction/scripts/prepare_delivery.py && python step00_paper_reproduction/scripts/build_lab_journal.py && python step00_paper_reproduction/scripts/validate_delivery.py", description = "Rebuild the step 0 lab journal (registry, notebook, HTML gallery) and validate the delivered files" }
 compile-check = { cmd = "python -m compileall -q src scripts step00_first_regression step00_paper_reproduction step01_distal_landscape step02_buffering_model step03_nhdf_external step04_nontead1_elements step05_ebox_program step06_h1_explain step07_h1_mechanism step08_normalisation step09_contact_vs_mark step10_alternatives step11_nonlinear step12_hic_polymer step13_flexible_models step14_sequence_models step15_single_cell step16_coactivator_competition step17_gene_groups step18_infection_stage step19_viral_contacts step20_bystanders step21_promoter_motifs step22_other_factors step23_cell_states step24_mechanism_tests reports", description = "Every script at least compiles" }
 
 # --- recompute the main model from the step 1/2/6 tables + shipped caches (minutes, no download) ---
