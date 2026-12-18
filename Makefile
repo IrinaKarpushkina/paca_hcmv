@@ -1,4 +1,6 @@
-# A few shortcuts for setting the project up. Run them from the repository root.
+# A few shortcuts for setting the project up with conda, kept for people who do not want pixi.
+# The supported route is `pixi run reproduce` (see the README); these targets only install the
+# environment and fetch data, they do not run the analysis.
 #
 #   make env          create the conda environment (once)
 #   make data         download everything the analysis reads, about 41 GB in total
@@ -36,4 +38,4 @@ verify:
 	$(PYTHON) step00_paper_reproduction/scripts/download_non_geo.py --verify-only
 
 check:
-	$(PYTHON) -m compileall -q src step*/scripts reports
+	$(PYTHON) -m compileall -q src step*/scripts

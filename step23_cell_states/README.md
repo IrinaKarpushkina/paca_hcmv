@@ -1,170 +1,174 @@
-# Шаг 23. Предопределённые программы экспрессии по состояниям клеток (06.12.2026)
+# Step 23. Predefined expression programs across cell states
 
-**Зачем.** Это последний несделанный пункт исходного плана (Project Roadmap, шаг 7: «Analyse HFF single-cell
-data with Scanpy and AUCell to compare predefined expression programs across cell states and time points»).
-Шаги 15, 18 и 20 ось состояний клеток построили, но скорили на ней всегда одно и то же — штраф за размер
-ландшафта и интерфероновый счёт. **Сами программы ни разу не считались.** Плюс Ира спросила прямо: рушится
-ли программа идентичности фибробласта, и не уходят ли клетки в стволовое состояние.
+Done on 6 December 2026.
 
-Считалось **локально**, на машине Иры (DANA была недоступна), в venv со стандартным стеком; вход — таблицы
-шага 18, которые уже лежат на диске. Скрипты `scripts/130_programs.py` и `131_fig.py`.
+## Why
 
-## Схема
+This is the last unfinished item of the original plan (Project Roadmap, step 7: "Analyse HFF single-cell data with
+Scanpy and AUCell to compare predefined expression programs across cell states and time points"). Steps 15, 18 and 20
+built the cell state axis, but they always scored the same two quantities along it, the landscape size penalty and
+the interferon score. **The programs themselves were never computed.** Irina also asked directly whether the
+fibroblast identity program collapses and whether the cells move into a stem like state.
 
-Вход — `step18_infection_stage/results/gene_responses_by_stage.tsv.gz`: для каждого из 5 166 генов и каждой
-из 16 групп клеток лежит `r_<группа> = log2(CPM группы / CPM референса)`. Группы — свидетели и
-5 бинов вирусной нагрузки × 3 терциля стадии (IE-доминантные «early», «mid», поздние «late»).
-Программы — Hallmark v7.0 (50 наборов, 45 с ≥ 15 генами в анализе). Счёт программы в группе = **медиана
-ответа её генов**; ось нагрузки получена усреднением трёх терцилей стадии внутри бина.
+It was computed **locally**, on Irina's machine, because DANA was unavailable, in a venv with the standard stack. The
+input is the step 18 tables, which are already on disk. The scripts are `scripts/130_programs.py` and
+`scripts/131_fig.py`.
 
-**Отличие от плана:** AUCell и Scanpy не использованы. AUCell ранжирует гены **внутри клетки** и даёт счёт
-на каждую клетку; здесь счёт считается на группу клеток по уже агрегированным ответам. Содержательно
-это отвечает на тот же вопрос, но без распределения по клеткам и без статистики по клеткам.
+## Setup
 
-## Результат 1. Падают программы идентичности, растут метаболические
+The input is `step18_infection_stage/results/gene_responses_by_stage.tsv.gz`: for each of the 5 166 genes and each of
+the 16 cell groups it holds `r_<group> = log2(group CPM / reference CPM)`. The groups are the bystanders plus 5 viral
+load bins × 3 stage terciles (IE dominant "early", "mid", and late). The programs are Hallmark v7.0 (50 sets, 45 of
+them with ≥ 15 genes in the analysis). The score of a program in a group is the **median response of its genes**, and
+the load axis is obtained by averaging the three stage terciles inside a bin.
 
-Все числа — медианный log2 ответ относительно референса. Для масштаба: **все гены вместе при нагрузке 5
-дают +0,196** (общая нормировка на хозяйские UMI поднимает медиану, потому что вирусная РНК вытесняет
-хозяйскую неравномерно).
+**Deviation from the plan:** AUCell and Scanpy were not used. AUCell ranks genes **within a cell** and gives a score
+per cell; here the score is computed per group of cells from responses that are already aggregated. In substance this
+answers the same question, but without a distribution over cells and without statistics over cells.
 
-| программа | генов | медианно элементов | свидетели | нагрузка 1 | нагрузка 3 | нагрузка 5 |
+## Result 1. Identity programs fall, metabolic ones rise
+
+All numbers are the median log2 response relative to the reference. For scale: **all genes together give +0.196 at
+load 5** (normalising on host UMI raises the median overall, because viral RNA displaces host RNA unevenly).
+
+| Program | Genes | Median elements | Bystanders | Load 1 | Load 3 | Load 5 |
 |---|---|---|---|---|---|---|
-| **Epithelial Mesenchymal Transition** | 134 | 7 | −0,045 | +0,044 | −0,522 | **−1,159** |
-| **UV Response Dn** | 82 | 8 | −0,123 | −0,138 | −0,504 | **−0,451** |
-| KRAS Signaling Up | 46 | 7 | +0,117 | +0,155 | −0,040 | −0,374 |
-| **Angiogenesis** | 16 | 8 | +0,008 | +0,264 | −0,142 | −0,362 |
-| Coagulation | 45 | 6 | +0,152 | +0,402 | −0,027 | −0,340 |
-| Apical Junction | 77 | 5 | −0,226 | −0,224 | −0,254 | −0,322 |
-| G2M Checkpoint | 119 | 4 | −0,331 | −0,527 | −0,283 | −0,271 |
-| E2F Targets | 122 | 4 | −0,316 | −0,540 | −0,151 | −0,239 |
+| **Epithelial Mesenchymal Transition** | 134 | 7 | −0.045 | +0.044 | −0.522 | **−1.159** |
+| **UV Response Dn** | 82 | 8 | −0.123 | −0.138 | −0.504 | **−0.451** |
+| KRAS Signaling Up | 46 | 7 | +0.117 | +0.155 | −0.040 | −0.374 |
+| **Angiogenesis** | 16 | 8 | +0.008 | +0.264 | −0.142 | −0.362 |
+| Coagulation | 45 | 6 | +0.152 | +0.402 | −0.027 | −0.340 |
+| Apical Junction | 77 | 5 | −0.226 | −0.224 | −0.254 | −0.322 |
+| G2M Checkpoint | 119 | 4 | −0.331 | −0.527 | −0.283 | −0.271 |
+| E2F Targets | 122 | 4 | −0.316 | −0.540 | −0.151 | −0.239 |
 | … | | | | | | |
-| Oxidative Phosphorylation | 118 | 3 | +0,099 | +0,129 | +0,422 | **+0,483** |
-| Myc Targets V2 | 27 | 3 | −0,057 | −0,087 | +0,370 | +0,477 |
-| Interferon α Response | 32 | 2 | **+2,008** | +2,091 | +0,883 | +0,505 |
+| Oxidative Phosphorylation | 118 | 3 | +0.099 | +0.129 | +0.422 | **+0.483** |
+| Myc Targets V2 | 27 | 3 | −0.057 | −0.087 | +0.370 | +0.477 |
+| Interferon α Response | 32 | 2 | **+2.008** | +2.091 | +0.883 | +0.505 |
 
-**Это ровно список шага 17, воспроизведённый на других данных и другим способом.** Там
-`Q4_vulnerable` обогащался UV Response Dn (FDR 1,9·10⁻¹²), EMT (2,2·10⁻¹¹), ангиогенезом и миграцией —
-по остаткам регрессии на bulk HS68. Здесь то же самое выпадает из прямого скоринга 45 программ
-в одноклеточных HFF, без всякой регрессии. Два независимых пути к одному списку.
+**This is exactly the step 17 list, reproduced on other data and by another route.** There `Q4_vulnerable` was
+enriched for UV Response Dn (FDR 1.9·10⁻¹²), EMT (2.2·10⁻¹¹), angiogenesis and migration, computed from the
+residuals of a regression on bulk HS68. Here the same set falls out of directly scoring 45 programs in single cell
+HFF, with no regression at all. Two independent routes lead to one list.
 
-Интерфероновая программа ведёт себя как положено и подтверждает шаг 20 с другой стороны: **+2,0 у
-свидетелей**, падает до +0,5 при высокой нагрузке — HCMV глушит интерферон в заражённой клетке,
-но не мешает соседям.
+The interferon program behaves as it should and confirms step 20 from another side: **+2.0 in bystanders**, falling
+to +0.5 at high load. HCMV silences interferon in the cell it has infected but does not stop the neighbours.
 
-## Результат 2. Главное: программа с большим ландшафтом падает сильнее
+## Result 2. The main point: a program with a bigger landscape falls more
 
-Для каждой программы посчитано медианное число дистальных элементов у её генов.
+For each program we computed the median number of distal elements of its genes.
 
-**Spearman(медианное число элементов, ответ при нагрузке 5) = −0,52 по 45 программам.**
+**Spearman(median number of elements, response at load 5) = −0.52 across the 45 programs.**
 
-| пять программ с самым большим ландшафтом | элементов | ответ |
+| Five programs with the biggest landscape | Elements | Response |
 |---|---|---|
-| Angiogenesis | 8 | −0,36 |
-| UV Response Dn | 8 | −0,45 |
-| Epithelial Mesenchymal Transition | 7 | −1,16 |
-| Kras Signaling Up | 7 | −0,37 |
-| **Tnfa Signaling via NF-κB** | **7** | **−0,07** |
+| Angiogenesis | 8 | −0.36 |
+| UV Response Dn | 8 | −0.45 |
+| Epithelial Mesenchymal Transition | 7 | −1.16 |
+| Kras Signaling Up | 7 | −0.37 |
+| **Tnfa Signaling via NF-κB** | **7** | **−0.07** |
 
-| пять с самым маленьким | элементов | ответ |
+| Five with the smallest | Elements | Response |
 |---|---|---|
-| Interferon α Response | 2 | +0,51 |
-| Il6 Jak Stat3 | 3 | +0,16 |
-| Pi3k Akt Mtor | 3 | +0,19 |
-| Dna Repair | 3 | +0,15 |
-| Myc Targets V2 | 3 | +0,48 |
+| Interferon α Response | 2 | +0.51 |
+| Il6 Jak Stat3 | 3 | +0.16 |
+| Pi3k Akt Mtor | 3 | +0.19 |
+| Dna Repair | 3 | +0.15 |
+| Myc Targets V2 | 3 | +0.48 |
 
-Это **перенос главного результата проекта с уровня гена на уровень функциональной программы**.
-До сих пор «штраф за размер ландшафта» был коэффициентом в регрессии по генам; здесь видно, что он
-организует и клеточную физиологию: программы, которые держатся на многих энхансерах, — это программы
-идентичности, и именно они падают.
+This **carries the project's main result from the level of a gene to the level of a functional program**. Until now
+the landscape size penalty was a coefficient in a regression over genes; here it is visible that it also organises
+cell physiology. The programs that rest on many enhancers are the identity programs, and those are the ones that
+fall.
 
-И внутри этой же таблицы сидит независимое подтверждение шага 17: **TNF-α/NF-κB имеет такой же большой
-ландшафт (7 элементов), как EMT, но не падает вовсе (−0,07).** Шаг 17 нашёл NF-κB единственной устойчивой
-категорией при большом ландшафте, шаг 21 объяснил это самостартующим промотором. Здесь это видно прямо:
-при равном размере ландшафта судьба программы расходится в 16 раз.
+The same table also contains an independent confirmation of step 17: **TNF-α/NF-κB has just as big a landscape
+(7 elements) as EMT, but it does not fall at all (−0.07).** Step 17 found NF-κB to be the only resistant category at
+a big landscape, and step 21 explained it by a self starting promoter. Here it can be seen directly: at the same
+landscape size the fate of a program differs by a factor of 16.
 
-## Результат 3. Идентичность рушится рано и продолжает падать после того, как штраф насыщается
+## Result 3. Identity collapses early and keeps falling after the penalty saturates
 
-Сравнение программы идентичности (UV Response Dn + EMT + TGF-β + Angiogenesis, 240 генов) с штрафом
-по тем же 15 группам (`results/identity_vs_penalty.tsv`):
+The identity program (UV Response Dn + EMT + TGF-β + Angiogenesis, 240 genes) compared with the penalty across the
+same 15 groups (`results/identity_vs_penalty.tsv`):
 
-| группа | идентичность | все гены | идентичность сверх всех | штраф β ln(1+n) |
+| Group | Identity | All genes | Identity over all genes | Penalty β ln(1+n) |
 |---|---|---|---|---|
-| load1_early | −0,088 | +0,038 | −0,126 | −0,053 |
-| load2_early | −0,370 | −0,007 | **−0,364** | −0,146 |
-| load3_mid | −0,474 | +0,222 | −0,696 | −0,133 |
-| load4_late | −0,384 | +0,284 | −0,668 | −0,115 |
-| load5_late | −0,710 | +0,099 | **−0,809** | −0,090 |
+| load1_early | −0.088 | +0.038 | −0.126 | −0.053 |
+| load2_early | −0.370 | −0.007 | **−0.364** | −0.146 |
+| load3_mid | −0.474 | +0.222 | −0.696 | −0.133 |
+| load4_late | −0.384 | +0.284 | −0.668 | −0.115 |
+| load5_late | −0.710 | +0.099 | **−0.809** | −0.090 |
 
-Две вещи:
+Two things stand out.
 
-1. **Идентичность обваливается на том же шаге, что и штраф** — между бином 1 и бином 2, где штраф
-   скачком идёт с −0,053 до −0,146. И так же, как штраф, она уже полна в **IE-доминантных** клетках:
-   при нагрузке 2 идентичность у «early» −0,370, тогда как все гены стоят на −0,007. То есть обе вещи
-   включаются до репликации вирусной ДНК (шаг 18).
-2. **Но дальше они расходятся.** Штраф насыщается и даже слабеет к нагрузке 5 (−0,090), а идентичность
-   продолжает падать (−0,710). Spearman между ними по 15 группам всего **+0,26**. Значит это не одно
-   явление: штраф за ландшафт — механизм на ранней стадии, а дальше к нему добавляется что-то ещё
-   (прямое подавление, арест клеточного цикла, истощение клетки).
+1. **Identity collapses at the same step as the penalty**, between bin 1 and bin 2, where the penalty jumps from
+   −0.053 to −0.146. And like the penalty, it is already complete in **IE dominant** cells: at load 2 identity in the
+   early cells is −0.370, while all genes sit at −0.007. Both therefore switch on before viral DNA replication
+   (step 18).
+2. **After that they part ways.** The penalty saturates and even weakens towards load 5 (−0.090), while identity
+   keeps falling (−0.710). The Spearman between them across the 15 groups is only **+0.26**. They are not one
+   phenomenon: the landscape penalty is an early stage mechanism, and something else is added to it later (direct
+   repression, cell cycle arrest, exhaustion of the cell).
 
-## Результат 4. Стволового состояния нет, и данные его толком не проверяют
+## Result 4. There is no stem like state, and these data cannot really test for one
 
-Из 16 канонических маркеров плюрипотентности и прогениторов (POU5F1, NANOG, SOX2, LIN28A/B, KLF4, SALL4,
-DNMT3B, ZFP42, TERT, MYC, TDGF1, DPPA4, PRDM14, UTF1, FOXD3) в анализе **присутствует ровно один — MYC**,
-и он **падает**: −0,57 → −1,61 → −1,38 по оси нагрузки.
+Of the 16 canonical pluripotency and progenitor markers (POU5F1, NANOG, SOX2, LIN28A/B, KLF4, SALL4, DNMT3B, ZFP42,
+TERT, MYC, TDGF1, DPPA4, PRDM14, UTF1, FOXD3), **exactly one is present in the analysis, MYC**, and it **falls**:
+−0.57 → −1.61 → −1.38 along the load axis.
 
-Остальные пятнадцать не прошли порог ≥ 10 CPM в референсе — в фибробластах они просто не экспрессируются.
-Поэтому честная формулировка: **признаков перехода в стволовое состояние нет, но этот набор данных
-и не может их толком проверить**, потому что искомые гены ниже порога детекции.
+The other fifteen did not pass the ≥ 10 CPM threshold in the reference, because fibroblasts simply do not express
+them. The honest wording is therefore: **there is no sign of a transition into a stem like state, but this dataset
+cannot really test for one**, since the genes we would need are below the detection threshold.
 
-Косвенные программы говорят то же самое: E2F Targets −0,24 и G2M Checkpoint −0,27 (клетка не делится,
-а стволовость обычно идёт с пролиферацией), Myc Targets V1 около нуля. Единственное исключение —
-Wnt/β-catenin **+0,39**; при 42 генах и без поправок я бы не строила на этом ничего, но как зацепку
-отмечаю.
+The indirect programs say the same thing: E2F Targets −0.24 and G2M Checkpoint −0.27 (the cell is not dividing,
+while stemness usually goes together with proliferation), and Myc Targets V1 near zero. The only exception is
+Wnt/β-catenin at **+0.39**; with 42 genes and no correction I would not build anything on this, but I note it as a
+lead.
 
-Общий вывод тот же, что я уже сказала по шагу 17: клетка **теряет свою программу, а не приобретает другую**.
+The overall conclusion is the one I already gave for step 17: **the cell loses its own program, it does not acquire
+another one.**
 
-## Результат 5. У свидетелей идентичность не плывёт
+## Result 5. In bystanders identity does not drift
 
-Программа идентичности у свидетелей **−0,064** против −0,054 у всех генов — разницы нет. При этом
-небольшой штраф за ландшафт у свидетелей есть (−0,033, шаг 15).
+The identity program in bystanders is **−0.064** against −0.054 for all genes, so there is no difference. At the same
+time bystanders do have a small landscape penalty (−0.033, step 15).
 
-Это полезное расхождение: **штраф у свидетелей есть, а обвала идентичности нет.** Значит у свидетелей
-работает что-то слабое и общее (или незамеченное раннее заражение, шаг 20), а обвал программы требует
-настоящего заражения.
+This is a useful discrepancy: **bystanders have the penalty but no collapse of identity.** Something weak and general
+is at work in them (or an unnoticed early infection, step 20), while the collapse of the program requires a real
+infection.
 
-## Ограничения
+## Limitations
 
-* **Это не AUCell.** Счёт считается на группу клеток по агрегированным ответам, а не на каждую клетку.
-  Нет распределения по клеткам, нет доверительных интервалов, нет теста на различие между группами.
-  Все числа в этом шаге — описательные.
-* Наборы Hallmark **пересекаются** между собой (EMT и UV Response Dn делят гены), так что 45 программ —
-  не 45 независимых наблюдений. Корреляция −0,52 в результате 2 это завышает.
-* Ось нагрузки — доля вирусной РНК, **прокси прогрессии, а не время**. Клетка с низкой нагрузкой может быть
-  рано заражённой или плохо поддерживающей инфекцию.
-* Гены ограничены 5 166 с признаками ландшафта и ≥ 10 CPM в референсе. Это смещение против слабо
-  экспрессированных генов — именно оно и делает проверку стволовости неинформативной.
-* Медианное число элементов у программ меняется всего от 2 до 8 — шкала грубая, и ранговая корреляция
-  в результате 2 опирается на небольшое число уровней.
-* Признаки ландшафта измерены в HS68, клетки — HFF (общая оговорка шагов 15, 18, 20).
+* **This is not AUCell.** The score is computed per group of cells from aggregated responses, not per cell. There is
+  no distribution over cells, no confidence intervals and no test for a difference between groups. Every number in
+  this step is descriptive.
+* The Hallmark sets **overlap** with each other (EMT and UV Response Dn share genes), so 45 programs are not 45
+  independent observations. The −0.52 correlation in result 2 is inflated by this.
+* The load axis is the viral RNA fraction, **a proxy for progression and not for time**. A cell with a low load may
+  be early in infection, or it may be supporting the infection poorly.
+* The genes are limited to the 5 166 that have landscape features and at least 10 CPM in the reference. This bias
+  against weakly expressed genes is exactly what makes the stemness test uninformative.
+* The median number of elements per program ranges only from 2 to 8, so the scale is coarse and the rank correlation
+  in result 2 rests on few levels.
+* The landscape features were measured in HS68 while the cells are HFF (the general caveat of steps 15, 18 and 20).
 
-## Файлы (`results/`)
+## Files (`results/`)
 
-| файл | что |
+| File | Contents |
 |---|---|
-| `programs_by_state.tsv` | 45 программ × 6 состояний + медианный размер ландшафта программы |
-| `identity_vs_penalty.tsv` | программа идентичности против штрафа по 15 группам |
-| `report_programs.txt` | полный лог |
-| `../reports/2026-12-05_final_report/figures/fig9_programs_by_state.png` | рисунок 9 (панели A и B) |
+| `programs_by_state.tsv` | 45 programs × 6 states plus the median landscape size of each program |
+| `identity_vs_penalty.tsv` | the identity program against the penalty across the 15 groups |
+| `report_programs.txt` | the full log |
+| `fig9_programs_by_state.png` | figure 9 (panels A and B) |
 
-## Запуск
+## How to run
 
 ```bash
-P=python     # локально: venv с pandas, numpy, matplotlib
+P=python     # locally: a venv with pandas, numpy, matplotlib
 $P step23_cell_states/scripts/130_programs.py \
    step18_infection_stage/results _data_local/ext/h.all.v7.0.symbols.gmt \
    step18_infection_stage/results/penalty_by_stage.tsv step23_cell_states/results
 $P step23_cell_states/scripts/131_fig.py \
    step23_cell_states/results/programs_by_state.tsv \
-   step23_cell_states/results/identity_vs_penalty.tsv reports/2026-12-05_final_report/figures
+   step23_cell_states/results/identity_vs_penalty.tsv step23_cell_states/results
 ```

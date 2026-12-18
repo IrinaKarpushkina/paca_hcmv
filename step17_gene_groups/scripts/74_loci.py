@@ -23,9 +23,9 @@ BW = ROOT / "_data_local/bw"
 WIN = int(sys.argv[1]) * 1000 if len(sys.argv) > 1 else 300_000
 BIN = 2000
 
-GENES = [("THBS1", "много энхансеров, падает сильно"),
-         ("NFIL3", "столько же энхансеров, не падает"),
-         ("NDUFB2", "один энхансер, не падает")]
+GENES = [("THBS1", "many enhancers, falls hard"),
+         ("NFIL3", "as many enhancers, does not fall"),
+         ("NDUFB2", "one enhancer, does not fall")]
 MARKS = {
     "ATAC": ("GSM8056975_ATAC_HS68_UI_rep1", "GSM8056976_ATAC_HS68_UI_rep2",
              "GSM8056977_ATAC_HS68_HCMV_rep1", "GSM8056978_ATAC_HS68_HCMV_rep2"),
@@ -78,7 +78,7 @@ for j, (gname, note) in enumerate(GENES):
         ax.set_ylabel(mark, fontsize=9)
         ax.set_xlim(x[0], x[-1])
         if i == 0:
-            ax.set_title(f"{gname} — {note}\nΔRNA = {g.dRNA:+.2f} log2, элементов: {int(g.n_all)}",
+            ax.set_title(f"{gname} - {note}\nΔRNA = {g.dRNA:+.2f} log2, elements: {int(g.n_all)}",
                          fontsize=10)
             ax.legend(fontsize=7, frameon=False, loc="upper right")
         for s in ("top", "right"):
@@ -95,16 +95,16 @@ for j, (gname, note) in enumerate(GENES):
         ax.add_patch(Rectangle((xm - 2, .42), 4, .16, color=col, lw=0))
         ax.plot([xm, xm / 2, 0], [.42, .2, .42], color="#9aa", lw=.6, alpha=.8)
     ax.set_yticks([])
-    ax.set_xlabel("расстояние от TSS, кб", fontsize=9)
+    ax.set_xlabel("distance from the TSS, kb", fontsize=9)
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
     n_t = int(el.TEAD1_peak.sum()) if len(el) else 0
-    ax.text(.01, .02, f"в окне ±{WIN//1000} кб: {len(el)} связанных элементов "
-                      f"({n_t} с TEAD1, фиолетовые)", transform=ax.transAxes, fontsize=7.5, color="#555")
+    ax.text(.01, .02, f"within ±{WIN//1000} kb: {len(el)} linked elements "
+                      f"({n_t} with TEAD1, purple)", transform=ax.transAxes, fontsize=7.5, color="#555")
     rows.append(dict(gene=gname, chrom=chrom, tss=tss, n_elements_window=len(el),
                      n_TEAD1=n_t, dRNA=g.dRNA, n_all=g.n_all))
 
-fig.suptitle("Один и тот же размер дистального ландшафта — разный исход при инфекции HCMV (HS68, 48 ч)",
+fig.suptitle("The same size of the distal landscape, different outcome after HCMV infection (HS68, 48 h)",
              fontsize=11.5, y=.985)
 fig.savefig(OUT / "fig_loci.png", dpi=170, bbox_inches="tight")
 pd.concat(tracks).to_csv(OUT / "loci_tracks.tsv.gz", sep="\t", index=False)

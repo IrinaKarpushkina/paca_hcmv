@@ -1,0 +1,107 @@
+# Pixi workspace for the CBIO7102 project "Pre-existing regulatory landscape and loss of
+# TEAD1-dependent expression in HCMV-infected fibroblasts".
+#
+#   pixi install --locked        # create the environment exactly as in pixi.lock
+#   pixi run reproduce           # figures + Table 1 + numeric check, minutes, no download
+#   pixi task list               # everything else
+#
+# Two environments. `default` is light (pandas, statsmodels, matplotlib) and is enough to redraw every
+# figure and table of the report from the intermediate tables kept in stepNN_*/results/. `full` adds the
+# genomics and machine-learning stack needed to recompute those tables from raw public data.
+
+[workspace]
+name = "hcmv-tead1"
+version = "1.0.0"
+description = "Distal regulatory landscape and gene vulnerability after HCMV infection (CBIO7102)"
+authors = ["Irina Karpushkina", "Vadim Gvozdev"]
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64", "osx-64", "osx-arm64"]
+
+[activation.env]
+# the small shared package hcmv (paths, data download) lives in src/
+PYTHONPATH = "$PIXI_PROJECT_ROOT/src"
+# fewer surprises from thread scheduling in BLAS and from font caches on clusters
+OMP_NUM_THREADS = "1"
+MPLBACKEND = "Agg"
+
+[dependencies]
+python = "3.12.*"
+numpy = ">=2.2"
+pandas = ">=2.2"
+scipy = ">=1.14"
+statsmodels = ">=0.14"
+matplotlib = ">=3.9"
+seaborn = ">=0.13"
+openpyxl = ">=3.1"
+requests = ">=2.32"
+tqdm = ">=4.66"
+
+# ---------------------------------------------------------------------------------------------
+# Full recomputation from raw data (Linux; steps that read bigWig, .hic, single-cell matrices)
+# ---------------------------------------------------------------------------------------------
+[feature.full]
+platforms = ["linux-64"]
+
+[feature.full.dependencies]
+pybigwig = "*"
+hic-straw = "*"
+py2bit = "*"
+twobitreader = "*"
+pyranges = "*"
+scanpy = "*"
+anndata = "*"
+h5py = "*"
+gseapy = "*"
+pyarrow = "*"
+scikit-learn = "*"
+lightgbm = "*"
+shap = "*"
+
+[feature.full.pypi-dependencies]
+pydeseq2 = "*"
+pyliftover = "*"
+pygam = "*"
+matplotlib-venn = "*"
+
+[environments]
+default = { solve-group = "main" }
+full = { features = ["full"], solve-group = "main" }
+
+# ---------------------------------------------------------------------------------------------
+# Tasks
+# ---------------------------------------------------------------------------------------------
+[tasks]
+# --- report figures, redrawn from the committed intermediate tables (seconds each) ---
+fig1 = { cmd = "python step07_h1_mechanism/scripts/27_h1_mechanism.py final", description = "Fig. 1: landscape size predicts the drop (HS68 + NHDF)" }
+fig2 = { cmd = "python scripts/62_figure.py", cwd = "step15_single_cell", description = "Fig. 2: penalty in single HFF cells by viral load" }
+fig3 = { cmd = "python step24_mechanism_tests/scripts/210_fig.py step19_viral_contacts/results step24_mechanism_tests/results step24_mechanism_tests/results/fig10_mechanism.png", description = "Fig. 3: where the penalty acts (Hi-C vs PRO-seq, pause vs body, TT-seq)" }
+fig4ab = { cmd = "python step21_promoter_motifs/scripts/112_fig_promoter.py", description = "Fig. 4a,b: promoter factors GABPA/NRF1/YY1" }
+fig4cd = { cmd = "python step22_other_factors/scripts/122_fig_factors.py", description = "Fig. 4c,d: factors on the landscape, CTCF and YAP1" }
+fig5 = { cmd = "python step19_viral_contacts/scripts/94_fig.py inf72_r1 step19_viral_contacts/results", description = "Fig. 5: contacts of the viral genome with host chromatin" }
+figures = { cmd = "python scripts/collect_figures.py", depends-on = ["fig1", "fig2", "fig3", "fig4ab", "fig4cd", "fig5"], description = "All report figures, copied to outputs/figures/" }
+
+table1 = { cmd = "python scripts/make_table1.py", description = "Table 1 of the report, written to outputs/tables/table1.tsv" }
+check = { cmd = "python scripts/check_reproduction.py", depends-on = ["figures", "table1"], description = "Compare regenerated tables with the committed ones and the numbers quoted in the report" }
+
+reproduce = { depends-on = ["core", "figures", "table1", "check"], description = "Recompute the main model, redraw every figure, rebuild Table 1 and check all numbers of the report (about a minute, no download)" }
+
+# --- data by accession, with SHA-256 checks (config/data_manifest.tsv) ---
+data-list = { cmd = "python -m hcmv.data list", description = "Show every input file, its source URL and whether it is present" }
+download = { cmd = "python -m hcmv.data download", description = "Download inputs of steps 4-24 (~34 GB); add `--only geo/GSE113394` to fetch one dataset" }
+download-paper = { cmd = "python step00_paper_reproduction/scripts/download_geo_portable.py && python step00_paper_reproduction/scripts/download_non_geo.py", description = "Download the Sayeed et al. files used by steps 0-3 (~7.6 GB)" }
+verify = { cmd = "python -m hcmv.data verify", description = "Re-check downloaded files against the SHA-256 sums" }
+restore-cache = { cmd = "python scripts/restore_cache.py", description = "Put the small derived caches shipped in data_snapshot/ into the data folder" }
+
+journal = { cmd = "python step00_paper_reproduction/scripts/prepare_delivery.py && python step00_paper_reproduction/scripts/build_lab_journal.py && python step00_paper_reproduction/scripts/validate_delivery.py", description = "Rebuild the step 0 lab journal (registry, notebook, HTML gallery) and validate the delivered files" }
+compile-check = { cmd = "python -m compileall -q src scripts step00_first_regression step00_paper_reproduction step01_distal_landscape step02_buffering_model step03_nhdf_external step04_nontead1_elements step05_ebox_program step06_h1_explain step07_h1_mechanism step08_normalisation step09_contact_vs_mark step10_alternatives step11_nonlinear step12_hic_polymer step13_flexible_models step14_sequence_models step15_single_cell step16_coactivator_competition step17_gene_groups step18_infection_stage step19_viral_contacts step20_bystanders step21_promoter_motifs step22_other_factors step23_cell_states step24_mechanism_tests", description = "Every script at least compiles" }
+
+# --- recompute the main model from the step 1/2/6 tables + shipped caches (minutes, no download) ---
+core = { cmd = "python step07_h1_mechanism/scripts/27_h1_mechanism.py core && python step07_h1_mechanism/scripts/27_h1_mechanism.py dose && python step07_h1_mechanism/scripts/27_h1_mechanism.py neigh && python step07_h1_mechanism/scripts/27_h1_mechanism.py nhdf && python step07_h1_mechanism/scripts/27_h1_mechanism.py final", depends-on = ["restore-cache"], description = "Rebuild the gene table and the main model of step 7 from upstream intermediate tables" }
+
+# --- rebuilding from nothing (see README, "Rebuild everything from the raw data") ---
+clean-derived = { cmd = "python scripts/clean.py --derived", description = "Delete every table, figure and log the steps wrote (git restores them)" }
+clean-data = { cmd = "python scripts/clean.py --data", description = "Delete the downloaded raw data" }
+clean-all = { cmd = "python scripts/clean.py --all", description = "Delete both the downloaded data and everything the steps wrote" }
+pipeline-list = { cmd = "python scripts/run_pipeline.py --list", description = "Show the stages of the automated pipeline and whether their data is present" }
+pipeline = { cmd = "python scripts/run_pipeline.py", description = "Run the automated analysis stages in order (config/pipeline.tsv)" }
+rebuild = { cmd = "python scripts/clean.py --all --yes && python -m hcmv.data download && python scripts/run_pipeline.py --keep-going && python scripts/make_table1.py && python scripts/collect_figures.py && python scripts/check_reproduction.py", description = "From nothing: delete data and results, download ~34 GB again, recompute, rebuild the figures and tables and check them (hours)" }

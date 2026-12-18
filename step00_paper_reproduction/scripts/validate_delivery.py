@@ -26,7 +26,7 @@ nb=json.loads((root/'lab_journal.ipynb').read_text(encoding='utf-8'))
 assert nb['nbformat']==4 and len(nb['cells'])%3==0
 for i in range(0,len(nb['cells']),3):
     texts=[''.join(c['source']) for c in nb['cells'][i:i+3]]
-    assert 'Команда:' in texts[0] and 'Лог из терминала' in texts[1] and 'Выводы' in texts[2]
+    assert 'Command:' in texts[0] and 'Terminal log' in texts[1] and 'Conclusions' in texts[2]
 print(f'Notebook: {len(nb["cells"])} cells; command/log/conclusion triples valid')
 registry=json.loads((root/'metadata/journal_steps.json').read_text(encoding='utf-8'))
 covered={p for s in registry for p in s.get('logs',[])}

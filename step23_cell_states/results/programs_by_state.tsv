@@ -1,4 +1,4 @@
-program	n_genes	median_ln_elements	median_elements	свидетели	нагрузка 1	нагрузка 2	нагрузка 3	нагрузка 4	нагрузка 5
+program	n_genes	median_ln_elements	median_elements	bystanders	load 1	load 2	load 3	load 4	load 5
 TNFA_SIGNALING_VIA_NFKB	82	2.0794	7.0000	0.2309	0.2507	-0.0482	-0.0215	0.1128	-0.0669
 HYPOXIA	89	1.9459	6.0000	0.1215	0.1110	-0.0543	-0.0152	0.1224	0.0756
 CHOLESTEROL_HOMEOSTASIS	30	1.7918	5.0000	0.0590	0.0152	0.1543	0.1435	0.1858	0.4893

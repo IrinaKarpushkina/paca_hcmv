@@ -42,18 +42,18 @@ a = ax[0]
 G = pd.read_csv(S24 / "genes_with_mle.tsv.gz", sep="\t")
 G["ln1n"] = np.log1p(G.n_all)
 G["q"] = pd.qcut(G.baseMean.rank(method="first"), 4, labels=False)
-groups = [("все гены", G)] + [(f"квартиль {q + 1}", G[G.q == q]) for q in range(4)]
+groups = [("all genes", G)] + [(f"quartile {q + 1}", G[G.q == q]) for q in range(4)]
 for i, (lab, src) in enumerate(groups):
-    for j, (y, col, nm) in enumerate([("dRNA", "#7f8c8d", "сжатые LFC авторов"),
-                                      ("dRNA_mle", "#1a5276", "наш MLE без сжатия")]):
+    for j, (y, col, nm) in enumerate([("dRNA", "#7f8c8d", "shrunk LFC of the authors"),
+                                      ("dRNA_mle", "#1a5276", "our unshrunk MLE")]):
         b, lo, hi = beta(src, y, ["ln1n"] + COV, "ln1n")
         a.errorbar(i + (j - 0.5) * 0.22, b, yerr=[[b - lo], [hi - b]], fmt="os"[j],
                    color=col, capsize=4, ms=7, lw=2, label=nm if i == 0 else None)
 a.axhline(0, color="k", lw=0.8, ls=":")
 a.set_xticks(range(len(groups)))
 a.set_xticklabels([g[0] for g in groups], rotation=20, ha="right")
-a.set_ylabel("β при ln(1+число элементов)")
-a.set_title("A. Сжатие LFC штраф не создаёт\n(A1)", loc="left")
+a.set_ylabel("beta per ln(1+number of elements)")
+a.set_title("A. Shrinkage of the LFC does not create\nthe penalty (A1)", loc="left")
 a.legend(fontsize=9, loc="lower left"); a.grid(alpha=0.25, axis="y")
 
 # ------------------------------------------------------------------ B
@@ -63,9 +63,9 @@ P1 = pd.read_csv(S24 / "pairs_matched_activity.tsv.gz", sep="\t")
 P2 = pd.read_csv(S24 / "pairs_matched_number.tsv.gz", sep="\t")
 P3 = pd.read_csv(S24 / "pairs_concentrated_scattered.tsv.gz", sep="\t")
 for src, hi, lo, lab, col in [
-        (P1, "hi_", "lo_", "больше элементов\nпри равной активности", "#c0392b"),
-        (P2, "hi_", "lo_", "больше активности\nпри равном числе", "#196f3d"),
-        (P3, "conc_", "scat_", "ландшафт собран в один\nучасток, а не разбросан", "#1a5276")]:
+        (P1, "hi_", "lo_", "more elements\nat equal activity", "#c0392b"),
+        (P2, "hi_", "lo_", "more activity\nat equal number", "#196f3d"),
+        (P3, "conc_", "scat_", "landscape in one block,\nnot scattered", "#1a5276")]:
     for y, mk in [("dRNA", "o"), ("mle_TT_72h", "s"), ("mle_total_72h", "^")]:
         ca, cb = f"{hi}{y}", f"{lo}{y}"
         if ca not in src.columns:
@@ -82,19 +82,19 @@ for r in rows:
                capsize=4, ms=7, lw=2)
 b.axhline(0, color="k", lw=0.8)
 b.set_xticks(range(len(labs))); b.set_xticklabels(labs, fontsize=9)
-b.set_ylabel("медиана разницы в паре (log2)")
-b.set_title("B. То же самое без регрессии,\nна подобранных парах генов (A2, A3)", loc="left")
+b.set_ylabel("median difference within the pair (log2)")
+b.set_title("B. The same without regression,\non matched pairs of genes (A2, A3)", loc="left")
 b.grid(alpha=0.25, axis="y")
-b.text(0.98, 0.03, "круг — HS68, квадрат — TT-seq, треугольник — total",
+b.text(0.98, 0.03, "circle: HS68, square: TT-seq, triangle: total",
        transform=b.transAxes, ha="right", fontsize=8, color="#555")
 
 # ------------------------------------------------------------------ C
 c = ax[2]
 R = pd.read_csv(S24 / "interaction_by_library.tsv", sep="\t")
-NAMES = {"inf72_r1": "72 ч\nRep1", "inf72_r2": "72 ч\nRep2",
-         "inf96_r1": "96 ч\nRep1", "inf96_r2": "96 ч\nRep2"}
-YS = [("dRNA", "#c0392b", "HS68 РНК"), ("mle_total_72h", "#1a5276", "total 72 ч"),
-      ("mle_TT_72h", "#2e86c1", "TT-seq 72 ч")]
+NAMES = {"inf72_r1": "72 h\nRep1", "inf72_r2": "72 h\nRep2",
+         "inf96_r1": "96 h\nRep1", "inf96_r2": "96 h\nRep2"}
+YS = [("dRNA", "#c0392b", "HS68 RNA"), ("mle_total_72h", "#1a5276", "total 72 h"),
+      ("mle_TT_72h", "#2e86c1", "TT-seq 72 h")]
 libs = [l for l in NAMES if l in set(R.library)]
 for j, (y, col, nm) in enumerate(YS):
     s = R[R.response == y].set_index("library")
@@ -105,8 +105,8 @@ for j, (y, col, nm) in enumerate(YS):
     c.errorbar(xs, v, yerr=[el, eh], fmt="o-", color=col, capsize=4, ms=6, lw=1.5, label=nm)
 c.axhline(0, color="k", lw=0.8, ls=":")
 c.set_xticks(range(len(libs))); c.set_xticklabels([NAMES[l] for l in libs])
-c.set_ylabel("взаимодействие ландшафт × близость вируса")
-c.set_title("C. Один знак на всех четырёх\nHi-C библиотеках (D3)", loc="left")
+c.set_ylabel("interaction landscape x viral proximity")
+c.set_title("C. The same sign in all four\nHi-C libraries (D3)", loc="left")
 c.legend(fontsize=9); c.grid(alpha=0.25, axis="y")
 
 # ------------------------------------------------------------------ D
@@ -115,10 +115,10 @@ M = pd.read_csv(S24 / "genes_IE2.tsv.gz", sep="\t")
 M["ln1n"] = np.log1p(M.n_all)
 M["i_ie2"] = (M.ln1n - M.ln1n.mean()) * (M.share_IE2 - M.share_IE2.mean())
 M["i_sham"] = (M.ln1n - M.ln1n.mean()) * (M.share_sham - M.share_sham.mean())
-ysets = [("dRNA", "HS68 РНК"), ("mle_TT_72h", "TT-seq 72 ч"), ("mle_total_72h", "total 72 ч")]
+ysets = [("dRNA", "HS68 RNA"), ("mle_TT_72h", "TT-seq 72 h"), ("mle_total_72h", "total 72 h")]
 w = 0.35
-for j, (key, col, nm) in enumerate([("i_ie2", "#8e44ad", "IE2 (вирусный белок)"),
-                                    ("i_sham", "#aab7b8", "подставной контроль: Pol II")]):
+for j, (key, col, nm) in enumerate([("i_ie2", "#8e44ad", "IE2 (viral protein)"),
+                                    ("i_sham", "#aab7b8", "sham control: Pol II")]):
     v, el, eh = [], [], []
     for y, _ in ysets:
         bb, lo, hi = beta(M, y, ["ln1n", "share_IE2", "i_ie2", "share_sham", "i_sham"] + GCOV, key)
@@ -126,8 +126,8 @@ for j, (key, col, nm) in enumerate([("i_ie2", "#8e44ad", "IE2 (вирусный 
     d.bar(np.arange(3) + (j - 0.5) * w, v, w, yerr=[el, eh], color=col, capsize=3, label=nm)
 d.axhline(0, color="k", lw=0.8)
 d.set_xticks(range(3)); d.set_xticklabels([y[1] for y in ysets])
-d.set_ylabel("взаимодействие с размером ландшафта")
-d.set_title("D. «Спасение» от IE2 делает\nневирусная дорожка (B3)", loc="left")
+d.set_ylabel("interaction with the size of the landscape")
+d.set_title("D. The IE2 rescue is made by\na non-viral track (B3)", loc="left")
 d.legend(fontsize=9); d.grid(alpha=0.25, axis="y")
 
 fig.tight_layout()

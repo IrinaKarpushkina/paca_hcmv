@@ -11,11 +11,12 @@ Pure numpy statistics (no scipy/statsmodels on this machine): OLS with HC3 stand
 gene bootstrap, normal-approximation p-values, rank statistics.
 Run from the repo root:  python3 step07_h1_mechanism/scripts/27_h1_mechanism.py core
 """
-import sys, math
+import os, sys, math
 from pathlib import Path
 import numpy as np, pandas as pd
 
 R = Path('.').resolve()
+DATA = Path(os.environ.get('HCMV_DATA', R / '_data_local'))
 OUT = R / 'step07_h1_mechanism' / 'results'; OUT.mkdir(parents=True, exist_ok=True)
 stage = sys.argv[1] if len(sys.argv) > 1 else 'core'
 rng = np.random.default_rng(7)
@@ -162,7 +163,7 @@ if stage == 'dose':
     L = pd.read_csv(R / 'step01_distal_landscape' / 'results' / 'element_gene_links.tsv.gz', sep='\t')
     L = L[L.link == 'HiChIP']
     C = pd.read_csv(R / 'step02_buffering_model' / 'results' / 'element_changes.tsv.gz', sep='\t')
-    M = pd.read_csv(R / '_data_local' / 'cache' / 'element_motifs.tsv.gz', sep='\t')
+    M = pd.read_csv(DATA / 'cache' / 'element_motifs.tsv.gz', sep='\t')
     L = L.merge(C[['element_id', 'dATAC', 'dK27', 'dAct']], on='element_id', how='left') \
          .merge(M[['element_id', 'GC_full', 'CpG_oe', 'TWIST', 'TCF4', 'AP1', 'CEBP']], on='element_id', how='left')
     L['w'] = L.abc_fraction.fillna(0)
