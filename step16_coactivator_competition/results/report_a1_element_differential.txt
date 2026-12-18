@@ -1,0 +1,53 @@
+regions: distal_active=44012  prom_other=17204  prom_HK=2140
+signal: loaded cache a1_region_signal_per_rep.tsv.gz
+
+Per replicate pairing (median log2 HCMV/UI, top half of class by UI):
+  assay  rule  UI_rep  HCMV_rep  med_distal_active  med_prom_other  med_prom_HK  diff_vs_prom_other  diff_vs_prom_HK
+   ATAC  same       1         1             -0.320          +0.700       +0.614              -1.021           -0.935
+   ATAC  same       1         2             -0.174          +0.829       +0.740              -1.003           -0.914
+   ATAC  same       2         1             -0.934          +0.106       +0.031              -1.040           -0.965
+   ATAC  same       2         2             -0.786          +0.232       +0.152              -1.018           -0.938
+   ATAC split       1         1             -0.322          +0.700       +0.613              -1.023           -0.935
+   ATAC split       1         2             -0.176          +0.829       +0.741              -1.005           -0.917
+   ATAC split       2         1             -0.923          +0.106       +0.031              -1.029           -0.954
+   ATAC split       2         2             -0.772          +0.232       +0.152              -1.005           -0.924
+H3K27ac  same       1         1             -0.902          -0.165       -0.314              -0.737           -0.588
+H3K27ac  same       1         2             -0.910          -0.122       -0.256              -0.788           -0.654
+H3K27ac  same       2         1             -0.904          -0.156       -0.300              -0.748           -0.604
+H3K27ac  same       2         2             -0.915          -0.111       -0.236              -0.803           -0.678
+H3K27ac split       1         1             -0.874          -0.164       -0.310              -0.710           -0.564
+H3K27ac split       1         2             -0.884          -0.121       -0.255              -0.763           -0.629
+H3K27ac split       2         1             -0.876          -0.156       -0.293              -0.720           -0.583
+H3K27ac split       2         2             -0.886          -0.111       -0.234              -0.775           -0.652
+
+Summary (estimate = mean over 4 pairings; CI = hierarchical bootstrap, B=1000):
+  assay           rule      quantity  estimate  pairing_min  pairing_max  ci_lo  ci_hi
+   ATAC           same distal_active    -0.554       -0.934       -0.174 -0.945 -0.165
+   ATAC           same    prom_other    +0.467       +0.106       +0.829 +0.102 +0.833
+   ATAC           same       prom_HK    +0.384       +0.031       +0.740 +0.022 +0.748
+   ATAC           same       d_other    -1.020       -1.040       -1.003 -1.051 -0.993
+   ATAC           same          d_HK    -0.938       -0.965       -0.914 -0.979 -0.900
+   ATAC          split distal_active    -0.548       -0.923       -0.176 -0.931 -0.165
+   ATAC          split    prom_other    +0.467       +0.106       +0.829 +0.102 +0.833
+   ATAC          split       prom_HK    +0.384       +0.031       +0.741 +0.022 +0.748
+   ATAC          split       d_other    -1.015       -1.029       -1.005 -1.041 -0.990
+   ATAC          split          d_HK    -0.933       -0.954       -0.917 -0.967 -0.902
+H3K27ac           same distal_active    -0.908       -0.915       -0.902 -0.922 -0.894
+H3K27ac           same    prom_other    -0.139       -0.165       -0.111 -0.171 -0.107
+H3K27ac           same       prom_HK    -0.277       -0.314       -0.236 -0.325 -0.230
+H3K27ac           same       d_other    -0.769       -0.803       -0.737 -0.811 -0.729
+H3K27ac           same          d_HK    -0.631       -0.678       -0.588 -0.688 -0.574
+H3K27ac          split distal_active    -0.880       -0.886       -0.874 -0.894 -0.867
+H3K27ac          split    prom_other    -0.138       -0.164       -0.111 -0.170 -0.106
+H3K27ac          split       prom_HK    -0.273       -0.310       -0.234 -0.323 -0.227
+H3K27ac          split       d_other    -0.742       -0.775       -0.710 -0.783 -0.702
+H3K27ac          split          d_HK    -0.607       -0.652       -0.564 -0.663 -0.552
+   ATAC counterfactual   log2(1-phi)    -1.346       -1.356       -1.336 -1.356 -1.336
+H3K27ac counterfactual   log2(1-phi)    -0.683       -0.693       -0.673 -0.693 -0.673
+
+Viral read fraction (q30, step-8 DANA job 324408) and the shift it would cause if viral reads were in the denominator:
+  assay  phi_HCMV_rep1  phi_HCMV_rep2  shift_if_viral_in_denominator  shift_min  shift_max  shift_for_BPM_hg19_only
+   ATAC         +0.604         +0.610                         -1.346     -1.356     -1.336                   +0.000
+H3K27ac         +0.373         +0.382                         -0.683     -0.693     -0.673                   +0.000
+
+wrote a1_pairings.tsv, a1_summary.tsv, a1_composition_expectation.tsv, a1_distal_per_rep.tsv.gz, fig_a1_element_differential.png

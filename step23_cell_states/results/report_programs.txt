@@ -1,0 +1,87 @@
+=== step 23: predefined programs across cell states ===
+genes analysed: 5166; cell groups with a response: 16
+Hallmark sets: 50
+
+1. programs on the load axis (median log2 response; all genes at load 5: +0.196)
+   the ten that fall most at load 5:
+                                      n_genes  median_elements  bystanders  load 1  load 3  load 5
+   program                                                                                        
+   EPITHELIAL_MESENCHYMAL_TRANSITION      134              7.0      -0.045   0.044  -0.522  -1.159
+   UV_RESPONSE_DN                          82              8.0      -0.123  -0.138  -0.504  -0.451
+   KRAS_SIGNALING_UP                       46              7.0       0.117   0.155  -0.040  -0.374
+   ANGIOGENESIS                            16              8.0       0.008   0.264  -0.142  -0.362
+   COAGULATION                             45              6.0       0.152   0.402  -0.027  -0.340
+   APICAL_JUNCTION                         77              5.0      -0.226  -0.224  -0.254  -0.322
+   G2M_CHECKPOINT                         119              4.0      -0.331  -0.527  -0.283  -0.271
+   E2F_TARGETS                            122              4.0      -0.316  -0.540  -0.151  -0.239
+   INFLAMMATORY_RESPONSE                   51              6.0       0.057   0.201   0.032  -0.216
+   IL2_STAT5_SIGNALING                     71              5.0       0.035   0.078  -0.124  -0.160
+   the five that fall least / rise:
+                              n_genes  median_elements  bystanders  load 1  load 3  load 5
+   program                                                                                
+   MYC_TARGETS_V2                  27              3.0      -0.057  -0.087   0.370   0.477
+   OXIDATIVE_PHOSPHORYLATION      118              3.0       0.099   0.129   0.422   0.483
+   CHOLESTEROL_HOMEOSTASIS         30              5.0       0.059   0.015   0.144   0.489
+   UV_RESPONSE_UP                  64              4.0       0.006   0.098   0.334   0.492
+   INTERFERON_ALPHA_RESPONSE       32              2.0       2.008   2.091   0.883   0.505
+
+2. do the programs that fall have bigger landscapes?
+   Spearman(median elements, response at load 5) = -0.521 over 45 programs
+   five programs with the largest landscapes:
+                                      n_genes  median_elements  load 5
+   program                                                            
+   ANGIOGENESIS                            16              8.0   -0.36
+   UV_RESPONSE_DN                          82              8.0   -0.45
+   EPITHELIAL_MESENCHYMAL_TRANSITION      134              7.0   -1.16
+   KRAS_SIGNALING_UP                       46              7.0   -0.37
+   TNFA_SIGNALING_VIA_NFKB                 82              7.0   -0.07
+   five with the smallest:
+                              n_genes  median_elements  load 5
+   program                                                    
+   INTERFERON_ALPHA_RESPONSE       32              2.0    0.51
+   IL6_JAK_STAT3_SIGNALING         27              3.0    0.16
+   PI3K_AKT_MTOR_SIGNALING         59              3.0    0.19
+   DNA_REPAIR                      86              3.0    0.15
+   MYC_TARGETS_V2                  27              3.0    0.48
+
+3. fibroblast-identity program (UV_RESPONSE_DN + EPITHELIAL_MESENCHYMAL_TRANSITION + TGF_BETA_SIGNALING + ANGIOGENESIS): 240 genes of 5166
+   penalty table columns: ['group', 'cells', 'n_genes', 'beta_size', 'lo', 'hi', 'p', 'vf_median', 'late_frac', 'stage', 'median_response']
+         group  load stage  identity  all_genes  penalty  identity_excess
+   load1_early     1 early    -0.088      0.038   -0.053           -0.126
+     load1_mid     1   mid     0.054     -0.018   -0.027            0.072
+    load1_late     1  late     0.045     -0.028   -0.019            0.073
+   load2_early     2 early    -0.370     -0.007   -0.146           -0.364
+     load2_mid     2   mid    -0.337      0.170   -0.107           -0.508
+    load2_late     2  late    -0.403      0.187   -0.084           -0.590
+   load3_early     3 early    -0.351      0.030   -0.169           -0.381
+     load3_mid     3   mid    -0.474      0.222   -0.133           -0.696
+    load3_late     3  late    -0.446      0.230   -0.114           -0.675
+   load4_early     4 early    -0.281      0.237   -0.147           -0.518
+     load4_mid     4   mid    -0.323      0.271   -0.122           -0.594
+    load4_late     4  late    -0.384      0.284   -0.115           -0.668
+   load5_early     5 early    -0.417      0.289   -0.118           -0.706
+     load5_mid     5   mid    -0.656      0.186   -0.113           -0.842
+    load5_late     5  late    -0.710      0.099   -0.090           -0.809
+   Spearman(penalty, identity excess over all genes) = +0.261 over 15 groups
+
+   identity program: IE-dominated vs late cells at matched load
+   load 1: early -0.088  late +0.045   (all genes +0.038 / -0.028)
+   load 2: early -0.370  late -0.403   (all genes -0.007 / +0.187)
+   load 3: early -0.351  late -0.446   (all genes +0.030 / +0.230)
+   load 4: early -0.281  late -0.384   (all genes +0.237 / +0.284)
+   load 5: early -0.417  late -0.710   (all genes +0.289 / +0.099)
+
+4. any sign of a stem / progenitor program? (Ira's hypothesis)
+   canonical markers looked for: 16; present among the analysed genes: 1 (MYC)
+        logTPM  r_bystander  r_load1  r_load2  r_load3  r_load4  r_load5
+   sym                                                                  
+   MYC   0.258       -0.312   -0.569   -1.302   -1.609   -1.142    -1.38
+   WNT_BETA_CATENIN_SIGNALING       load1 +0.077  load3 +0.194  load5 +0.394
+   MYC_TARGETS_V1                   load1 -0.203  load3 +0.090  load5 -0.024
+   E2F_TARGETS                      load1 -0.540  load3 -0.151  load5 -0.239
+
+5. bystanders: is their identity already drifting?
+   identity program in bystanders -0.064 vs all genes -0.054
+   at load 1 (least infected):   identity +0.019 vs all genes -0.004
+
+done

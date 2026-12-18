@@ -1,0 +1,55 @@
+inf96_r2 chr1 P(s)+ins done
+inf96_r2 chr2 P(s)+ins done
+inf96_r2 chr3 P(s)+ins done
+inf96_r2 chr4 P(s)+ins done
+inf96_r2 chr5 P(s)+ins done
+inf96_r2 chr6 P(s)+ins done
+inf96_r2 chr7 P(s)+ins done
+inf96_r2 chr8 P(s)+ins done
+inf96_r2 chr9 P(s)+ins done
+inf96_r2 chr10 P(s)+ins done
+inf96_r2 chr11 P(s)+ins done
+inf96_r2 chr12 P(s)+ins done
+inf96_r2 chr13 P(s)+ins done
+inf96_r2 chr14 P(s)+ins done
+inf96_r2 chr15 P(s)+ins done
+inf96_r2 chr16 P(s)+ins done
+inf96_r2 chr17 P(s)+ins done
+inf96_r2 chr18 P(s)+ins done
+inf96_r2 chr19 P(s)+ins done
+inf96_r2 chr20 P(s)+ins done
+inf96_r2 chr21 P(s)+ins done
+inf96_r2 chr22 P(s)+ins done
+inf96_r2 chrX P(s)+ins done
+inf96_r2 chr1 E1 done; mean|corr(E1,genes)|=0.41 max eigen index=2 viral=98003
+inf96_r2 chr2 E1 done; mean|corr(E1,genes)|=0.36 max eigen index=2 viral=90344
+inf96_r2 chr3 E1 done; mean|corr(E1,genes)|=0.38 max eigen index=2 viral=72740
+inf96_r2 chr4 E1 done; mean|corr(E1,genes)|=0.36 max eigen index=3 viral=64295
+inf96_r2 chr5 E1 done; mean|corr(E1,genes)|=0.34 max eigen index=3 viral=64489
+inf96_r2 chr6 E1 done; mean|corr(E1,genes)|=0.31 max eigen index=3 viral=64995
+inf96_r2 chr7 E1 done; mean|corr(E1,genes)|=0.36 max eigen index=2 viral=57798
+inf96_r2 chr8 E1 done; mean|corr(E1,genes)|=0.35 max eigen index=2 viral=53835
+inf96_r2 chr9 E1 done; mean|corr(E1,genes)|=0.41 max eigen index=2 viral=49019
+inf96_r2 chr10 E1 done; mean|corr(E1,genes)|=0.32 max eigen index=2 viral=52729
+inf96_r2 chr11 E1 done; mean|corr(E1,genes)|=0.41 max eigen index=2 viral=54502
+inf96_r2 chr12 E1 done; mean|corr(E1,genes)|=0.47 max eigen index=2 viral=53863
+inf96_r2 chr13 E1 done; mean|corr(E1,genes)|=0.30 max eigen index=2 viral=32644
+inf96_r2 chr14 E1 done; mean|corr(E1,genes)|=0.38 max eigen index=2 viral=35249
+/home/irene/anaconda3/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:2999: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/irene/anaconda3/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3000: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+inf96_r2 chr15 E1 done; mean|corr(E1,genes)|=0.44 max eigen index=1 viral=35530
+inf96_r2 chr16 E1 done; mean|corr(E1,genes)|=0.57 max eigen index=2 viral=37356
+inf96_r2 chr17 E1 done; mean|corr(E1,genes)|=0.48 max eigen index=2 viral=47899
+inf96_r2 chr18 E1 done; mean|corr(E1,genes)|=0.35 max eigen index=2 viral=27260
+inf96_r2 chr19 E1 done; mean|corr(E1,genes)|=0.53 max eigen index=1 viral=41418
+inf96_r2 chr20 E1 done; mean|corr(E1,genes)|=0.45 max eigen index=2 viral=29344
+inf96_r2 chr21 E1 done; mean|corr(E1,genes)|=0.22 max eigen index=1 viral=13381
+/home/irene/anaconda3/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:2999: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/irene/anaconda3/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3000: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+inf96_r2 chr22 E1 done; mean|corr(E1,genes)|=0.54 max eigen index=1 viral=22388
+inf96_r2 chrX E1 done; mean|corr(E1,genes)|=0.37 max eigen index=2 viral=25349
+inf96_r2 ALL DONE

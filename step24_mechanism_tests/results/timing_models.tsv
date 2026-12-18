@@ -1,0 +1,13 @@
+response	spec	n	penalty	viral_norm	timing	E1	logTPM	pseudo_norm
+dRNA	viral alone	6390	-0.3131	0.1892				
+dRNA	timing alone	6382	-0.3731		0.0400			
+dRNA	viral + timing	6382	-0.2873	0.2147	-0.0612			
+dRNA	viral + timing + E1 + expr + pseudo	6382	-0.2750	0.2126	-0.0477	-0.0148	-0.0992	-0.0014
+mle_TT_72h	viral alone	6323	-0.3998	0.0887				
+mle_TT_72h	timing alone	6315	-0.4584		-0.0453			
+mle_TT_72h	viral + timing	6315	-0.3698	0.1354	-0.0986			
+mle_TT_72h	viral + timing + E1 + expr + pseudo	6315	-0.3644	0.1349	-0.0890	-0.0133	-0.0760	-0.0028
+mle_total_72h	viral alone	6303	-0.2802	0.1373				
+mle_total_72h	timing alone	6295	-0.3556		0.0041			
+mle_total_72h	viral + timing	6295	-0.2593	0.1661	-0.0646			
+mle_total_72h	viral + timing + E1 + expr + pseudo	6295	-0.2509	0.1740	-0.0520	-0.0306	-0.0644	-0.0010

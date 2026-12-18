@@ -1,0 +1,8 @@
+synthetic syn_order: effect mean 0.265, sd 0.441, share > 0 0.265; ceiling R2 0.10
+syn_order__cnn_bilstm__shuffled_pos__w500: tracks (6995, 500, 12), genes 6995
+  fold 0 done (143s)
+  fold 1 done (305s)
+  fold 2 done (422s)
+  fold 3 done (579s)
+  fold 4 done (761s)
+{"target": "syn_order", "arch": "cnn_bilstm", "mode": "shuffled_pos", "window_kb": 500, "R2": 0.0011187188020316263, "R2_seeds": [0.0017794236247397066, -0.0008120653496241914, -0.0044274641239279156], "seconds": 761, "R2_seed_sd": 0.002545418082359987, "r_with_effect": 0.06737101152299703}

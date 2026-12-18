@@ -1,0 +1,21 @@
+=== E1 correlations between samples (100 kb bins) ===
+              E1_inf72_r1  E1_inf72_r2  E1_inf96_r1  E1_inf96_r2  E1_mock72_r1  E1_mock72_r2
+E1_inf72_r1         1.000        0.872        0.906        0.939         0.835         0.837
+E1_inf72_r2         0.872        1.000        0.806        0.848         0.790         0.801
+E1_inf96_r1         0.906        0.806        1.000        0.912         0.802         0.805
+E1_inf96_r2         0.939        0.848        0.912        1.000         0.866         0.868
+E1_mock72_r1        0.835        0.790        0.802        0.866         1.000         0.971
+E1_mock72_r2        0.837        0.801        0.805        0.868         0.971         1.000
+inf72 vs mock72: bins 29034, sign switch 0.190 (strong A->B 0.034, B->A 0.002); dE1 mean -0.407, sd 0.613
+   slope of dE1 on E1_mock = -0.159 (negative: compartments flatten; regression to mean also contributes)
+inf96 vs mock72: bins 29025, sign switch 0.167 (strong A->B 0.016, B->A 0.004); dE1 mean -0.303, sd 0.585
+   slope of dE1 on E1_mock = -0.163 (negative: compartments flatten; regression to mean also contributes)
+replicate noise: sd(mock r2 - r1) 0.274; slope of (r2-r1) on mean -0.013
+
+=== Saddle strength (AA+BB)/(2AB), top/bottom 20% ===
+inf72_r1   own E1: strength 2.808 (AA 1.25, BB 1.64, AB 0.51) | mock E1: 2.302 (AA 1.14, BB 1.59, AB 0.59)
+inf72_r2   own E1: strength 2.615 (AA 1.21, BB 1.58, AB 0.53) | mock E1: 2.334 (AA 1.09, BB 1.68, AB 0.59)
+inf96_r1   own E1: strength 2.907 (AA 1.15, BB 1.84, AB 0.51) | mock E1: 2.451 (AA 1.11, BB 1.80, AB 0.59)
+inf96_r2   own E1: strength 3.264 (AA 1.25, BB 1.82, AB 0.47) | mock E1: 2.612 (AA 1.20, BB 1.71, AB 0.56)
+mock72_r1  own E1: strength 3.685 (AA 1.44, BB 1.78, AB 0.44) | mock E1: 3.681 (AA 1.45, BB 1.77, AB 0.44)
+mock72_r2  own E1: strength 3.780 (AA 1.46, BB 1.90, AB 0.44) | mock E1: 3.700 (AA 1.43, BB 1.89, AB 0.45)

@@ -1,0 +1,68 @@
+V2 - does contact change differ by group and predict dRNA?
+
+(1) Per-link dC (log2 HCMV/UI, scaled to total cis contacts within 2 Mb):
+                    n_links  n_genes  dC_median  dC_mean  frac_down  frac_down1  dCkr_median  raw_UI_median  dAct_median  dist_median
+group_H2                                                                                                                             
+TEAD1_only             3318     1665     -0.226   -0.286     +0.642      +0.148       -0.151        +17.000       -0.948  +196278.000
+other                 30913     4340     -0.415   -0.459     +0.744      +0.200       -0.079        +19.000       -0.804  +229425.000
+smallTEAD1_manyAlt     1176      259     -0.142   -0.183     +0.599      +0.110       -0.103        +18.000       -0.353  +152374.500
+  manyAlt vs TEAD1_only: MWU p=4.2e-06
+  link dC ~ manyAlt + log distance + log UI contact (n=4494)
+      many_i                       +0.034 [-0.001; +0.068]  p=5.7e-02
+      gene-bootstrap 95 % CI for many_i: [-0.021; +0.084]
+    + TEAD1 element + dAct (n=4494)
+      many_i                       -0.053 [-0.109; +0.002]  p=6.1e-02
+      TEAD1_i                      +0.012 [-0.051; +0.076]  p=7.0e-01
+      dAct                         +0.179 [+0.158; +0.201]  p=7.1e-59
+
+  rho(dC, dAct) per link = +0.275 (n=36514)
+
+(3) Gene-level contact change (sum of scaled contacts over its HiChIP links):
+                       n  dC_gene  dC_wmean  frac_lost  med_dAct   dRNA
+group_H2                                                               
+TEAD1_only          1665   -0.116    -0.177     +0.000    -0.943 -0.020
+other               4340   -0.186    -0.332     +0.000    -0.764 -0.177
+smallTEAD1_manyAlt   259   +0.130    -0.029     +0.000    -0.336 -0.189
+  dC_gene manyAlt vs TEAD1_only: MWU p=2.0e-09
+
+  dRNA models (all genes with HiChIP links; HC3):
+  dRNA ~ dC_gene + step-7 covariates (n=6426)
+      dC_gene                      +0.256 [+0.211; +0.301]  p=1.7e-28
+    + mean dAct, mean GC of its elements (n=6426)
+      dC_gene                      +0.270 [+0.223; +0.317]  p=1.8e-29
+      mean_dAct                    -0.054 [-0.116; +0.008]  p=8.7e-02
+      mean_GC                      +1.052 [+0.552; +1.553]  p=3.8e-05
+    + landscape size (ln_all) and UI contact (n=6426)
+      dC_gene                      +0.319 [+0.269; +0.369]  p=3.2e-36
+      ln_all                       +0.049 [-0.014; +0.113]  p=1.3e-01
+      l_sumUI                      -0.126 [-0.149; -0.103]  p=5.6e-27
+      mean_dAct                    -0.052 [-0.114; +0.010]  p=9.8e-02
+    ABC-weighted mean dC instead (n=6426)
+      dC_wmean                     +0.217 [+0.168; +0.265]  p=1.8e-18
+      ln_all                       -0.193 [-0.236; -0.150]  p=1.1e-18
+
+  H1 contrast (manyAlt vs TEAD1_only):
+  dRNA ~ manyAlt + covariates (n=1770)
+      many_i                       -0.104 [-0.235; +0.027]  p=1.2e-01
+    + dC_gene + mean dAct + GC (n=1770)
+      many_i                       -0.141 [-0.278; -0.004]  p=4.4e-02
+      dC_gene                      +0.135 [+0.062; +0.207]  p=2.6e-04
+      mean_dAct                    -0.050 [-0.149; +0.049]  p=3.2e-01
+    + landscape size (n=1770)
+      many_i                       -0.044 [-0.204; +0.115]  p=5.9e-01
+      dC_gene                      +0.130 [+0.058; +0.202]  p=3.7e-04
+      ln_all                       -0.146 [-0.265; -0.027]  p=1.6e-02
+
+  dRNA by decile of gene contact change:
+     dC_gene   dRNA  n_elem    n
+dec                             
+1     -1.222 -0.323  +3.000  643
+2     -0.737 -0.239  +5.000  643
+3     -0.503 -0.301  +5.000  642
+4     -0.340 -0.155  +5.000  644
+5     -0.195 -0.116  +4.000  641
+6     -0.047 -0.089  +4.000  643
+7     +0.086 -0.041  +4.000  642
+8     +0.229 -0.040  +4.000  643
+9     +0.401 +0.030  +3.000  642
+10    +0.681 +0.101  +2.000  643

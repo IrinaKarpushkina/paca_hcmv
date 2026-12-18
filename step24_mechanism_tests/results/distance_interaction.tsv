@@ -1,0 +1,4 @@
+delta	viral	dist	interaction	p_int
+contact	-0.0416	-0.5805	-0.2350	0.0000
+H3K27ac	0.1139	-0.0641	0.0350	0.0002
+ATAC	0.0195	-0.0073	0.0367	0.0066

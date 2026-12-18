@@ -1,0 +1,39 @@
+=== step 24 / B1: does the contact survive near the virus, or only the mark? ===
+elements: 36166; with a viral-contact value: 36166
+
+1. effect of viral contact on each delta of the element
+   (covariates: baseline activity, GC, CpG o/e, distance to TSS, compartment E1)
+   delta      group                beta                 95% CI          p       n
+   contact    all distal         -0.037 [  -0.049;   -0.026]    2.9e-10   36166
+   contact    TEAD1+             -0.020 [  -0.035;   -0.004]    1.1e-02   22365
+   contact    TEAD1-             -0.059 [  -0.077;   -0.041]    2.5e-10   13801
+   H3K27ac    all distal         +0.113 [  +0.102;   +0.125]    5.2e-80   36166
+   H3K27ac    TEAD1+             +0.126 [  +0.111;   +0.142]    1.7e-60   22365
+   H3K27ac    TEAD1-             +0.101 [  +0.082;   +0.119]    8.0e-27   13801
+   ATAC       all distal         +0.019 [  +0.002;   +0.036]    3.3e-02   36166
+   ATAC       TEAD1+             +0.024 [  +0.002;   +0.046]    3.5e-02   22365
+   ATAC       TEAD1-             +0.014 [  -0.014;   +0.042]    3.2e-01   13801
+
+2. is the contact preserved independently of the mark?
+   same model for the contact, but with dH3K27ac of the element added as a covariate:
+   all distal   without dH3K27ac -0.038 [-0.050; -0.027]   with it -0.073 [-0.084; -0.062]   explained by the mark: -91%
+   TEAD1+       without dH3K27ac -0.020 [-0.035; -0.004]   with it -0.059 [-0.074; -0.045]   explained by the mark: -203%
+   TEAD1-       without dH3K27ac -0.059 [-0.077; -0.041]   with it -0.088 [-0.106; -0.070]   explained by the mark: -49%
+
+3. medians by tercile of viral contact (lower -> upper)
+   contact   TEAD1+   -0.508  -0.417  -0.355
+   contact   TEAD1-   -0.339  -0.275  -0.233
+   H3K27ac   TEAD1+   -1.510  -1.324  -1.086
+   H3K27ac   TEAD1-   -1.033  -0.871  -0.551
+   ATAC      TEAD1+   -0.746  -0.564  -0.362
+   ATAC      TEAD1-   -0.242  -0.018  +0.251
+
+4. promoters in the same bins (the sign that cannot be a property of the territory)
+   promoters: 6912; columns with a delta: ['dRNA', 'dT_prom', 'dT_dist', 'dprom_ATAC', 'dprom_K27', 'dprom_TEAD1']
+
+5. how to read this
+   contact clearly positive and little of it explained by the mark -> readings 1 and 2 stand,
+   reading 3 (the mark is decorative) falls: near the virus the element keeps working.
+   contact at zero while the mark is positive -> reading 3, and step 19's result 3 needs rewriting.
+
+done

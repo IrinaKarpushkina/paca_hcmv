@@ -1,0 +1,43 @@
+=== step 19d, viral contact from mock72_r1 ===
+
+dRNA  (HS68 48 h, total RNA), n=6390
+   penalty at the mean of every score: -0.300 [-0.338; -0.262]
+   ln(1+n) x viral contact:            +0.197 [+0.146; +0.247] p=2.1e-14
+   ln(1+n) x pseudo-virus:             -0.007 [-0.052; +0.038] p=7.6e-01
+   ln(1+n) x E1:                       -0.023 [-0.067; +0.020] p=2.9e-01
+   viral contact, main effect:         +0.144 [+0.111; +0.178] p=3.9e-17
+   penalty at low viral contact -0.492 [-0.559; -0.424], at high -0.110 [-0.176; -0.045]
+
+mle_TT_72h  (NHDF 72 h, TT-seq (the Hi-C cells)), n=6323
+   penalty at the mean of every score: -0.392 [-0.432; -0.353]
+   ln(1+n) x viral contact:            +0.101 [+0.050; +0.152] p=1.2e-04
+   ln(1+n) x pseudo-virus:             -0.010 [-0.055; +0.034] p=6.5e-01
+   ln(1+n) x E1:                       -0.030 [-0.075; +0.015] p=1.9e-01
+   viral contact, main effect:         +0.217 [+0.183; +0.252] p=9.0e-35
+   penalty at low viral contact -0.484 [-0.553; -0.415], at high -0.280 [-0.353; -0.207]
+
+mle_TT_96h  (NHDF 96 h, TT-seq), n=6288
+   penalty at the mean of every score: -0.344 [-0.383; -0.305]
+   ln(1+n) x viral contact:            +0.087 [+0.036; +0.138] p=8.6e-04
+   ln(1+n) x pseudo-virus:             -0.024 [-0.068; +0.021] p=3.0e-01
+   ln(1+n) x E1:                       -0.027 [-0.072; +0.018] p=2.4e-01
+   viral contact, main effect:         +0.265 [+0.230; +0.300] p=1.5e-50
+   penalty at low viral contact -0.430 [-0.500; -0.361], at high -0.271 [-0.343; -0.200]
+
+mle_total_72h  (NHDF 72 h, total RNA), n=6303
+   penalty at the mean of every score: -0.272 [-0.310; -0.234]
+   ln(1+n) x viral contact:            +0.155 [+0.103; +0.208] p=6.7e-09
+   ln(1+n) x pseudo-virus:             -0.005 [-0.050; +0.039] p=8.1e-01
+   ln(1+n) x E1:                       -0.041 [-0.087; +0.005] p=8.1e-02
+   viral contact, main effect:         +0.225 [+0.191; +0.259] p=6.6e-38
+   penalty at low viral contact -0.421 [-0.490; -0.352], at high -0.148 [-0.215; -0.080]
+
+mle_total_96h  (NHDF 96 h, total RNA), n=6177
+   penalty at the mean of every score: -0.268 [-0.310; -0.227]
+   ln(1+n) x viral contact:            +0.147 [+0.092; +0.203] p=2.4e-07
+   ln(1+n) x pseudo-virus:             -0.014 [-0.062; +0.034] p=5.6e-01
+   ln(1+n) x E1:                       -0.029 [-0.078; +0.020] p=2.4e-01
+   viral contact, main effect:         +0.125 [+0.089; +0.162] p=1.5e-11
+   penalty at low viral contact -0.411 [-0.485; -0.337], at high -0.132 [-0.205; -0.059]
+
+done

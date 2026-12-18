@@ -1,0 +1,7 @@
+real__cnn_bilstm__true__w200: tracks (6995, 200, 11), genes 6995
+  fold 0 done (216s)
+  fold 1 done (403s)
+  fold 2 done (577s)
+  fold 3 done (710s)
+  fold 4 done (858s)
+{"target": "real", "arch": "cnn_bilstm", "mode": "true", "window_kb": 200, "R2": 0.39817634771790544, "R2_seeds": [0.37188008997351607, 0.36126885735571934, 0.3794393023041096], "seconds": 858, "R2_seed_sd": 0.007452851939958374}

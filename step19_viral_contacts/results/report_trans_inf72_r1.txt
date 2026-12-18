@@ -1,0 +1,30 @@
+=== step 19c, inf72_r1 ===
+pseudo-virus = trans contacts with chr2, chr12, chr18 at 100 kb
+trans contacts with the reference chromosomes: 2,640,869
+
+genes with both scores: 6390; Spearman(viral, pseudo) = 0.293
+
+1. response ~ each score, with the other one held fixed:
+   viral only                         n= 6390  viral_norm=+0.182 [+0.134; +0.230]  E1=+0.034 [-0.006; +0.073]
+   pseudo-virus only                  n= 6390  pseudo_norm=+0.025 [-0.018; +0.068]  E1=+0.112 [+0.078; +0.146]
+   both together                      n= 6390  viral_norm=+0.185 [+0.136; +0.234]  pseudo_norm=-0.011 [-0.054; +0.033]
+
+2. landscape-size penalty inside terciles of each score:
+   viral_norm low                     n= 2130  ln1n=-0.492 [-0.559; -0.424]
+      median elements 4, median logTPM 1.24, median E1 -0.07
+   viral_norm mid                     n= 2130  ln1n=-0.339 [-0.403; -0.274]
+      median elements 4, median logTPM 1.39, median E1 +0.71
+   viral_norm high                    n= 2130  ln1n=-0.110 [-0.176; -0.045]
+      median elements 3, median logTPM 1.31, median E1 +1.00
+   pseudo_norm low                    n= 2130  ln1n=-0.420 [-0.488; -0.353]
+      median elements 4, median logTPM 1.30, median E1 +0.67
+   pseudo_norm mid                    n= 2130  ln1n=-0.370 [-0.437; -0.302]
+      median elements 4, median logTPM 1.29, median E1 +0.66
+   pseudo_norm high                   n= 2130  ln1n=-0.220 [-0.288; -0.152]
+      median elements 3, median logTPM 1.31, median E1 +0.81
+
+3. interaction in one model (does the penalty really depend on the score?):
+   viral_norm   ln(1+n) x score = +0.182 [+0.140; +0.223] p=6.4e-18
+   pseudo_norm  ln(1+n) x score = +0.033 [-0.009; +0.076] p=1.2e-01
+
+done

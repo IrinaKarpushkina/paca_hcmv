@@ -1,0 +1,52 @@
+=== step 21b, real binding from ChIP-Atlas ===
+genes: 6995; promoter TSS-900..+300; bound = peak in >= 50% of experiments
+GABPA: 12 experiments, promoters bound in >= half: 36.2%; in at least one: 71.4%
+   motif vs ChIP:
+GABPA_chip   0.0   1.0
+GABPA_hit             
+0.0         4389  2021
+1.0           72   513
+   promoters with the motif that are also bound: 513/585 (88%)
+NRF1: 12 experiments, promoters bound in >= half: 40.7%; in at least one: 70.7%
+   motif vs ChIP:
+NRF1_chip   0.0   1.0
+NRF1_hit             
+0.0        4127  1971
+1.0          22   875
+   promoters with the motif that are also bound: 875/897 (98%)
+YY1: 12 experiments, promoters bound in >= half: 64.1%; in at least one: 83.4%
+   motif vs ChIP:
+YY1_chip   0.0   1.0
+YY1_hit             
+0.0       2501  4046
+1.0         10   438
+   promoters with the motif that are also bound: 438/448 (98%)
+
+interaction with ln(1+n), ChIP binding instead of the motif:
+
+  response dRNA:
+    GABPA  n= 6426 bound= 2334  interaction +0.281 [+0.210; +0.352] p=9.0e-15
+    NRF1   n= 6426 bound= 2617  interaction +0.207 [+0.134; +0.279] p=2.1e-08
+    YY1    n= 6426 bound= 4131  interaction +0.223 [+0.141; +0.304] p=7.7e-08
+
+  response mle_TT_72h:
+    GABPA  n= 6324 bound= 2309  interaction +0.297 [+0.226; +0.369] p=2.7e-16
+    NRF1   n= 6324 bound= 2592  interaction +0.216 [+0.142; +0.290] p=1.1e-08
+    YY1    n= 6324 bound= 4079  interaction +0.231 [+0.149; +0.313] p=3.6e-08
+
+  response mle_total_72h:
+    GABPA  n= 6304 bound= 2297  interaction +0.244 [+0.173; +0.316] p=2.2e-11
+    NRF1   n= 6304 bound= 2583  interaction +0.190 [+0.117; +0.263] p=3.8e-07
+    YY1    n= 6304 bound= 4061  interaction +0.196 [+0.114; +0.279] p=3.2e-06
+
+motif and binding in one model: which one carries the effect?
+  dRNA GABPA: motif +0.082 [-0.035; +0.198]   ChIP +0.267 [+0.192; +0.342]
+  dRNA NRF1: motif +0.086 [-0.015; +0.187]   ChIP +0.182 [+0.103; +0.261]
+  mle_TT_72h GABPA: motif +0.101 [-0.011; +0.214]   ChIP +0.280 [+0.205; +0.355]
+  mle_TT_72h NRF1: motif +0.053 [-0.053; +0.158]   ChIP +0.202 [+0.120; +0.284]
+
+penalty by number of factors actually bound (GABPA, NRF1):
+  dRNA: 0: -0.304 [-0.377; -0.230] (n=2794) | 1: -0.146 [-0.202; -0.089] (n=2313) | 2: -0.087 [-0.154; -0.021] (n=1319)
+  mle_TT_72h: 0: -0.315 [-0.389; -0.241] (n=2731) | 1: -0.092 [-0.153; -0.031] (n=2285) | 2: -0.027 [-0.096; +0.042] (n=1308)
+
+done

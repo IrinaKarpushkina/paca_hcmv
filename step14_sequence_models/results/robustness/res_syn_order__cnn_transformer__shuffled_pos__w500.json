@@ -1,0 +1,1 @@
+{"target": "syn_order", "arch": "cnn_transformer", "mode": "shuffled_pos", "window_kb": 500, "R2": 0.002654040735920127, "R2_seeds": [-9.776362508451264e-05, 0.0009294802908720312, -0.0019158053639627415], "seconds": 2670, "R2_seed_sd": 0.0011764426739011718, "r_with_effect": 0.06252307667218572}

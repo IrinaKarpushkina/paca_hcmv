@@ -1,0 +1,8 @@
+synthetic syn_count: effect mean 4.640, sd 4.248, share > 0 0.844; ceiling R2 0.10
+syn_count__cnn_bilstm__shuffled__w500: tracks (6995, 500, 11), genes 6995
+  fold 0 done (225s)
+  fold 1 done (365s)
+  fold 2 done (632s)
+  fold 3 done (872s)
+  fold 4 done (1060s)
+{"target": "syn_count", "arch": "cnn_bilstm", "mode": "shuffled", "window_kb": 500, "R2": 0.0906592596740341, "R2_seeds": [0.06965649899922366, 0.08806911112724247, 0.08305397852274177], "seconds": 1060, "R2_seed_sd": 0.007772231897385851, "r_with_effect": 0.8717009704988253}

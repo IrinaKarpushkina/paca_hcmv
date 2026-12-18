@@ -1,0 +1,104 @@
+genes 6995; CGI promoters 0.48; GABPA motif 0.15; YY1 motif 0.06; either 0.20
+  CGI share among hk_motif 0.45 vs others 0.48
+
+=== G1.1  Does promoter class weaken the penalty? (positive interaction = weaker penalty) ===
+-- HS68
+   l_sum_cc  x CpG o/e (cont.)  n=6426  main -0.159  interaction -0.018 [-0.144;+0.107] p=7.8e-01
+   l_sum_cc  x CGI class        n=6426  main -0.144  interaction -0.022 [-0.065;+0.021] p=3.2e-01
+   l_sum_cc  x GABPA/YY1 motif  n=6426  main -0.166  interaction +0.077 [+0.028;+0.126] p=1.9e-03
+   ln_win    x CpG o/e (cont.)  n=6426  main -0.212  interaction -0.028 [-0.244;+0.187] p=8.0e-01
+   ln_win    x CGI class        n=6426  main -0.174  interaction -0.058 [-0.130;+0.013] p=1.1e-01
+   ln_win    x GABPA/YY1 motif  n=6426  main -0.239  interaction +0.187 [+0.102;+0.272] p=1.6e-05
+-- NHDF tot72
+   l_sum_cc  x CpG o/e (cont.)  n=6304  main -0.102  interaction -0.048 [-0.173;+0.077] p=4.5e-01
+   l_sum_cc  x CGI class        n=6304  main -0.087  interaction -0.027 [-0.070;+0.015] p=2.0e-01
+   l_sum_cc  x GABPA/YY1 motif  n=6304  main -0.108  interaction +0.063 [+0.017;+0.110] p=7.5e-03
+   ln_win    x CpG o/e (cont.)  n=6304  main -0.113  interaction -0.100 [-0.312;+0.112] p=3.6e-01
+   ln_win    x CGI class        n=6304  main -0.074  interaction -0.078 [-0.148;-0.008] p=2.8e-02
+   ln_win    x GABPA/YY1 motif  n=6304  main -0.128  interaction +0.121 [+0.042;+0.200] p=2.8e-03
+-- NHDF tot96
+   l_sum_cc  x CpG o/e (cont.)  n=6178  main -0.103  interaction +0.025 [-0.107;+0.157] p=7.1e-01
+   l_sum_cc  x CGI class        n=6178  main -0.095  interaction -0.014 [-0.058;+0.030] p=5.4e-01
+   l_sum_cc  x GABPA/YY1 motif  n=6178  main -0.105  interaction +0.040 [-0.008;+0.087] p=9.9e-02
+   ln_win    x CpG o/e (cont.)  n=6178  main -0.128  interaction +0.036 [-0.190;+0.263] p=7.5e-01
+   ln_win    x CGI class        n=6178  main -0.093  interaction -0.068 [-0.142;+0.006] p=7.3e-02
+   ln_win    x GABPA/YY1 motif  n=6178  main -0.139  interaction +0.097 [+0.016;+0.178] p=1.9e-02
+-- NHDF TT72
+   l_sum_cc  x CpG o/e (cont.)  n=6324  main -0.154  interaction +0.057 [-0.062;+0.177] p=3.5e-01
+   l_sum_cc  x CGI class        n=6324  main -0.143  interaction -0.018 [-0.058;+0.022] p=3.8e-01
+   l_sum_cc  x GABPA/YY1 motif  n=6324  main -0.167  interaction +0.104 [+0.061;+0.146] p=1.8e-06
+   ln_win    x CpG o/e (cont.)  n=6324  main -0.186  interaction -0.027 [-0.233;+0.180] p=8.0e-01
+   ln_win    x CGI class        n=6324  main -0.130  interaction -0.105 [-0.174;-0.036] p=2.8e-03
+   ln_win    x GABPA/YY1 motif  n=6324  main -0.211  interaction +0.173 [+0.099;+0.247] p=4.9e-06
+-- NHDF TT96
+   l_sum_cc  x CpG o/e (cont.)  n=6289  main -0.116  interaction +0.041 [-0.084;+0.166] p=5.2e-01
+   l_sum_cc  x CGI class        n=6289  main -0.108  interaction -0.019 [-0.061;+0.024] p=3.8e-01
+   l_sum_cc  x GABPA/YY1 motif  n=6289  main -0.125  interaction +0.078 [+0.030;+0.125] p=1.2e-03
+   ln_win    x CpG o/e (cont.)  n=6289  main -0.120  interaction -0.016 [-0.240;+0.207] p=8.9e-01
+   ln_win    x CGI class        n=6289  main -0.071  interaction -0.111 [-0.184;-0.039] p=2.7e-03
+   ln_win    x GABPA/YY1 motif  n=6289  main -0.136  interaction +0.121 [+0.040;+0.201] p=3.2e-03
+
+  Slopes by class (HS68, l_sum_cc, model-2 covariates):
+   CGI=0 n=3330  l_sum_cc -0.108 [-0.148;-0.068] p=1.2e-07  ln_win -0.084 [-0.146;-0.023] p=7.3e-03
+   CGI=1 n=3096  l_sum_cc -0.136 [-0.171;-0.101] p=1.5e-14  ln_win -0.130 [-0.183;-0.077] p=1.5e-06
+   GABPA/YY1=0 n=5162  l_sum_cc -0.114 [-0.145;-0.084] p=2.2e-13  ln_win -0.145 [-0.192;-0.099] p=8.5e-10
+   GABPA/YY1=1 n=1264  l_sum_cc -0.125 [-0.176;-0.073] p=2.2e-06  ln_win +0.024 [-0.061;+0.110] p=5.8e-01
+   CpG o/e Q1 low   n=1593  l_sum_cc -0.153 [-0.208;-0.098] p=5.2e-08
+   CpG o/e Q2       n=1618  l_sum_cc -0.141 [-0.187;-0.095] p=1.7e-09
+   CpG o/e Q3       n=1607  l_sum_cc -0.156 [-0.201;-0.112] p=5.1e-12
+   CpG o/e Q4 high  n=1608  l_sum_cc -0.197 [-0.236;-0.157] p=2.1e-22
+
+=== G-id  Identity/pathway confound: Hallmark gene-set fixed effects ===
+Hallmark sets with >=15 linked genes: 47; genes in >=1 set: 0.31
+  sets most enriched among top-quartile-contact genes (share top / rest): UV_RESPONSE_DN 0.037/0.008; EPITHELIAL_MESENCHYMAL_TRANSITION 0.050/0.013; TGF_BETA_SIGNALING 0.014/0.003; TNFA_SIGNALING_VIA_NFKB 0.035/0.009; HYPOXIA 0.034/0.010; ANGIOGENESIS 0.007/0.002; ESTROGEN_RESPONSE_EARLY 0.025/0.009; IL2_STAT5_SIGNALING 0.027/0.010
+  HS68       without sets: l_sum_cc -0.122 [-0.149;-0.095] p=3.9e-19 | ln_win -0.118 [-0.159;-0.076] p=2.1e-08   R2=0.193
+             + 47 Hallmark FE: l_sum_cc -0.115 [-0.141;-0.090] p=2.0e-18 | ln_win -0.103 [-0.143;-0.062] p=6.6e-07   R2=0.246
+  NHDF tot72 without sets: l_sum_cc -0.088 [-0.114;-0.061] p=1.1e-10 | ln_win -0.044 [-0.085;-0.004] p=3.1e-02   R2=0.168
+             + 47 Hallmark FE: l_sum_cc -0.081 [-0.107;-0.055] p=6.5e-10 | ln_win -0.032 [-0.071;+0.008] p=1.1e-01   R2=0.215
+  NHDF tot96 without sets: l_sum_cc -0.083 [-0.111;-0.055] p=7.7e-09 | ln_win -0.063 [-0.106;-0.021] p=3.4e-03   R2=0.192
+             + 47 Hallmark FE: l_sum_cc -0.078 [-0.105;-0.051] p=2.0e-08 | ln_win -0.053 [-0.094;-0.011] p=1.3e-02   R2=0.246
+  NHDF TT72  without sets: l_sum_cc -0.127 [-0.152;-0.101] p=1.1e-22 | ln_win -0.087 [-0.126;-0.048] p=1.4e-05   R2=0.236
+             + 47 Hallmark FE: l_sum_cc -0.119 [-0.143;-0.094] p=6.5e-21 | ln_win -0.070 [-0.109;-0.032] p=3.2e-04   R2=0.281
+  NHDF TT96  without sets: l_sum_cc -0.104 [-0.132;-0.077] p=6.8e-14 | ln_win -0.039 [-0.081;+0.002] p=6.5e-02   R2=0.222
+             + 47 Hallmark FE: l_sum_cc -0.096 [-0.123;-0.070] p=1.0e-12 | ln_win -0.024 [-0.065;+0.017] p=2.5e-01   R2=0.273
+  HS68, genes in NO Hallmark set (n=4304): l_sum_cc -0.115 [-0.147;-0.083] p=1.6e-12 | ln_win -0.116 [-0.165;-0.067] p=3.2e-06
+  HS68, excluding EPITHELIAL_MESENCHYMAL_TRANSITION (n=6269): l_sum_cc -0.124 [-0.151;-0.098] p=2.0e-20
+  HS68, excluding TGF_BETA_SIGNALING (n=6384): l_sum_cc -0.122 [-0.148;-0.095] p=5.9e-19
+  HS68, excluding INTERFERON_ALPHA_RESPONSE (n=6374): l_sum_cc -0.123 [-0.149;-0.096] p=2.1e-19
+  HS68, excluding TNFA_SIGNALING_VIA_NFKB (n=6316): l_sum_cc -0.124 [-0.151;-0.097] p=1.5e-19
+
+=== G1.2  Saturating multiplicative form ===
+-- HS68 n=6426: AIC covariates only 2.6 | linear log(1+n) -109.3 | linear log contact -172.5
+     saturating, E=contact, P=promoter activity: AIC -191.1  k=0.499 (output kept per unit enhancer input; log2 k=-1.00)  c=422
+     saturating, E=contact, no promoter term:   AIC -257.8  k=0.208
+     saturating, E=ABC sum, P=promoter:         AIC -139.2  k=0.581
+-- NHDF tot72 n=6304: AIC covariates only -579.4 | linear log(1+n) -627.4 | linear log contact -655.0
+     saturating, E=contact, P=promoter activity: AIC -660.0  k=0.638 (output kept per unit enhancer input; log2 k=-0.65)  c=517
+     saturating, E=contact, no promoter term:   AIC -704.0  k=0.317
+     saturating, E=ABC sum, P=promoter:         AIC -623.3  k=0.731
+-- NHDF tot96 n=6178: AIC covariates only -104.7 | linear log(1+n) -137.9 | linear log contact -174.9
+     saturating, E=contact, P=promoter activity: AIC -181.0  k=0.613 (output kept per unit enhancer input; log2 k=-0.71)  c=642
+     saturating, E=contact, no promoter term:   AIC -221.0  k=0.296
+     saturating, E=ABC sum, P=promoter:         AIC -155.8  k=0.667
+-- NHDF TT72 n=6324: AIC covariates only -1090.1 | linear log(1+n) -1186.1 | linear log contact -1284.4
+     saturating, E=contact, P=promoter activity: AIC -1333.1  k=0.461 (output kept per unit enhancer input; log2 k=-1.12)  c=543
+     saturating, E=contact, no promoter term:   AIC -1369.3  k=0.296
+     saturating, E=ABC sum, P=promoter:         AIC -1257.8  k=0.550
+-- NHDF TT96 n=6289: AIC covariates only -400.8 | linear log(1+n) -457.6 | linear log contact -498.3
+     saturating, E=contact, P=promoter activity: AIC -539.7  k=0.528 (output kept per unit enhancer input; log2 k=-0.92)  c=623
+     saturating, E=contact, no promoter term:   AIC -556.6  k=0.350
+     saturating, E=ABC sum, P=promoter:         AIC -478.1  k=0.617
+
+=== G1.3  One global k? (likelihood-ratio test of group-specific k, E=contact, P=promoter) ===
+  HS68     has TEAD1 element      k[0]=0.285 k[1]=0.501  LR=4.15 p=0.042
+  HS68     E-box share > median   k[0]=0.558 k[1]=0.462  LR=10.93 p=0.00095
+  HS68     AP-1 share > median    k[0]=0.508 k[1]=0.487  LR=0.49 p=0.49
+  HS68     TEAD1 loss > median    k[0]=0.653 k[1]=0.432  LR=45.19 p=1.8e-11
+  HS68     CGI promoter           k[0]=0.607 k[1]=0.307  LR=47.63 p=5.1e-12
+  NHDF TT72 has TEAD1 element      k[0]=0.248 k[1]=0.461  LR=3.22 p=0.073
+  NHDF TT72 E-box share > median   k[0]=0.500 k[1]=0.438  LR=4.66 p=0.031
+  NHDF TT72 AP-1 share > median    k[0]=0.474 k[1]=0.450  LR=0.71 p=0.4
+  NHDF TT72 TEAD1 loss > median    k[0]=0.598 k[1]=0.409  LR=33.64 p=6.6e-09
+  NHDF TT72 CGI promoter           k[0]=0.511 k[1]=0.353  LR=14.37 p=0.00015
+
+done

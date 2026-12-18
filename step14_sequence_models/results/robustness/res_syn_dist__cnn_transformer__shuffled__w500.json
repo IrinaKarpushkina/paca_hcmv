@@ -1,0 +1,1 @@
+{"target": "syn_dist", "arch": "cnn_transformer", "mode": "shuffled", "window_kb": 500, "R2": 0.029810085161598443, "R2_seeds": [0.0216995190500604, 0.03322159182984419, 0.0177823184461674], "seconds": 2700, "R2_seed_sd": 0.006552978833491467, "r_with_effect": 0.4992932875896753}

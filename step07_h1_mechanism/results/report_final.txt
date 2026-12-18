@@ -1,0 +1,16 @@
+1. Physical contact or mere proximity? (elements counted by HiChIP loop vs by a +-100 kb window)
+  a. window-linked element count alone (n=6426)
+      ln_win                 -0.212 [-0.248; -0.176]  p=0.0e+00
+  b. both (n=6426)
+      ln_all                 -0.165 [-0.209; -0.120]  p=3.9e-13
+      ln_win                 -0.163 [-0.201; -0.125]  p=0.0e+00
+
+2. Summary coefficients for the figure
+        outcome   beta     lo     hi    n
+      HS68 48 h -0.225 -0.268 -0.183 6426
+NHDF total 72 h -0.144 -0.186 -0.102 6304
+NHDF total 96 h -0.127 -0.171 -0.082 6178
+   NHDF TT 72 h -0.193 -0.233 -0.154 6324
+   NHDF TT 96 h -0.159 -0.201 -0.116 6289
+
+figure written: fig_step27_landscape_liability.png

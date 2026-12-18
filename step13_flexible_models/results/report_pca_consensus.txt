@@ -1,0 +1,47 @@
+(a) PCA of 20 landscape descriptors (6,995 genes, standardized)
+   variance explained: PC1 24.6%, PC2 19.0%, PC3 11.5%, PC4 7.1%, PC5 6.0%, PC6 5.4%
+                 PC1   PC2   PC3   PC4
+ln_n            0.30  0.29  0.28  0.01
+l_cc_tot        0.25  0.29  0.28 -0.25
+l_act_tot       0.33  0.34  0.05 -0.03
+n_up            0.18  0.19  0.18 -0.01
+n_down          0.21  0.20  0.21 -0.02
+mean_act        0.16  0.20 -0.47 -0.09
+max_act         0.25  0.32 -0.24 -0.07
+mean_logdist    0.14  0.01 -0.17  0.57
+share_TEAD1     0.23 -0.19 -0.30 -0.40
+cc_share_TEAD1  0.23 -0.18 -0.29 -0.41
+share_AP1       0.09 -0.11  0.02 -0.12
+share_TCF4      0.01  0.01 -0.01  0.01
+share_TWIST     0.01  0.02  0.00  0.07
+mean_GC        -0.22  0.34 -0.21 -0.03
+mean_CpG       -0.21  0.26 -0.18 -0.03
+mean_shared    -0.01  0.11 -0.39  0.07
+mean_dAct      -0.33  0.28 -0.01 -0.12
+mean_dK27      -0.33  0.24  0.02 -0.12
+mean_dATAC     -0.28  0.27 -0.03 -0.10
+mean_dC        -0.22 -0.10  0.23 -0.46
+   PC1: Spearman with dRNA -0.191; with ln_n +0.669
+   PC2: Spearman with dRNA -0.084; with ln_n +0.559
+   PC3: Spearman with dRNA -0.125; with ln_n +0.407
+   PC4: Spearman with dRNA +0.016; with ln_n +0.014
+
+(b) Consensus response: 6603 genes with all 5 outcomes; PC1 explains 83.3% (PC2 8.7%)
+   PC1 loadings: dRNA +0.42, mle_total_72h +0.47, mle_total_96h +0.46, mle_TT_72h +0.45, mle_TT_96h +0.44
+   correlation matrix of the 5 outcomes (Spearman):
+               dRNA  mle_total_72h  mle_total_96h  mle_TT_72h  mle_TT_96h
+dRNA           1.00           0.80           0.71        0.58        0.52
+mle_total_72h  0.80           1.00           0.87        0.75        0.71
+mle_total_96h  0.71           0.87           1.00        0.68        0.75
+mle_TT_72h     0.58           0.75           0.68        1.00        0.86
+mle_TT_96h     0.52           0.71           0.75        0.86        1.00
+
+   Model 2 (same genes, outcome in SD units, HC3): log(1+n) and TEAD1 share
+   PC1_response   ln(1+n) -0.169 [-0.208; -0.129] p=0.0e+00 | TEAD1 share -0.007 [-0.083; +0.069]
+   dRNA           ln(1+n) -0.201 [-0.240; -0.161] p=0.0e+00 | TEAD1 share +0.032 [-0.047; +0.110]
+   mle_total_72h  ln(1+n) -0.134 [-0.176; -0.093] p=1.9e-10 | TEAD1 share -0.021 [-0.101; +0.058]
+   mle_total_96h  ln(1+n) -0.114 [-0.154; -0.073] p=4.3e-08 | TEAD1 share +0.021 [-0.059; +0.101]
+   mle_TT_72h     ln(1+n) -0.180 [-0.219; -0.141] p=0.0e+00 | TEAD1 share -0.024 [-0.101; +0.053]
+   mle_TT_96h     ln(1+n) -0.146 [-0.186; -0.107] p=2.4e-13 | TEAD1 share -0.038 [-0.116; +0.040]
+
+   Median consensus PC1 (SD) by decile of total distal contact: 1: +0.38, 2: +0.28, 3: +0.29, 4: +0.27, 5: +0.23, 6: +0.22, 7: +0.13, 8: +0.02, 9: -0.13, 10: -0.69

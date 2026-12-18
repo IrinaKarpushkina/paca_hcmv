@@ -1,0 +1,44 @@
+background: 6424 genes
+Q1_resistant: 546 genes
+Q1_vulnerable: 546 genes
+Q4_resistant: 535 genes
+Q4_vulnerable: 536 genes
+
+=== Q1_resistant: 30 terms with FDR<0.10
+                  Gene_set                                                                    Term  Adjusted P-value  Odds Ratio
+             Reactome_2022                                                 Translation R-HSA-72766           0.00123        2.73
+GO_Biological_Process_2023                                                Translation (GO:0006412)           0.00657        2.86
+GO_Biological_Process_2023                              Mitochondrial Gene Expression (GO:0140053)            0.0211         3.9
+             Reactome_2022                                         Metabolism Of RNA R-HSA-8953854           0.00716        1.92
+             Reactome_2022                                             rRNA Processing R-HSA-72312           0.00716         2.8
+GO_Biological_Process_2023                                Spliceosomal snRNP Assembly (GO:0000387)            0.0295        6.43
+             Reactome_2022                    rRNA Processing In Nucleus And Cytosol R-HSA-8868773           0.00838        2.74
+             Reactome_2022        Activation Of ATR In Response To Replication Stress R-HSA-176187           0.00838        8.73
+             Reactome_2022 Major Pathway Of rRNA Processing In Nucleolus And Cytosol R-HSA-6791226           0.00838        2.77
+GO_Biological_Process_2023                                  Mitochondrial Translation (GO:0032543)            0.0337        3.67
+GO_Biological_Process_2023                                        Ribosome Biogenesis (GO:0042254)            0.0476        2.94
+             Reactome_2022                      Mitochondrial Translation Elongation R-HSA-5389840            0.0151        3.84
+
+=== Q1_vulnerable: 2 terms with FDR<0.10
+                  Gene_set                                  Term  Adjusted P-value  Odds Ratio
+GO_Biological_Process_2023 Regulation Of Cell Death (GO:0010941)            0.0905        7.56
+      MSigDB_Hallmark_2020             Interferon Alpha Response            0.0034        4.04
+
+=== Q4_resistant: 1 terms with FDR<0.10
+            Gene_set                          Term  Adjusted P-value  Odds Ratio
+MSigDB_Hallmark_2020 TNF-alpha Signaling via NF-kB           0.00414        2.83
+
+=== Q4_vulnerable: 270 terms with FDR<0.10
+                  Gene_set                                                               Term  Adjusted P-value  Odds Ratio
+      MSigDB_Hallmark_2020                                  Epithelial Mesenchymal Transition          3.81e-11        4.42
+      MSigDB_Hallmark_2020                                                     UV Response Dn          1.59e-10         5.3
+GO_Biological_Process_2023           Negative Regulation Of Cell Differentiation (GO:0045596)          1.18e-06        5.33
+GO_Biological_Process_2023          Regulation Of Endothelial Cell Proliferation (GO:0001936)          1.26e-06        10.6
+GO_Biological_Process_2023                          Regulation Of Cell Migration (GO:0030334)          1.26e-06        3.31
+      MSigDB_Hallmark_2020                                                          Apoptosis          3.67e-07        4.23
+GO_Biological_Process_2023                            Regulation Of Angiogenesis (GO:0045765)          1.43e-05        4.94
+GO_Biological_Process_2023            Negative Regulation Of Signal Transduction (GO:0009968)          1.43e-05        4.05
+             Reactome_2022                    Extracellular Matrix Organization R-HSA-1474244          3.08e-05         3.5
+             Reactome_2022                                   Signal Transduction R-HSA-162582          3.08e-05        1.82
+GO_Biological_Process_2023 Negative Regulation Of Endothelial Cell Proliferation (GO:0001937)          7.71e-05          16
+GO_Biological_Process_2023                 Negative Regulation Of Cell Migration (GO:0030336)          8.96e-05        4.38

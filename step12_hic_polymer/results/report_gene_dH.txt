@@ -1,0 +1,11 @@
+corr(l_sum_cc, dH_gene_72) +0.168; corr(dC_gene HiChIP, dH_gene_72) +0.485; corr(dH_gene_72, dE1_72) +0.026
+HS68       dH_gene_72   n=6328 l_sum_cc -0.120 -> +dH -0.129 -> +dH+HiChIP+Hi-C feats -0.120 | dH_gene_72 +0.157 [+0.094;+0.221] p=1.3e-06 | in full model dH_gene_72 -0.043 [-0.117;+0.031] p=2.5e-01
+HS68       dHoe_gene_72 n=6328 l_sum_cc -0.120 -> +dH -0.128 -> +dH+HiChIP+Hi-C feats -0.120 | dHoe_gene_72 +0.149 [+0.084;+0.213] p=5.6e-06 | in full model dHoe_gene_72 -0.047 [-0.121;+0.027] p=2.1e-01
+NHDF tot72 dH_gene_72   n=6242 l_sum_cc -0.088 -> +dH -0.096 -> +dH+HiChIP+Hi-C feats -0.092 | dH_gene_72 +0.148 [+0.086;+0.209] p=2.4e-06 | in full model dH_gene_72 +0.005 [-0.066;+0.075] p=9.0e-01
+NHDF tot72 dHoe_gene_72 n=6242 l_sum_cc -0.088 -> +dH -0.095 -> +dH+HiChIP+Hi-C feats -0.092 | dHoe_gene_72 +0.140 [+0.077;+0.202] p=1.1e-05 | in full model dHoe_gene_72 -0.000 [-0.071;+0.070] p=9.9e-01
+NHDF tot96 dH_gene_96   n=6117 l_sum_cc -0.083 -> +dH -0.082 -> +dH+HiChIP+Hi-C feats -0.078 | dH_gene_96 -0.007 [-0.062;+0.049] p=8.1e-01 | in full model dH_gene_96 -0.110 [-0.171;-0.048] p=4.8e-04
+NHDF tot96 dHoe_gene_96 n=6117 l_sum_cc -0.083 -> +dH -0.081 -> +dH+HiChIP+Hi-C feats -0.080 | dHoe_gene_96 -0.018 [-0.076;+0.040] p=5.4e-01 | in full model dHoe_gene_96 -0.111 [-0.174;-0.047] p=6.2e-04
+NHDF TT72  dH_gene_72   n=6261 l_sum_cc -0.126 -> +dH -0.134 -> +dH+HiChIP+Hi-C feats -0.128 | dH_gene_72 +0.127 [+0.067;+0.187] p=3.1e-05 | in full model dH_gene_72 -0.031 [-0.098;+0.036] p=3.6e-01
+NHDF TT72  dHoe_gene_72 n=6261 l_sum_cc -0.126 -> +dH -0.133 -> +dH+HiChIP+Hi-C feats -0.128 | dHoe_gene_72 +0.121 [+0.061;+0.181] p=8.4e-05 | in full model dHoe_gene_72 -0.033 [-0.100;+0.035] p=3.4e-01
+NHDF TT96  dH_gene_96   n=6226 l_sum_cc -0.104 -> +dH -0.105 -> +dH+HiChIP+Hi-C feats -0.110 | dH_gene_96 +0.005 [-0.050;+0.061] p=8.5e-01 | in full model dH_gene_96 -0.066 [-0.127;-0.006] p=3.0e-02
+NHDF TT96  dHoe_gene_96 n=6226 l_sum_cc -0.104 -> +dH -0.104 -> +dH+HiChIP+Hi-C feats -0.111 | dHoe_gene_96 -0.007 [-0.065;+0.052] p=8.3e-01 | in full model dHoe_gene_96 -0.062 [-0.124;-0.000] p=4.9e-02

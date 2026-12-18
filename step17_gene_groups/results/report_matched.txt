@@ -1,0 +1,42 @@
+=== Step 17.3 expression-matched groups ===
+grp_m   as_expected  resistant  vulnerable
+size_q                                    
+Q1              542        545         551
+Q2              521        526         529
+Q3              532        536         538
+Q4              533        535         538
+
+logTPM medians (should now be nearly equal):
+size_q  resistant  vulnerable     p
+    Q1       1.22        1.23 0.972
+    Q4       1.45        1.48 0.832
+
+=== matched Q1_resistant: n=545, 3 terms FDR<0.10
+                  Gene_set                                       Term  Adjusted P-value  Odds Ratio
+GO_Biological_Process_2023 Mitochondrial Gene Expression (GO:0140053)            0.0405        3.91
+      MSigDB_Hallmark_2020                  Oxidative Phosphorylation           0.00121        2.78
+GO_Biological_Process_2023     Mitochondrial Translation (GO:0032543)            0.0648        3.67
+
+=== matched Q1_vulnerable: n=551, 2 terms FDR<0.10
+                  Gene_set                                  Term  Adjusted P-value  Odds Ratio
+GO_Biological_Process_2023 Regulation Of Cell Death (GO:0010941)            0.0967        7.49
+      MSigDB_Hallmark_2020             Interferon Alpha Response           0.00376           4
+
+=== matched Q4_resistant: n=535, 3 terms FDR<0.10
+            Gene_set                                   Term  Adjusted P-value  Odds Ratio
+MSigDB_Hallmark_2020          TNF-alpha Signaling via NF-kB           0.00134           3
+       Reactome_2022 GPCR Downstream Signaling R-HSA-388396            0.0664        2.64
+       Reactome_2022        Signaling By NTRKs R-HSA-166520            0.0664        3.46
+
+=== matched Q4_vulnerable: n=538, 270 terms FDR<0.10
+                  Gene_set                                                                       Term  Adjusted P-value  Odds Ratio
+      MSigDB_Hallmark_2020                                                             UV Response Dn          1.86e-12        6.05
+      MSigDB_Hallmark_2020                                          Epithelial Mesenchymal Transition          2.17e-11         4.4
+GO_Biological_Process_2023                   Negative Regulation Of Cell Differentiation (GO:0045596)           1.3e-06        5.31
+GO_Biological_Process_2023                  Regulation Of Endothelial Cell Proliferation (GO:0001936)          1.96e-06        10.6
+GO_Biological_Process_2023                                  Regulation Of Cell Migration (GO:0030334)          4.73e-06        3.19
+GO_Biological_Process_2023                                    Regulation Of Angiogenesis (GO:0045765)          1.57e-05        4.92
+GO_Biological_Process_2023                    Negative Regulation Of Signal Transduction (GO:0009968)          1.57e-05        4.04
+GO_Biological_Process_2023          Negative Regulation Of Epithelial Cell Proliferation (GO:0050680)          2.24e-05        9.22
+GO_Biological_Process_2023                           Negative Regulation Of Angiogenesis (GO:0016525)          3.89e-05        9.69
+GO_Biological_Process_2023 Cellular Response To Transforming Growth Factor Beta Stimulus (GO:0071560)          4.25e-05        5.79

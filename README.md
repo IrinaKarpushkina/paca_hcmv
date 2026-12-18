@@ -1,145 +1,196 @@
-# Интегративный мультиомиксный анализ регуляторного ландшафта TEAD1 и 3D-архитектуры хроматина при инфекции HCMV
+# Distal enhancers and gene vulnerability after HCMV infection
 
-**Авторы проекта:** Ирина Карпушкина, Вадим Гвоздев  
-**Модель:** Эмбриональные фибробласты человека (HS68), незараженный контроль (UI / Mock) vs Цитомегаловирус человека (HCMV TB40/E, MOI 5, 48 hpi)  
-**Опорное исследование:** [Sayeed, Parameswaran et al., *eLife* 2024](https://doi.org/10.7554/eLife.101578.3)  
-**Репозиторий:** `HCMV-TEAD1-HiChIP-Regulation`
+This is our project for the CBIO7102 course at MBZUAI, fall 2026. Authors are Irina Karpushkina and Vadim Gvozdev.
 
----
+## What is it about
 
-## 1. Введение и научный вопрос
+When human cytomegalovirus infects fibroblasts it kicks the transcription factor TEAD1 out of its places on
+chromatin, and the genes that depend on TEAD1 go down. This was shown by Sayeed et al. in eLife 2024. We started
+from a simple question. Imagine two genes that lost the same amount of TEAD1, but one of them has a lot of other
+active enhancers around it without TEAD1 and the other one has not. Will the first gene fall less? We expected
+that the extra enhancers work like a safety cushion.
 
-Инфекция цитомегаловирусом человека (HCMV) приводит к глубокому подавлению сигнального пути Hippo-YAP-TEAD и перестройке транскриптома клетки-хозяина. Фактор транскрипции **TEAD1** выступает ключевым терминальным медиатором Hippo-сигналинга и контролирует экспрессию генов внеклеточного матрикса, адгезии и идентичности фибробластов. При инфекции HCMV экспрессия и связывание TEAD1 резко падают.
+It turned out the other way round. Genes with a big distal landscape fall stronger, and it does not matter if
+TEAD1 sits on these enhancers or not. After infection the output of all distal elements gets weaker at once, so
+the more enhancers a gene relies on, the more it loses. The TEAD1 loss from the paper is reproduced too, but it
+is only one of two axes. Later we checked this effect on independent data like NHDF cells, single cell RNA,
+PRO-seq and Hi-C with the viral genome, and found that it appears very early, before the viral DNA replication,
+that some promoters protect a gene from it, and that close to the viral genome it almost disappears.
 
-### Исследовательский вопрос (Question 4 проекта):
-> *Как изначально активные регуляторные элементы, НЕ имеющие связывания TEAD1, влияют на экспрессию генов при падении связывания TEAD1? Способны ли альтернативные активные энхансеры локуса буферизовать (защищать) ген от падения экспрессии при вирусной атаке?*
+A short summary of all results with numbers is in [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md), and the whole story
+is told in [docs/SYNTHESIS.md](docs/SYNTHESIS.md). The final report is the CBIO7102 course report "Pre-existing
+regulatory landscape and loss of TEAD1-dependent expression in HCMV-infected fibroblasts" (I. Karpushkina and
+V. Gvozdev, MBZUAI, December 2026).
 
----
+## Reproduce the report in about a minute
 
-## 2. Использованные данные и омиксные модальности
+You need [pixi](https://pixi.sh) (`curl -fsSL https://pixi.sh/install.sh | bash`), Linux or macOS, about 1.5 GB
+of disk for the environment and no data download.
 
-Анализ выполнен на сборке генома **hg19** с использованием аннотации **GENCODE v19**:
+```bash
+git clone https://github.com/IrinaKarpushkina/paca_hcmv.git
+cd paca_hcmv
+pixi install --locked     # the exact environment from pixi.lock, ~1 min
+pixi run reproduce        # ~1 min
+```
 
-1. **RNA-seq (Транскриптомика):**
-   - GEO: `GSM8056983`–`GSM8056986` (квантификация Salmon, `quant.sf.gz`).
-   - Дифференциальная экспрессия DESeq2 (`results/tables/human_DEGs.tsv` и `elife-101578-supp11.xlsx`).
-2. **TEAD1 ChIP-seq (Дифференциальное связывание):**
-   - 79 275 консенсусных пиков с оценкой дифференциального связывания (DiffBind/DESeq2) из `elife-101578-supp8.xlsx` (`results/data/TEAD1_diff_binding.bed`).
-3. **H3K27ac HiChIP (3D-хроматиновые петли):**
-   - GEO SubSeries `GSE254737`: полногеномные петли FitHiChIP ($FDR < 0.01$):
-     - Контроль (UI): `143 882` петли (`GSE254737_H3K27ac_HiChIP_HS68_UI_pooled.hg19.loops.tsv.gz`).
-     - Инфекция (HCMV): `97 815` петель (`GSE254737_H3K27ac_HiChIP_HS68_HCMV_pooled.hg19.loops.tsv.gz`).
-4. **ATAC-seq (Доступность хроматина):**
-   - `GSM8056975`–`GSM8056978` (узкие пики narrowPeak).
-   - Список локусов, открывшихся *de novo* при инфекции: `elife-101578-supp2.xlsx` (`HFF_HCMV_opened_chromatin`).
+`reproduce` recomputes the gene table and the main model of step 7 from the intermediate tables of steps 1, 2
+and 6, redraws every figure of the report, rebuilds Table 1 and then checks that every number quoted in the
+report and every regenerated table agrees with what we committed. It ends with `all results reproduced`.
 
----
+| Output | What it is |
+|---|---|
+| `outputs/figures/fig1_landscape_size.png` ... `fig5_viral_contacts.png` | Figures 1 to 5 of the report |
+| `outputs/tables/table1.tsv` | Table 1, the landscape penalty under the robustness checks |
+| `outputs/tables/report_numbers.tsv` | every number quoted in the report, its source file, the script that wrote it and whether it matches |
 
-## 3. Выполненные этапы и ключевые результаты
+The figures are also written back to the step folders where they were made, so after the run `git status` shows
+a few PNG files and gzipped tables as modified. That only means they were rewritten; `pixi run check` compares
+their content. `git checkout -- .` returns everything to the committed state.
 
-### Этап 1. Разметка промоторов и кластеризация падения TEAD1
-1. Из аннотации GENCODE v19 выделены промоторы ($TSS \pm 1$ kb) для экспрессирующихся генов (`data/expressed_promoters.bed`).
-2. С помощью `bedtools intersect` промоторы сопоставлены с пиками ChIP-seq TEAD1: идентифицировано **5 818 промоторов**, на которых физически детектируется TEAD1.
-3. Рассчитана дельта связывания TEAD1 ($\text{tead\_lfc}$) и проведена кластеризация генов, достоверно изменивших экспрессию (DEGs):
-   - **1. Упало до нуля ($LFC \le -2.5$):** 13 генов
-   - **2. Сильно упало ($-2.5 < LFC \le -1.0$):** 194 гена
-   - **3. Слабо упало ($-1.0 < LFC < -0.3$):** 332 гена
-   - **4. Не изменилось ($-0.3 \le LFC \le 0.3$):** 112 генов
-   - **5. Увеличилось связывание ($LFC > 0.3$):** 29 генов
-4. **Валидация биологии статьи:** Сравнение с канонической панелью пути Hippo из Figure 5C статьи (41 ген) показало 100% совпадение ключевых мишеней:
-   - `RASSF2`: $\text{tead\_lfc} = -2.74$, $\text{RNA LFC} = -2.50$ (Кластер 1)
-   - `FRMD6`: $\text{tead\_lfc} = -1.99$, $\text{RNA LFC} = -4.36$ (Кластер 2)
-   - `SERPINE1`, `TGFBR2`, `GDF5` — согласованное катастрофическое падение.
+Single tasks are `pixi run fig1` ... `fig5`, `table1`, `check` and `core`, and `pixi task list` shows all of
+them. `pixi run journal` rebuilds the step 0 lab journal
+([notebook](step00_paper_reproduction/lab_journal.ipynb), [gallery](step00_paper_reproduction/index.html)) and
+re-checks the checksums of the files delivered with it. On a Slurm cluster run them through the scheduler, for
+example `srun -p <cpu partition> -c 2 pixi run reproduce`.
 
----
+### Going further back, to the raw public data
 
-### Этап 2. Реконструкция 3D-регуляторной архитектуры
-1. Якоря 143 882 контрольных петель HiChIP сопоставлены с промоторами генов через `bedtools` $\rightarrow$ выявлено **51 725 физических 3D-контактов** «промотор – дистальный элемент».
-2. Каждый связанный энхансер классифицирован:
-   - **TEAD1+ энхансер:** несет пик связывания TEAD1.
-   - **TEAD1– активный энхансер:** активен (H3K27ac+), физически контактирует с промотором, но **не содержит TEAD1** (управляется другими факторами: AP-1, NF-kB, ETS).
-3. Для каждого гена посчитаны метрики архитектуры: $N_{\text{total}}$, $N_{\text{tead}}$, $N_{\text{non-tead}}$, а также кумулятивная потеря связывания ($\sum \text{enh\_tead\_lfc}$).
-4. Мастер-таблица: `results/tables/TEAD1_regulatory_landscape_and_regression.tsv`.
+Each step keeps its intermediate tables in `stepNN_*/results/`, which is what makes the fast route possible.
+To recompute a step from raw data, download its inputs by accession. Every file has its URL and SHA-256 in
+`config/data_manifest.tsv` and the download checks it:
 
----
+```bash
+pixi run data-list                              # what exists, where it comes from, what you already have
+pixi run download -- --only geo/GSE113394       # one dataset, here PRO-seq of HFF
+pixi run download                               # everything for steps 4 to 24, about 34 GB
+pixi run download-paper                         # the Sayeed et al. files for steps 0 to 3, about 7.6 GB
+pixi run verify                                 # re-check checksums
+```
 
-### Этап 3. Линейное моделирование и проверка гипотезы буферизации
+Where every file comes from and how big it is, is written in [DATA.md](DATA.md). Steps that read bigWig, `.hic`
+or single-cell matrices need the `full` environment (Linux only), for example
+`pixi run -e full python step19_viral_contacts/scripts/90_viral.py ...`. A few small tables that our own scripts
+derived early in the project are shipped in [data_snapshot/](data_snapshot/) and `pixi run restore-cache` puts
+them in place.
 
-#### Модель 1: Общая выборка генов с падением TEAD1 ($N = 539, R^2 = 0.1493$)
-$$\Delta \text{RNA} = \beta_0 + \beta_1 (\Delta \text{TEAD1}_{\text{prom}}) + \beta_2 (N_{\text{non-TEAD1}}) + \beta_3 (N_{\text{TEAD1}}) + \beta_4 (\sum \text{LFC}_{\text{enh}})$$
+### Rebuild everything from nothing
 
-| Фактор | Beta | Std Error | t-stat | p-value | Интерпретация |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Intercept** | +0.1053 | 0.2189 | 0.48 | 0.6306 | Базовый уровень |
-| **$\Delta$ TEAD1 на промоторе** | **+0.8586** | 0.1670 | 5.14 | **$3.83 \times 10^{-7}$** | Главный драйвер падения экспрессии |
-| **Число энхансеров БЕЗ TEAD1 ($Q4$)**| **+0.0105** | 0.0329 | 0.32 | **0.7504 (н/з)** | **НЕ защищают от падения экспрессии** |
-| **Число энхансеров С TEAD1** | +0.1506 | 0.0654 | 2.30 | 0.0217 | Влияние размера TEAD1-хаба |
-| **Суммарное падение на энхансерах** | **+0.1817** | 0.0417 | 4.36 | **$1.57 \times 10^{-5}$** | **Аддитивный кумулятивный эффект** |
+If you would rather trust nothing that is committed here, throw it away and build it again:
 
-#### Модель 2 и 3: Стратифицированный анализ (только гены со смешанной архитектурой $N_{\text{non-TEAD1}} > 0$, $N = 369$)
-Исключены 170 генов, зависящих монопольно от TEAD1, чтобы исключить смещение выборки:
+```bash
+pixi run clean-all        # delete the downloaded data and every table, figure and log the steps wrote
+pixi run download         # fetch the raw data again by accession, checking SHA-256
+pixi run pipeline-list    # the stages that will run, and whether their data is present
+pixi run pipeline         # run them in order, logging to logs/pipeline/
+pixi run check            # compare the result with the numbers printed in the report
+```
 
-- **Модель 2 (Bivariate):** `RNA LFC ~ tead_lfc + n_non_tead_enh` ($R^2 = 0.0676$):
-  - $\text{tead\_lfc}$: $\beta = 0.810, p = 3.2 \times 10^{-5}$
-  - $n_{\text{non\_tead\_enh}}$: $\beta = -0.083, p = 0.0076$ (не защищает; негативная ассоциация без учета суммарной потери).
-- **Модель 3 (Full Hybrid Model):** `RNA LFC ~ tead_lfc + n_non_tead_enh + sum_enh_tead_lfc` ($R^2 = 0.1340$):
-  - $\text{tead\_lfc}$: $\beta = 0.790, p = 2.65 \times 10^{-5}$
-  - $\sum \text{enh\_tead\_lfc}$: $\beta = 0.085, p = 2.08 \times 10^{-7}$ (высочайшая значимость)
-  - $n_{\text{non\_tead\_enh}}$: $\beta = +0.016, \mathbf{p = 0.6571\ (н/з)}$
+`pixi run rebuild` does all of that in one command. Expect hours rather than minutes, and about 45 GB of disk.
+Nothing is lost by cleaning: the data are public and the deleted files are in git, so `git checkout -- .`
+brings the committed versions back.
 
-**Научный вывод регрессии:**
-1. Альтернативные активные энхансеры ($N_{\text{non-TEAD1}}$) статистически **не предохраняют** гены от выключения ($p = 0.657$). TEAD1 выступает незаменимым мастер-регулятором.
-2. Потеря TEAD1 носит строго **кумулятивный/аддитивный характер** ($\sum \text{LFC}$ крайне значима). Локус функционирует как распределенный хаб: потеря белка на любом энхансере пропорционально угнетает выход зрелой РНК.
+The stages are listed in [config/pipeline.tsv](config/pipeline.tsv), one line per command, with the data it
+needs and the environment it runs in. They cover steps 15 and 18 to 24, which is the chain that produces
+figures 2 to 5 and most of Table 1 from the raw public data. **Steps 0 to 14 and 16 are not in the pipeline**,
+because they need tools outside the pixi environments or a cluster-sized machine: HOMER for the motif work of
+steps 4 and 5, R with DESeq2 for the NHDF differential expression of step 3, bowtie2 and the SRA toolkit for the
+viral read fraction of step 8, and 64 GB of memory for the single-cell load and the models of steps 13 and 14.
+Each of those steps documents its own commands in its README, and the ones that were run under Slurm keep their
+`.sbatch` files. Their outputs are committed, so the pipeline above can start from them.
 
----
+### Hardware
 
-### Этап 4. Идентификация и биологический аудит генов-исключений (Resilient Genes)
+The fast route runs on a laptop: one core, under 2 GB of memory, about a minute. Recomputing everything needs
+about 45 GB of disk; most steps run with 16 GB of memory, while Hi-C (steps 12, 19, 24), single cells (15) and
+the models of steps 13 and 14 were run on the MBZUAI cluster with up to 64 GB and come with `.sbatch` files.
 
-Несмотря на глобальный тренд падения, выявлено **12 генов-парадоксов**, у которых TEAD1 на промоторе упал ($\text{tead\_lfc} < -1.0$), но экспрессия РНК подскочила в 4–40 раз ($\text{RNA LFC} > +2.18$):
+### What is in the repository
 
-| Ген | baseMean | RNA log2FC | padj | TEAD1 LFC | $N_{\text{opened}}$ ATAC | $N_{\text{non-TEAD}}$ | $N_{\text{total}}$ | Биологический механизм |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **FAM69B** | 285.3 | **+5.33** | $6.9 \times 10^{-32}$ | -1.58 | **1** | 0.0 | 3.0 | *De novo* открытие промотора |
-| **PMEL** | 450.6 | **+3.67** | $3.6 \times 10^{-21}$ | -1.37 | 0 | 2.0 | 9.0 | Альтернативные энхансеры |
-| **TUBA4A** | 744.5 | **+3.51** | $9.4 \times 10^{-36}$ | -1.30 | 0 | 1.0 | 7.0 | Реорганизация цитоскелета |
-| **E2F2** | 957.3 | **+3.21** | $1.4 \times 10^{-36}$ | -1.49 | **1** | 0.0 | 2.0 | **Захват клеточного цикла (E2F)** |
-| **RELT** | 1340.7 | **+3.20** | $6.8 \times 10^{-35}$ | -1.03 | 0 | 3.0 | 6.0 | Воспалительный ответ (NF-kB) |
-| **TMEM102**| 575.0 | **+3.18** | $3.4 \times 10^{-20}$ | -1.19 | **1** | 0.0 | 5.0 | *De novo* открытие промотора |
-| **SLC43A3**| 2919.0 | **+2.53** | $1.1 \times 10^{-42}$ | -1.14 | 0 | 1.0 | 4.0 | Альтернативные энхансеры |
-| **TMCC2** | 898.8 | **+2.31** | $8.3 \times 10^{-14}$ | -1.66 | 0 | 0.0 | 1.0 | Прямая вирусная активация |
-| **IFI6** | 12538.7| **+2.30** | $8.6 \times 10^{-51}$ | -1.72 | 0 | 1.0 | 6.0 | **Интерфероновый ответ (ISG/ISRE)**|
-| **IL11** | 1290.5 | **+2.27** | $3.3 \times 10^{-19}$ | -1.03 | 0 | 2.0 | 4.0 | Воспалительный цитокин |
-| **C2CD2L** | 1303.5 | **+2.27** | $8.5 \times 10^{-18}$ | -1.20 | 0 | 4.0 | 10.0| Крупный энхансерный хаб |
-| **RND2** | 309.4 | **+2.19** | $6.4 \times 10^{-05}$ | -1.15 | 0 | 1.0 | 7.0 | Реорганизация цитоскелета |
+`pixi.toml` and `pixi.lock` define the environment and the tasks, `scripts/` holds the small scripts behind the
+`reproduce` task, `config/data_manifest.tsv` lists every input file and `src/hcmv` is a small shared package
+that knows where the data lives. The analysis itself is in `step00_*` to `step24_*`, described below.
 
-**Механизмы выживания генов:**
-1. **Открытие промотора *de novo*:** У генов `FAM69B`, `E2F2`, `TMEM102` при инфекции на промоторе физически открылся новый пик доступности хроматина (`n_opened_peaks = 1`), позволивший вирус-индуцированным факторам запустить автономную транскрипцию в обход энхансеров.
-2. **Иммунный и стрессовый перехват:** `IFI6` (ISG) активируется комплексом ISGF3 (STAT1/2/IRF9) через сайты ISRE; `IL11` и `RELT` активируются каскадом NF-kB/AP-1.
-3. **Вирусный онкогенный драйв:** `E2F2` экспрессируется вследствие разрушения белка Rb вирусными факторами HCMV IE1/IE2.
+### License, citation and contact
 
-Графики анализа сохранены в: `results/figures/TEAD1_buffering_and_outliers.png`.
+Code is under the MIT license ([LICENSE](LICENSE)), text and figures under CC BY 4.0. All data are public and
+remain under the terms of their providers (GEO, eLife, ENCODE, ChIP-Atlas, MSigDB, JASPAR). How to cite is in
+[CITATION.cff](CITATION.cff). Questions and comments are welcome as GitHub issues in this repository.
 
----
+The older route with conda (`environment.yml`, `requirements-lock.txt`, `make data`) still works and records
+the environment of our last cluster run.
 
-## 4. Структура репозитория
+All scripts are started from the root of the repository. For example this is how step 17 is recomputed:
 
-```text
-├── README.md                                          <- Этот отчет и руководство к проекту
-├── .gitignore                                         <- Исключение тяжелых бинарных данных (>100MB)
-├── scripts/
-│   ├── download_geo_portable.py                       <- Загрузка и проверка контрольных сумм GEO
-│   ├── run_regression.py                              <- Модель 1: общая линейная регрессия
-│   ├── run_regression_model2.py                       <- Модели 2 и 3: стратифицированные регрессии
-│   └── plot_buffering_and_outliers.py                 <- Генерация графиков рассеяния и боксплотов
-├── results/
-│   ├── figures/
-│   │   ├── TEAD1_buffering_and_outliers.png           <- График буферизации и генов-исключений
-│   │   └── figure4B_genomic_tracks.jpg                <- Треки локусов FRMD6 и RASSF2
-│   ├── tables/
-│   │   ├── human_DEGs.tsv                             <- Результаты дифференциальной экспрессии DESeq2
-│   │   ├── Phase2_TEAD1_Promoters_Clustered.tsv       <- Промоторы с дельтой TEAD1 и кластерами
-│   │   ├── TEAD1_regulatory_landscape_and_regression.tsv <- Финальная объединенная мастер-таблица
-│   │   └── figure5C_Hippo_row_zscores.tsv             <- 41 ключевой ген Hippo (валидация статьи)
-│   └── scripts/
-│       └── 10_expression_and_loci.py                  <- Воспроизведение графиков экспрессии и петель
+```bash
+python step17_gene_groups/scripts/70_groups.py
+```
 
+Which scripts a step has, in which order to run them and what arguments they need is written in the README
+inside the step folder. Intermediate tables of every step are in its `results/` folder. We kept them in git on
+purpose, because later steps read them as input, so you can rerun any single step without recomputing
+everything from the very beginning.
+
+## How the repository is organised
+
+In the root there are this README, DATA.md and PROJECT_SUMMARY.md, the conda environment in `environment.yml`
+and the exact package versions of our last run in `requirements-lock.txt`. The Makefile has shortcuts for
+installing, downloading and checking the data. The folder `config/` keeps the list of data files with their
+addresses and checksums, and `src/hcmv` is a small shared package that knows where the data lives and how to get
+it. The analysis itself is in the folders `step00_...` to `step24_...`, each one has its own README, a `scripts/`
+folder and a `results/` folder; the scripts of the report figures live in the step they belong to, so figures
+4a,b and 4c,d come from `step21_promoter_motifs/scripts/112_fig_promoter.py` and
+`step22_other_factors/scripts/122_fig_factors.py`. `docs/` has the synthesis, the audit of external data and
+notes about the software versions. Earlier interim reports, slides and working plans were removed from the
+tree and stay in the git history.
+
+The step numbers are the same as we use in the reports. Vadim reproduced the paper and did steps 1 to 10 and 13
+to 16. Ira did the first regression and steps 11, 12 and 17 to 24.
+
+| Step | What we wanted to find out |
+|---|---|
+| [00 paper reproduction](step00_paper_reproduction/) | reproduce the computational panels of the Sayeed et al. paper |
+| [00 first regression](step00_first_regression/) | the first rough regression on buffering, where everything started |
+| [01 distal landscape](step01_distal_landscape/) | find active distal elements and link them to genes by HiChIP |
+| [02 buffering model](step02_buffering_model/) | test the buffering hypothesis, it failed and the sign is opposite |
+| [03 nhdf external](step03_nhdf_external/) | does the effect hold in other fibroblasts, NHDF TT-seq and total RNA |
+| [04 nontead1 elements](step04_nontead1_elements/) | why elements without TEAD1 go down too |
+| [05 ebox program](step05_ebox_program/) | check the TWIST and E-box program |
+| [06 h1 explain](step06_h1_explain/) | what does not explain the opposite sign: promoter, gene architecture, loops |
+| [07 h1 mechanism](step07_h1_mechanism/) | main model, the size of the distal input matters and not its composition |
+| [08 normalisation](step08_normalisation/) | is the effect made by signal normalisation or by viral reads |
+| [09 contact vs mark](step09_contact_vs_mark/) | contact with the enhancer as a second independent axis |
+| [10 alternatives](step10_alternatives/) | other explanations and robustness |
+| [11 nonlinear](step11_nonlinear/) | nonlinear models and saturation |
+| [12 hic polymer](step12_hic_polymer/) | NHDF Hi-C, distances, compartments, polymer models |
+| [13 flexible models](step13_flexible_models/) | flexible models like GBM and deep sets find nothing new |
+| [14 sequence models](step14_sequence_models/) | models on sequence and on the order of elements |
+| [15 single cell](step15_single_cell/) | preregistered check on single cell data |
+| [16 coactivator competition](step16_coactivator_competition/) | competition for coactivators and protection by promoters |
+| [17 gene groups](step17_gene_groups/) | resistant and vulnerable genes at the same landscape size |
+| [18 infection stage](step18_infection_stage/) | at which stage of infection the penalty switches on |
+| [19 viral contacts](step19_viral_contacts/) | where the viral genome touches host chromosomes and what happens there |
+| [20 bystanders](step20_bystanders/) | cells without virus and the role of interferon |
+| [21 promoter motifs](step21_promoter_motifs/) | which promoters protect a gene, GABPA, NRF1 and YY1 |
+| [22 other factors](step22_other_factors/) | is there a second TEAD1 among other factors |
+| [23 cell states](step23_cell_states/) | Hallmark programs across cell states |
+| [24 mechanism tests](step24_mechanism_tests/) | last checks of the mechanism with PRO-seq, IE2, replicates and null models |
+
+## Shared code
+
+Almost every script is self contained, so you can read it from top to bottom without jumping between files. Only
+what is really shared went to `src/hcmv`. The module `hcmv.paths` knows where the repository root is, where the
+data is and where the results of each step are, and `hcmv.data` downloads and checks the data by the list in
+`config/`. You can move the data folder anywhere you like and point to it with the variable `HCMV_DATA`.
+
+## Good to know before you start
+
+The scripts of the first steps were written on different machines with different folder layouts. We changed the
+paths to one common scheme, but steps 0 to 3 and a part of step 8 were not rerun completely after that, so please
+treat their `results/` as the reference and the scripts as a record of how the result was made. Steps 4 to 24
+were computed on the data from `_data_local/` that is described in DATA.md, and steps 17 to 22, step 24 and the
+check of the main model of step 7 were done in December 2026 on exactly the files whose checksums are in
+`config/`.
+
+Steps that need a lot of memory or read alignment, this is 8, 13 to 16 and 24, come with `.sbatch` files for
+Slurm. Submit them from the repository root after creating a `logs/` folder.

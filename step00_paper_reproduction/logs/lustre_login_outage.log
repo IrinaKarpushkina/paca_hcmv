@@ -1,0 +1,24 @@
+# start 2026-09-27T02:28:43+04:00 mode=remote
+ciai-login-1
+ls: cannot access '/l/users': No such file or directory
+ls: cannot access '/l/users/vadim.gvozdev': No such file or directory
+drwxr-xr-x 1 root root 40 Sep 26 10:28 /l
+ls: cannot access '/l/users/vadim.gvozdev': No such file or directory
+unionfs         1.0G   13M 1012M   2% /
+     Filesystem  kbytes  bquota  blimit  bgrace   files  iquota  ilimit  igrace 
+lfs quota: '0/25' dev not on a mounted Lustre filesystem
+# exit 0 2026-09-27T02:28:45+04:00
+# start 2026-09-27T02:28:55+04:00 mode=local
+10.127.79.236
+10.127.79.239
+== 10.127.79.236
+ciai-login-1
+ls: cannot access '/l/users/vadim.gvozdev/molecularka_reproduction_20260922': No such file or directory
+== 10.127.79.239
+ciai-login-2
+ls: cannot access '/l/users/vadim.gvozdev/molecularka_reproduction_20260922': No such file or directory
+# exit 0 2026-09-27T02:28:57+04:00
+# start 2026-09-27T02:29:16+04:00 mode=local
+Submitted batch job 279919
+compute-node Lustre check exit code: 0
+# exit 0 2026-09-27T02:29:27+04:00

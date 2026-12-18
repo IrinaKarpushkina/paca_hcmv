@@ -1,0 +1,36 @@
+name: Reproduce
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          environments: default
+          locked: true
+
+      # Redraws every figure of the report, rebuilds Table 1 and checks that each number
+      # still agrees with the one printed in the report. No data download.
+      - name: pixi run reproduce
+        run: pixi run reproduce
+
+      - name: Every script still compiles
+        run: pixi run compile-check
+
+      # Rebuilds the step 0 lab journal from its registry and re-checks the SHA-256 sums of the
+      # 79 files delivered with it, so a broken link or a missing log fails the build.
+      - name: Lab journal rebuilds and validates
+        run: pixi run journal
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: figures-and-tables
+          path: outputs/

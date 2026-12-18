@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "Pre-existing regulatory landscape and loss of TEAD1-dependent expression in HCMV-infected fibroblasts"
+abstract: >-
+  Analysis code for the CBIO7102 project (MBZUAI, fall 2026). We test whether alternative distal enhancers
+  buffer genes against the loss of TEAD1 after human cytomegalovirus infection, and find the opposite: the
+  size of the distal landscape is a liability. All inputs are public data.
+authors:
+  - family-names: Karpushkina
+    given-names: Irina
+    affiliation: MBZUAI
+  - family-names: Gvozdev
+    given-names: Vadim
+    affiliation: MBZUAI
+repository-code: "https://github.com/IrinaKarpushkina/paca_hcmv"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-19"
+keywords:
+  - HCMV
+  - TEAD1
+  - enhancers
+  - HiChIP
+  - gene regulation
+references:
+  - type: article
+    title: "Human cytomegalovirus infection coopts chromatin organization to diminish TEAD1 transcription factor activity"
+    authors:
+      - family-names: Sayeed
+        given-names: S. K.
+    journal: eLife
+    volume: 13
+    year: 2024
+    identifiers:
+      - type: other
+        value: "RP101578"

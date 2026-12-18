@@ -1,0 +1,62 @@
+step21 NHDF DE — 2026-10-18 01:15:48 | DESeq2 1.46.0 | limma 3.62.1 | fgsea 1.32.2 
+features: 61703; host ENSG: 61533; HCMV excluded: 170 
+HS68 supp11: 26160 genes; DEG 2510, Insignificant 15580, Low Count 8070 
+DESeq2 total_72h n=4 libs, design ~sicontrol + cond, genes tested 16502, size factors 1.24/0.82/0.93/1.07 
+   padj<0.05: 7256 (up 3665, down 3591) | HS68-like (|LFC|>1 test, padj<0.01): up 735, down 892 
+DESeq2 total_96h n=8 libs, design ~rep + sicontrol + cond, genes tested 13148, size factors 0.49/0.65/0.39/0.41/2.11/2.71/2.05/1.79 
+   padj<0.05: 7325 (up 3669, down 3656) | HS68-like (|LFC|>1 test, padj<0.01): up 709, down 845 
+DESeq2 TT_72h    n=4 libs, design ~sicontrol + cond, genes tested 18124, size factors 0.86/1.29/0.87/1.08 
+   padj<0.05: 4449 (up 1953, down 2496) | HS68-like (|LFC|>1 test, padj<0.01): up 308, down 556 
+DESeq2 TT_96h    n=8 libs, design ~rep + sicontrol + cond, genes tested 17244, size factors 0.81/0.87/0.72/0.65/1.94/1.71/0.75/1.28 
+   padj<0.05: 9989 (up 5091, down 4898) | HS68-like (|LFC|>1 test, padj<0.01): up 1147, down 1037 
+
+Consistency with HS68 48 h (background: genes tested in both; HS68 DEG = supp11 'DEG'): 
+      nhdf n_shared   rho rho_mle n_HS68_DEG sign_agree                 down 
+    <char>    <int> <num>   <num>      <int>      <num>               <char> 
+ total_72h    14732 0.766   0.772       2105      0.977 593/1084/866 OR=59.1 
+ total_96h    12442 0.695   0.691       1643      0.951  512/970/796 OR=44.0 
+    TT_72h    14739 0.570   0.576       2022      0.921 340/1051/522 OR=35.5 
+    TT_96h    14081 0.537   0.534       1846      0.903 479/1026/867 OR=28.6 
+                   up discordant 
+               <char>      <int> 
+ 448/1021/709 OR=40.3          3 
+  358/673/697 OR=38.3          2 
+  204/971/295 OR=39.9          3 
+ 431/820/1058 OR=22.3          7 
+  (down/up columns: shared DEG / HS68 DEG / NHDF DEG, Fisher odds ratio) 
+  n_on_from_zero (genes induced from ~0 counts, MLE LFC > 5 but apeglm-shrunk |LFC| < 0.3): total_72h 93, total_96h 0, TT_72h 54, TT_96h 0 
+
+fgsea: 52 gene sets (50 Hallmark + Cordenonsi YAP + KEGG Hippo from supp13) 
+NES correlation with HS68 across 52 sets: total_72h 0.9, total_96h 0.82, TT_72h 0.87, TT_96h 0.77 
+HS68-significant sets (padj<0.05): 33; same sign & padj<0.05 in NHDF: total_72h 0.85, total_96h 0.73, TT_72h 0.85, TT_96h 0.76 
+Key sets (NES, padj): 
+  CORDENONSI_YAP_CONSERVED_SIGNATURE           HS68_48h -2.41 (2.0e-10) | total_72h -2.43 (1.6e-10) | total_96h -2.35 (2.7e-08) | TT_72h -2.41 (2.7e-09) | TT_96h -2.38 (2.2e-08) 
+  KEGG_HIPPO_SAYEED_SUPP13                     HS68_48h -1.72 (6.5e-04) | total_72h -1.72 (3.7e-04) | total_96h -1.49 (1.3e-02) | TT_72h -1.78 (1.6e-04) | TT_96h -1.58 (3.3e-03) 
+  HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION   HS68_48h -2.97 (1.1e-45) | total_72h -2.97 (3.6e-45) | total_96h -3.26 (3.4e-49) | TT_72h -3.15 (7.3e-56) | TT_96h -3.31 (9.3e-47) 
+  HALLMARK_TNFA_SIGNALING_VIA_NFKB             HS68_48h -1.49 (1.3e-02) | total_72h -2.26 (2.3e-12) | total_96h -2.39 (6.4e-13) | TT_72h -2.69 (1.7e-25) | TT_96h -3.01 (3.3e-31) 
+  HALLMARK_INTERFERON_ALPHA_RESPONSE           HS68_48h -1.50 (2.5e-02) | total_72h -2.04 (1.7e-06) | total_96h -2.52 (2.9e-12) | TT_72h -1.81 (4.3e-04) | TT_96h -2.50 (7.1e-11) 
+  HALLMARK_E2F_TARGETS                         HS68_48h 2.04 (3.8e-09) | total_72h 2.18 (7.4e-11) | total_96h 2.32 (3.7e-12) | TT_72h 2.44 (6.6e-15) | TT_96h 1.91 (2.8e-07) 
+
+limma-voom 96 h: libs 16, genes 17881, residual df 6, dupCor consensus 0.04 
+   interaction adjP<0.05: 3871 (TT>total 2180, TT<total 1691); dupCor model: 3751; Spearman(D_limma, D_dupcor)=0.93, (D_limma, D_DESeq2)=0.96 
+   sample quality weights: TT:96h_mock_A1=0.49 total:96h_mock_A1=0.42 TT:96h_mock_B1=0.90 total:96h_mock_B1=0.69 TT:96h_infected_A1=0.69 total:96h_infected_A1=0.81 TT:96h_infected_B1=0.75 total:96h_infected_B1=0.82 TT:96h_mock_A2=1.41 total:96h_mock_A2=1.47 TT:96h_mock_B2=1.17 total:96h_mock_B2=1.10 TT:96h_infected_A2=2.09 total:96h_infected_A2=1.91 TT:96h_infected_B2=1.51 total:96h_infected_B2=1.45 
+
+limma-voom 72 h: libs 8, genes 19873, residual df 2, dupCor consensus -0.32 
+   interaction adjP<0.05: 709 (TT>total 249, TT<total 460); dupCor model: 332; Spearman(D_limma, D_dupcor)=0.99, (D_limma, D_DESeq2)=0.99 
+   sample quality weights: TT:72h_mock_A1=0.53 total:72h_mock_A1=0.55 TT:72h_mock_B1=0.55 total:72h_mock_B1=0.55 TT:72h_infected_A1=1.86 total:72h_infected_A1=1.79 TT:72h_infected_B1=1.87 total:72h_infected_B1=1.80 
+
+TEAD/YAP targets (shrunk LFC; * padj<0.05; D = TT − total interaction at 96 h): 
+   symbol  HS68    HS68_class total_72h total_96h TT_72h TT_96h  D_96h 
+   <char> <num>        <char>    <char>    <char> <char> <char> <char> 
+     MYLK -4.89           DEG    -4.93*    -4.57* -4.56* -3.69*  0.97* 
+      DCN -4.00           DEG    -3.27*     -4.4* -3.63* -4.18*   0.17 
+     CAV1 -3.99           DEG    -3.78*    -3.63* -3.86*  -3.6*   0.17 
+    CYR61 -3.41           DEG     -3.1*    -3.89* -2.52*  -3.3*   0.53 
+ SERPINE1 -3.10           DEG    -2.67*    -3.87* -3.72* -4.82* -1.13* 
+     CTGF -2.66           DEG    -3.54*     -3.2* -3.41* -3.74*  -0.65 
+      AXL -2.37           DEG    -2.56*    -2.67* -2.56* -2.38*   0.27 
+    TEAD1 -1.86           DEG    -1.18*    -0.96* -1.16* -1.01*  -0.01 
+   AMOTL2 -0.53 Insignificant    -1.41*    -1.38* -1.52* -1.58*  -0.28 
+   ANKRD1  0.19 Insignificant    -1.64*    -3.14* -1.87* -3.71*  -0.21 
+
+done -> $PROJ/step21_nhdf_de 

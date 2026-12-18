@@ -1,0 +1,27 @@
+{
+ "stratified_pooled_vs_TEAD1_only": {
+  "low": {
+   "diff": -0.047,
+   "ci": [
+    -0.111,
+    0.016
+   ],
+   "cells": 12
+  },
+  "high": {
+   "diff": -0.137,
+   "ci": [
+    -0.213,
+    -0.062
+   ],
+   "cells": 12
+  }
+ },
+ "JN_threshold_lA_N": 0.17,
+ "slope_at_lA_N": {
+  "0": 0.054,
+  "median_few": 0.14,
+  "median_many": 0.21
+ },
+ "ECDF_strong_loss_KS_high_vs_none_p": 1.1516223896534112e-17
+}

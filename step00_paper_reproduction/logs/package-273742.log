@@ -1,0 +1,31 @@
+cn-20
+2026-09-22T21:52:43+04:00
+Disk quotas for usr vadim.gvozdev (uid 2847):
+     Filesystem  kbytes  bquota  blimit  bgrace   files  iquota  ilimit  igrace 
+             /l 603603060 2097152000 2202009600       -   77945 50000000 52500000       - 
+PACKED data/elife-101578-supp1.xlsx 18423
+PACKED data/elife-101578-supp10.xlsx 24964
+PACKED data/elife-101578-supp11.xlsx 3907651
+PACKED data/elife-101578-supp12.xlsx 25374
+PACKED data/elife-101578-supp13.xlsx 138015
+PACKED data/elife-101578-supp14.xlsx 19219
+PACKED data/elife-101578-supp2.xlsx 81014684
+PACKED data/elife-101578-supp3.xlsx 21101
+PACKED data/elife-101578-supp4.xlsx 24474
+PACKED data/elife-101578-supp6.xlsx 46040
+PACKED data/elife-101578-supp8.xlsx 48361037
+PACKED data/elife-101578-supp9.xlsx 17934
+PACKED data/gencode.v19.annotation.gtf.gz 37991892
+{
+  "archive": "non_geo_inputs.zip",
+  "bytes": 171615235,
+  "sha256": "6b83342e2e7a8b7b7dbe593373c4aadc6e047a79e0b1952d8a69f9fec8af6ffd",
+  "source_files": 13,
+  "source_bytes": 171610808,
+  "zip_entries": 14,
+  "compression": "ZIP_STORED"
+}
+Disk quotas for usr vadim.gvozdev (uid 2847):
+     Filesystem  kbytes  bquota  blimit  bgrace   files  iquota  ilimit  igrace 
+             /l 603770129 2097152000 2202009600       -   77945 50000000 52500000       - 
+2026-09-22T21:52:43+04:00

@@ -1,0 +1,406 @@
+[
+  {
+    "title": "Reading the local instructions and the PDF files",
+    "command": "Get-Content connect-dana.sh\npython step00_paper_reproduction/scripts/read_project_pdfs.py",
+    "conclusion": "Read the seven PDF rule documents (33 pages), the connection bash script and the complete CBIO7102 syllabus. The raster pages were reviewed visually. Requirements and the decisions taken: cluster_rules_review.md. The journal records the scientific commands and the administrative stages; repeated status checks have been merged. For the short administrative operations the equivalent commands are given, reconstructed from the saved logs rather than a byte-for-byte shell history. The analysis scripts are presented in their final version; changes and failed attempts are noted separately.",
+    "logs": [],
+    "scripts": [
+      "scripts/read_project_pdfs.py"
+    ],
+    "summary": "Seven PDF files were converted to images; the syllabus text was saved to metadata/syllabus.txt. The initial attempt at text extraction could not read the rule pages, so visual inspection was used instead. The full original output of the local preparatory stage was not saved."
+  },
+  {
+    "title": "Checking access, the quota and the Slurm partition",
+    "command": "ssh -o BatchMode=yes dana bash -s < step00_paper_reproduction/scripts/01_cluster_preflight.sh",
+    "conclusion": "SSH works. The Lustre soft quota is 2000 GiB. The sacctmgr service is unavailable; the check stopped at that point. This did not prevent sbatch submission. No computation was run on the login node.",
+    "logs": [
+      "logs/01_cluster_preflight.log"
+    ],
+    "scripts": [
+      "scripts/01_cluster_preflight.sh"
+    ]
+  },
+  {
+    "title": "Directories in Lustre only",
+    "command": "ssh -o BatchMode=yes dana bash -s < step00_paper_reproduction/scripts/02_cluster_setup.sh",
+    "conclusion": "Isolated project directories were created in /l/users/vadim.gvozdev. Neighbouring projects were not modified. HOME was not overridden.",
+    "logs": [
+      "logs/02_cluster_setup.log"
+    ],
+    "scripts": [
+      "scripts/02_cluster_setup.sh"
+    ]
+  },
+  {
+    "title": "Submitting the installation and the inventory",
+    "command": "bash step00_paper_reproduction/scripts/submit_bootstrap.sh",
+    "conclusion": "Job 273596 was submitted. All caches, the environment and the temporary files were directed to Lustre.",
+    "logs": [
+      "logs/03_submit_bootstrap.log"
+    ],
+    "scripts": [
+      "scripts/submit_bootstrap.sh",
+      "scripts/lustre_env.sh"
+    ]
+  },
+  {
+    "title": "Installing the environment and collecting the sources",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/03_bootstrap.sbatch'",
+    "conclusion": "Job 273596 installed the Python packages and read GEO/eLife. The versions are pinned. The v1 addresses are used for the supplementary XLSX files: v3/v2 return 404. Files 5 and 7 were not retrieved because of timeouts; the peaks/loops that are needed are available in GEO. The installation and download operations were carried out on a compute node.",
+    "logs": [
+      "logs/bootstrap-273596.log"
+    ],
+    "scripts": [
+      "scripts/03_bootstrap.sbatch",
+      "scripts/04_inventory.py"
+    ]
+  },
+  {
+    "title": "Monitoring the installation and the dependencies",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && squeue -u \"$USER\"\\ntail -n 30 logs/bootstrap-273596.log'",
+    "conclusion": "Several checks have been merged. The duration of the installation includes the downloads and the network timeouts. Some of the jobs were waiting on a dependency, which can be seen in the saved queue snapshots.",
+    "logs": [
+      "logs/04_bootstrap_status.log",
+      "logs/05_bootstrap_status.log",
+      "logs/08_jobs_status.log",
+      "logs/09_inspect_update.log",
+      "logs/10_jobs_status.log",
+      "logs/11_jobs_status.log",
+      "logs/12_jobs_status.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Submitting the download of the processed GEO files",
+    "command": "bash step00_paper_reproduction/scripts/submit_download.sh",
+    "conclusion": "Job 273598 was submitted. 58 individual processed files were selected, with an initial estimate of 5.44 GiB. Complete GEO archives, SRA, FASTQ, BAM and allValidPairs files were not downloaded.",
+    "logs": [
+      "logs/06_submit_download.log"
+    ],
+    "scripts": [
+      "scripts/submit_download.sh"
+    ]
+  },
+  {
+    "title": "Submitting the reading of the supplementary tables",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/06_inspect.sbatch'",
+    "conclusion": "Job 273601 was submitted in order to inspect the structure of the sheets and the analysis parameters used by the authors.",
+    "logs": [
+      "logs/07_submit_inspect.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Allowing the download to proceed independently once the inventory had started",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && scontrol update JobId=273598 Dependency=after:273596\\nsqueue -u \"$USER\"'",
+    "conclusion": "The GEO indexes had already been written, so the download was able to start before the attempts to fetch the supplementary XLSX files had finished. Updating the inspection job a second time turned out to be unnecessary: it had already completed.",
+    "logs": [
+      "logs/13_download_dependency.log",
+      "logs/14_inspect_dependency.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "The actual GEO download",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/05_download.sbatch'",
+    "conclusion": "The processed quant.sf files, BigWig tracks, peaks, differential tables and loops were downloaded on a compute node. The sizes and the SHA-256 checksums were recorded in download_manifest_verified.json.",
+    "logs": [
+      "logs/download-273598.log"
+    ],
+    "scripts": [
+      "scripts/05_download.sbatch",
+      "scripts/05_download_processed.py"
+    ]
+  },
+  {
+    "title": "Structure and contents of the tables published by the authors",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/06_inspect.sbatch'",
+    "conclusion": "The sheets of the supplementary files, the statistical parameters and the values behind figures 2–6 were examined. Repeated printouts of the wide tables have been shortened; the complete logs are kept.",
+    "logs": [
+      "logs/inspect-273601.log",
+      "logs/15_inspection_results.log"
+    ],
+    "scripts": [
+      "scripts/06_inspect.sbatch",
+      "scripts/06_inspect_tables.py"
+    ]
+  },
+  {
+    "title": "Checking the formats and fetching the originals for comparison",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && tail -n 30 logs/download-273598.log\\nzcat data/geo/GSM8056983_RNA_HS68_UI_rep1.hg19_TB40-BAC4.quant.sf.gz | head -n 5'",
+    "conclusion": "The quant.sf headers, the peak coordinates, the RNA table and the structure of the loops were checked. The original eLife figures were obtained for visual comparison and are kept separately from the JPEG files produced here. The command shown here stands for the reading stage; the log also contains the status of the download that was running at the time. The originals are not counted as a result of the reproduction.",
+    "logs": [
+      "logs/16_reference_fetch.log",
+      "logs/17_quant_header.log",
+      "logs/19_geo_headers.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Additional per-replicate signals and GENCODE",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/07_extra.sbatch'",
+    "conclusion": "Job 273605 downloaded eight ATAC BigWig files of the individual replicates and GENCODE v19. 196520 human transcripts were obtained. The annotation matches quant.sf on the full versioned identifiers.",
+    "logs": [
+      "logs/18_submit_extra.log",
+      "logs/extra-273605.log"
+    ],
+    "scripts": [
+      "scripts/07_extra.sbatch",
+      "scripts/07_extra_data.py"
+    ]
+  },
+  {
+    "title": "Building the panels from the published tables",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/08_tables.sbatch'",
+    "conclusion": "Job 273617 reproduced the ATAC categories, the motifs, the differential expression, the pathways and the published quality control. The DESeq2/DiffBind/HOMER/Enrichr values were not re-estimated. The motif selection rule is stated explicitly. The helper script plot_common.py is also reproduced in full.",
+    "logs": [
+      "logs/20_submit_tables.log",
+      "logs/tables-273617.log"
+    ],
+    "scripts": [
+      "scripts/08_tables.sbatch",
+      "scripts/plot_common.py",
+      "scripts/08_reproduce_tables.py"
+    ]
+  },
+  {
+    "title": "Computing the ATAC and multi-omic signal matrices",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/09_signals.sbatch'",
+    "conclusion": "Job 273627 computed 18 matrices covering all of the regions. 8 CPUs and 32 GiB of RAM were requested. There is no random subsampling. The number of missing chromosomes is zero. In this first run the placement of the colour scales still needed correction; the final code is given in the re-plotting stage.",
+    "logs": [
+      "logs/21_submit_signals.log",
+      "logs/signals-273627.log",
+      "logs/22_initial_figures.log"
+    ],
+    "scripts": [
+      "scripts/09_signals.sbatch"
+    ]
+  },
+  {
+    "title": "Dependency error of the expression job",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch --dependency=afterok:273605 scripts/10_expression.sbatch'",
+    "conclusion": "Slurm rejected a dependency on a job that had already finished and had been removed from its active memory. The data and the annotation were checked; the next run was submitted without the obsolete dependency. This is a submission error, not a computational result.",
+    "logs": [
+      "logs/23_submit_expression.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "First TPM computation and discovery of the Hippo discrepancy",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/10_expression.sbatch'",
+    "conclusion": "Job 273636 matched all human transcripts without any loss. The check for an exact match of the genes halted the program: the table contains 42 significant genes, the figure 41. The error has not been concealed. In the final code CTGF is moved into a separate table of discrepancies, and the 41 genes of the panel are specified explicitly.",
+    "logs": [
+      "logs/24_expression_resubmit.log",
+      "logs/expression-273636.log",
+      "logs/25_expression_status.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Correcting the Hippo check and the placement of the colour scales",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/10_expression.sbatch'\nssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/09_signals.sbatch'",
+    "conclusion": "Jobs 273639 and 273640 were submitted. What was corrected is precisely the check on the composition of the panel; the underlying statistics were not changed. For the heatmaps the matrices that had already been computed were reused and space was added for the colour scales.",
+    "logs": [
+      "logs/26_figures_correction.log",
+      "logs/expression-273639.log",
+      "logs/signals-273640.log"
+    ],
+    "scripts": [
+      "scripts/09_signal_heatmaps.py"
+    ]
+  },
+  {
+    "title": "Resource usage and copying the results to the local computer",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sacct -j 273627 --format=JobID,Elapsed,MaxRSS,AllocCPUS,State\\ndu -sh data envs cache figures tables\\nlfs quota -u \"$USER\" /l'\nscp dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/figures/*.jpg /mnt/c/Users/User/Desktop/molecularka/results/figures/\nscp -r dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/tables/. /mnt/c/Users/User/Desktop/molecularka/results/tables/",
+    "conclusion": "All of the computations finished. sacct is unavailable because of a connection error to the accounting service, so the actual peak RAM is unknown. The logical volume and the Lustre blocks that are allocated differ. The JPEG files and the tables were copied with scp.",
+    "logs": [
+      "logs/27_resource_audit.log",
+      "logs/28_collect_results.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Final correction of the genomic tracks",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/10_expression.sbatch'",
+    "conclusion": "Job 273649: the RASSF2 window was widened so that the promoter is shown, and the gene models were clipped to the edges of the window. The TPM values and the final panels 4B, 5C/D, 6E and the RNA quality control were recomputed. The gene models and the order of the genes are specified in the script; the final JPEG files were inspected.",
+    "logs": [
+      "logs/29_locus_layout_fix.log",
+      "logs/expression-273649.log"
+    ],
+    "scripts": [
+      "scripts/10_expression.sbatch",
+      "scripts/10_expression_and_loci.py"
+    ]
+  },
+  {
+    "title": "Final audit on a compute node",
+    "command": "ssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && sbatch scripts/11_audit.sbatch'",
+    "conclusion": "Job 273653: 20 out of 20 counts matched and all 12 JPEG files open correctly. The sizes of the data and of the signal matrices and the TEAD1 statistics were recorded. The checksums were prepared. No complete statistical refit of DESeq2/DiffBind is claimed.",
+    "logs": [
+      "logs/30_submit_audit.log",
+      "logs/audit-273653.log"
+    ],
+    "scripts": [
+      "scripts/11_audit.sbatch",
+      "scripts/11_final_audit.py"
+    ]
+  },
+  {
+    "title": "Transferring the final files with scp",
+    "command": "scp dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/figures/*.jpg /mnt/c/Users/User/Desktop/molecularka/results/figures/\nscp -r dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/tables/. /mnt/c/Users/User/Desktop/molecularka/results/tables/\nscp dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/logs/*.log /mnt/c/Users/User/Desktop/molecularka/results/logs/\nscp dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/metadata/final_audit.json dana:/l/users/vadim.gvozdev/molecularka_reproduction_20260922/metadata/outputs_sha256.txt /mnt/c/Users/User/Desktop/molecularka/results/metadata/\nssh -o BatchMode=yes dana 'cd /l/users/vadim.gvozdev/molecularka_reproduction_20260922 && squeue -u \"$USER\"'",
+    "conclusion": "The final JPEG files, tables, logs and checksums are in the local results folder. No jobs belonging to this work remain in the queue. The detailed correspondence of the panels and the discrepancies are set out in reproduction_notes.md. The work was stopped before any analysis of a new hypothesis.",
+    "logs": [
+      "logs/31_final_transfer.log"
+    ],
+    "scripts": []
+  },
+  {
+    "title": "Assembling and locally validating the delivery package",
+    "command": "python step00_paper_reproduction/scripts/prepare_delivery.py\npython step00_paper_reproduction/scripts/build_lab_journal.py\npython step00_paper_reproduction/scripts/validate_delivery.py",
+    "conclusion": "The SHA-256 checksums of all 79 transferred files were verified against the manifest from the cluster; the 12 JPEG files, the Python syntax and the structure of the journal were checked. All 42 historical terminal logs are included in the journal. This log covers the validation of the first 22 stages; the current packaging stage was added afterwards. The script rerun_figures.sh is prepared for a future run and is not presented as a command that was executed earlier. Web searches and the visual inspection of images are not terminal commands and have no terminal log.",
+    "logs": [
+      "logs/32_delivery_validation.log"
+    ],
+    "scripts": [
+      "scripts/prepare_delivery.py",
+      "scripts/build_lab_journal.py",
+      "scripts/validate_delivery.py"
+    ]
+  },
+  {
+    "title": "Archive of the source materials without GEO for a colleague",
+    "command": "bash step00_paper_reproduction/scripts/submit_non_geo_package.sh\n# Submitted batch job 273742",
+    "scripts": [
+      "scripts/submit_non_geo_package.sh",
+      "scripts/12_package_non_geo.sbatch",
+      "scripts/12_package_non_geo.py"
+    ],
+    "logs": [
+      "logs/package-273742.log"
+    ],
+    "conclusion": "A ZIP archive without GEO data, matrices, environments and caches was created in Lustre through Slurm. It contains the 12 XLSX files published by the authors, GENCODE v19 and a SHA-256 manifest. Its size is 171615235 bytes. Its contents correspond to the materials that were actually used; the supplementary eLife files 5 and 7, which were missing in the original work as well, were not added. The quotas were checked before and after packaging."
+  },
+  {
+    "title": "Downloading the ZIP archive with scp",
+    "command": "bash step00_paper_reproduction/scripts/collect_non_geo_package.sh",
+    "scripts": [
+      "scripts/collect_non_geo_package.sh"
+    ],
+    "logs": [
+      "logs/non_geo_scp_transfer.log"
+    ],
+    "conclusion": "The ZIP archive, the checksum, the manifests and the job log were downloaded into the local results folder. The archive was left packed at the request of the user. The GEO files were not downloaded locally."
+  },
+  {
+    "title": "Validating the archive and preparing a standalone GEO download",
+    "command": "python step00_paper_reproduction/scripts/validate_non_geo_transfer.py\npython step00_paper_reproduction/scripts/prepare_delivery.py\npython step00_paper_reproduction/scripts/build_lab_journal.py",
+    "scripts": [
+      "scripts/validate_non_geo_transfer.py",
+      "scripts/download_geo_portable.py"
+    ],
+    "logs": [
+      "logs/non_geo_local_validation.log"
+    ],
+    "conclusion": "The SHA-256 checksums of the archive and of all 13 source files inside it matched; the CRC values were checked for all 14 ZIP entries. A list of 66 GEO files with their exact URLs, sizes and original SHA-256 checksums was produced. The download script was checked for manifest parsing and syntax; the network download of all GEO files was not run locally. The destination of the files is data/geo relative to results. The detailed steps for unpacking, installing the environment and rerunning the analysis are written down in TRANSFER_README.md."
+  },
+  {
+    "title": "Step 1. The initial distal regulatory landscape of the genes (HiChIP + ABC)",
+    "command": "# Submitted through the WSL bridge (tmp/dana_bridge.sh): the scripts are written to Lustre, the computation runs in Slurm only\nsbatch scripts/13_landscape.sbatch\n# Submitted batch job 278547",
+    "scripts": [
+      "step01_distal_landscape/scripts/13_landscape.sbatch",
+      "step01_distal_landscape/scripts/13_regulatory_landscape.py",
+      "step01_distal_landscape/scripts/14_landscape_figures.py"
+    ],
+    "logs": [
+      "logs/landscape-278547.log"
+    ],
+    "conclusion": "Of the 173,521 merged ATAC UI peaks, 124,043 distal elements remained after the blacklist and after excluding the +/-2.5 kb zone around the TSS (what the colleague's analysis treats as promoters); 44,012 of them are active (H3K27ac) and 25,350 of those (57.6%) carry TEAD1. The HiChIP UI loops give 27,992 links for 5,269 of the 6,731 expressed genes (TPM >= 1). 90% of these genes are linked to at least one TEAD1 element, so the binary TEAD1 label barely separates genes; the later steps therefore use the quantitative share of TEAD1 in the input (median 0.81) and the loss of TEAD1 measured in step 2. 74% of the TEAD1 genes also have active elements without TEAD1, which gives the contrast the hypothesis needs. Most links span 100 kb to 1 Mb; a 100 kb window agrees with HiChIP on the set of TEAD1 genes only to 0.68 (Jaccard). Details: step1_landscape/README_step1.md."
+  },
+  {
+    "title": "Step 1. Correcting the figure labels and transferring the results",
+    "command": "# small edit to 14_landscape_figures.py: X axis labels in thousands, the median label to the left of the line\nsbatch --wait -p cscc-cpu-p -c 1 --mem=8G -t 00:15:00 -J cbio-fig --wrap '. scripts/lustre_env.sh; . envs/analysis/bin/activate; python -u scripts/14_landscape_figures.py'\n# 278552: error \"source: not found\" (--wrap runs in sh) -> source replaced with '.'; rerun 278554\n# transfer: ssh dana 'tar -cz step1_landscape ...' | tar -xz (scp kept breaking on the unstable SSH link)",
+    "logs": [
+      "logs/landscape-fig-278552.log",
+      "logs/landscape-fig-278554.log"
+    ],
+    "conclusion": "The axis labels on panel A overlapped; this was fixed by formatting them in thousands, the data themselves were not touched. The first submission failed because --wrap runs in sh, which has no source; replacing it with '.' let job 278554 finish. scp broke several times on the unstable SSH link, so the transfer was done as a tar stream over ssh. The tables, the statistics, the figure and the logs are in results/step1_landscape and step00_paper_reproduction/logs.",
+    "scripts": []
+  },
+  {
+    "title": "Step 1. Recomputation with a softer expression threshold (TPM >= 0.5)",
+    "command": "# small edit to scripts/13_regulatory_landscape.py: TPM_MIN 1.0 -> 0.5\nsed -i 's/100_000, 1.0, 0.01/100_000, 0.5, 0.01/' scripts/13_regulatory_landscape.py\nsbatch --wait scripts/13_landscape.sbatch\n# Submitted batch job 278633\n# transfer: ssh dana 'tar -cz step1_landscape/...' | tar -xz",
+    "scripts": [
+      "step01_distal_landscape/scripts/13_regulatory_landscape.py"
+    ],
+    "logs": [
+      "logs/landscape-278633.log"
+    ],
+    "conclusion": "TPM >= 1 left only 6,731 genes, too few for fibroblasts; at TPM >= 0.5 there are 9,031 expressed genes. The element table did not change (44,012 active distal elements, 58% of them with TEAD1). After the HiChIP filter: 20,867 active distal elements (47% of the active ones) are joined by 36,514 links to 6,995 genes, with a median of 4 elements per gene and 219 kb per link, and 73% of the links longer than 100 kb. 6,264 genes have input from TEAD1 elements and 73% of those also have elements without TEAD1; the share of TEAD1 in the input has median 0.81, is >= 0.95 for 1,922 genes and < 0.5 for 944. The conclusions of the first run survived. README_step1.md was updated: the conclusions are now stated on the final set, the one left after HiChIP."
+  },
+  {
+    "title": "The colleague's repository: review of the regression and a separate branch holding step 1",
+    "command": "git clone git@github.com:IrinaKarpushkina/paca_studying_hcmv.git   # into molecularka/paca_studying_hcmv\ngit checkout -b vadim/step1-distal-landscape\n# step01_distal_landscape/ and section 5 of the README were added\ngit push -u origin vadim/step1-distal-landscape",
+    "conclusion": "Stages 2 to 4 of Irina's work (the HiChIP architecture and the regressions) were reviewed. The main problems: an enhancer is the whole 10 kb anchor, with no ATAC/H3K27ac filter and no promoter exclusion; TEAD1+ is defined on the union of the UI and HCMV peaks; only DEGs (padj < 0.01) enter the model, which is selection on the outcome; 33 genes without loops are counted as \"TEAD1 only\"; the sum of the enhancer LFC correlates with the number of TEAD1 enhancers (r = -0.95); there is no interaction term, so the conclusion that alternative enhancers do not protect is not supported by the model; and the reference group is dropped in models 2 and 3. A model was proposed instead, with the weighted loss of TEAD1 on the distal elements, the weighted input with and without TEAD1, and an interaction. All of it is written up in the \"current state -> what came out -> what is needed\" form in section 5 of the README. The branch vadim/step1-distal-landscape was pushed; main was left untouched.",
+    "scripts": [],
+    "summary": "git clone, git checkout -b and git push -u all reported success; the branch vadim/step1-distal-landscape appeared on GitHub with step01_distal_landscape/ and the new section 5 of the README, and main stayed where it was."
+  },
+  {
+    "title": "Step 2. Lustre unavailable on the login nodes, and the workaround through Slurm",
+    "command": "ssh dana 'hostname; ls -ld /l/users/$USER'   # ciai-login-1 and ciai-login-2: /l/users is absent\nsbatch --wait --output=/dev/null --wrap 'test -d $PROJECT/scripts'   # exit 0: Lustre is there on the compute nodes\n# uploading the scripts and fetching the results: tar over ssh -> srun -p cscc-cpu-p -c 1 --mem=1G -t 5 on a compute node",
+    "logs": [
+      "logs/lustre_login_outage.log"
+    ],
+    "conclusion": "Since 26 September 10:28, when the login-node image was rebooted, Lustre is mounted on neither ciai-login-1 nor ciai-login-2; on the compute nodes it is available (job 279919 succeeded). To keep project files out of Home, file transfer is done in short srun steps on cscc-cpu-p (tar through stdin/stdout) and jobs are submitted with sbatch reading the script from stdin. All data and results stay on Lustre.",
+    "scripts": []
+  },
+  {
+    "title": "Step 2. Regression test of buffering (following section 5 of the README)",
+    "command": "sbatch < scripts/15_model.sbatch   # 279921; statsmodels installed into envs/analysis inside the job\n# small edit: in the subsample of mixed genes the indicator has_N is constant, so it is dropped from the formula\nsbatch --wait < scripts/15_model.sbatch   # 279925",
+    "scripts": [
+      "step02_buffering_model/scripts/15_model.sbatch",
+      "step02_buffering_model/scripts/15_buffering_model.py",
+      "step02_buffering_model/scripts/16_model_figures.py"
+    ],
+    "logs": [
+      "logs/model-279921.log",
+      "logs/model-279925.log",
+      "logs/model-fig-rerun.log"
+    ],
+    "conclusion": "First run: in the model of the mixed genes the indicator for the presence of alternatives is constant, the matrix is degenerate (beta ~ 1e11); fixed by dropping the term and repeating as job 279925. The main model (6,264 genes, 1,665 of them with TEAD1 elements only, R2 = 0.15, VIF <= 3.6): the distal loss of TEAD1 goes with a fall in RNA (beta = +0.14, p = 6e-9) independently of the promoter loss (beta = +0.20, p = 1e-7). The interaction term dTEAD1_dist x log(1+A_nonTEAD1) is positive (+0.043, p = 0.004; +0.065, p = 0.012 in the mixed subsample): the dependence on the loss of TEAD1 is stronger where the input without TEAD1 is larger, which is the opposite of buffering. The activity of the elements without TEAD1 falls together with the RNA (beta = +0.13, p = 2e-8). With the links taken from a +/-100 kb window the interaction is not significant (p = 0.6). Control (731 genes with no distal TEAD1): median dRNA +0.03 against -0.14 (p = 5e-7). The promoter recomputation agreed with Irina's table on the 494 shared genes (r = 1.00). The figure titles were shortened because they were being clipped, and the figure was rebuilt in a short srun step. Details: step2_model/README_step2.md."
+  },
+  {
+    "title": "Step 2b. Stratified comparison and the standard interaction plots",
+    "command": "tar -cz scripts/17_stratified_and_effects.py | ssh dana \"srun -p cscc-cpu-p -c 2 --mem=8G -t 00:15:00 bash -c 'tar -xzf - && python -u scripts/17_stratified_and_effects.py'\"\n# the results were fetched with a tar stream through srun",
+    "scripts": [
+      "step02_buffering_model/scripts/17_stratified_and_effects.py"
+    ],
+    "logs": [
+      "logs/strat-step2b.log",
+      "logs/strat-step2b-run.log"
+    ],
+    "conclusion": "At equal distal loss of TEAD1 and equal TEAD1 input (12 strata) the genes with a large input without TEAD1 fall more than the genes with TEAD1 only: -0.14 log2FC [-0.21; -0.06], against -0.05 [-0.11; +0.02] for a small input. Johnson-Neyman: the slope in the loss of TEAD1 is significant at any non-zero alternative input and is not significant for the genes with TEAD1 only (0.05). ECDF in the half with the strongest loss: KS p = 1e-17. Buffering is not supported by the model-free check either; inside the strata the effect shows up mostly as a shift of the level."
+  },
+  {
+    "title": "Step 2c. Heterogeneity of the effect across the terciles of the TEAD1 input",
+    "command": "python step00_paper_reproduction/scripts/18_tercile_heterogeneity.py > step00_paper_reproduction/logs/tercile_heterogeneity.log   # locally, on the step 2 tables that had already been transferred",
+    "scripts": [
+      "step02_buffering_model/scripts/18_tercile_heterogeneity.py"
+    ],
+    "logs": [
+      "logs/tercile_heterogeneity.log"
+    ],
+    "conclusion": "The difference \"many alternatives minus TEAD1 only\" is heterogeneous across the terciles (Q = 18.9, df = 2). Lower tercile: -0.29, robust both to the adjustments and to dA_nonTEAD1. Upper tercile: -0.31 raw, but -0.10 after adjusting for composition (TEAD1 input, expression, promoter) and about 0 after dA_nonTEAD1, which the size of the hub and the joint fall of the alternative elements explain. Middle tercile: no effect, and the covariates do not account for that. The analysis is post hoc and descriptive."
+  },
+  {
+    "title": "Step 2d. Gene class as an explanation of the landscape effect; a signature for independent data",
+    "command": "tar -cz scripts/19_gene_class.py | ssh dana \"srun -p cscc-cpu-p -c 2 --mem=8G -t 30 bash -c 'python -u scripts/19_gene_class.py > logs/gene-class-step2d.log'\"\n# the Enrichr libraries (GO BP 2023, KEGG 2021, Hallmark) are downloaded inside the Slurm step into data/genesets\n# repeated to fix an empty figure panel: noclobber is on at the cluster, so the log is written with >|",
+    "scripts": [
+      "step02_buffering_model/scripts/19_gene_class.py"
+    ],
+    "logs": [
+      "logs/gene-class-step2d.log",
+      "logs/gene-class-step2d-run.log"
+    ],
+    "conclusion": "In the lower tercile of the TEAD1 input the genes with a large landscape without TEAD1 are functionally indistinguishable from the genes with TEAD1 only (0 terms at FDR < 0.05); across all genes they are enriched in EMT, TNFa/NF-kB, hypoxia, adhesion and actin, and these genes fall strongly (median -1.16). Adjusting for class does not remove the effect: the lower tercile gives -0.26 (-0.23 with dA_nonTEAD1, p = 0.001), and the interaction in the main model is +0.039 (p = 0.008). Groups were defined for testing in NHDF/TT-seq/scRNA: smallTEAD1_manyAlt (259) against TEAD1_only (1,665) and the class cls (298)."
+  }
+]

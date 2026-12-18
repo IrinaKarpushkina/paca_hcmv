@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Archive of the source materials without GEO for a colleague",
+    "command": "bash step00_paper_reproduction/scripts/submit_non_geo_package.sh\n# Submitted batch job 273742",
+    "scripts": ["scripts/submit_non_geo_package.sh", "scripts/12_package_non_geo.sbatch", "scripts/12_package_non_geo.py"],
+    "logs": ["logs/package-273742.log"],
+    "conclusion": "A ZIP archive without GEO data, matrices, environments and caches was created in Lustre through Slurm. It contains the 12 XLSX files published by the authors, GENCODE v19 and a SHA-256 manifest. Its size is 171615235 bytes. Its contents correspond to the materials that were actually used; the supplementary eLife files 5 and 7, which were missing in the original work as well, were not added. The quotas were checked before and after packaging."
+  },
+  {
+    "title": "Downloading the ZIP archive with scp",
+    "command": "bash step00_paper_reproduction/scripts/collect_non_geo_package.sh",
+    "scripts": ["scripts/collect_non_geo_package.sh"],
+    "logs": ["logs/non_geo_scp_transfer.log"],
+    "conclusion": "The ZIP archive, the checksum, the manifests and the job log were downloaded into the local results folder. The archive was left packed at the request of the user. The GEO files were not downloaded locally."
+  },
+  {
+    "title": "Validating the archive and preparing a standalone GEO download",
+    "command": "python step00_paper_reproduction/scripts/validate_non_geo_transfer.py\npython step00_paper_reproduction/scripts/prepare_delivery.py\npython step00_paper_reproduction/scripts/build_lab_journal.py",
+    "scripts": ["scripts/validate_non_geo_transfer.py", "scripts/download_geo_portable.py"],
+    "logs": ["logs/non_geo_local_validation.log"],
+    "conclusion": "The SHA-256 checksums of the archive and of all 13 source files inside it matched; the CRC values were checked for all 14 ZIP entries. A list of 66 GEO files with their exact URLs, sizes and original SHA-256 checksums was produced. The download script was checked for manifest parsing and syntax; the network download of all GEO files was not run locally. The destination of the files is data/geo relative to results. The detailed steps for unpacking, installing the environment and rerunning the analysis are written down in TRANSFER_README.md."
+  }
+]

@@ -1,0 +1,59 @@
+compact GBM (25 features): out-of-fold R2 = 0.282 (6 chromosome blocks)
+
+1. Decomposition of mean |SHAP|: main effects 1.3639, pairwise interactions 1.4295 (interactions = 51.2%)
+   main effects (mean |SHAP|):
+logTPM              0.1699
+l_cc_tot            0.1672
+prom_CpG_oe         0.1276
+log_len             0.1206
+mean_dC             0.0981
+prom_GC             0.0859
+prom_ATAC           0.0684
+log_exons           0.0666
+mean_GC             0.0585
+dprom_ATAC          0.0567
+mean_act            0.0429
+cls                 0.0413
+prom_TEAD1_UI_bw    0.0354
+dprom_K27           0.0320
+mean_dAct           0.0310
+prom_K27            0.0273
+mean_logdist        0.0257
+dT_prom             0.0229
+max_act             0.0186
+dT_dist             0.0182
+dprom_TEAD1         0.0144
+ln_T                0.0104
+prom_T              0.0104
+ln_N                0.0090
+cc_share_TEAD1      0.0049
+
+2. Strongest pairwise interactions (mean |SHAP interaction|, both halves)
+         f1         f2  mean_abs_interaction
+   l_cc_tot  mean_dAct                0.0302
+prom_CpG_oe  dprom_K27                0.0266
+     logTPM        cls                0.0245
+    prom_GC dprom_ATAC                0.0245
+   mean_act    mean_dC                0.0240
+   l_cc_tot    mean_GC                0.0217
+  prom_ATAC    mean_dC                0.0213
+   l_cc_tot    mean_dC                0.0192
+prom_CpG_oe   l_cc_tot                0.0192
+prom_CpG_oe    mean_GC                0.0188
+prom_CpG_oe    prom_GC                0.0178
+     logTPM    log_len                0.0167
+    prom_GC  prom_ATAC                0.0162
+     logTPM    prom_GC                0.0161
+    prom_GC    mean_dC                0.0156
+   dT_dist x ln_N: 0.0010 (rank 267 of 300)
+   dT_dist x l_cc_tot: 0.0055 (rank 78 of 300)
+   l_cc_tot x mean_act: 0.0097 (rank 38 of 300)
+   l_cc_tot x max_act: 0.0066 (rank 60 of 300)
+   ln_N x cc_share_TEAD1: 0.0017 (rank 232 of 300)
+
+3. Direction of key interactions
+   H1 (beta7 > 0 means steeper TEAD1-loss dependence with more non-TEAD1 input): slope of interaction SHAP on dT_dist by tertile of ln_N: low ln_N: -0.0005; mid ln_N: -0.0004; high ln_N: +0.0008
+   size x activity (positive = strong landscapes soften the size penalty): slope of interaction SHAP on l_cc_tot by tertile of mean_act: low mean_act: -0.0120; mid mean_act: -0.0015; high mean_act: +0.0073
+   total SHAP of dT_dist vs dT_dist, slope by non-TEAD1 tertile (model-1 analogue: 0.145 -> 0.28): low: +0.017; mid: +0.013; high: +0.025
+
+done

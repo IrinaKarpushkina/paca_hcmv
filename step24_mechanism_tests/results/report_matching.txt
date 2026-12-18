@@ -1,0 +1,24 @@
+=== step 24 / A2: number of elements at matched total activity, by matching ===
+genes: 6995; Pearson(ln n, ln total activity) = +0.900 - this is why the joint regression needed replacing
+
+1. matched on total activity (|d ln(1+act)| <= 0.05) and expression decile,
+   differing in the number of elements by a factor of at least 1.5
+   pairs formed: 2859
+   elements: richer 5 vs poorer 3 (median)
+   total activity inside a pair differs by 0.0323 on average (ln scale)
+   dRNA           pairs= 2859  median(more elements - fewer) = -0.161 [-0.225; -0.123]  Wilcoxon p=1.3e-14  share where more is worse: 56%
+   mle_TT_72h     pairs= 2699  median(more elements - fewer) = -0.252 [-0.297; -0.187]  Wilcoxon p=2.1e-24  share where more is worse: 59%
+   mle_total_72h  pairs= 2680  median(more elements - fewer) = -0.214 [-0.278; -0.152]  Wilcoxon p=2.0e-20  share where more is worse: 57%
+
+2. the mirror: matched on the NUMBER of elements, differing in total activity
+   pairs formed: 2815
+   dRNA           pairs= 2815  median(more activity - less) = +0.053  Wilcoxon p=5.8e-03  share where more is better: 52%
+   mle_TT_72h     pairs= 2662  median(more activity - less) = +0.117  Wilcoxon p=3.7e-05  share where more is better: 54%
+   mle_total_72h  pairs= 2645  median(more activity - less) = +0.119  Wilcoxon p=3.6e-07  share where more is better: 54%
+
+3. how to read this
+   part 1 negative and part 2 positive -> the regression was telling the truth, and the
+   sentence 'at equal total activity, more elements is worse' can be written plainly.
+   either one at zero -> the joint regression was reading collinearity, and it comes out.
+
+done

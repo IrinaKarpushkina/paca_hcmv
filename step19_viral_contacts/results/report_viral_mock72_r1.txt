@@ -1,0 +1,58 @@
+=== step 19, mock72_r1 ===
+viral contig chrTB40E: 236,482 bp -> 24 windows of 10 kb
+host-viral trans contacts: 70 over 70 host bins
+
+A. contacts per viral window (10 kb):
+ window  start_kb  contacts  share
+      0         0       3.0 0.0429
+      1        10       2.0 0.0286
+      2        20       3.0 0.0429
+      3        30       3.0 0.0429
+      4        40       1.0 0.0143
+      5        50       3.0 0.0429
+      6        60       5.0 0.0714
+      7        70       1.0 0.0143
+      8        80       4.0 0.0571
+      9        90       1.0 0.0143
+     10       100       5.0 0.0714
+     11       110       2.0 0.0286
+     12       120       1.0 0.0143
+     13       130       3.0 0.0429
+     14       140       2.0 0.0286
+     15       150       2.0 0.0286
+     16       160       9.0 0.1286
+     17       170       4.0 0.0571
+     18       180       3.0 0.0429
+     19       190       2.0 0.0286
+     20       200       3.0 0.0429
+     21       210       2.0 0.0286
+     22       220       6.0 0.0857
+
+pairwise Spearman between viral windows' host profiles: median -0.036, min -0.118, max -0.014
+if the median correlation is close to 1, the viral genome behaves as one object
+
+B. genes mapped to hg38 bins: 6390 (with viral contact: 21)
+
+viral contact (log2, normalised) by group within input-size quartile:
+grp     as_expected  resistant  vulnerable
+size_q                                    
+Q1            0.863      0.863       0.863
+Q2            0.863      0.863       0.863
+Q3            0.863      0.863       0.863
+Q4            0.863      0.863       0.863
+
+median response (HS68 dRNA) by decile of viral contact:
+       dRNA  n_all     E1    n
+vdec                          
+1    -0.127    3.0    NaN  639
+2    -0.134    4.0    NaN  639
+3    -0.164    3.0    NaN  639
+4    -0.040    4.0    NaN  639
+5     0.041    4.0    NaN  639
+6    -0.103    3.0    NaN  639
+7    -0.058    4.0    NaN  639
+8    -0.168    4.0  0.160  639
+9    -0.082    4.0    NaN  639
+10   -0.184    4.0  1.207  639
+
+done

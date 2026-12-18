@@ -1,0 +1,38 @@
+# The Python environment every step from 1 to 24 was last run in (MBZUAI cluster, December 2026).
+# Create it once with
+#   conda env create -f environment.yml && conda activate hcmv && pip install -e .
+# Exact versions that were installed are listed in requirements-lock.txt, in case something drifts.
+name: hcmv
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - scipy
+  - statsmodels
+  - scikit-learn
+  - lightgbm
+  - shap
+  - matplotlib
+  - seaborn
+  - openpyxl
+  - pybigwig
+  - hic-straw
+  - twobitreader
+  - py2bit
+  - pyranges
+  - scanpy
+  - anndata
+  - h5py
+  - gseapy
+  - pyarrow
+  - requests
+  - tqdm
+  - pip
+  - pip:
+      - pydeseq2
+      - pyliftover
+      - pygam
+      - matplotlib-venn

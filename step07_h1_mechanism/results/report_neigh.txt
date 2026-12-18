@@ -1,0 +1,19 @@
+1. Is the drop organised at the level of genomic neighbourhoods?
+   +-200kb: rho(dRNA, mean dRNA of neighbours) = +0.079 (p=2.6e-09, n=5642); rho(landscape size, neighbours' dRNA) = -0.093
+   +-1Mb: rho(dRNA, mean dRNA of neighbours) = +0.082 (p=7.3e-12, n=6864); rho(landscape size, neighbours' dRNA) = -0.090
+
+2. Does the landscape penalty survive adjustment for the neighbourhood?
+  a. + mean dRNA of genes within 1 Mb (n=6307)
+      ln_all                 -0.211 [-0.253; -0.168]  p=0.0e+00
+      nb_1Mb                 +0.084 [+0.033; +0.136]  p=1.3e-03
+      nbn_1Mb                +0.005 [+0.002; +0.009]  p=3.8e-03
+  b. + mean dRNA of genes within 200 kb (n=5155)
+      ln_all                 -0.171 [-0.218; -0.124]  p=6.9e-13
+      nb_200kb               +0.079 [+0.040; +0.117]  p=6.7e-05
+  c. contacts and neighbourhood together (n=6307)
+      ln_all                 +0.044 [-0.029; +0.117]  p=2.4e-01
+      l_sum_cc               -0.178 [-0.218; -0.138]  p=0.0e+00
+      nb_1Mb                 +0.106 [+0.055; +0.157]  p=4.9e-05
+
+3. Residual autocorrelation (full model residuals vs neighbours' residuals, 1 Mb)
+   rho(residual, neighbours' residual) = +0.037 (p=3.4e-03, n=6292)

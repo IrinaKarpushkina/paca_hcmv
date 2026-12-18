@@ -1,0 +1,7 @@
+real__cnn_bilstm__shuffled__w500: tracks (6995, 500, 11), genes 6995
+  fold 0 done (323s)
+  fold 1 done (619s)
+  fold 2 done (905s)
+  fold 3 done (1195s)
+  fold 4 done (1453s)
+{"target": "real", "arch": "cnn_bilstm", "mode": "shuffled", "window_kb": 500, "R2": 0.3677609285391351, "R2_seeds": [0.3498521838077482, 0.34999006957012024, 0.3430263707668416], "seconds": 1453, "R2_seed_sd": 0.003250706541587183}

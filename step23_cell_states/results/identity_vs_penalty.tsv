@@ -1,0 +1,16 @@
+group	load	stage	identity	all_genes	penalty	identity_excess
+load1_early	1	early	-0.0879	0.0376	-0.0531	-0.1256
+load1_mid	1	mid	0.0535	-0.0180	-0.0268	0.0716
+load1_late	1	late	0.0448	-0.0278	-0.0188	0.0726
+load2_early	2	early	-0.3704	-0.0068	-0.1458	-0.3636
+load2_mid	2	mid	-0.3373	0.1702	-0.1070	-0.5075
+load2_late	2	late	-0.4028	0.1874	-0.0840	-0.5901
+load3_early	3	early	-0.3515	0.0300	-0.1688	-0.3814
+load3_mid	3	mid	-0.4736	0.2223	-0.1328	-0.6959
+load3_late	3	late	-0.4456	0.2298	-0.1143	-0.6754
+load4_early	4	early	-0.2811	0.2365	-0.1469	-0.5177
+load4_mid	4	mid	-0.3233	0.2711	-0.1221	-0.5945
+load4_late	4	late	-0.3840	0.2841	-0.1153	-0.6681
+load5_early	5	early	-0.4172	0.2887	-0.1184	-0.7059
+load5_mid	5	mid	-0.6565	0.1860	-0.1126	-0.8425
+load5_late	5	late	-0.7099	0.0987	-0.0904	-0.8086

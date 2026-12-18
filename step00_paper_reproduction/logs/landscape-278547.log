@@ -1,0 +1,28 @@
+cn-20
+2026-09-25T22:23:56+04:00
+/l/users/vadim.gvozdev/molecularka_reproduction_20260922/scripts/13_regulatory_landscape.py:59: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  tpm['TPM_UI'] = tpm[['UI_rep1', 'UI_rep2']].mean(1); tpm['TPM_HCMV'] = tpm[['HCMV_rep1', 'HCMV_rep2']].mean(1)
+/l/users/vadim.gvozdev/molecularka_reproduction_20260922/scripts/13_regulatory_landscape.py:59: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  tpm['TPM_UI'] = tpm[['UI_rep1', 'UI_rep2']].mean(1); tpm['TPM_HCMV'] = tpm[['HCMV_rep1', 'HCMV_rep2']].mean(1)
+{
+ "genes_total": 57241,
+ "genes_expressed_UI": 6731,
+ "atac_merged": 173521,
+ "atac_no_blacklist": 171540,
+ "distal_elements": 124043,
+ "active_distal": 44012,
+ "active_distal_TEAD1": 25350,
+ "loops_total": 143882,
+ "loops_q<0.01_cis": 143736,
+ "links_HiChIP_expressed": 27992,
+ "links_window_expressed": 28579,
+ "genes_with_HiChIP_distal": 5269,
+ "TEAD1_distal_genes_HiChIP": 4738,
+ "TEAD1_distal_genes_window": 5187,
+ "TEAD1_genes_median_nonTEAD1_elements": 1.0,
+ "TEAD1_genes_frac_with_>=1_nonTEAD1": 0.739,
+ "TEAD1_genes_median_ABC_TEAD1_share": 0.808,
+ "TEAD1_gene_overlap_HiChIP_vs_window_jaccard": 0.683
+}
+figure saved
+2026-09-25T22:25:17+04:00

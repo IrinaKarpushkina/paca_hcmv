@@ -1,0 +1,90 @@
+=== step 24 / B3: viral proteins on the host's distal elements ===
+elements: 36166; genes: 6912
+tracks present: IE2_rep1, IE2_rep2, IE2_DFF, PolII_ctl, UL87, PolII_mock, PolII_inf
+   IE2_rep1    elements covered 100.0%  median element/background = 1.493
+   IE2_rep2    elements covered 100.0%  median element/background = 1.237
+   IE2_DFF     elements covered 100.0%  median element/background = 1.059
+   PolII_ctl   elements covered 100.0%  median element/background = 1.436
+   UL87        elements covered 100.0%  median element/background = 1.240
+   PolII_mock  elements covered 100.0%  median element/background = 1.247
+   PolII_inf   elements covered 100.0%  median element/background = 1.423
+
+1. element against its own background 500 kb away, same track (Wilcoxon on log2 ratio)
+   IE2_rep1    median log2(element/background) = +0.554  share above background 84.0%  Wilcoxon p=0.0e+00
+   IE2_rep2    median log2(element/background) = +0.293  share above background 75.7%  Wilcoxon p=0.0e+00
+   IE2_DFF     median log2(element/background) = +0.080  share above background 59.8%  Wilcoxon p=0.0e+00
+   UL87        median log2(element/background) = +0.297  share above background 72.2%  Wilcoxon p=0.0e+00
+   PolII_ctl   median log2(element/background) = +0.486  share above background 69.3%  Wilcoxon p=0.0e+00
+   IE2 replicate agreement across elements: Spearman +0.599 - this is the ceiling for anything below
+
+   distal elements against promoters, same track (medians of the scaled signal)
+   IE2_rep1    elements 1.385   promoters 2.990   ratio 2.16x
+   IE2_rep2    elements 1.187   promoters 2.027   ratio 1.71x
+   IE2_DFF     elements 1.043   promoters 1.250   ratio 1.20x
+   UL87        elements 1.191   promoters 1.629   ratio 1.37x
+   PolII_ctl   elements 0.904   promoters 9.760   ratio 10.79x
+
+2. does viral occupancy follow the LOSS of TEAD1? (dT negative = TEAD1 lost)
+   Ira's hypothesis predicts a NEGATIVE coefficient: more viral protein where TEAD1 went
+   IE2_rep1 on dT                               n= 36166  dT=+0.044 [+0.040; +0.049] p=2.7e-77
+   IE2_rep1 on dT, + Pol II ChIP control        n= 36166  dT=+0.027 [+0.022; +0.031] p=4.0e-32  l_polII=+0.168 [+0.162; +0.174] p=0.0e+00
+   IE2_rep2 on dT                               n= 36166  dT=+0.021 [+0.017; +0.025] p=7.9e-30
+   IE2_rep2 on dT, + Pol II ChIP control        n= 36166  dT=+0.011 [+0.007; +0.014] p=5.3e-09  l_polII=+0.101 [+0.096; +0.106] p=0.0e+00
+   IE2_DFF on dT                                n= 36166  dT=-0.002 [-0.005; +0.001] p=1.5e-01
+   IE2_DFF on dT, + Pol II ChIP control         n= 36166  dT=-0.005 [-0.008; -0.002] p=1.1e-03  l_polII=+0.028 [+0.024; +0.033] p=2.5e-33
+   UL87 on dT                                   n= 36166  dT=+0.005 [+0.001; +0.009] p=1.8e-02
+   UL87 on dT, + Pol II ChIP control            n= 36166  dT=-0.002 [-0.006; +0.002] p=2.8e-01  l_polII=+0.070 [+0.064; +0.075] p=4.1e-142
+
+   and on TEAD1 presence in the uninfected cell, for comparison
+   IE2_rep1 on having a TEAD1 peak              n= 36166  TEAD1_peak=+0.005 [-0.004; +0.014] p=3.0e-01
+   IE2_rep2 on having a TEAD1 peak              n= 36166  TEAD1_peak=+0.007 [-0.000; +0.014] p=5.9e-02
+   IE2_DFF on having a TEAD1 peak               n= 36166  TEAD1_peak=+0.008 [+0.002; +0.014] p=9.4e-03
+   UL87 on having a TEAD1 peak                  n= 36166  TEAD1_peak=+0.021 [+0.013; +0.029] p=1.9e-07
+
+3. is an element with viral protein on it protected? (dK27, dC, dATAC)
+   dK27 on IE2_rep1                             n= 36166  l_IE2_rep1=+0.328 [+0.309; +0.347] p=6.6e-251
+   dC on IE2_rep1                               n= 36166  l_IE2_rep1=+0.116 [+0.099; +0.133] p=4.4e-39
+   dATAC on IE2_rep1                            n= 36166  l_IE2_rep1=+0.640 [+0.614; +0.665] p=0.0e+00
+   dK27 on IE2_rep2                             n= 36166  l_IE2_rep2=+0.259 [+0.236; +0.282] p=2.7e-109
+   dC on IE2_rep2                               n= 36166  l_IE2_rep2=+0.059 [+0.038; +0.081] p=7.4e-08
+   dATAC on IE2_rep2                            n= 36166  l_IE2_rep2=+0.424 [+0.393; +0.455] p=3.2e-156
+   dK27 on IE2_DFF                              n= 36166  l_IE2_DFF=+0.009 [-0.016; +0.034] p=4.6e-01
+   dC on IE2_DFF                                n= 36166  l_IE2_DFF=-0.095 [-0.121; -0.069] p=6.6e-13
+   dATAC on IE2_DFF                             n= 36166  l_IE2_DFF=-0.171 [-0.208; -0.135] p=6.6e-20
+   dK27 on UL87                                 n= 36166  l_UL87=+0.085 [+0.067; +0.104] p=5.5e-19
+   dC on UL87                                   n= 36166  l_UL87=+0.027 [+0.008; +0.045] p=5.2e-03
+   dATAC on UL87                                n= 36166  l_UL87=+0.263 [+0.235; +0.290] p=3.3e-78
+
+4. gene level: does the gene's penalty depend on how much of its landscape carries IE2?
+   IE2 'occupied' = top quintile of IE2_DFF (1.198); genes 6912; median share of a landscape occupied 0.07
+   dRNA: penalty and IE2 share                  n=  6390  ln1n=-0.225 [-0.268; -0.182] p=8.2e-25  share_IE2=+0.053 [-0.030; +0.137] p=2.1e-01
+   dRNA: + their interaction                    n=  6390  i_ie2=+0.363 [+0.202; +0.523] p=9.6e-06
+   mle_TT_72h: penalty and IE2 share            n=  6323  ln1n=-0.205 [-0.248; -0.161] p=4.9e-20  share_IE2=+0.193 [+0.104; +0.282] p=2.2e-05
+   mle_TT_72h: + their interaction              n=  6323  i_ie2=+0.316 [+0.153; +0.478] p=1.4e-04
+   mle_total_72h: penalty and IE2 share         n=  6303  ln1n=-0.152 [-0.195; -0.108] p=1.2e-11  share_IE2=+0.206 [+0.123; +0.289] p=1.2e-06
+   mle_total_72h: + their interaction           n=  6303  i_ie2=+0.426 [+0.273; +0.578] p=4.6e-08
+
+   sham control: the same with Pol II ChIP in place of IE2
+   dRNA: sham interaction                       n=  6390  i_sham=+0.536 [+0.406; +0.665] p=4.8e-16
+   dRNA: IE2 interaction with the sham in the model n=  6390  i_ie2=+0.176 [+0.007; +0.345] p=4.2e-02  i_sham=+0.491 [+0.354; +0.627] p=1.9e-12
+   mle_TT_72h: sham interaction                 n=  6323  i_sham=+0.384 [+0.248; +0.520] p=3.3e-08
+   mle_TT_72h: IE2 interaction with the sham in the model n=  6323  i_ie2=+0.184 [+0.013; +0.354] p=3.4e-02  i_sham=+0.326 [+0.183; +0.468] p=7.4e-06
+   mle_total_72h: sham interaction              n=  6303  i_sham=+0.504 [+0.376; +0.632] p=1.3e-14
+   mle_total_72h: IE2 interaction with the sham in the model n=  6303  i_ie2=+0.249 [+0.090; +0.409] p=2.1e-03  i_sham=+0.429 [+0.295; +0.563] p=3.5e-10
+
+5. independent check of B2: Pol II ChIP, uninfected against infected HFF (GSE185618)
+   d Pol II ChIP on viral contact               n= 36166  c_v=+0.114 [+0.108; +0.120] p=7.2e-295
+      <20 kb                                    n=  1345  c_v=+0.107 [+0.072; +0.142] p=2.7e-09
+      20-50 kb                                  n=  3776  c_v=+0.096 [+0.077; +0.115] p=3.0e-22
+      50-150 kb                                 n=  8653  c_v=+0.108 [+0.097; +0.120] p=1.9e-75
+      >150 kb                                   n= 22392  c_v=+0.119 [+0.111; +0.127] p=8.7e-190
+   B2 found with PRO-seq: +0.25 at every distance. Same sign here means two assays,
+   two labs, same conclusion.
+
+6. how to read this
+   above background, follows TEAD1 loss, and protects -> Ira's alternative-factor hypothesis
+   survives. Above background but absorbed by the Pol II control -> it is ChIPability, not
+   binding. Above background, no relation to TEAD1 loss, no protection -> the virus is on the
+   host's elements but is not replacing TEAD1 there.
+
+done

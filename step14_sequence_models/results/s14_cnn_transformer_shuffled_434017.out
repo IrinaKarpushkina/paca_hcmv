@@ -1,0 +1,18 @@
+Wed Nov 25 01:21:52 +04 2026
+cnn_transformer_shuffled: genes 6995, tracks (6995, 500, 11), channels [np.str_('ATAC_UI'), np.str_('ATAC_HCMV'), np.str_('K27_UI'), np.str_('K27_HCMV'), np.str_('TEAD1_UI'), np.str_('TEAD1_HCMV'), np.str_('CTCF_UI'), np.str_('CTCF_HCMV'), np.str_('HiChIP_UI'), np.str_('HiChIP_HCMV'), np.str_('TSS_other')]; active bins per gene median 29
+  fold 0 seed 1: 18 epochs (174s)
+  fold 0 seed 2: 20 epochs (362s)
+  fold 1 seed 1: 13 epochs (486s)
+  fold 1 seed 2: 26 epochs (700s)
+  fold 2 seed 1: 33 epochs (937s)
+  fold 2 seed 2: 22 epochs (1108s)
+  fold 3 seed 1: 21 epochs (1273s)
+  fold 3 seed 2: 23 epochs (1454s)
+  fold 4 seed 1: 25 epochs (1659s)
+  fold 4 seed 2: 19 epochs (1833s)
+
+cnn_transformer_shuffled: out-of-fold R2 = 0.3466
+H1 contrast on OOF predictions (manyAlt - TEAD1-only): -0.065 (observed -0.246)
+
+done in 1833s
+Wed Nov 25 01:52:34 +04 2026

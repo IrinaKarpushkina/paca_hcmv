@@ -1,0 +1,129 @@
+Tue Nov 24 02:25:18 +04 2026
+genes 6995; features: S0_no_landscape=16, S_comp_sizefree=34, S_size_only=40, S_full=79, S_full_noside=56, S_full_noTEAD1=64
+fold sizes [1426, 1341, 1402, 1407, 1419]
+dRNA done (37s)
+mle_total_72h done (74s)
+mle_total_96h done (111s)
+mle_TT_72h done (148s)
+mle_TT_96h done (185s)
+
+1. Out-of-fold R2 (chromosome-held-out, 5 folds)
+outcome           dRNA        mle_TT_72h        mle_TT_96h        mle_total_72h        mle_total_96h       
+model              gbm    ols        gbm    ols        gbm    ols           gbm    ols           gbm    ols
+set                                                                                                        
+S0_no_landscape  0.314  0.251      0.252  0.215      0.278  0.237         0.220  0.183         0.236  0.200
+S_comp_sizefree  0.350  0.278      0.293  0.248      0.317  0.270         0.263  0.211         0.259  0.217
+S_full           0.362  0.299      0.309  0.269      0.327  0.287         0.270  0.224         0.264  0.229
+S_full_noTEAD1   0.365  0.299      0.310  0.270      0.331  0.288         0.271  0.226         0.268  0.230
+S_full_noside    0.364  0.301      0.308  0.273      0.328  0.287         0.271  0.226         0.265  0.230
+S_size_only      0.330  0.277      0.280  0.240      0.296  0.254         0.234  0.199         0.245  0.214
+
+2. Out-of-sample dR2 with 95% paired gene-bootstrap CI
+  dRNA           ols  size vs no landscape                   +0.0257 [+0.0172; +0.0352]
+  dRNA           ols  size-free landscape vs none            +0.0267 [+0.0193; +0.0339]
+  dRNA           ols  size beyond size-free landscape        +0.0212 [+0.0130; +0.0312]
+  dRNA           ols  strand side (full vs side-collapsed)   -0.0023 [-0.0055; +0.0013]
+  dRNA           ols  all TEAD1 information                  -0.0007 [-0.0033; +0.0021]
+  dRNA           gbm  size vs no landscape                   +0.0154 [+0.0060; +0.0255]
+  dRNA           gbm  size-free landscape vs none            +0.0357 [+0.0228; +0.0470]
+  dRNA           gbm  size beyond size-free landscape        +0.0117 [+0.0041; +0.0188]
+  dRNA           gbm  strand side (full vs side-collapsed)   -0.0021 [-0.0061; +0.0018]
+  dRNA           gbm  all TEAD1 information                  -0.0031 [-0.0062; -0.0002]
+  mle_total_72h  ols  size vs no landscape                   +0.0161 [+0.0088; +0.0233]
+  mle_total_72h  ols  size-free landscape vs none            +0.0286 [+0.0199; +0.0363]
+  mle_total_72h  ols  size beyond size-free landscape        +0.0129 [+0.0057; +0.0208]
+  mle_total_72h  ols  strand side (full vs side-collapsed)   -0.0016 [-0.0055; +0.0023]
+  mle_total_72h  ols  all TEAD1 information                  -0.0017 [-0.0044; +0.0010]
+  mle_total_72h  gbm  size vs no landscape                   +0.0142 [+0.0052; +0.0239]
+  mle_total_72h  gbm  size-free landscape vs none            +0.0432 [+0.0308; +0.0553]
+  mle_total_72h  gbm  size beyond size-free landscape        +0.0070 [+0.0000; +0.0141]
+  mle_total_72h  gbm  strand side (full vs side-collapsed)   -0.0010 [-0.0059; +0.0034]
+  mle_total_72h  gbm  all TEAD1 information                  -0.0008 [-0.0046; +0.0027]
+  mle_total_96h  ols  size vs no landscape                   +0.0136 [+0.0074; +0.0214]
+  mle_total_96h  ols  size-free landscape vs none            +0.0173 [+0.0101; +0.0238]
+  mle_total_96h  ols  size beyond size-free landscape        +0.0116 [+0.0045; +0.0185]
+  mle_total_96h  ols  strand side (full vs side-collapsed)   -0.0011 [-0.0048; +0.0026]
+  mle_total_96h  ols  all TEAD1 information                  -0.0014 [-0.0037; +0.0005]
+  mle_total_96h  gbm  size vs no landscape                   +0.0086 [+0.0007; +0.0163]
+  mle_total_96h  gbm  size-free landscape vs none            +0.0226 [+0.0107; +0.0338]
+  mle_total_96h  gbm  size beyond size-free landscape        +0.0052 [-0.0016; +0.0124]
+  mle_total_96h  gbm  strand side (full vs side-collapsed)   -0.0013 [-0.0059; +0.0031]
+  mle_total_96h  gbm  all TEAD1 information                  -0.0036 [-0.0076; -0.0002]
+  mle_TT_72h     ols  size vs no landscape                   +0.0252 [+0.0174; +0.0328]
+  mle_TT_72h     ols  size-free landscape vs none            +0.0330 [+0.0253; +0.0404]
+  mle_TT_72h     ols  size beyond size-free landscape        +0.0213 [+0.0134; +0.0300]
+  mle_TT_72h     ols  strand side (full vs side-collapsed)   -0.0037 [-0.0065; -0.0011]
+  mle_TT_72h     ols  all TEAD1 information                  -0.0008 [-0.0034; +0.0019]
+  mle_TT_72h     gbm  size vs no landscape                   +0.0288 [+0.0182; +0.0399]
+  mle_TT_72h     gbm  size-free landscape vs none            +0.0417 [+0.0305; +0.0544]
+  mle_TT_72h     gbm  size beyond size-free landscape        +0.0157 [+0.0082; +0.0230]
+  mle_TT_72h     gbm  strand side (full vs side-collapsed)   +0.0005 [-0.0037; +0.0046]
+  mle_TT_72h     gbm  all TEAD1 information                  -0.0007 [-0.0044; +0.0028]
+  mle_TT_96h     ols  size vs no landscape                   +0.0172 [+0.0103; +0.0244]
+  mle_TT_96h     ols  size-free landscape vs none            +0.0326 [+0.0241; +0.0407]
+  mle_TT_96h     ols  size beyond size-free landscape        +0.0174 [+0.0094; +0.0250]
+  mle_TT_96h     ols  strand side (full vs side-collapsed)   -0.0003 [-0.0033; +0.0026]
+  mle_TT_96h     ols  all TEAD1 information                  -0.0005 [-0.0027; +0.0016]
+  mle_TT_96h     gbm  size vs no landscape                   +0.0182 [+0.0105; +0.0263]
+  mle_TT_96h     gbm  size-free landscape vs none            +0.0398 [+0.0273; +0.0510]
+  mle_TT_96h     gbm  size beyond size-free landscape        +0.0100 [+0.0031; +0.0169]
+  mle_TT_96h     gbm  strand side (full vs side-collapsed)   -0.0007 [-0.0051; +0.0035]
+  mle_TT_96h     gbm  all TEAD1 information                  -0.0040 [-0.0072; -0.0008]
+
+3. H1 contrast (small TEAD1 tercile, manyAlt vs TEAD1-only; + dT_dist, dT_prom, cls) on out-of-fold predictions
+          what model             set   beta     lo     hi
+ observed dRNA     -               - -0.246 -0.387 -0.105
+OOF prediction   ols S0_no_landscape -0.096 -0.168 -0.025
+OOF prediction   gbm S0_no_landscape -0.104 -0.188 -0.020
+OOF prediction   ols S_comp_sizefree -0.065 -0.140  0.010
+OOF prediction   gbm S_comp_sizefree -0.074 -0.152  0.004
+OOF prediction   ols     S_size_only -0.203 -0.272 -0.134
+OOF prediction   gbm     S_size_only -0.161 -0.241 -0.080
+OOF prediction   ols          S_full -0.170 -0.243 -0.097
+OOF prediction   gbm          S_full -0.096 -0.174 -0.019
+OOF prediction   ols   S_full_noside -0.173 -0.245 -0.100
+OOF prediction   gbm   S_full_noside -0.096 -0.174 -0.019
+OOF prediction   ols  S_full_noTEAD1 -0.165 -0.238 -0.093
+OOF prediction   gbm  S_full_noTEAD1 -0.101 -0.178 -0.024
+
+4. Transfer: HS68-trained out-of-fold predictions vs NHDF outcomes (Spearman)
+target                 mle_TT_72h  mle_TT_96h  mle_total_72h  mle_total_96h
+set             model                                                      
+S0_no_landscape gbm         0.341       0.308          0.404          0.385
+                ols         0.318       0.290          0.373          0.364
+S_full          gbm         0.385       0.348          0.430          0.407
+                ols         0.379       0.348          0.413          0.398
+
+5. SHAP (full GBM, HS68): mean |group SHAP| per gene
+         mean_abs_group_shap      sd
+GENE                  0.3693  0.4922
+SIZE                  0.1755  0.2444
+COMP                  0.1160  0.1583
+CHG                   0.0999  0.1311
+PROMCHG               0.0668  0.1184
+ACT                   0.0349  0.0478
+TEAD                  0.0259  0.0326
+NT                    0.0061  0.0115
+
+6. Median SHAP of landscape-size features (and others) by number of distal elements
+        SIZE    ACT     NT   COMP   TEAD   dRNA     n
+n_bin                                                
+1      0.177 -0.018 -0.002 -0.021  0.004  0.033  1300
+2      0.131 -0.021 -0.002 -0.010  0.000 -0.055  1142
+3      0.095 -0.021 -0.002  0.015  0.002 -0.011   901
+4-5    0.076 -0.013 -0.002  0.038 -0.003 -0.083  1325
+6-8   -0.014  0.013 -0.002  0.041 -0.001 -0.146  1148
+9-12  -0.185  0.046 -0.001  0.040 -0.005 -0.398   636
+13-20 -0.420  0.069  0.008  0.015  0.002 -0.656   419
+21+   -0.757  0.098  0.016 -0.033 -0.012 -1.323   124
+
+7. Side: mean |SHAP| of upstream bins 0.0481 vs downstream bins 0.0673
+
+8. Mean group SHAP in the H1 subset (0 = TEAD1-only, 1 = manyAlt)
+           ACT    CHG   COMP   GENE     NT  PROMCHG   SIZE   TEAD
+manyAlt                                                          
+0       -0.017  0.008 -0.067  0.098 -0.001    0.005  0.204  0.001
+1       -0.012  0.041  0.029 -0.001 -0.001   -0.024  0.039  0.001
+
+done in 192s
+Tue Nov 24 02:28:33 +04 2026

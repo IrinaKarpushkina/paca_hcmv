@@ -1,0 +1,41 @@
+cells after QC: 11771 of 14514
+ambient threshold (95th percentile of viral fraction in the reference condition): lane 1: 0.0122, lane 2: 0.0176
+              n  vf_median  host_UMI
+cls                                 
+bystander  5441     0.0104   16932.0
+load_1     1098     0.0154   12322.0
+load_2     1097     0.0382   19477.0
+load_3     1097     0.0689   18884.0
+load_4     1097     0.1293   18613.0
+load_5     1098     0.3681   22490.0
+reference   843     0.0095   20362.0
+genes with HS68 landscape features and >= 10 CPM in the reference: 5166
+
+P1/P2/P4/P5. Size penalty by viral-load group (response = log2 pseudobulk CPM vs reference)
+  bystander  model2          cells  5441 vf 0.010 | beta ln(1+n) -0.033 [-0.054; -0.011] p=3.1e-03 | TEAD1 share -0.022 [-0.067; +0.024] | Q4-Q1 -0.061 | median resp -0.054
+  bystander  model2+HFFexpr  cells  5441 vf 0.010 | beta ln(1+n) -0.029 [-0.051; -0.008] p=6.5e-03 | TEAD1 share -0.021 [-0.066; +0.024] | Q4-Q1 -0.061 | median resp -0.054
+  load_1     model2          cells  1098 vf 0.015 | beta ln(1+n) -0.034 [-0.061; -0.007] p=1.3e-02 | TEAD1 share -0.041 [-0.097; +0.015] | Q4-Q1 -0.060 | median resp +0.004
+  load_1     model2+HFFexpr  cells  1098 vf 0.015 | beta ln(1+n) -0.029 [-0.055; -0.003] p=2.9e-02 | TEAD1 share -0.040 [-0.093; +0.013] | Q4-Q1 -0.060 | median resp +0.004
+  load_2     model2          cells  1097 vf 0.038 | beta ln(1+n) -0.107 [-0.132; -0.083] p=0.0e+00 | TEAD1 share -0.041 [-0.089; +0.007] | Q4-Q1 -0.260 | median resp +0.147
+  load_2     model2+HFFexpr  cells  1097 vf 0.038 | beta ln(1+n) -0.104 [-0.127; -0.080] p=0.0e+00 | TEAD1 share -0.040 [-0.087; +0.006] | Q4-Q1 -0.260 | median resp +0.147
+  load_3     model2          cells  1097 vf 0.069 | beta ln(1+n) -0.133 [-0.162; -0.105] p=0.0e+00 | TEAD1 share -0.043 [-0.100; +0.014] | Q4-Q1 -0.282 | median resp +0.185
+  load_3     model2+HFFexpr  cells  1097 vf 0.069 | beta ln(1+n) -0.129 [-0.157; -0.101] p=0.0e+00 | TEAD1 share -0.042 [-0.097; +0.013] | Q4-Q1 -0.282 | median resp +0.185
+  load_4     model2          cells  1097 vf 0.129 | beta ln(1+n) -0.127 [-0.159; -0.094] p=1.8e-14 | TEAD1 share -0.020 [-0.084; +0.044] | Q4-Q1 -0.292 | median resp +0.267
+  load_4     model2+HFFexpr  cells  1097 vf 0.129 | beta ln(1+n) -0.121 [-0.152; -0.090] p=3.3e-14 | TEAD1 share -0.019 [-0.081; +0.042] | Q4-Q1 -0.292 | median resp +0.267
+  load_5     model2          cells  1098 vf 0.368 | beta ln(1+n) -0.108 [-0.146; -0.069] p=4.7e-08 | TEAD1 share -0.024 [-0.099; +0.051] | Q4-Q1 -0.287 | median resp +0.208
+  load_5     model2+HFFexpr  cells  1098 vf 0.368 | beta ln(1+n) -0.101 [-0.138; -0.064] p=1.0e-07 | TEAD1 share -0.023 [-0.095; +0.049] | Q4-Q1 -0.287 | median resp +0.208
+
+P1 trend: Spearman(beta_size, load bin) = -0.60 over 5 bins
+P3. Top-load bin: median response by decile of total distal contact: 1: +0.317, 2: +0.311, 3: +0.268, 4: +0.273, 5: +0.246, 6: +0.237, 7: +0.238, 8: +0.129, 9: +0.133, 10: -0.157
+P6. H1 contrast (manyAlt - TEAD1-only; + dT_dist, dT_prom, cls) by group:
+  bystander  -0.036 [-0.101; +0.029] (n = 824: 186 manyAlt)
+  load_1     -0.016 [-0.099; +0.067] (n = 824: 186 manyAlt)
+  load_2     -0.079 [-0.148; -0.010] (n = 824: 186 manyAlt)
+  load_3     -0.077 [-0.162; +0.008] (n = 824: 186 manyAlt)
+  load_4     -0.073 [-0.170; +0.024] (n = 824: 186 manyAlt)
+  load_5     -0.079 [-0.192; +0.035] (n = 824: 186 manyAlt)
+
+Sensitivity: per lane (pseudobulk within lane, same reference definition)
+  lane 1: bystander (3101 cells): -0.027 [-0.051; -0.004] | load_1 (743 cells): -0.023 [-0.053; +0.007] | load_2 (378 cells): -0.111 [-0.137; -0.085] | load_3 (269 cells): -0.137 [-0.167; -0.107] | load_4 (368 cells): -0.124 [-0.159; -0.089] | load_5 (533 cells): -0.103 [-0.142; -0.064]
+  lane 2: bystander (2340 cells): -0.039 [-0.059; -0.018] | load_1 (355 cells): -0.050 [-0.073; -0.027] | load_2 (719 cells): -0.107 [-0.131; -0.083] | load_3 (828 cells): -0.133 [-0.162; -0.104] | load_4 (729 cells): -0.128 [-0.160; -0.096] | load_5 (565 cells): -0.110 [-0.149; -0.071]
+done

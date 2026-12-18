@@ -1,0 +1,7 @@
+real__cnn_transformer__true__w50: tracks (6995, 50, 11), genes 6995
+  fold 0 done (81s)
+  fold 1 done (157s)
+  fold 2 done (222s)
+  fold 3 done (291s)
+  fold 4 done (377s)
+{"target": "real", "arch": "cnn_transformer", "mode": "true", "window_kb": 50, "R2": 0.38139417271644893, "R2_seeds": [0.3555370663905544, 0.34193330990276294, 0.3531230066517014], "seconds": 377, "R2_seed_sd": 0.005926392835210247}

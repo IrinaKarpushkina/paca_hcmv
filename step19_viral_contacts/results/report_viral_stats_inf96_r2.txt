@@ -1,0 +1,26 @@
+=== step 19b, inf96_r2 ===
+host bins: 28865, viral windows: 24, contacts: 1,124,430
+
+1. host profiles of viral 10-kb windows
+   within-window split-half (ceiling set by counting noise): median 0.202 [0.034; 0.273]
+   between windows: median 0.331 [0.086; 0.414]
+   ceiling at full depth (Spearman-Brown of the split-half): 0.336
+   between windows / ceiling = 0.99  (indistinguishable: the viral genome acts as one object)
+
+2. genes: 6390 (with compartment E1: 6390)
+
+   response ~ viral contact (+ covariates), HS68 dRNA:
+   viral only                             n= 6390  viral_norm=+0.217 [+0.169; +0.264]
+   + compartment E1                       n= 6390  viral_norm=+0.242 [+0.189; +0.294]  E1=-0.043 [-0.082; -0.003]
+   + expression and landscape size        n= 6390  viral_norm=+0.179 [+0.128; +0.230]  E1=+0.005 [-0.033; +0.043]
+
+   does viral contact explain the resistant/vulnerable split of step 17?
+   Q1: viral contact, resistant - vulnerable (adjusted for E1 and expression) +0.030 [-0.036; +0.097] p=0.374
+   Q4: viral contact, resistant - vulnerable (adjusted for E1 and expression) +0.163 [+0.103; +0.223] p=0.000
+
+   size penalty inside terciles of viral contact (model 2, HS68):
+   viral contact low                      n= 2130  ln1n=-0.478 [-0.547; -0.410]  E1=+0.046 [-0.009; +0.101]
+   viral contact mid                      n= 2130  ln1n=-0.348 [-0.413; -0.283]  E1=-0.016 [-0.075; +0.043]
+   viral contact high                     n= 2130  ln1n=-0.109 [-0.177; -0.041]  E1=-0.024 [-0.105; +0.057]
+
+done

@@ -1,0 +1,44 @@
+genes 6995, max elements 60, element features 19, context features 15
+dRNA       context_only  R2 = 0.2389   (25s)
+dRNA       mean          R2 = 0.2816   (226s)
+dRNA       sum           R2 = 0.2803   (459s)
+dRNA       mean+sum      R2 = 0.2851   (678s)
+dRNA       sum_noTEAD1   R2 = 0.2861   (936s)
+mle_TT_72h context_only  R2 = 0.2555   (959s)
+mle_TT_72h mean          R2 = 0.3049   (1188s)
+mle_TT_72h sum           R2 = 0.3028   (1423s)
+mle_TT_72h mean+sum      R2 = 0.3115   (1653s)
+mle_TT_72h sum_noTEAD1   R2 = 0.3112   (1879s)
+
+1. Paired bootstrap dR2 (out of sample)
+  dRNA       mean      - context_only  +0.0427 [+0.0306; +0.0547]
+  dRNA       sum       - context_only  +0.0414 [+0.0302; +0.0531]
+  dRNA       sum       - mean          -0.0012 [-0.0064; +0.0039]
+  dRNA       mean+sum  - mean          +0.0035 [-0.0024; +0.0091]
+  dRNA       mean+sum  - sum_noTEAD1   -0.0010 [-0.0079; +0.0049]
+  mle_TT_72h mean      - context_only  +0.0494 [+0.0351; +0.0632]
+  mle_TT_72h sum       - context_only  +0.0472 [+0.0373; +0.0561]
+  mle_TT_72h sum       - mean          -0.0022 [-0.0093; +0.0053]
+  mle_TT_72h mean+sum  - mean          +0.0066 [+0.0034; +0.0094]
+  mle_TT_72h mean+sum  - sum_noTEAD1   +0.0003 [-0.0050; +0.0053]
+
+2. H1 contrast (manyAlt vs TEAD1-only, small TEAD1 tercile) on out-of-fold predictions
+  observed dRNA          -0.246 [-0.387; -0.105]
+  context_only           -0.091 [-0.159; -0.023]
+  mean                   -0.089 [-0.150; -0.027]
+  sum                    -0.036 [-0.101; +0.030]
+  mean+sum               -0.084 [-0.147; -0.020]
+  sum_noTEAD1            -0.094 [-0.158; -0.029]
+
+3. Within-gene dose (held-out genes with >= 8 elements, n = 1481): predicted dRNA with k random own elements, relative to k = 1
+  k = 1: mean +0.000, median +0.000, share of genes lower than k=1: 0.00
+  k = 2: mean -0.030, median -0.018, share of genes lower than k=1: 0.62
+  k = 4: mean -0.074, median -0.050, share of genes lower than k=1: 0.74
+  k = 8: mean -0.147, median -0.116, share of genes lower than k=1: 0.84
+
+4. Identity (held-out genes with both kinds, n = 4599): change in prediction after removing ONE element
+  remove TEAD1 element:     mean +0.0142
+  remove non-TEAD1 element: mean +0.0045
+  difference (TEAD1 - nonTEAD1): mean +0.0097, 95% bootstrap CI [+0.0065; +0.0134]
+
+done in 1899s

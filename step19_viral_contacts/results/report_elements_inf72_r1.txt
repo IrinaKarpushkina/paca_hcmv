@@ -1,0 +1,49 @@
+=== step 19f, elements, viral contact from inf72_r1 ===
+genes with an hg38 TSS: 6912 of 6995
+elements placed in a bin with a viral-contact value: 36166 of 36514
+promoters placed: 6912
+
+1. what an element loses, against its contact with the virus
+   (covariates: its own mock strength, GC, CpG o/e, distance to the TSS, compartment E1)
+
+   Delta H3K27ac:
+   distal, TEAD1+             n= 22365  viral=+0.126 [+0.111; +0.142] p=1.7e-60
+   distal, TEAD1-             n= 13801  viral=+0.101 [+0.082; +0.119] p=8.0e-27
+      medians by tercile of viral contact:
+      t                 low    mid   high
+      cls                                
+      distal, TEAD1+ -1.510 -1.326 -1.086
+      distal, TEAD1- -1.033 -0.871 -0.551
+
+   Delta ATAC:
+   distal, TEAD1+             n= 22365  viral=+0.024 [+0.002; +0.046] p=3.5e-02
+   distal, TEAD1-             n= 13801  viral=+0.014 [-0.014; +0.042] p=3.2e-01
+      medians by tercile of viral contact:
+      t                 low    mid   high
+      cls                                
+      distal, TEAD1+ -0.748 -0.564 -0.362
+      distal, TEAD1- -0.242 -0.018  0.251
+
+   Delta TEAD1:
+   distal, TEAD1+             n= 22365  viral=+0.043 [+0.026; +0.059] p=4.3e-07
+   distal, TEAD1-             n= 13801  viral=+0.001 [-0.002; +0.004] p=5.2e-01
+      medians by tercile of viral contact:
+      t                 low    mid   high
+      cls                                
+      distal, TEAD1+ -1.674 -1.564 -1.467
+      distal, TEAD1-  0.000  0.000  0.000
+
+2. promoters (the same gene's own bin)
+   Delta H3K27ac at the promoter n=  6912  viral=-0.051 [-0.064; -0.037] p=5.8e-14
+   Delta ATAC at the promoter n=  6912  viral=-0.013 [-0.026; -0.001] p=3.5e-02
+   Delta TEAD1 at the promoter n=  6912  viral=+0.005 [-0.006; +0.016] p=3.3e-01
+
+3. does the virus spare TEAD1-bound and TEAD1-free elements equally?
+   dK27: viral x TEAD1-bound = +0.041 [+0.028; +0.053] p=8.0e-11
+   dATAC: viral x TEAD1-bound = +0.008 [-0.010; +0.025] p=4.1e-01
+
+4. the gene-level penalty once the elements' own sparing is accounted for:
+   without element sparing      n= 6912  ln(1+n)=-0.323 [-0.362; -0.285]  viral=+0.166 [+0.128; +0.204]
+   with mean Delta H3K27ac      n= 6912  ln(1+n)=-0.312 [-0.351; -0.274]  viral=+0.134 [+0.094; +0.174]
+
+done

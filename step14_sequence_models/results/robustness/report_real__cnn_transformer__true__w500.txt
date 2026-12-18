@@ -1,0 +1,13 @@
+real__cnn_transformer__true__w500: tracks (6995, 500, 11), genes 6995
+  fold 0 done (922s)
+  fold 1 done (1399s)
+  fold 2 done (1858s)
+  fold 3 done (2352s)
+  fold 4 done (2929s)
+{"target": "real", "arch": "cnn_transformer", "mode": "true", "window_kb": 500, "R2": 0.40591371901436746, "R2_seeds": [0.3547883166606429, 0.3683272980362895, 0.3815147733663884], "seconds": 2929, "R2_seed_sd": 0.01091134481128171}
+in silico insertion k=1: mean +0.0039 (se 0.0003), share < 0 0.33, n 5193
+in silico insertion k=2: mean +0.0073 (se 0.0004), share < 0 0.31, n 5193
+in silico insertion k=4: mean +0.0136 (se 0.0007), share < 0 0.30, n 5193
+in silico insertion k=8: mean +0.0219 (se 0.0010), share < 0 0.28, n 5193
+in silico deletion k=1: mean +0.0042 (se 0.0008), share < 0 0.43, n 5193
+in silico deletion k=2: mean +0.0081 (se 0.0012), share < 0 0.44, n 5193

@@ -1,0 +1,70 @@
+sample sheet: 24 libraries (12 TT, 12 total)
+genes: 61703; ENSG ids: 61533; non-ENSG: 170 (examples: ['gene-IRS1', 'gene-IRS1-2', 'gene-RL1', 'gene-RL11', 'gene-RL12'])
+Ensembl IDs ambiguous after stripping version: 0
+viral (non-ENSG) features: 170; examples ['gene-IRS1', 'gene-IRS1-2', 'gene-RL1', 'gene-RL11']
+
+library QC (host = ENSG reads, M; viral_frac = HCMV / (HCMV + host)):
+                      fraction  time      cond sicontrol  rep  host_M  viral_frac  detected_genes_ge10
+sample                                                                                                
+TT_96h_mock_A1              TT    96      mock         A    1    5.60       0.000                15794
+total_96h_mock_A1        total    96      mock         A    1    1.73       0.001                10891
+TT_96h_mock_B1              TT    96      mock         B    1    5.96       0.000                15845
+total_96h_mock_B1        total    96      mock         B    1    2.24       0.000                11545
+TT_96h_infected_A1          TT    96  infected         A    1    3.41       0.500                16442
+total_96h_infected_A1    total    96  infected         A    1    1.01       0.460                10648
+TT_96h_infected_B1          TT    96  infected         B    1    3.00       0.536                16044
+total_96h_infected_B1    total    96  infected         B    1    1.06       0.461                10773
+TT_96h_mock_A2              TT    96      mock         A    2   13.15       0.000                17947
+total_96h_mock_A2        total    96      mock         A    2    7.76       0.003                14472
+TT_96h_mock_B2              TT    96      mock         B    2   12.06       0.000                17734
+total_96h_mock_B2        total    96      mock         B    2    9.96       0.002                15346
+TT_96h_infected_A2          TT    96  infected         A    2    3.44       0.642                16173
+total_96h_infected_A2    total    96  infected         A    2    4.92       0.495                15026
+TT_96h_infected_B2          TT    96  infected         B    2    5.71       0.570                18255
+total_96h_infected_B2    total    96  infected         B    2    4.33       0.499                14568
+TT_72h_mock_A1              TT    72      mock         A    1    7.64       0.000                16082
+total_72h_mock_A1        total    72      mock         A    1   16.51       0.000                15948
+TT_72h_mock_B1              TT    72      mock         B    1   11.30       0.000                17440
+total_72h_mock_B1        total    72      mock         B    1   11.56       0.000                14800
+TT_72h_infected_A1          TT    72  infected         A    1    5.62       0.593                16966
+total_72h_infected_A1    total    72  infected         A    1    9.78       0.306                15495
+TT_72h_infected_B1          TT    72  infected         B    1    6.32       0.501                17852
+total_72h_infected_B1    total    72  infected         B    1   10.68       0.307                16142
+
+PCA TT: genes kept 20744, top-2000 var; variance explained PC1=79.1%, PC2=7.8%, PC3=4.6%, PC4=2.7%
+  PC1 eta^2 by factor: {'time': 0.0, 'cond': 0.98, 'sicontrol': 0.0, 'rep': 0.0}
+  PC2 eta^2 by factor: {'time': 0.08, 'cond': 0.0, 'sicontrol': 0.0, 'rep': 0.45}
+
+PCA total: genes kept 17309, top-2000 var; variance explained PC1=53.6%, PC2=34.2%, PC3=4.2%, PC4=2.5%
+  PC1 eta^2 by factor: {'time': 0.14, 'cond': 0.84, 'sicontrol': 0.0, 'rep': 0.03}
+  PC2 eta^2 by factor: {'time': 0.85, 'cond': 0.14, 'sicontrol': 0.0, 'rep': 0.22}
+
+PCA joint: genes kept 19022, top-2000 var; variance explained PC1=58.8%, PC2=19.8%, PC3=7.2%, PC4=3.5%
+  PC1 eta^2 by factor: {'fraction': 0.01, 'time': 0.0, 'cond': 0.96, 'sicontrol': 0.0, 'rep': 0.0}
+  PC2 eta^2 by factor: {'fraction': 0.88, 'time': 0.02, 'cond': 0.01, 'sicontrol': 0.0, 'rep': 0.04}
+TT 72h size factors: mock_A1=0.85, mock_B1=1.27, infected_A1=0.88, infected_B1=1.09
+TT 72h: 2 blocks, genes 19376, between-block Spearman of log2FC: [0.77]
+TT 96h size factors: mock_A1=0.81, mock_B1=0.87, infected_A1=0.74, infected_B1=0.66, mock_A2=1.91, mock_B2=1.69, infected_A2=0.76, infected_B2=1.29
+TT 96h: 4 blocks, genes 19492, between-block Spearman of log2FC: [0.7, 0.85, 0.7, 0.73, 0.88, 0.74]
+total 72h size factors: mock_A1=1.23, mock_B1=0.82, infected_A1=0.94, infected_B1=1.07
+total 72h: 2 blocks, genes 15928, between-block Spearman of log2FC: [0.93]
+total 96h size factors: mock_A1=0.49, mock_B1=0.65, infected_A1=0.40, infected_B1=0.42, mock_A2=2.09, mock_B2=2.69, infected_A2=2.04, infected_B2=1.79
+total 96h: 4 blocks, genes 16270, between-block Spearman of log2FC: [0.68, 0.68, 0.68, 0.71, 0.9, 0.71]
+median naive log2FC: {'TT_72h': 0.05, 'TT_96h': 0.06, 'total_72h': 0.03, 'total_96h': 0.0}
+
+Spearman between naive log2FC vectors (pairwise complete):
+           TT_72h  TT_96h  total_72h  total_96h
+TT_72h       1.00    0.84       0.80       0.70
+TT_96h       0.84    1.00       0.75       0.77
+total_72h    0.80    0.75       1.00       0.85
+total_96h    0.70    0.77       0.85       1.00
+
+HS68 supp11: 26160 genes; classes {'Insignificant': 15580, 'Low Count': 8070, 'DEG': 2510}
+NHDF naive log2FC vs HS68 48 h (tested genes = DEG + Insignificant):
+     nhdf  n_shared  spearman_all  n_HS68_DEG  sign_agree_DEG  down_DEG_agree  up_DEG_agree
+   TT_72h     15178         0.576        2078           0.923           0.928         0.917
+   TT_96h     14908         0.546        1987           0.907           0.903         0.912
+total_72h     14465         0.776        2093           0.977           0.980         0.973
+total_96h     14220         0.705        1975           0.957           0.957         0.958
+
+figures written
