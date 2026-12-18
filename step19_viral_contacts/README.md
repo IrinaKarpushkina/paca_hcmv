@@ -227,6 +227,6 @@ $P step19_viral_contacts/scripts/91_viral_stats.py inf96_r2 $R
 $P step19_viral_contacts/scripts/92_trans_control.py $D/GSM8693337_HiC01.hic mock72_r1 $R
 $P step19_viral_contacts/scripts/92_trans_control.py $D/GSM8693338_HiC02.hic inf72_r1 $R
 $P step19_viral_contacts/scripts/93_matched_cells.py mock72_r1 $R
-$P step19_viral_contacts/scripts/94_fig.py mock72_r1 $R
+$P step19_viral_contacts/scripts/94_fig.py inf72_r1 $R   # inf72_r1 — вариант из отчёта (псевдо-вирусный контроль того же образца)
 $P step19_viral_contacts/scripts/95_elements.py inf72_r1 $R
 ```
