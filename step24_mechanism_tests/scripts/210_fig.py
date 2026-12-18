@@ -25,7 +25,7 @@ S19, S24, PNG = (pathlib.Path(p) for p in sys.argv[1:4])
 ECOV = ["activity", "GC_full", "CpG_oe", "E1"]
 GCOV = ["logTPM", "prom_CpG_oe", "log_len", "prom_ATAC", "prom_K27", "dT_dist", "dT_prom",
         "cls", "abc_TEAD1_share_HiChIP"]
-LABS = ["<20 кб", "20–50 кб", "50–150 кб", ">150 кб"]
+LABS = ["<20 kb", "20–50 kb", "50–150 kb", ">150 kb"]
 
 
 def coef(d, y, xs, key):
@@ -54,8 +54,8 @@ plt.rcParams.update({"font.size": 11})
 
 # ---------------------------------------------------------------- A
 a = ax[0]
-series = [("контакт с геном (Hi-C)", E19, "dC", "#c0392b", "o"),
-          ("полимераза на элементе (PRO-seq)", EP, "del_Towne_96h", "#2471a3", "s")]
+series = [("contact with the gene (Hi-C)", E19, "dC", "#c0392b", "o"),
+          ("polymerase on the element (PRO-seq)", EP, "del_Towne_96h", "#2471a3", "s")]
 for lab, d, y, col, mk in series:
     xs, ys, lo, hi = [], [], [], []
     for b in range(4):
@@ -65,17 +65,17 @@ for lab, d, y, col, mk in series:
                color=col, capsize=4, lw=2, ms=7, label=lab)
 a.axhline(0, color="k", lw=0.8, ls=":")
 a.set_xticks(range(4)); a.set_xticklabels(LABS)
-a.set_xlabel("расстояние от элемента до его гена")
-a.set_ylabel("эффект близости вируса (на 1 SD контакта)")
-a.set_title("A. Вирус сохраняет активность элемента,\nно отсоединяет дальние от гена", loc="left")
+a.set_xlabel("distance from the element to its gene")
+a.set_ylabel("effect of viral proximity (per 1 SD of contact)")
+a.set_title("A. The virus keeps the element active\nbut detaches the far ones from the gene", loc="left")
 a.legend(fontsize=9, loc="lower left"); a.grid(alpha=0.25)
 
 # ---------------------------------------------------------------- B
 b = ax[1]
-pairs = [("Towne_96h", "96 ч", "#1a5276"), ("TB40E_4h", "4 ч", "#7fb3d5"),
-         ("mockVmock", "технический нуль", "#aab7b8")]
-kinds = [("dpause", "посадка\n(пауза)"), ("dbody", "элонгация\n(тело гена)"),
-         ("dindex", "индекс паузы\n(пауза − тело)")]
+pairs = [("Towne_96h", "96 h", "#1a5276"), ("TB40E_4h", "4 h", "#7fb3d5"),
+         ("mockVmock", "technical null", "#aab7b8")]
+kinds = [("dpause", "initiation\n(pause)"), ("dbody", "elongation\n(gene body)"),
+         ("dindex", "pausing index\n(pause − body)")]
 w = 0.26
 for i, (nm, lab, col) in enumerate(pairs):
     v, el, eh = [], [], []
@@ -85,8 +85,8 @@ for i, (nm, lab, col) in enumerate(pairs):
     b.bar(np.arange(3) + (i - 1) * w, v, w, yerr=[el, eh], color=col, capsize=3, label=lab)
 b.axhline(0, color="k", lw=0.8)
 b.set_xticks(range(3)); b.set_xticklabels([k[1] for k in kinds])
-b.set_ylabel("наклон по ln(1+число элементов)")
-b.set_title("B. Штраф за ландшафт бьёт по выпуску\nполимеразы, а не по посадке", loc="left")
+b.set_ylabel("slope per ln(1+number of elements)")
+b.set_title("B. The landscape penalty hits the release\nof polymerase, not its loading", loc="left")
 b.legend(fontsize=9); b.grid(alpha=0.25, axis="y")
 
 # ---------------------------------------------------------------- C
@@ -95,16 +95,16 @@ for h, col, mk in (("72h", "#196f3d", "o"), ("96h", "#7dcea0", "s")):
     d = P[[f"D_{h}", "n_all", "ln1n"]].dropna().copy()
     d["dec"] = pd.qcut(d.ln1n.rank(method="first"), 10, labels=False)
     g = d.groupby("dec").agg(n=("n_all", "median"), D=(f"D_{h}", "median"))
-    c.plot(range(10), g.D, mk + "-", color=col, lw=2, ms=6, label=f"{h[:2]} ч")
+    c.plot(range(10), g.D, mk + "-", color=col, lw=2, ms=6, label=f"{h[:2]} h")
     for x, (_, r) in zip(range(10), g.iterrows()):
         if x in (0, 4, 9) and h == "72h":
-            c.annotate(f"{int(r.n)} эл.", (x, r.D), textcoords="offset points",
+            c.annotate(f"{int(r.n)} el.", (x, r.D), textcoords="offset points",
                        xytext=(0, -16), ha="center", fontsize=8, color="#196f3d")
 c.axhline(0, color="k", lw=0.8, ls=":")
 c.set_xticks(range(10)); c.set_xticklabels([str(i + 1) for i in range(10)])
-c.set_xlabel("дециль по числу дистальных элементов")
+c.set_xlabel("decile of the number of distal elements")
 c.set_ylabel("TT-seq − total RNA (log2)")
-c.set_title("C. Чем больше ландшафт, тем сильнее падает\nсинтез по сравнению со стоячим пулом", loc="left")
+c.set_title("C. The bigger the landscape, the more synthesis\nfalls relative to the standing pool", loc="left")
 c.legend(fontsize=9); c.grid(alpha=0.25)
 
 fig.tight_layout()

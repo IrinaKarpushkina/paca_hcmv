@@ -19,9 +19,9 @@ import matplotlib.pyplot as plt
 LAB, OUT = sys.argv[1], pathlib.Path(sys.argv[2])
 D = pd.read_csv(OUT / f"genes_pseudo_{LAB}.tsv.gz", sep="\t")
 D["ln1n"] = np.log1p(D.n_all)
-RESP = [("dRNA", "HS68, 48 ч"), ("mle_TT_72h", "NHDF TT-seq, 72 ч\n(клетки того же Hi-C)")]
-SC = [("viral_norm", "контакт с вирусным геномом", "o", "-"),
-      ("pseudo_norm", "псевдо-вирус (контроль)", "s", "--")]
+RESP = [("dRNA", "HS68, 48 h"), ("mle_TT_72h", "NHDF TT-seq, 72 h\n(cells of the same Hi-C)")]
+SC = [("viral_norm", "contact with the viral genome", "o", "-"),
+      ("pseudo_norm", "pseudo-virus (control)", "s", "--")]
 COL = {"dRNA": "#c0392b", "mle_TT_72h": "#1f6f8b"}
 
 fig, ax = plt.subplots(1, 2, figsize=(11.2, 4.3), gridspec_kw=dict(width_ratios=[1.25, 1], wspace=.28))
@@ -44,10 +44,10 @@ for y, yl in RESP:
                        label=f"{yl.splitlines()[0]} — {scl}")
 ax[0].axhline(0, color="#888", lw=.8)
 ax[0].set_xticks(range(3))
-ax[0].set_xticklabels(["нижняя\nтреть", "середина", "верхняя\nтреть"])
-ax[0].set_xlabel("контакт участка хромосомы с вирусным геномом (Hi-C, trans)")
-ax[0].set_ylabel("β при ln(1+n): штраф за размер\nдистального ландшафта, log2")
-ax[0].set_title("Там, где вирусный геном рядом, дистальные элементы\nпродолжают работать", fontsize=10.5)
+ax[0].set_xticklabels(["lower\nthird", "middle", "upper\nthird"])
+ax[0].set_xlabel("contact of the chromosome bin with the viral genome (Hi-C, trans)")
+ax[0].set_ylabel("penalty per ln(1+n), log2")
+ax[0].set_title("Where the viral genome is close,\ndistal elements keep working", fontsize=10.5)
 ax[0].legend(fontsize=7.6, frameon=False, loc="upper left")
 for s in ("top", "right"):
     ax[0].spines[s].set_visible(False)
@@ -62,16 +62,16 @@ for L in ["inf72_r1", "inf96_r2"]:
     import re
     bw = float(re.search(r"between windows: median ([\d.]+)", txt).group(1))
     ce = float(re.search(r"Spearman-Brown of the split-half\): ([\d.]+)", txt).group(1))
-    labs.append({"inf72_r1": "HCMV, 72 ч", "inf96_r2": "HCMV, 96 ч"}[L]); btw.append(bw); ceil.append(ce)
+    labs.append({"inf72_r1": "HCMV, 72 h", "inf96_r2": "HCMV, 96 h"}[L]); btw.append(bw); ceil.append(ce)
 x = np.arange(len(labs))
-ax[1].bar(x - .18, ceil, .34, color="#b9c6d1", label="потолок из шума счёта\n(половины одного окна)")
-ax[1].bar(x + .18, btw, .34, color="#6a4c93", label="между разными окнами\nвирусного генома")
+ax[1].bar(x - .18, ceil, .34, color="#b9c6d1", label="halves of one window")
+ax[1].bar(x + .18, btw, .34, color="#6a4c93", label="different windows")
 for i, (c, b) in enumerate(zip(ceil, btw)):
     ax[1].text(i, max(c, b) + .02, f"{b / c:.2f}×", ha="center", fontsize=9)
 ax[1].set_xticks(x); ax[1].set_xticklabels(labs)
 ax[1].set_ylim(0, max(max(ceil), max(btw)) * 1.35)
-ax[1].set_ylabel("корреляция профилей контактов\nпо хозяйскому геному (Spearman)")
-ax[1].set_title("Разные участки вирусного генома садятся\nодинаково: вирус — один объект", fontsize=10.5)
+ax[1].set_ylabel("correlation of host contact profiles\n(Spearman)")
+ax[1].set_title("Different parts of the viral genome land\nthe same way: the virus is one object", fontsize=10.5)
 ax[1].legend(fontsize=7.6, frameon=False)
 for s in ("top", "right"):
     ax[1].spines[s].set_visible(False)

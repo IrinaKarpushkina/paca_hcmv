@@ -20,7 +20,7 @@ R, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
 COV = ["prom_GC", "prom_CpG_oe", "logTPM", "log_len", "prom_ATAC", "prom_K27",
        "dT_dist", "dT_prom", "abc_TEAD1_share_HiChIP"]
-RESP = [("dRNA", "HS68, 48 ч", "#c0392b"), ("mle_TT_72h", "NHDF TT-seq, 72 ч", "#1f6f8b")]
+RESP = [("dRNA", "HS68, 48 h", "#c0392b"), ("mle_TT_72h", "NHDF TT-seq, 72 h", "#1f6f8b")]
 
 G = pd.read_csv(R / "genes_motifs_chip.tsv.gz", sep="\t")
 G["ln1n"] = np.log1p(G.n_all)
@@ -41,15 +41,15 @@ for y, lab, col in RESP:
                    marker="o", ms=8, lw=1.9, capsize=4, color=col, label=lab)
     if y == "dRNA":
         for i, n in enumerate(ns):
-            ax[0].text(i, 0.055, f"{n:,}".replace(",", " ") + " генов", ha="center",
+            ax[0].text(i, 0.055, f"{n:,}".replace(",", " ") + " genes", ha="center",
                        fontsize=7.6, color="#555")
 ax[0].axhline(0, color="#444", lw=1)
 ax[0].set_xticks([0, 1, 2])
-ax[0].set_xticklabels(["ни одного", "один", "оба"])
-ax[0].set_xlabel("сколько из GABPA и NRF1 связывают промотор (ChIP)")
-ax[0].set_ylabel("β при ln(1+n): штраф за размер\nдистального ландшафта, log2")
+ax[0].set_xticklabels(["none", "one", "both"])
+ax[0].set_xlabel("how many of GABPA and NRF1 bind the promoter (ChIP)")
+ax[0].set_ylabel("penalty per ln(1+n), log2")
 ax[0].set_ylim(-0.46, 0.1)
-ax[0].set_title("Ген с «самостартующим» промотором\nот своих энхансеров не зависит", fontsize=10.5)
+ax[0].set_title("A gene with a self-starting promoter\ndoes not depend on its enhancers", fontsize=10.5)
 ax[0].legend(fontsize=8, frameon=False, loc="lower right")
 for s in ("top", "right"):
     ax[0].spines[s].set_visible(False)
@@ -74,20 +74,20 @@ items = [("GABPA", "GABPA_hit", "GABPA_chip"), ("NRF1", "NRF1_hit", "NRF1_chip")
 yv = np.arange(len(items))[::-1] * 1.0
 for j, (name, mk, ck) in enumerate(items):
     yy = yv[j]
-    for key, off, mkr, fc, lb in [(mk, +0.18, "s", "white", "мотив"),
-                                  (ck, -0.18, "o", None, "связывание (ChIP)")]:
+    for key, off, mkr, fc, lb in [(mk, +0.18, "s", "white", "motif"),
+                                  (ck, -0.18, "o", None, "binding (ChIP)")]:
         b, lo, hi = ix("dRNA", key)
         ax[1].errorbar(b, yy + off, xerr=[[b - lo], [hi - b]], marker=mkr, ms=8, lw=1.8,
                        capsize=4, color="#2d3142", mfc=fc if fc else "#2d3142",
                        label=lb if j == 0 else None)
 b, lo, hi = ix("dRNA", "prom_GC")
 ax[1].errorbar(b, -1.0, xerr=[[b - lo], [hi - b]], marker="D", ms=7, lw=1.8, capsize=4,
-               color="#9aa0a6", label="GC промотора (контроль)")
+               color="#9aa0a6", label="promoter GC (control)")
 ax[1].axvline(0, color="#444", lw=1)
 ax[1].set_yticks(list(yv) + [-1.0])
-ax[1].set_yticklabels([i[0] for i in items] + ["GC промотора"])
-ax[1].set_xlabel("взаимодействие с ln(1+n): насколько слабеет штраф")
-ax[1].set_title("Связывание несёт эффект, мотив — лишь его\nшумное приближение; GC не при чём", fontsize=10.5)
+ax[1].set_yticklabels([i[0] for i in items] + ["promoter GC"])
+ax[1].set_xlabel("interaction with ln(1+n), how much the penalty weakens")
+ax[1].set_title("Binding carries the effect, the motif is a noisy\nproxy and GC does nothing", fontsize=10.5)
 ax[1].legend(fontsize=7.8, frameon=False, loc="lower right")
 ax[1].set_ylim(-1.6, 2.6)
 for s in ("top", "right", "left"):
