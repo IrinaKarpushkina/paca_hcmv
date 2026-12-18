@@ -6,7 +6,7 @@ Step 11 (G1.1): genes with GABPA/YY1 k-mers in the core promoter (-250..+50) pay
   (i)  motif genes are simply less enhancer-dependent (smaller E/(P+E)) -> 'protection' is the general rule restated;
   (ii) the motifs are GC-rich (CCGGAAG, GCCATnTT) and A2c showed a strong GC dependence of infection log-ratios, partly
        library GC bias -> 'protection' may be GC.
-Test (ТЗ A3): stratify genes by deciles of enhancer dependence log(E/P) (monotone in E/(P+E) for any scale), compare motif
+Test (task A3): stratify genes by deciles of enhancer dependence log(E/P) (monotone in E/(P+E) for any scale), compare motif
 genes with the rest within strata, with and without GC controls; report the residual protection with 95% CI (HC3).
 
 Variables (exactly step 11 where shared): E = summed HiChIP contact (sum_cc), P = sqrt(prom H3K27ac * prom ATAC) + 0.05,
@@ -18,7 +18,7 @@ Models per outcome (HS68 dRNA, NHDF total 72/96 h, TT 72/96 h):
   B  A + GC controls
   IA y ~ motif x size + base   (step-11 form, size = log(1+n) in +/-100 kb window and log summed contact)
   IB IA + GC controls
-Criterion (ТЗ): if the CI of the residual protection in B includes 0 -> the GABPA/YY1 point is struck from the confirmations.
+Criterion: if the CI of the residual protection in B includes 0 -> the GABPA/YY1 point is struck from the confirmations.
 
 Usage (repo root):  python3 step16_coactivator_competition/scripts/57_a3_gabpa_yy1.py
 """

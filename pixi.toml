@@ -75,8 +75,8 @@ full = { features = ["full"], solve-group = "main" }
 fig1 = { cmd = "python step07_h1_mechanism/scripts/27_h1_mechanism.py final", description = "Fig. 1: landscape size predicts the drop (HS68 + NHDF)" }
 fig2 = { cmd = "python scripts/62_figure.py", cwd = "step15_single_cell", description = "Fig. 2: penalty in single HFF cells by viral load" }
 fig3 = { cmd = "python step24_mechanism_tests/scripts/210_fig.py step19_viral_contacts/results step24_mechanism_tests/results step24_mechanism_tests/results/fig10_mechanism.png", description = "Fig. 3: where the penalty acts (Hi-C vs PRO-seq, pause vs body, TT-seq)" }
-fig4ab = { cmd = "python reports/final_figures/scripts/fig6_promoter.py step21_promoter_motifs/results reports/final_figures/figures", description = "Fig. 4a,b: promoter factors GABPA/NRF1/YY1" }
-fig4cd = { cmd = "python reports/final_figures/scripts/fig7_factors.py step22_other_factors/results reports/final_figures/figures", description = "Fig. 4c,d: factors on the landscape, CTCF and YAP1" }
+fig4ab = { cmd = "python step21_promoter_motifs/scripts/112_fig_promoter.py", description = "Fig. 4a,b: promoter factors GABPA/NRF1/YY1" }
+fig4cd = { cmd = "python step22_other_factors/scripts/122_fig_factors.py", description = "Fig. 4c,d: factors on the landscape, CTCF and YAP1" }
 fig5 = { cmd = "python step19_viral_contacts/scripts/94_fig.py inf72_r1 step19_viral_contacts/results", description = "Fig. 5: contacts of the viral genome with host chromatin" }
 figures = { cmd = "python scripts/collect_figures.py", depends-on = ["fig1", "fig2", "fig3", "fig4ab", "fig4cd", "fig5"], description = "All report figures, copied to outputs/figures/" }
 
@@ -96,3 +96,11 @@ compile-check = { cmd = "python -m compileall -q src scripts step00_first_regres
 
 # --- recompute the main model from the step 1/2/6 tables + shipped caches (minutes, no download) ---
 core = { cmd = "python step07_h1_mechanism/scripts/27_h1_mechanism.py core && python step07_h1_mechanism/scripts/27_h1_mechanism.py dose && python step07_h1_mechanism/scripts/27_h1_mechanism.py neigh && python step07_h1_mechanism/scripts/27_h1_mechanism.py nhdf && python step07_h1_mechanism/scripts/27_h1_mechanism.py final", depends-on = ["restore-cache"], description = "Rebuild the gene table and the main model of step 7 from upstream intermediate tables" }
+
+# --- rebuilding from nothing (see README, "Rebuild everything from the raw data") ---
+clean-derived = { cmd = "python scripts/clean.py --derived", description = "Delete every table, figure and log the steps wrote (git restores them)" }
+clean-data = { cmd = "python scripts/clean.py --data", description = "Delete the downloaded raw data" }
+clean-all = { cmd = "python scripts/clean.py --all", description = "Delete both the downloaded data and everything the steps wrote" }
+pipeline-list = { cmd = "python scripts/run_pipeline.py --list", description = "Show the stages of the automated pipeline and whether their data is present" }
+pipeline = { cmd = "python scripts/run_pipeline.py", description = "Run the automated analysis stages in order (config/pipeline.tsv)" }
+rebuild = { cmd = "python scripts/clean.py --all --yes && python -m hcmv.data download && python scripts/run_pipeline.py --keep-going && python scripts/make_table1.py && python scripts/collect_figures.py && python scripts/check_reproduction.py", description = "From nothing: delete data and results, download ~34 GB again, recompute, rebuild the figures and tables and check them (hours)" }

@@ -66,7 +66,7 @@ for i in LOADS:
     cs = [f"r_load{i}_{s}" for s in STAGES if f"r_load{i}_{s}" in G.columns]
     G[f"r_load{i}"] = G[cs].mean(axis=1)
 AXIS = ["r_bystander"] + [f"r_load{i}" for i in LOADS]
-AXIS_LAB = ["свидетели"] + [f"нагрузка {i}" for i in LOADS]
+AXIS_LAB = ["bystanders"] + [f"load {i}" for i in LOADS]
 
 # ---------------------------------------------------------------- 1. all programs
 rows = []
@@ -86,24 +86,24 @@ P.to_csv(OUT / "programs_by_state.tsv", sep="\t", float_format="%.4f")
 base = float(G[AXIS[-1]].median())
 log(f"\n1. programs on the load axis (median log2 response; all genes at load 5: {base:+.3f})")
 log("   the ten that fall most at load 5:")
-log("   " + P.sort_values("нагрузка 5").head(10)[
-    ["n_genes", "median_elements", "свидетели", "нагрузка 1", "нагрузка 3", "нагрузка 5"]
+log("   " + P.sort_values("load 5").head(10)[
+    ["n_genes", "median_elements", "bystanders", "load 1", "load 3", "load 5"]
 ].round(3).to_string().replace("\n", "\n   "))
 log("   the five that fall least / rise:")
-log("   " + P.sort_values("нагрузка 5").tail(5)[
-    ["n_genes", "median_elements", "свидетели", "нагрузка 1", "нагрузка 3", "нагрузка 5"]
+log("   " + P.sort_values("load 5").tail(5)[
+    ["n_genes", "median_elements", "bystanders", "load 1", "load 3", "load 5"]
 ].round(3).to_string().replace("\n", "\n   "))
 
 # ------------------------------------------- 2. landscape size of each program
 log("\n2. do the programs that fall have bigger landscapes?")
 log(f"   Spearman(median elements, response at load 5) = "
-    f"{P.median_elements.corr(P['нагрузка 5'], method='spearman'):+.3f} over {len(P)} programs")
+    f"{P.median_elements.corr(P['load 5'], method='spearman'):+.3f} over {len(P)} programs")
 log("   five programs with the largest landscapes:")
 log("   " + P.sort_values("median_elements", ascending=False).head(5)[
-    ["n_genes", "median_elements", "нагрузка 5"]].round(2).to_string().replace("\n", "\n   "))
+    ["n_genes", "median_elements", "load 5"]].round(2).to_string().replace("\n", "\n   "))
 log("   five with the smallest:")
 log("   " + P.sort_values("median_elements").head(5)[
-    ["n_genes", "median_elements", "нагрузка 5"]].round(2).to_string().replace("\n", "\n   "))
+    ["n_genes", "median_elements", "load 5"]].round(2).to_string().replace("\n", "\n   "))
 
 # --------------------------------- 3. identity program against the penalty
 idm = G.sym.isin({g for s in IDENTITY for g in sets.get(s, [])})
@@ -150,8 +150,8 @@ for s in ["HALLMARK_WNT_BETA_CATENIN_SIGNALING", "HALLMARK_HEDGEHOG_SIGNALING",
           "HALLMARK_NOTCH_SIGNALING", "HALLMARK_MYC_TARGETS_V1", "HALLMARK_E2F_TARGETS"]:
     lab = s.replace("HALLMARK_", "")
     if lab in P.index:
-        log(f"   {lab:32s} load1 {P.loc[lab, 'нагрузка 1']:+.3f}  "
-            f"load3 {P.loc[lab, 'нагрузка 3']:+.3f}  load5 {P.loc[lab, 'нагрузка 5']:+.3f}")
+        log(f"   {lab:32s} load1 {P.loc[lab, 'load 1']:+.3f}  "
+            f"load3 {P.loc[lab, 'load 3']:+.3f}  load5 {P.loc[lab, 'load 5']:+.3f}")
 
 # ------------------------------------------------- 5. bystanders vs infected
 log("\n5. bystanders: is their identity already drifting?")

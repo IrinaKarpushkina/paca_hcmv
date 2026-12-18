@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Figure 7 - what the landscape is made of decides too, and there is no second TEAD1.
+"""Figure 4c,d of the report - what the landscape is made of decides too, and there is no second TEAD1.
 
 Left: the gene-level interaction (share of the gene's elements carrying a factor) x ln(1+n), for every
 factor with real fibroblast ChIP, both responses. Only CTCF is robustly on the protective side.
 Right: YAP1 looked like a separate axis but its binding lies inside TEAD1 elements, and within them it
 adds nothing.
 
-Usage: python fig7_factors.py <step22_results_dir> <out_dir>
+Usage: python 122_fig_factors.py [step22_results_dir] [out_dir]
+Both default to step22_other_factors/results, so the script also runs with no arguments.
 """
 from __future__ import annotations
 import sys, pathlib
@@ -16,7 +17,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-R, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+HERE = pathlib.Path(__file__).resolve().parents[1] / "results"
+R = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE
+OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else HERE
 OUT.mkdir(parents=True, exist_ok=True)
 T = pd.read_csv(R / "factor_effects.tsv", sep="\t")
 E = pd.read_csv(R / "elements_factors.tsv.gz", sep="\t")
@@ -70,9 +73,9 @@ for flag, lab in [(1, "within TEAD1 elements"), (0, "among elements without TEAD
                sm.add_constant(d[["YAP1"] + ECOV].astype(float))).fit(cov_type="HC3")
     c = m.conf_int().loc["YAP1"]
     txt.append(f"YAP1 contribution to ΔH3K27ac {lab}:\n   {m.params['YAP1']:+.3f} [{c[0]:+.3f}; {c[1]:+.3f}]")
-ax2.text(.5, .30, "\n".join(txt), transform=ax2.transAxes, fontsize=8.2, color="#333",
-         ha="center", va="top", linespacing=1.5,
+ax2.text(.5, -.22, "   ".join(t.replace("\n   ", " ") for t in txt), transform=ax2.transAxes,
+         fontsize=8.2, color="#333", ha="center", va="top", linespacing=1.5,
          bbox=dict(boxstyle="round,pad=0.5", fc="#f4f4f6", ec="#ddd"))
 
-fig.savefig(OUT / "fig7_landscape_composition.png", dpi=170, bbox_inches="tight")
-print("written", OUT / "fig7_landscape_composition.png")
+fig.savefig(OUT / "fig_landscape_factors.png", dpi=170, bbox_inches="tight")
+print("written", OUT / "fig_landscape_factors.png")

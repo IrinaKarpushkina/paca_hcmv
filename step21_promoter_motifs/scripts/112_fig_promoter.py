@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Figure 6 - resistance is written in the promoter.
+"""Figure 4a,b of the report - resistance is written in the promoter.
 
 Left: the penalty beta ln(1+n) by how many of GABPA and NRF1 actually bind the promoter (ChIP-Atlas),
 for the HS68 response and the matched NHDF TT-seq one. Right: the interaction motif x ln(1+n) against
 binding x ln(1+n) for each factor - binding carries the effect, the motif is a noisy proxy - with the
 promoter-GC control shown as the thing that does nothing.
 
-Usage: python fig6_promoter.py <step21_results_dir> <out_dir>
+Usage: python 112_fig_promoter.py [step21_results_dir] [out_dir]
+Both default to step21_promoter_motifs/results, so the script also runs with no arguments.
 """
 from __future__ import annotations
 import sys, pathlib
@@ -16,7 +17,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-R, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+HERE = pathlib.Path(__file__).resolve().parents[1] / "results"
+R = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE
+OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else HERE
 OUT.mkdir(parents=True, exist_ok=True)
 COV = ["prom_GC", "prom_CpG_oe", "logTPM", "log_len", "prom_ATAC", "prom_K27",
        "dT_dist", "dT_prom", "abc_TEAD1_share_HiChIP"]
@@ -94,5 +97,5 @@ for s in ("top", "right", "left"):
     ax[1].spines[s].set_visible(False)
 ax[1].tick_params(axis="y", length=0)
 
-fig.savefig(OUT / "fig6_promoter_decides.png", dpi=170, bbox_inches="tight")
-print("written", OUT / "fig6_promoter_decides.png")
+fig.savefig(OUT / "fig_promoter_escape.png", dpi=170, bbox_inches="tight")
+print("written", OUT / "fig_promoter_escape.png")
