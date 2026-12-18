@@ -44,3 +44,9 @@ Molecular Biology.pdf
 .env
 *.pem
 id_*
+
+# Pixi environments and everything the fast reproduction writes outside the step folders
+.pixi/
+outputs/
+# local data copies and archives
+_data_local*/
