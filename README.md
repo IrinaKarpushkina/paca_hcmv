@@ -17,10 +17,6 @@ is only one of two axes. Later we checked this effect on independent data like N
 PRO-seq and Hi-C with the viral genome, and found that it appears very early, before the viral DNA replication,
 that some promoters protect a gene from it, and that close to the viral genome it almost disappears.
 
-A short summary of all results with numbers is in [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md), and the whole story
-is told in [docs/SYNTHESIS.md](docs/SYNTHESIS.md). The final report is the CBIO7102 course report "Pre-existing
-regulatory landscape and loss of TEAD1-dependent expression in HCMV-infected fibroblasts" (I. Karpushkina and
-V. Gvozdev, MBZUAI, December 2026).
 
 ## Reproduce the report in about a minute
 
